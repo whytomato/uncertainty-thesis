@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选库依据 · REST / AI 微服务研究</title><style>
+:root{color-scheme:light;--ink:#243641;--muted:#5a6e75;--line:#dce5e6;--accent:#136568}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:var(--ink);font:15px/1.75 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1300px;margin:auto;padding:28px 26px 60px}h1{font-size:30px;line-height:1.4}h2{font-size:22px;margin:0 0 16px}h3{font-size:18px;margin:20px 0 8px}
+a{color:var(--accent);text-underline-offset:3px}.meta,small{color:var(--muted);font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}nav a{padding:7px 12px;background:white;border:1px solid var(--line);border-radius:5px;text-decoration:none}
+section{background:white;border:1px solid var(--line);border-radius:8px;padding:24px;margin:20px 0;scroll-margin-top:16px}
+.lead{border-left:4px solid var(--accent);padding:12px 18px;background:#eaf3ef;font-size:17px}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px;font-size:14px}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}th{background:#eef4f2}td:first-child{min-width:150px}
+.chain{padding:12px;background:#f3f6f5;border-radius:4px;font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+.badge{display:inline-block;background:#eaf3ef;padding:3px 8px;border-radius:4px;font-size:12px;margin-left:6px}
+code{font-size:13px;overflow-wrap:anywhere}li{margin:8px 0}details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:650px){main{padding:18px 12px}section{padding:16px}h1{font-size:25px}}
+@media(max-width:900px){table{min-width:0;table-layout:fixed;font-size:13px}th,td{padding:10px 7px;overflow-wrap:anywhere}td:first-child{min-width:0}}
+@media print{nav{display:none}body{background:white}main{padding:0}section{border:0;padding:10px 0}table{min-width:0;font-size:11px}tr{break-inside:avoid}}
+
+main{max-width:1120px}header{padding-top:10px}.page-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+h1{margin:12px 0}.topnav{position:sticky;top:0;z-index:5;background:#f5f7f6ed;backdrop-filter:blur(12px);padding:12px 0;margin:18px 0 0}
+nav a[aria-current="page"]{background:var(--accent);color:white;border-color:var(--accent)}
+.pager{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.pager a{max-width:45%}.flow{border-left:2px solid #c4d9d2;padding-left:16px;margin:24px 0}
+h4{margin:0 0 8px;font-size:15px}h4 small{font-weight:400;margin-left:10px}
+section>h2{font-size:21px}.flow p{margin:8px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{display:block;background:white;border:1px solid var(--line);border-radius:8px;padding:20px;text-decoration:none}.card h2{font-size:19px;margin:0 0 9px}.card p{color:var(--ink);margin:0}
+@media(max-width:650px){.topnav{position:static}nav a{font-size:13px;padding:6px 9px}th,td{font-size:12px}.page-meta{display:block}}
+</style></head><body><main>
+<header><div class="page-meta"><span>REST API · 微服务 · AI / Agent</span><span>2026-10-21 · 15 / 16</span></div>
+<h1>选库依据</h1><p class="meta">源码版本和运行记录见“复现与来源”。点击服务名可查看源码。</p></header>
+<nav class="topnav" aria-label="报告分页"><a href="restapi-uncertainty-research.html">选库结论</a><a href="research-petclinic.html">1. Petclinic</a><a href="research-heroes.html">2. Quarkus 英雄</a><a href="research-travel.html">3. 旅行 Agent</a><a href="research-banking.html">4. 银行 Demo</a><a href="research-shopping.html">5. 购物 Agent</a><a href="research-aks-store.html">6. AKS Store</a><a href="research-smartfix.html">7. SmartFix</a><a href="research-eshop.html">8. eShop</a><a href="research-otel.html">9. Astronomy Shop</a><a href="research-boutique.html">10. Online Boutique</a><a href="research-live.html">实测记录</a><a href="research-findings.html">问题分析</a><a href="research-papers.html">论文依据</a><a href="research-method.html" aria-current="page">选库依据</a><a href="research-evidence.html">复现与来源</a></nav><section id="method"><h2>选库依据</h2><p class="lead">研究目标是从代码和仓库资料自动生成不确定性模型，以 SysML v2 表达。选库先看结构、调用和状态能否追溯到源码，再看这些关系是否包含值得表达的不确定性。</p>
+<p>首批建议用 Petclinic 和 Quarkus Super Heroes。两者都以 Java 为主，REST 和故障处理位置清楚，可以先控制语言与框架范围。Travel 随后加入，用来覆盖模型选择工具、MCP 转 REST 和长期记忆。这是样本选择建议，尚未验证自动提取器或 SysML v2 生成器。</p>
+<h3>筛选看什么</h3>
+<ul><li>服务边界有部署文件、目录和调用代码支持，能区分独立业务服务与数据库、网关等基础设施。</li>
+<li>REST 路由、请求类型、客户端和处理函数能相互对应；MCP、gRPC 和消息调用按实际协议区分。</li>
+<li>AI 的输入、输出、工具参数或检索结果能继续追到后续动作与状态；仅出现模型依赖包还不够。</li>
+<li>异常、超时、重试、兜底、数据缺失及状态条件有具体代码，可作为识别不确定性来源和影响关系的依据。</li>
+<li>结论能追溯到固定提交、配置和源码行号；动态路由、反射或生成代码导致调用关系难以确定时，能指出缺少什么证据。</li></ul>
+<h3>哪些结论不能由源码直接给出</h3>
+<p>源码通常能说明某条调用或异常分支存在，却不能证明它实际发生过，也不能给出发生概率、模型置信度或全部工具执行顺序。生成模型时应区分代码事实、依据代码提出的候选关系，以及仍缺证据的部分。不能把每个异常都直接归为随机不确定性，也不能用一个成功率补齐未知信息。</p>
+<p>SysML v2 是输出语言，不确定性的语义与传播依据仍需明确。这里保留服务组成、接口、动作、状态和依赖这些选库线索；具体映射规则、自动生成实现与实验方法另行确定。</p>
+<p>Travel 与 Shopping 的结构相近，扩充样本数量时应控制这种重复。历史实测只用于说明仓库曾运行到什么程度，不决定其建模价值，也不证明自动生成模型的正确性。</p></section><nav class="pager" aria-label="上一页和下一页"><a rel="prev" href="research-papers.html">← 论文依据</a><a rel="next" href="research-evidence.html">复现与来源 →</a></nav><footer class="meta">资料日期：2026-10-20—21。未部署的系统仅作源码分析。</footer>
+</main><script>const destinations={"selection": "restapi-uncertainty-research.html", "petclinic": "research-petclinic.html", "heroes": "research-heroes.html", "travel": "research-travel.html", "banking": "research-banking.html", "shopping": "research-shopping.html", "aks-store": "research-aks-store.html", "smartfix": "research-smartfix.html", "eshop": "research-eshop.html", "otel": "research-otel.html", "boutique": "research-boutique.html", "live": "research-live.html", "findings": "research-findings.html", "papers": "research-papers.html", "method": "research-method.html", "reproduce": "research-evidence.html", "changes": "research-evidence.html"};const anchor=location.hash.slice(1);if(destinations[anchor] && !document.getElementById(anchor))location.replace(destinations[anchor]+"#"+anchor);</script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开题相关调研｜工程资料到 SysML v2 不确定性模型</title>
+<style>
+:root{--paper:#fff;--bg:#f4f5f2;--ink:#1e3036;--sub:#4e6268;--line:#d8e0dd;--green:#155f59;--pale:#edf5f1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:#125d7a;text-underline-offset:3px}a:hover{color:#0a3c51}a:focus-visible{outline:3px solid #e2ad56;outline-offset:3px}header{background:#173b40;color:#fff;padding:38px max(24px,calc((100vw - 920px)/2)) 62px}header .tag{font-size:13px;color:#b7dbcf;letter-spacing:.04em}h1{font-size:clamp(28px,4vw,39px);line-height:1.3;margin:12px 0 9px}header p{color:#d9e8e1;max-width:700px;margin:0}main{max-width:920px;margin:-29px auto 54px;padding:30px 44px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px #173b4010}h2{font-size:21px;line-height:1.35;margin:0 0 13px}h3{font-size:17px;margin:16px 0 7px}p{margin:0 0 12px}section{padding:24px 0;border-bottom:1px solid var(--line)}section:last-child{border:0}.lead{background:var(--pale);border-left:4px solid var(--green);padding:17px 19px}.lead p:last-child{margin:0}.small{font-size:13px;color:var(--sub)}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}th,td{text-align:left;vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--line)}th{color:var(--green);background:#f5f8f6;font-weight:700}td:first-child{min-width:185px}td:nth-child(2){min-width:170px}td:nth-child(3){min-width:170px}.cite{font-size:.91em;white-space:nowrap}ul,ol{padding-left:1.35em;margin:8px 0 12px}li+li{margin-top:7px}.refs{font-size:14px;line-height:1.65}.refs li{padding:0 0 10px;overflow-wrap:anywhere}.refs strong{font-weight:650}.refs .use{display:block;color:var(--sub)}code{font:0.91em ui-monospace,SFMono-Regular,Consolas,monospace;background:#f0f3f3;padding:.1em .28em;border-radius:3px}@media(max-width:760px){header{padding:31px 19px 58px}main{margin:-25px 11px 25px;padding:18px 20px}table{font-size:13px}}@media print{body{background:#fff}header{background:#fff;color:var(--ink);padding:0 0 20px}header p,header .tag{color:var(--sub)}main{border:0;box-shadow:none;margin:0;padding:0}.tablewrap{overflow:visible}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="tag">研究方案 · 开题相关调研 · 2026 年 10 月 8 日</div><h1>从工程资料生成 SysML v2 不确定性模型</h1><p>现有研究能提供建模语言和生成方法，但模型里的不确定性关系从何而来、是否有依据，还需要单独研究。</p></header>
+<main>
+<div class="lead"><p><strong>研究问题：</strong>给定代码、需求文档和相关数据，能否用大语言模型找出不确定性从哪里产生、会影响什么，并生成有原文依据的 SysML v2 模型？</p><p>研究对象是<strong>不确定性模型</strong>。SysML v2 用来写模型，PSUM 为“不确定性”提供概念参照。原始资料没有概率或误差范围时，模型就留空，不补数字。</p></div>
+<section id="scope"><h2>调研范围</h2>
+<p>查了四类资料：关于需求中不确定性的研究、SysML v2 与 PSUM 规范、用大语言模型生成 SysML v2 的论文，以及可用于实验的案例和数据集。下面逐篇说明它们解决了什么，哪些部分仍与本题不同。</p>
+<p class="small">这是围绕开题问题所做的定向调研，未按系统性文献综述的方法穷尽论文。“尚未找到”仅指本次核查的文献和公开材料。</p>
+</section>
+<section id="background"><h2>已有工作做到哪里</h2>
+<div class="tablewrap"><table><thead><tr><th>方向</th><th>已有工作</th><th>还缺什么</th></tr></thead><tbody>
+<tr><td>需求中的不确定性</td><td>Zhang 等（2018）提出 U-RUCM，让用例需求显式记录不确定性，并用两个工业案例评估。<a class="cite" href="#ref3">[3]</a></td><td>研究以用例需求为输入，没有处理从代码、文档和数据生成 SysML v2 的任务。</td></tr>
+<tr><td>建模语言</td><td>OMG 发布了 SysML v2 2.0 和 PSUM 1.0 规范。前者定义建模语言，后者定义不确定性相关概念及符合性要求。<a class="cite" href="#ref1">[1]</a><a class="cite" href="#ref2">[2]</a></td><td>本题可参照 PSUM 设计模型。正式声称符合 PSUM，还需要满足规范中的符合性要求。</td></tr>
+<tr><td>SysML v2 不确定性模型</td><td>Zhang、Li、Yue（2026）提出 PSUM-SysMLv2，用七个案例展示不确定性的来源、影响和传播。<a class="cite" href="#ref4">[4]</a></td><td>表达方式已有先例；从原始工程资料找出该写哪些关系，仍需研究。</td></tr>
+<tr><td>LLM 生成 SysML v2</td><td>Cibrián 等（2025）结合检索、Agent 和迭代验证；LaVoie 等（2026）用检查器修正输出；Qualis（2025）用知识图谱约束生成。<a class="cite" href="#ref5">[5]</a><a class="cite" href="#ref6">[6]</a><a class="cite" href="#ref7">[7]</a></td><td>这些方法已经出现。模型能被工具接受，仍不代表每条传播关系都有资料支持。</td></tr>
+<tr><td>评测数据</td><td>Jin 等（2025）的 SysMBench 有 151 个自然语言到系统模型的场景。<a class="cite" href="#ref8">[8]</a></td><td>可以借鉴评测方式，但没有本题需要的不确定性来源、传播关系和证据标注。</td></tr>
+</tbody></table></div>
+<p class="small">“还缺什么”是根据各项研究的任务设置作出的比较。</p>
+</section>
+<section id="gap"><h2>论文可以研究什么</h2>
+<p>上述工作分别研究了不确定性怎么写、SysML v2 怎么自动生成、一般系统模型怎么评测。本次核查的材料里，还没有找到可直接评测<strong>从代码、需求和数据生成带证据的 SysML v2 不确定性传播模型</strong>的配对数据。<a class="cite" href="#ref4">[4]</a><a class="cite" href="#ref5">[5]</a><a class="cite" href="#ref8">[8]</a></p>
+<p>论文可先把资料原文、识别出的不确定性、传播关系和模型元素逐项对应，再整理一批有人工标注的案例。案例中要保留资料缺失和相互矛盾的情况，否则很难看出生成方法会不会乱补内容。</p>
+<p>主要问题是：<strong>要求每条传播关系提供原文依据，能否减少模型中的错误关系？</strong>还可以比较只给代码、只给需求或同时给多种资料时，结果差多少。这些贡献能否成立，要由实验回答。</p>
+</section>
+<section id="method"><h2>方法与验证</h2>
+<p>一个样本对应一项能追踪输入和结果的功能。固定仓库版本后，收集相关代码、需求、配置、测试和数据。让 LLM 提出可能的不确定性，并指出依据在哪段资料；再核对影响方向和发生条件。找不到依据的字段留空。最后写成 SysML v2，用固定版本的工具试加载。标注时参照 PSUM 的概念，具体写法先以工具能读取为准。<a class="cite" href="#ref1">[1]</a><a class="cite" href="#ref2">[2]</a><a class="cite" href="#ref4">[4]</a></p>
+<p>实验比较三种做法：直接生成；加入资料检索和语法检查；在此基础上逐条核对证据，并允许回答“资料不足”。报告模型可加载率、不确定性来源和传播关系的准确率、证据支持率，以及无依据断言的比例。领域和建模人员还要检查模型内容，因为语法正确的关系也可能是错的。</p>
+<p>如果检索、生成和校验的简单流程已经足够，就没有理由再加多 Agent。需要分工时，应指出它具体解决了哪类错误。<a class="cite" href="#ref5">[5]</a><a class="cite" href="#ref6">[6]</a></p>
+</section>
+<section id="data"><h2>数据从哪里来</h2>
+<p>PSUM-SysMLv2 的公开案例适合参考标注方式、试做模型补全，但没有配套的代码、需求和数据。SysMBench 可参照其一般模型生成评测，也不能直接充当本题的测试集。需要自己整理样本：保存原始片段、仓库提交号、人工标注和 SysML v2 参考模型，并按仓库划分训练、开发和测试数据。<a class="cite" href="#ref4">[4]</a><a class="cite" href="#ref8">[8]</a></p>
+<p>Eclipse Paho MQTT Python 的文档写明两种不同情况：程序重启可能丢失会话信息，网络重连可能造成消息重复交付。它可以作为<strong>候选行为案例</strong>，但做标注前还得核对代码和测试。<a class="cite" href="#ref9">[9]</a>数值误差传播则需要另找公开测量误差、计算关系和结果定义的项目；普通仓库没有这些材料，就不能写出误差分布。</p>
+<p>还需尽早试验模型写法。PSUM-SysMLv2 的部分案例用了需要专门工具支持的扩展记号。先写一个最小模型，在固定版本的工具中加载成功，再决定批量生成时采用哪种写法。<a class="cite" href="#ref4">[4]</a><a class="cite" href="#ref10">[10]</a></p>
+</section>
+<section id="refs"><h2>引用文献与资料</h2>
+<p class="small">每条文献后标注了它在文中的用途。项目文档用于筛选案例，不作为论文研究结果引用。</p>
+<ol class="refs">
+<li id="ref1"><strong>Object Management Group（OMG）. 2025.</strong> <a href="https://www.omg.org/spec/SysML/2.0/Language/PDF">Systems Modeling Language (SysML), Version 2.0, Language Specification</a>. OMG 规范，文件号 formal/26-03-02；<a href="https://www.omg.org/spec/SysML/2.0/About-SysML">版本页</a>。<span class="use">用途：确认 SysML v2 是输出模型的语言及其元数据机制。</span></li>
+<li id="ref2"><strong>Object Management Group（OMG）. 2025.</strong> <a href="https://www.omg.org/spec/PSUM/1.0/PDF">Precise Semantics for Uncertainty Modeling (PSUM), Version 1.0</a>. OMG 规范，文件号 formal/24-12-03；<a href="https://www.omg.org/spec/PSUM/1.0/About-PSUM">版本页</a>。<span class="use">用途：界定不确定性、证据和测量概念，以及正式符合性与概念借鉴的区别。版本于 2025 年通过，PDF 文件号保留 2024 年编号。</span></li>
+<li id="ref3"><strong>Zhang, Man; Yue, Tao; Ali, Shaukat; Selic, Bran; Okariz, Oscar; Norgren, Roland; Intxausti, Karmele. 2018.</strong> <a href="https://www.sciencedirect.com/science/article/pii/S0164121218301316">Specifying uncertainty in use case models</a>. <em>Journal of Systems and Software</em>, 144: 573–603. DOI: <a href="https://doi.org/10.1016/j.jss.2018.06.075">10.1016/j.jss.2018.06.075</a>。<span class="use">用途：说明需求阶段显式描述不确定性的前期工作及其任务边界。</span></li>
+<li id="ref4"><strong>Zhang, Man; Li, Yunyang; Yue, Tao. 2026.</strong> <a href="https://arxiv.org/html/2602.21641v1">Uncertainty Modeling for SysML v2</a>. arXiv:2602.21641，预印本；<a href="https://github.com/WSE-Lab/PSUM-SysMLv2">配套案例仓库</a>。<span class="use">用途：确认已有 PSUM-SysMLv2 表达方案、七个案例及其公开材料的用途；“从工程资料自动生成”仍需另行研究。</span></li>
+<li id="ref5"><strong>Cibrián, Eduardo; Olivert-Iserte, Jose; Llorens, Juan; Álvarez-Rodríguez, Jose María. 2025.</strong> <a href="https://e-archivo.uc3m.es/rest/api/core/bitstreams/44c9142f-1165-4fe6-8e0d-ebaddb6a489c/content">An agent-based approach for the automatic generation of valid SysMLv2 Models in industrial contexts</a>. <em>Computers in Industry</em>, 172, 104350. DOI: <a href="https://doi.org/10.1016/j.compind.2025.104350">10.1016/j.compind.2025.104350</a>。<span class="use">用途：说明 Agent、检索与语法反馈生成 SysML v2 已有先例。</span></li>
+<li id="ref6"><strong>LaVoie, Chance; Andujar Lugo, Eladio; Topcu, Taylan G.; Kara, Levent Burak. 2026.</strong> <a href="https://arxiv.org/abs/2607.14162">Natural-Language to SysMLv2 Translation via Conformance-Driven Iterative Refinement</a>. arXiv:2607.14162；作者注明已获 ASME IDETC/CIE 2026 接收。<span class="use">用途：区分工具符合性检查和本课题要评测的内容正确性。</span></li>
+<li id="ref7"><strong>Qualis, Richard A. 2025.</strong> <a href="https://ieeexplore.ieee.org/abstract/document/11273264">Mitigating Hallucinations in SysML v2 Generation Using LLMs and a Tri-Layered Knowledge Graph Reasoning Framework</a>. <em>2025 ACM/IEEE 28th International Conference on Model Driven Engineering Languages and Systems Companion (MODELS-C)</em>. DOI: <a href="https://doi.org/10.1109/MODELS-C68889.2025.00054">10.1109/MODELS-C68889.2025.00054</a>。<span class="use">用途：说明用外部知识约束 SysML v2 生成也已有研究，不能笼统宣称“有证据”就是新方法。</span></li>
+<li id="ref8"><strong>Jin, Dongming; Jin, Zhi; Li, Linyu; Fang, Zheng; Li, Jia; Chen, Xiaohong. 2025.</strong> <a href="https://arxiv.org/abs/2508.03215">A System Model Generation Benchmark from Natural Language Requirements</a>. arXiv:2508.03215，预印本。<span class="use">用途：确认 SysMBench 的 151 个场景及其普通系统模型评测范围。</span></li>
+<li id="ref9"><strong>Eclipse Paho Project.</strong> <a href="https://github.com/eclipse-paho/paho.mqtt.python#known-limitations">Paho MQTT Python Client: README, “Known limitations”</a>. 项目原始文档，访问日期 2026 年 10 月 8 日。<span class="use">用途：筛选公开的行为型候选案例；不是论文，也不是已标注数据集。</span></li>
+<li id="ref10"><strong>Systems Modeling Community.</strong> <a href="https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation">SysML v2 Pilot Implementation</a>. 公开工具仓库，访问日期 2026 年 10 月 8 日。<span class="use">用途：后续验证生成模型能否被工具读取；工具验证结果不自动证明 PSUM 符合性。</span></li>
+</ol></section>
+</main></body></html>
