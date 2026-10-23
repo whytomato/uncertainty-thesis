@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import tempfile
 import unittest
 import zipfile
 from html.parser import HTMLParser
@@ -10,9 +11,11 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / 'catalog/manifest.json').read_text(encoding='utf-8'))['files']
-GENERATED = {'papers/README.md', 'proposal/选题记录.md'}
 NAVIGATION = ['README.md', 'AGENTS.md', 'papers/README.md', 'proposal/选题记录.md',
-              'catalog/文件目录.md', 'catalog/归档说明.md']
+              'presentations/README.md', 'catalog/文件目录.md', 'catalog/归档说明.md']
+NAVIGATION += [str(p.relative_to(ROOT))
+               for folder in ('docs', 'src', 'data', 'experiments', 'thesis')
+               for p in (ROOT / folder).rglob('*.md')]
 SECRET_PATTERNS = {
     'private key': rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
     'GitHub token': rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})',
@@ -36,37 +39,65 @@ class HTML(HTMLParser):
                 self.ids.add(value)
 
 
+def validate_imports(root, rows):
+    """Validate the imported baseline, without enumerating unrelated project files."""
+    seen = set()
+    for row in rows:
+        name = row['path']
+        path = root / name
+        if name in seen or path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError(f'Invalid archive path: {name}')
+        seen.add(name)
+        if not row['sources'] or row['transformation'] not in ('none', 'archive-html-navigation'):
+            raise ValueError(f'Invalid archive provenance: {name}')
+        content = path.read_bytes()
+        if len(content) != row['bytes'] or hashlib.sha256(content).hexdigest() != row['sha256']:
+            raise ValueError(f'Imported document changed: {name}')
+
+
 class ArchiveSmoke(unittest.TestCase):
-    def test_upload_scope_is_documents_only(self):
+    def test_initial_import_is_document_archive(self):
         for row in MANIFEST:
             self.assertIn(Path(row['path']).suffix, {'.pdf', '.pptx', '.html', '.md'})
             self.assertNotIn('/evidence/', row['path'])
-        allowed = {row['path'] for row in MANIFEST} | set(NAVIGATION) | {
-            'catalog/manifest.json', 'catalog/local-evidence.html', '.gitignore',
-            'tests/test_archive.py',
-        }
-        actual = {str(p.relative_to(ROOT)) for p in ROOT.rglob('*')
-                  if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts}
-        self.assertEqual(actual, allowed)
 
-    def test_manifest_integrity_and_coverage(self):
-        paths = [row['path'] for row in MANIFEST]
-        self.assertEqual(len(paths), len(set(paths)), 'Duplicate destination in manifest')
-        for row in MANIFEST:
-            with self.subTest(path=row['path']):
-                path = ROOT / row['path']
-                self.assertTrue(path.resolve().is_relative_to(ROOT))
-                self.assertFalse(path.is_symlink())
-                self.assertTrue(row['sources'])
-                self.assertIn(row['transformation'], ('none', 'archive-html-navigation'))
-                content = path.read_bytes()
-                self.assertEqual(len(content), row['bytes'])
-                self.assertEqual(hashlib.sha256(content).hexdigest(), row['sha256'])
-        actual = {str(p.relative_to(ROOT))
-                  for name in ['papers', 'proposal', 'reports', 'presentations', 'archive']
-                  for p in (ROOT / name).rglob('*')
-                  if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc'}
-        self.assertEqual(actual - GENERATED, set(paths), 'Unindexed or missing material')
+    def test_imported_document_integrity(self):
+        validate_imports(ROOT, MANIFEST)
+
+    def make_import(self, root):
+        path = root / 'papers/original.md'
+        path.parent.mkdir(parents=True)
+        content = b'Original imported research note\n'
+        path.write_bytes(content)
+        return path, [{'path': 'papers/original.md', 'bytes': len(content),
+                       'sha256': hashlib.sha256(content).hexdigest(),
+                       'sources': ['original-note.md'], 'transformation': 'none'}]
+
+    def test_project_growth_does_not_require_archive_registration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            _, rows = self.make_import(root)
+            for name, body in [('src/main.py', 'print("example")'),
+                               ('data/sample.json', '{}'),
+                               ('experiments/result.json', '{}'),
+                               ('thesis/draft.md', '# Draft'),
+                               ('reports/new-analysis.md', '# New analysis')]:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(body, encoding='utf-8')
+            validate_imports(root, rows)
+
+    def test_changed_or_missing_import_still_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path, rows = self.make_import(root)
+            original = path.read_bytes()
+            path.write_bytes(original.replace(b'Original', b'Modified'))
+            with self.assertRaisesRegex(ValueError, 'Imported document changed'):
+                validate_imports(root, rows)
+            path.unlink()
+            with self.assertRaises(FileNotFoundError):
+                validate_imports(root, rows)
 
     def test_all_nine_desktop_materials_have_provenance(self):
         sources = {s for row in MANIFEST for s in row['sources']}
