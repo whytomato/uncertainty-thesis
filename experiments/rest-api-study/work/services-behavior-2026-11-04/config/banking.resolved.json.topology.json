@@ -1,0 +1,290 @@
+{
+  "original_sha256": "1f647a9ac7fdb56f1edb2ef49d82516c1b57942d1282ae872dd2d1e6bdeed960",
+  "services": {
+    "account-opening-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8004,
+          "published": "6005",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "account-opening-worker": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      }
+    },
+    "account-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "6002",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "ai-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8002,
+          "published": "8002",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "authority-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "6010",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "banker-copilot-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "authority-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8005,
+          "published": "8005",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "budget-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "transaction-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8003,
+          "published": "8003",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "chatbot-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "user-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8001,
+          "published": "8001",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "event-processor": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      }
+    },
+    "gateway": {
+      "image": "nginx:1.25-alpine",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "account-service": {
+          "condition": "service_started",
+          "required": true
+        },
+        "transaction-service": {
+          "condition": "service_started",
+          "required": true
+        },
+        "transfer-service": {
+          "condition": "service_started",
+          "required": true
+        },
+        "user-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 80,
+          "published": "8080",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "redis": {
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 6379,
+          "published": "6380",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "transaction-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "6003",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "transfer-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "account-service": {
+          "condition": "service_started",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "transaction-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "6004",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "ui-app": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "gateway": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "3000",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "user-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "6001",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  }
+}

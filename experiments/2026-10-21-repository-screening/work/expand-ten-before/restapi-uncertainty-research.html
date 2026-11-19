@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选库结论 · REST / AI 微服务研究</title><style>
+:root{color-scheme:light;--ink:#243641;--muted:#5a6e75;--line:#dce5e6;--accent:#136568}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:var(--ink);font:15px/1.75 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1300px;margin:auto;padding:28px 26px 60px}h1{font-size:30px;line-height:1.4}h2{font-size:22px;margin:0 0 16px}h3{font-size:18px;margin:20px 0 8px}
+a{color:var(--accent);text-underline-offset:3px}.meta,small{color:var(--muted);font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}nav a{padding:7px 12px;background:white;border:1px solid var(--line);border-radius:5px;text-decoration:none}
+section{background:white;border:1px solid var(--line);border-radius:8px;padding:24px;margin:20px 0;scroll-margin-top:16px}
+.lead{border-left:4px solid var(--accent);padding:12px 18px;background:#eaf3ef;font-size:17px}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px;font-size:14px}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}th{background:#eef4f2}td:first-child{min-width:150px}
+.chain{padding:12px;background:#f3f6f5;border-radius:4px;font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+.badge{display:inline-block;background:#eaf3ef;padding:3px 8px;border-radius:4px;font-size:12px;margin-left:6px}
+code{font-size:13px;overflow-wrap:anywhere}li{margin:8px 0}details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:650px){main{padding:18px 12px}section{padding:16px}h1{font-size:25px}}
+@media(max-width:900px){table{min-width:0;table-layout:fixed;font-size:13px}th,td{padding:10px 7px;overflow-wrap:anywhere}td:first-child{min-width:0}}
+@media print{nav{display:none}body{background:white}main{padding:0}section{border:0;padding:10px 0}table{min-width:0;font-size:11px}tr{break-inside:avoid}}
+
+main{max-width:1120px}header{padding-top:10px}.page-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+h1{margin:12px 0}.topnav{position:sticky;top:0;z-index:5;background:#f5f7f6ed;backdrop-filter:blur(12px);padding:12px 0;margin:18px 0 0}
+nav a[aria-current="page"]{background:var(--accent);color:white;border-color:var(--accent)}
+.pager{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.pager a{max-width:45%}.flow{border-left:2px solid #c4d9d2;padding-left:16px;margin:24px 0}
+h4{margin:0 0 8px;font-size:15px}h4 small{font-weight:400;margin-left:10px}
+section>h2{font-size:21px}.flow p{margin:8px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{display:block;background:white;border:1px solid var(--line);border-radius:8px;padding:20px;text-decoration:none}.card h2{font-size:19px;margin:0 0 9px}.card p{color:var(--ink);margin:0}
+@media(max-width:650px){.topnav{position:static}nav a{font-size:13px;padding:6px 9px}th,td{font-size:12px}.page-meta{display:block}}
+</style></head><body><main>
+<header><div class="page-meta"><span>REST API · 微服务 · AI / Agent</span><span>2026-10-21 · 1 / 10</span></div>
+<h1>选库结论</h1><p class="meta">源码版本和运行记录见“复现与来源”。点击服务名可查看源码。</p></header>
+<nav class="topnav" aria-label="报告分页"><a href="restapi-uncertainty-research.html" aria-current="page">选库结论</a><a href="research-petclinic.html">Petclinic</a><a href="research-aks-store.html">AKS Store</a><a href="research-travel.html">旅行 Agent</a><a href="research-otel.html">Astronomy Shop</a><a href="research-eshop.html">eShop</a><a href="research-live.html">实测记录</a><a href="research-findings.html">问题分析</a><a href="research-method.html">实验方法</a><a href="research-evidence.html">复现与来源</a></nav><p class="lead">优先选择 <strong>Petclinic 和 AKS Store</strong>；需要 Agent → MCP → REST 链路时，再部署旅行 Agent。Astronomy Shop 与 eShop 用于扩展协议和异步处理实验。</p><p>五个候选都有独立业务服务。前三个以 REST 业务接口为主，后两个混合 gRPC 和消息。</p><section id="selection"><h2>五个系统的比较</h2><p>这五个仓库都有现成业务和独立服务，源码中包含 AI / Agent 调用，调用过程和业务结果也能核对。仅提供 SDK、工作流编辑器，或只确认了多容器部署的项目，暂不优先。</p><div class="table"><table><thead><tr><th>仓库与用途</th><th>现成业务</th><th>服务边界与协议</th><th>运行情况</th></tr></thead><tbody><tr><td><a href="https://github.com/spring-petclinic/spring-petclinic-microservices">Spring Petclinic Microservices</a><br><small>优先：REST 聚合与 Agent 写入</small></td>
+<td>宠物诊所的主人、宠物、就诊记录和兽医管理。</td><td>Customers、Visits、Vets、GenAI 是独立进程；Gateway 聚合 REST；Config 与 Eureka 提供配置和发现。</td><td>已实测 REST、两个 AI 写入工具、下游恢复及网关聊天；发现网关返回 503 后仍发生写入。浏览器与 RAG 未验收。</td></tr><tr><td><a href="https://github.com/Azure-Samples/aks-store-demo">AKS Store Demo</a><br><small>优先：AI 商品与异步订单</small></td>
+<td>宠物用品电商：商品管理、下单、队列处理；AI 辅助生成商品描述和图片。</td><td>Rust 商品服务、Python AI 服务、JavaScript 订单服务、Go 订单处理服务；订单另依赖 RabbitMQ 和 DocumentDB。</td><td>后端已走通 AI 商品到订单完成及持久化，并验证数据库和队列恢复。浏览器完成订单时，页面与数据库状态不一致，验收失败。</td></tr><tr><td><a href="https://github.com/dominikcebula/spring-ai-travel-agent">Spring AI Travel Agent</a><br><small>后续部署：Agent / MCP / REST</small></td>
+<td>航班、酒店、租车查询与预订、修改、取消。</td><td>中央 Spring AI Agent + 三个 MCP Server + 三个业务微服务；业务状态存于内存，Agent 长短期记忆另有 MongoDB 配置。</td><td>未部署；需修正 Compose 中 flights-microserivce 的拼写，并准备 Java 25、MongoDB 和 Bedrock 模型权限。函数 mock 不计为系统实测。</td></tr><tr><td><a href="https://github.com/open-telemetry/opentelemetry-demo">OpenTelemetry Astronomy Shop</a><br><small>补充：跨协议调用与追踪</small></td>
+<td>购物车、结算、支付、发货，以及购物 Agent。</td><td>多语言业务微服务；Agent 工具调用前端 REST，内部结算主要走 gRPC，也有消息和观测组件。</td><td>未部署。旧报告的合成后端与工具测试不计入系统实测。</td></tr><tr><td><a href="https://github.com/dotnet/eShop">dotnet/eShop</a><br><small>补充：AI 购物与库存事件</small></td>
+<td>商品、购物车、订单、库存、付款和可选购物助手。</td><td>Catalog、Basket、Ordering 等业务服务；Aspire 启动，PostgreSQL／pgvector、Redis、RabbitMQ；AI 为可选能力。</td><td>未部署。旧 EF InMemory 测试不计入系统实测。</td></tr></tbody></table></div><p>五个候选都是参考应用或演示系统。示例付款和内存预订只代表系统内部状态，不代表外部交易已经完成。</p></section><nav class="pager" aria-label="上一页和下一页"><span></span><a rel="next" href="research-petclinic.html">Petclinic →</a></nav><footer class="meta">资料日期：2026-10-20—21。未部署的系统仅作源码分析。</footer>
+</main><script>const destinations={"selection": "restapi-uncertainty-research.html", "petclinic": "research-petclinic.html", "aks-store": "research-aks-store.html", "travel": "research-travel.html", "otel": "research-otel.html", "eshop": "research-eshop.html", "live": "research-live.html", "findings": "research-findings.html", "method": "research-method.html", "reproduce": "research-evidence.html", "changes": "research-evidence.html"};const anchor=location.hash.slice(1);if(destinations[anchor] && !document.getElementById(anchor))location.replace(destinations[anchor]+"#"+anchor);</script></body></html>

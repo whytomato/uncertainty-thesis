@@ -1,0 +1,137 @@
+{
+  "volume": "rt-memos-20261109-152428-452980-data",
+  "source_file": "/home/whytomato.guest/.local/share/docker/volumes/rt-memos-20261109-152428-452980-data/_data/memos_prod.db",
+  "main_sha256": "0edbaf63656102aa6c5a124760f21fe8b8c1a10ba3082e1d90cc4a9aa0c802fc",
+  "matching": "Exact row equality on the archived test SQL fields, in this run only. record_index is zero-based. Rows absent from the remaining database are not substituted.",
+  "trace_sha256": {
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/tests/test_memos_live.py": "3b2d83c9bab5c37751c4535da8368ca126c110a7a9c7feda823947aec7b0b2e1",
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152428-452980/events.json": "59b35a60e78b0f7e15a2c9cb41b802078d306c188c423410ff036289fb043071"
+  },
+  "tables": [
+    {
+      "table": "memo",
+      "columns": [
+        "content",
+        "creator_id",
+        "id",
+        "row_status",
+        "space_id",
+        "uid",
+        "visibility"
+      ],
+      "distinct_historical_rows": 2,
+      "current_projected_row_count": 3,
+      "matched_rows": [
+        {
+          "row": {
+            "content": "Synthetic maintenance note #coverage",
+            "creator_id": 1,
+            "id": 1,
+            "row_status": "NORMAL",
+            "space_id": 1,
+            "uid": "KGce6hvVN8DGix5iuRwPvM",
+            "visibility": "SPACE"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152428-452980/events.json",
+            "record_index": 11
+          }
+        },
+        {
+          "row": {
+            "content": "Recorded inspection complete",
+            "creator_id": 1,
+            "id": 2,
+            "row_status": "NORMAL",
+            "space_id": null,
+            "uid": "duWgER2FSWVAYssvDgoTN6",
+            "visibility": "PRIVATE"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152428-452980/events.json",
+            "record_index": 14
+          }
+        }
+      ]
+    },
+    {
+      "table": "memo_relation",
+      "columns": [
+        "memo_id",
+        "related_memo_id",
+        "type"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "memo_id": 2,
+            "related_memo_id": 1,
+            "type": "COMMENT"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152428-452980/events.json",
+            "record_index": 14
+          }
+        }
+      ]
+    },
+    {
+      "table": "space",
+      "columns": [
+        "id",
+        "title",
+        "uid"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "id": 1,
+            "title": "Coverage space",
+            "uid": "7331c4ef-e8f3-4cf9-a303-d098a07c8f42"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152428-452980/events.json",
+            "record_index": 8
+          }
+        }
+      ]
+    },
+    {
+      "table": "space_member",
+      "columns": [
+        "role",
+        "space_id",
+        "status",
+        "user_id"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "role": "ADMIN",
+            "space_id": 1,
+            "status": "ACTIVE",
+            "user_id": 1
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152428-452980/events.json",
+            "record_index": 8
+          }
+        }
+      ]
+    }
+  ],
+  "terminal_table_counts": {
+    "memo": 3,
+    "memo_relation": 1,
+    "reaction": 0,
+    "space": 1,
+    "space_member": 1
+  },
+  "http_fixture_readback": []
+}

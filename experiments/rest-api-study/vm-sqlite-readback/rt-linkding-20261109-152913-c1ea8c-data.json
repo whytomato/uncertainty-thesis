@@ -1,0 +1,107 @@
+{
+  "volume": "rt-linkding-20261109-152913-c1ea8c-data",
+  "source_file": "/home/whytomato.guest/.local/share/docker/volumes/rt-linkding-20261109-152913-c1ea8c-data/_data/db.sqlite3",
+  "main_sha256": "2c6dda093d843a0ce61759bd2fca865f415a2a3dfb20598060542ca6270de1b9",
+  "matching": "Exact row equality on the archived test SQL fields, in this run only. record_index is zero-based. Rows absent from the remaining database are not substituted.",
+  "trace_sha256": {
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/tests/test_linkding_live.py": "02ced21e753d37957dbad5deb7f24b88d43e79549719a3a9c4266d677812d8ca",
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/linkding/20261109-152913-c1ea8c/events.json": "aca0dfa9773ad36c04484b31dd99ba4aa43adf414d03fee6967478f18929fd50"
+  },
+  "tables": [
+    {
+      "table": "bookmarks_bookmark",
+      "columns": [
+        "description",
+        "id",
+        "is_archived",
+        "owner_id",
+        "shared",
+        "title",
+        "unread",
+        "url"
+      ],
+      "distinct_historical_rows": 4,
+      "current_projected_row_count": 0,
+      "matched_rows": []
+    },
+    {
+      "table": "bookmarks_bookmark_tags",
+      "columns": [
+        "bookmark_id",
+        "id",
+        "tag_id"
+      ],
+      "distinct_historical_rows": 3,
+      "current_projected_row_count": 0,
+      "matched_rows": []
+    },
+    {
+      "table": "bookmarks_tag",
+      "columns": [
+        "id",
+        "name",
+        "owner_id"
+      ],
+      "distinct_historical_rows": 3,
+      "current_projected_row_count": 3,
+      "matched_rows": [
+        {
+          "row": {
+            "id": 1,
+            "name": "maintenance",
+            "owner_id": 1
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/linkding/20261109-152913-c1ea8c/events.json",
+            "record_index": 9
+          }
+        },
+        {
+          "row": {
+            "id": 2,
+            "name": "research",
+            "owner_id": 1
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/linkding/20261109-152913-c1ea8c/events.json",
+            "record_index": 9
+          }
+        },
+        {
+          "row": {
+            "id": 3,
+            "name": "reviewed",
+            "owner_id": 1
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/linkding/20261109-152913-c1ea8c/events.json",
+            "record_index": 15
+          }
+        }
+      ]
+    }
+  ],
+  "terminal_table_counts": {
+    "bookmarks_bookmark": 0,
+    "bookmarks_bookmark_tags": 0,
+    "bookmarks_tag": 3
+  },
+  "http_fixture_readback": [
+    {
+      "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/linkding/20261109-152913-c1ea8c/events.json",
+      "record_index": 8,
+      "join": "exact synthetic request URL / tag name",
+      "bookmarks": [],
+      "tags": [
+        {
+          "id": 1,
+          "name": "maintenance"
+        },
+        {
+          "id": 2,
+          "name": "research"
+        }
+      ]
+    }
+  ]
+}

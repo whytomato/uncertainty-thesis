@@ -1,0 +1,182 @@
+不确定性测试选库 · 复现说明 · 2026-10-21
+
+一、当前机器重新执行
+
+研究目录：
+/Users/whytomato/Documents/Codex/2026-10-20/z
+
+所有命令从研究目录执行。下列端口必须空闲：
+模型 11435；Petclinic 18888、18761、28080–28084；AKS 商品 3002、AI 15001。
+AKS 订单扩展另需 3001、13000、18080、18082、25672、35672、37017。
+测试在启动前检查应用端口；占用时直接报错，不杀占用端口的程序。
+AKS 原始商品服务监听 0.0.0.0:3002，Makeline 监听 :3001；其余应用入口绑定 127.0.0.1。
+
+export RESEARCH_JAVA_HOME=/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home
+
+先在一个终端启动模型（保留终端）：
+OLLAMA_HOST=127.0.0.1:11435 OLLAMA_NUM_PARALLEL=1 ollama serve
+
+本机已有 qwen3-vl:8b。新机器需下载对应模型，并核对 evidence/model.json 中的 digest。
+OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3-vl:8b
+本轮摘要：
+901cae73216286ea8c5aba8b46d307ff7188f737285ec500c795a12f05225d28
+模型：8.8B，Q4_K_M，文件约 6.14 GB；Ollama 0.32.14。
+tag 可能变化；摘要不同不能算同一实验环境。
+
+另一个终端按顺序执行：
+python3 outputs/tests/test_petclinic_live.py
+python3 outputs/tests/test_petclinic_dates_live.py
+python3 outputs/tests/test_aks_live.py
+python3 outputs/tests/test_petclinic_extended_live.py
+python3 outputs/tests/test_aks_orders_live.py
+python3 outputs/tests/test_aks_recovery_live.py
+python3 outputs/tests/test_petclinic_retry_live.py
+python3 outputs/tests/test_report_navigation.py
+
+测试自行启动真实应用、检查最终业务状态，最后停止其创建的进程。
+模型进程由启动者在终端 Ctrl-C 停止。不要用 killall/pkill 停整个机器的 Java/Python。
+第一次服务发现与模型冷启动可能较慢；不把冷启动请求计作稳态性能基准。
+原始结果写入 work/evidence；outputs/evidence 是交付时的冻结快照，重跑不会静默改写报告快照。
+报告中的失败复现是 characterization：测试通过代表复现成功，不代表上游行为正确。
+
+二、在新目录恢复
+
+将整个 outputs/ 放在一个新的研究根目录下，保留 tests/ 和 JSON 文件。
+准备 Python 3、git、uv、JDK 21 和 Rust/Cargo；保持目录相对关系。
+设置 RESEARCH_JAVA_HOME 后执行：
+python3 outputs/prepare_lab.py
+
+该脚本按 repositories.json 的精确 SHA 获取十一个仓库（十个系统及 Petclinic 配置仓库），
+编译 Petclinic 全模块和 AKS 商品服务，并按 requirements-ai-lock.txt 安装 Python 依赖。
+它拒绝覆盖不同提交或已有修改的 checkout，不执行生产部署，不使用已有云凭据。
+准备完成后按第一节启动真实模型并运行 smoke。
+
+本轮工具链：
+- macOS / arm64，24 GiB 内存
+- Eclipse Temurin JDK 21.0.12.1+1
+- Maven Wrapper 3.9.8，项目自身锁定下载校验
+- Rust 1.99.1 (58cf8f9c3 2026-10-13)，cargo build --locked
+- AI Python 3.12.14，完整依赖见 requirements-ai-lock.txt
+- smoke 执行 Python 3.14.7（脚本仅使用标准库）
+
+相同 JDK 压缩包（无需全局安装，可解压到 work/runtime）：
+https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.12.1_1.tar.gz
+SHA-256：
+3623232f33a9c3baadf304480b2535f9a3cba8a58d42ecbb438ba267315d9998
+
+三、实验配置与源代码边界
+
+Petclinic 主仓库：
+1d76b00d683e86b62867a6bf59530f8ab301244f
+配置仓库：
+323993ce2519c6d02df63e08bf4458d123d3b611
+
+使用 native Config Server 读取已固定本地配置；不在运行时读取远端 main。
+仅通过启动参数改端口、绑定地址、注册中心地址与发现刷新间隔。
+GenAI 通过原有 OpenAI 兼容入口连接本地 Ollama，模型 qwen3-vl:8b、temperature=0.7。
+没有替换业务方法、数据库实现、工具或模型响应。
+REST 写入使用各服务原生 HSQLDB；数据随进程重建，适合隔离实验，不代表生产持久化。
+模型工具测试直接调用 GenAI /chatclient，然后通过 Gateway/Customers 查询真实新增记录。
+扩展测试另通过 /api/genai/chatclient，实测 10.014 秒返回 503 后仍新增主人。
+未验收聊天浏览器交互、兽医 RAG 或 OpenAI 云模型。网关超时不能说明下游无写入。
+日期单独实验在相同源代码和数据库下切换 JVM user.timezone=Asia/Shanghai 与 UTC。
+关掉该日期实验的 Eureka 客户端只用于隔离服务自身日期读写，不作为跨服务验收。
+
+AKS Store：
+3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f
+USE_LOCAL_LLM=True
+LOCAL_LLM_ENDPOINT=http://127.0.0.1:11435/v1
+LOCAL_LLM_MODEL=qwen3-vl:8b
+TEMPERATURE=0.7
+AI_SERVICE_URL=http://127.0.0.1:15001
+商品服务使用上游原生内存 ProductStore。客户端生成描述后，另一次 REST 请求保存商品。
+订单扩展启动 Order、RabbitMQ、Makeline、MongoDB、商店和管理端。
+数据库使用上游支持的 MongoDB API；本次是原生 MongoDB 8.0.14，不是 Compose 的 DocumentDB。
+前端使用 Vite 开发服务器，不是 nginx 生产镜像。图片生成、Azure 和生产部署未验收。
+后端订单链通过，但浏览器 Complete Order 结果验收失败：页面 Completed，数据库 Processing=1。
+失败保存在 tests/test_aks_browser_acceptance.py 与对应日志中，不伪装为通过。
+同一生成提示重复 3 次只作 smoke 与差异观测，没有进行分布估计或模型质量统计。
+
+四、文件说明
+
+restapi-uncertainty-research.html：主报告、推荐与证据边界。
+research-*.html：十个系统、实测、问题、方法和来源的独立页面；含总览共十五页，顶部导航与页尾翻页。
+system-details.json：每个服务的语言、职责、数据存储、协议和代码位置。
+system_details.py、additional_candidates.py、build_report.py：生成报告的内容源；修改后运行 python3 outputs/build_report.py。
+repositories.json：所有源码和配置提交。
+source-index.json：源码引用、行号、SHA-256。
+candidate-analysis.json：结构化候选分析。
+selection-screening.json：新增候选的微服务依据、固定版本和未入选项目。
+tests/：可独立重跑的真实 HTTP 与进程测试。
+evidence/*-results.json：请求、响应、耗时、进程和观察断言。
+evidence/*-test.log：最终测试结果。
+evidence/sources/：引用源码快照和原始许可证。
+evidence/first-start-port-conflict/：首次端口冲突记录。
+evidence/first-contract-check/：请求契约／种子数据校正前记录。
+research-evidence.zip：完整交付内容（不含仓库构建产物和模型权重）。
+
+本报告没有修改上述十个上游研究对象的业务代码，也没有新建 PR。
+本报告识别的问题应在实验前说明；若要研究修复效果，应另存补丁版本，
+对比原始版本与修复版本，而不是改掉原始实验对象后仍沿用同一源码摘要。
+
+五、订单扩展环境与浏览器验收
+
+本轮新增工具链：Node 26.7.0、npm 11.19.0、Go 1.27.1、
+RabbitMQ 4.3.5 / Erlang 28.5.0.6、MongoDB 8.0.14。
+Homebrew 安装了 RabbitMQ、Go 及依赖；未执行 brew services start，未注册开机常驻。
+新环境需准备这些依赖，再执行 python3 outputs/prepare_orders.py。
+MongoDB 从官方 fastdl 下载到 work/runtime，压缩包 SHA-256：
+6a9726ce5f0721668ff08dce8d35f6573730c79aeeceda8f143ce82dff059f5e
+
+测试生成独立 MongoDB 与 RabbitMQ 数据目录，保留于 work/runtime/aks-orders-<时间>。
+消息队列使用本地 guest 身份，仅监听回环地址；不使用用户的云凭据。
+订单通过真实 AMQP 1.0 传递；消费者停机与恢复、数据库持久化均读取真实结果。
+测试启动的是原始源码，不替换队列、数据库、工具或模型。
+
+浏览器重复验证：
+1. 启动真实模型后执行 RESEARCH_UI_HOLD=1 python3 outputs/tests/test_aks_orders_live.py。
+2. 4 项测试结束时，服务最多保留 10 分钟。打开 http://127.0.0.1:18080，
+   选 Research Rope 加入购物车，点击 Proceed to Checkout。
+3. 打开 http://127.0.0.1:18082，找到该商品的新订单，记下 orderId，点击 Complete Order。
+4. 运行 AKS_BROWSER_ORDER_ID=<实际订单号> python3 outputs/tests/test_aks_browser_acceptance.py。
+   当前固定版本会失败：前端写 1，Go Complete 是 2。不要把订单号 8999 固定用于重跑。
+5. 执行 touch work/runtime/aks-ui-finished，测试会关闭其启动的应用与数据库进程。
+
+本次浏览器实操步骤、截图与后端验收分开保存；步骤见 evidence/aks-browser-steps.json。
+报告 file:// 页面被浏览器安全策略禁止自动读取，未宣称完成其视觉验收。
+独立分页、上一页/下一页和证据文件可达性由 tests/test_report_navigation.py 检查。
+
+六、10 月 21 日新增实验与报告维护
+
+新增两个测试文件位于 tests/：
+- test_aks_recovery_live.py：实际停止并恢复 MongoDB；验证错误订单被消费者拒绝；正常重启 RabbitMQ 后处理已入队订单。
+- test_petclinic_retry_live.py：先验证 Customers 停机和恢复；再向网关连续提交两次相同 AI 新增主人请求，查询 240 秒内的最终记录数。
+
+两组实验应顺序运行，以免同机负载影响计时。Petclinic 的恢复测试先等待服务直接就绪（最多 180 秒），再等待网关恢复（最多 90 秒）。
+重试测试要求最终恰好一条记录；零条或多条均失败。它只能说明观察窗口内的结果，不能证明以后没有迟到写入。
+首轮脚本在观察到第一次写入前未发出第二次请求，且后续停机与尚在执行的模型请求重叠。
+该轮的脚本、失败日志和调用记录保存在 evidence/petclinic-retry-first-attempt/，不计为成功的重试实验。
+修正的是实验顺序与观察方法，没有修改上游业务代码，也没有关闭模型思考或替换响应。
+
+报告各页统一由 build_report.py 与 system_details.py 生成，直接编辑 HTML 会在重新生成时丢失。
+语言、服务目录、协议、入口示例与原 74 条源码引用均保留；本轮增加订单入口、数据库健康状态两条引用。
+更新报告时先冻结实测结果，再修改正文；不能用新的推测覆盖旧的失败记录。
+不同日期、不同配置、第一次失败与后续重跑须分别说明，避免将测试次数当成独立实验场景数。
+
+七、扩展至十个候选：只核查源码
+
+新增 Quarkus Super Heroes、Online Banking Demo、SmartFix、Spring AI Shopping Agent、Online Boutique。
+先核对独立业务服务和跨进程调用，再比较 REST、AI 接入及可观察的业务结果。
+每个项目的语言、存储、调用关系、演示数据和降级逻辑见对应详情页；未构建、启动、调用模型或运行其测试。
+原有实测记录保持不变：20 个独立场景的最后一次执行为 19 项通过、1 项失败，首次失败记录另存。
+
+新增 48 条固定源码引用，共 124 条；source-index.json 记录提交、文件行号及内容摘要。
+本轮只更新报告、来源快照和筛选记录。prepare_lab.py 与前面的启动命令是复现历史实验用的，不是生成报告所必需。
+在已有源码目录中更新引用和报告：
+python3 outputs/collect_sources.py
+python3 outputs/build_report.py
+python3 outputs/tests/test_report_navigation.py
+python3 outputs/tests/test_report_catalog.py
+
+最后两条只检查报告导航、候选资料和本地源码快照，不启动业务服务、不访问网络。
+outputs/ 中的 Python 文件是交付版本，work/ 中同名报告脚本同步保存；修改时以 outputs/ 为准。

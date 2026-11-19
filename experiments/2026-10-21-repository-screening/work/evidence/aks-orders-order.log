@@ -1,0 +1,44 @@
+research_aks@RESEARCH_HOST
+connected to RabbitMQ at 127.0.0.1:25672, queue "orders" declared
+{"level":30,"time":1792488656986,"pid":77135,"hostname":"RESEARCH_HOST","msg":"Server listening at http://127.0.0.1:13000"}
+{"level":30,"time":1792488657804,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-1","req":{"method":"GET","url":"/health","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":52355},"msg":"incoming request"}
+{"level":30,"time":1792488657809,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-1","res":{"statusCode":200},"responseTime":4.822332859039307,"msg":"request completed"}
+{"level":30,"time":1792488696661,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-2","req":{"method":"POST","url":"/","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":52436},"msg":"incoming request"}
+sending message {"customerId":"full-pipeline-1792488696","items":[{"productId":11,"quantity":2,"price":12.5}]} to orders on 127.0.0.1 using local auth credentials
+message accepted by RabbitMQ
+{"level":30,"time":1792488696678,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-2","res":{"statusCode":201},"responseTime":16.035082817077637,"msg":"request completed"}
+{"level":30,"time":1792488698726,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-3","req":{"method":"POST","url":"/","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":52436},"msg":"incoming request"}
+sending message {"customerId":"queued-1792488698","items":[{"productId":1,"quantity":1,"price":20}]} to orders on 127.0.0.1 using local auth credentials
+message accepted by RabbitMQ
+{"level":30,"time":1792488698727,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-3","res":{"statusCode":201},"responseTime":1.361832618713379,"msg":"request completed"}
+{"level":30,"time":1792488699746,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-4","req":{"method":"POST","url":"/","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":52436},"msg":"incoming request"}
+sending message {"customerId":"repeat-1792488699","items":[{"productId":1,"quantity":1,"price":20}]} to orders on 127.0.0.1 using local auth credentials
+message accepted by RabbitMQ
+{"level":30,"time":1792488699750,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-4","res":{"statusCode":201},"responseTime":3.6397910118103027,"msg":"request completed"}
+{"level":30,"time":1792488699752,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-5","req":{"method":"POST","url":"/","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":52436},"msg":"incoming request"}
+sending message {"customerId":"repeat-1792488699","items":[{"productId":1,"quantity":1,"price":20}]} to orders on 127.0.0.1 using local auth credentials
+message accepted by RabbitMQ
+{"level":30,"time":1792488699753,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-5","res":{"statusCode":201},"responseTime":1.2864999771118164,"msg":"request completed"}
+{"level":30,"time":1792488718813,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-6","req":{"method":"POST","url":"/","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":52648},"msg":"incoming request"}
+sending message {"customerId":"9380455991","items":[{"productId":11,"quantity":1,"price":12.5}]} to orders on 127.0.0.1 using local auth credentials
+message accepted by RabbitMQ
+{"level":30,"time":1792488718815,"pid":77135,"hostname":"RESEARCH_HOST","reqId":"req-6","res":{"statusCode":201},"responseTime":2.152249813079834,"msg":"request completed"}
+killed by timeout (500ms)
+research_aks@RESEARCH_HOST
+connected to RabbitMQ at 127.0.0.1:25672, queue "orders" declared
+{"level":30,"time":1792569666115,"pid":51867,"hostname":"RESEARCH_HOST","msg":"Server listening at http://127.0.0.1:13000"}
+{"level":30,"time":1792569666850,"pid":51867,"hostname":"RESEARCH_HOST","reqId":"req-1","req":{"method":"GET","url":"/health","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":53133},"msg":"incoming request"}
+{"level":30,"time":1792569666853,"pid":51867,"hostname":"RESEARCH_HOST","reqId":"req-1","res":{"statusCode":200},"responseTime":2.812042236328125,"msg":"request completed"}
+{"level":30,"time":1792569669399,"pid":51867,"hostname":"RESEARCH_HOST","reqId":"req-2","req":{"method":"POST","url":"/","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":53164},"msg":"incoming request"}
+sending message {"customerId":"database-outage-1792569669191850000","items":[{"productId":1,"quantity":1,"price":9.99}]} to orders on 127.0.0.1 using local auth credentials
+message accepted by RabbitMQ
+{"level":30,"time":1792569669404,"pid":51867,"hostname":"RESEARCH_HOST","reqId":"req-2","res":{"statusCode":201},"responseTime":4.3400421142578125,"msg":"request completed"}
+{"level":30,"time":1792569701209,"pid":51867,"hostname":"RESEARCH_HOST","reqId":"req-3","req":{"method":"POST","url":"/","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":53593},"msg":"incoming request"}
+sending message {"customerId":"malformed-1792569701207521000","items":"not-an-array"} to orders on 127.0.0.1 using local auth credentials
+message accepted by RabbitMQ
+{"level":30,"time":1792569701214,"pid":51867,"hostname":"RESEARCH_HOST","reqId":"req-3","res":{"statusCode":201},"responseTime":4.703374862670898,"msg":"request completed"}
+{"level":30,"time":1792569701220,"pid":51867,"hostname":"RESEARCH_HOST","reqId":"req-4","req":{"method":"POST","url":"/","host":"127.0.0.1:13000","remoteAddress":"127.0.0.1","remotePort":53595},"msg":"incoming request"}
+sending message {"customerId":"broker-restart-1792569701216374000","items":[{"productId":1,"quantity":1,"price":9.99}]} to orders on 127.0.0.1 using local auth credentials
+message accepted by RabbitMQ
+{"level":30,"time":1792569701222,"pid":51867,"hostname":"RESEARCH_HOST","reqId":"req-4","res":{"statusCode":201},"responseTime":1.3391666412353516,"msg":"request completed"}
+killed by timeout (500ms)

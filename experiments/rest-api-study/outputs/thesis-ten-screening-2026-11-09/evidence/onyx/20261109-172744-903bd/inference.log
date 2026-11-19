@@ -1,0 +1,25 @@
+[94mNOTICE[0m:   11/09/2026 09:44:14 AM                        main.py  166: Starting Onyx Model Server on http://0.0.0.0:9000/
+[94mNOTICE[0m:   11/09/2026 09:44:14 AM                        main.py  171: Model Server Version: v5.1.0
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+[94mNOTICE[0m:   11/09/2026 09:44:14 AM                        main.py   86: Torch GPU Detection: gpu_type=none
+[94mNOTICE[0m:   11/09/2026 09:44:14 AM                        main.py   77: Moving contents of temp_huggingface to huggingface cache.
+[94mNOTICE[0m:   11/09/2026 09:44:15 AM                        main.py   80: Moved contents of temp_huggingface to huggingface cache.
+[94mNOTICE[0m:   11/09/2026 09:44:15 AM                        main.py  112: Torch Threads: 4 (torch default: 4, cgroup cpu limit: None)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52974 - "GET /api/health HTTP/1.1" 200 OK
+[92mINFO[0m:     11/09/2026 09:45:43 AM                    encoders.py  202: [INF:XFCFQPN7] Embedding 1 texts with 18 total characters with local model: ibm-granite/granite-embedding-97m-multilingual-r2
+[94mNOTICE[0m:   11/09/2026 09:45:43 AM                    encoders.py  104: Loading ibm-granite/granite-embedding-97m-multilingual-r2
+Loading weights:   0%|          | 0/74 [00:00<?, ?it/s]Loading weights:   3%|▎         | 2/74 [00:00<00:16,  4.47it/s]Loading weights: 100%|██████████| 74/74 [00:00<00:00, 165.01it/s]
+[94mNOTICE[0m:   11/09/2026 09:45:50 AM      embedding_model_loader.py  176: Loaded ibm-granite/granite-embedding-97m-multilingual-r2 at revision 835ad14087e140460703cf0fae09f97d469d65c2 (device=cpu, dtype=torch.float32)
+[92mINFO[0m:     11/09/2026 09:45:50 AM                    encoders.py   83: RoPE pre-warm successful
+[92mINFO[0m:     11/09/2026 09:45:50 AM                    encoders.py  227: [INF:XFCFQPN7] Successfully embedded 1 texts with 18 total characters with local model ibm-granite/granite-embedding-97m-multilingual-r2 in 6.88
+[92mINFO[0m:     11/09/2026 09:45:50 AM                    encoders.py  234: [INF:XFCFQPN7] event=embedding_model texts=1 chars=18 model=ibm-granite/granite-embedding-97m-multilingual-r2 gpu=none elapsed=6.88
+[94mNOTICE[0m:   11/09/2026 09:45:50 AM                       utils.py   38: [INF:XFCFQPN7] embed_text took 6.878309965133667 seconds
+INFO:     172.18.0.8:50916 - "POST /encoder/bi-encoder-embed HTTP/1.1" 200 OK
+[92mINFO[0m:     11/09/2026 09:47:25 AM                    encoders.py  202: [INF:b-gALaOu] Embedding 1 texts with 18 total characters with local model: ibm-granite/granite-embedding-97m-multilingual-r2
+[92mINFO[0m:     11/09/2026 09:47:25 AM                    encoders.py  227: [INF:b-gALaOu] Successfully embedded 1 texts with 18 total characters with local model ibm-granite/granite-embedding-97m-multilingual-r2 in 0.06
+[92mINFO[0m:     11/09/2026 09:47:25 AM                    encoders.py  234: [INF:b-gALaOu] event=embedding_model texts=1 chars=18 model=ibm-granite/granite-embedding-97m-multilingual-r2 gpu=none elapsed=0.06
+[94mNOTICE[0m:   11/09/2026 09:47:25 AM                       utils.py   38: [INF:b-gALaOu] embed_text took 0.05728864669799805 seconds
+INFO:     172.18.0.8:53366 - "POST /encoder/bi-encoder-embed HTTP/1.1" 200 OK

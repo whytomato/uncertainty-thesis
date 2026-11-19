@@ -1,0 +1,18 @@
+setUpClass (__main__.TravelAgentLive) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.TravelAgentLive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_travel_agent_live.py", line 29, in setUpClass
+    cls.cid=os.environ.get('RESEARCH_CONVERSATION_ID') or str(uuid.uuid4());cls.lab.record('conversation',id=cls.cid);cls.start_agent()
+                                                                                                                      ~~~~~~~~~~~~~~~^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_travel_agent_live.py", line 45, in start_agent
+    if p.poll() is not None:raise RuntimeError('Agent exited; inspect travel-central-agent.log')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Agent exited; inspect travel-central-agent.log
+
+----------------------------------------------------------------------
+Ran 0 tests in 69.616s
+
+FAILED (errors=1)

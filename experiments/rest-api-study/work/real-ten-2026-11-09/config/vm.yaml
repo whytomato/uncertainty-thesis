@@ -1,0 +1,105 @@
+minimumLimaVersion: 2.0.0
+containerd:
+  system: false
+  user: false
+provision:
+- mode: system
+  script: '#!/bin/sh
+
+    sed -i ''s/host.lima.internal.*/host.lima.internal host.docker.internal/'' /etc/hosts
+
+    '
+- mode: system
+  script: '#!/bin/bash
+
+    set -eux -o pipefail
+
+    command -v docker >/dev/null 2>&1 && exit 0
+
+    export DEBIAN_FRONTEND=noninteractive
+
+    curl -fsSL https://get.docker.com | sh
+
+    # NOTE: you may remove the lines below, if you prefer to use rootful docker, not
+    rootless
+
+    systemctl disable --now docker.service docker.socket containerd.service containerd.socket
+    || true
+
+    systemctl mask docker.service docker.socket containerd.service containerd.socket
+    || true
+
+    apt-get install -y uidmap dbus-user-session
+
+    '
+- mode: yq
+  path: '{{.Home}}/.config/docker/daemon.json'
+  expression: '.features.cdi = true |
+
+    .features.containerd-snapshotter = {{.Param.containerdSnapshotter}}
+
+    '
+  owner: '{{.User}}'
+- mode: user
+  script: '#!/bin/bash
+
+    set -eux -o pipefail
+
+    systemctl --user start dbus
+
+    dockerd-rootless-setuptool.sh install
+
+    docker context use rootless
+
+    '
+probes:
+- script: "#!/bin/bash\nset -eux -o pipefail\nif ! timeout 30s bash -c \"until command\
+    \ -v docker >/dev/null 2>&1; do sleep 3; done\"; then\n  echo >&2 \"docker is\
+    \ not installed yet\"\n  exit 1\nfi\nif ! timeout 30s bash -c \"until pgrep rootlesskit;\
+    \ do sleep 3; done\"; then\n  echo >&2 \"rootlesskit (used by rootless docker)\
+    \ is not running\"\n  exit 1\nfi\n"
+  hint: See "/var/log/cloud-init-output.log" in the guest
+hostResolver:
+  hosts:
+    host.docker.internal: host.lima.internal
+portForwards:
+- guestSocket: /run/user/{{.UID}}/docker.sock
+  hostSocket: '{{.Dir}}/sock/docker.sock'
+message: "To run `docker` on the host (assumes docker-cli is installed), run the following\
+  \ commands:\n------\ndocker context create lima-{{.Name}} --docker \"host=unix://{{.Dir}}/sock/docker.sock\"\
+  \ndocker context use lima-{{.Name}}\ndocker run hello-world\n------\n{{- if .Instance.Config.VMOpts.vz.rosetta.enabled}}\n\
+  Rosetta is enabled in this VM, so you can run x86_64 containers on Apple Silicon.\n\
+  You can use Rosetta AOT Caching with the CDI spec:\n- To run a container, add `--device=lima-vm.io/rosetta=cached`\
+  \ to your `docker run` command:\n  ------\n  docker run --platform=linux/amd64 --device=lima-vm.io/rosetta=cached\
+  \ ...\n  ------\n- To build an image, add `# syntax=docker/dockerfile:1-labs` at\
+  \ the top of your Dockerfile,\n  and use `--device=lima-vm.io/rosetta=cached` in\
+  \ the `RUN` command:\n  ------\n  # syntax=docker/dockerfile:1-labs\n  FROM ...\n\
+  \  ...\n  RUN --device=lima-vm.io/rosetta=cached <your amd64 command>\n  ------\n\
+  See: https://lima-vm.io/docs/config/multi-arch/#rosetta-aot-caching\n{{- end}}\n"
+param:
+  containerdSnapshotter: true
+  internal_netplanOptional: 'true'
+images:
+- location: https://cloud-images.ubuntu.com/minimal/releases/resolute/release-20261002/ubuntu-26.04-minimal-cloudimg-amd64.img
+  arch: x86_64
+  digest: sha256:bae05f5515b205ff3689105a862884103a6bbf2a1f5eac4fd5c8f639270fee7f
+  variant: minimal
+- location: /Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/ubuntu-26.04-minimal-arm64.img
+  arch: aarch64
+  digest: sha256:768d6339844cb8a86c7287e9ac7b9d71ddc391531ad2521b72d22f0833660b01
+  variant: minimal
+- location: https://cloud-images.ubuntu.com/minimal/releases/resolute/release/ubuntu-26.04-minimal-cloudimg-amd64.img
+  arch: x86_64
+  variant: minimal
+- location: https://cloud-images.ubuntu.com/minimal/releases/resolute/release/ubuntu-26.04-minimal-cloudimg-arm64.img
+  arch: aarch64
+  variant: minimal
+mounts:
+- location: /Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09
+  writable: true
+- location: /Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09
+  writable: true
+cpus: 4
+memory: 8GiB
+vmType: vz
+disk: 60GiB

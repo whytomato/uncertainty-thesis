@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实测记录 · REST / AI 微服务研究</title><style>
+:root{color-scheme:light;--ink:#243641;--muted:#5a6e75;--line:#dce5e6;--accent:#136568}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:var(--ink);font:15px/1.75 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1300px;margin:auto;padding:28px 26px 60px}h1{font-size:30px;line-height:1.4}h2{font-size:22px;margin:0 0 16px}h3{font-size:18px;margin:20px 0 8px}
+a{color:var(--accent);text-underline-offset:3px}.meta,small{color:var(--muted);font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}nav a{padding:7px 12px;background:white;border:1px solid var(--line);border-radius:5px;text-decoration:none}
+section{background:white;border:1px solid var(--line);border-radius:8px;padding:24px;margin:20px 0;scroll-margin-top:16px}
+.lead{border-left:4px solid var(--accent);padding:12px 18px;background:#eaf3ef;font-size:17px}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px;font-size:14px}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}th{background:#eef4f2}td:first-child{min-width:150px}
+.chain{padding:12px;background:#f3f6f5;border-radius:4px;font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+.badge{display:inline-block;background:#eaf3ef;padding:3px 8px;border-radius:4px;font-size:12px;margin-left:6px}
+code{font-size:13px;overflow-wrap:anywhere}li{margin:8px 0}details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:650px){main{padding:18px 12px}section{padding:16px}h1{font-size:25px}}
+@media(max-width:900px){table{min-width:0;table-layout:fixed;font-size:13px}th,td{padding:10px 7px;overflow-wrap:anywhere}td:first-child{min-width:0}}
+@media print{nav{display:none}body{background:white}main{padding:0}section{border:0;padding:10px 0}table{min-width:0;font-size:11px}tr{break-inside:avoid}}
+
+main{max-width:1120px}header{padding-top:10px}.page-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+h1{margin:12px 0}.topnav{position:sticky;top:0;z-index:5;background:#f5f7f6ed;backdrop-filter:blur(12px);padding:12px 0;margin:18px 0 0}
+nav a[aria-current="page"]{background:var(--accent);color:white;border-color:var(--accent)}
+.pager{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.pager a{max-width:45%}.flow{border-left:2px solid #c4d9d2;padding-left:16px;margin:24px 0}
+h4{margin:0 0 8px;font-size:15px}h4 small{font-weight:400;margin-left:10px}
+section>h2{font-size:21px}.flow p{margin:8px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{display:block;background:white;border:1px solid var(--line);border-radius:8px;padding:20px;text-decoration:none}.card h2{font-size:19px;margin:0 0 9px}.card p{color:var(--ink);margin:0}
+@media(max-width:650px){.topnav{position:static}nav a{font-size:13px;padding:6px 9px}th,td{font-size:12px}.page-meta{display:block}}
+</style></head><body><main>
+<header><div class="page-meta"><span>REST API · 微服务 · AI / Agent</span><span>2026-10-20 · 7 / 10</span></div>
+<h1>实测记录</h1><p class="meta">源码固定到提交；运行结果按具体链路验收。服务名可打开对应版本的源码。</p></header>
+<nav class="topnav" aria-label="报告分页"><a href="restapi-uncertainty-research.html">选库结论</a><a href="research-petclinic.html">Petclinic</a><a href="research-aks-store.html">AKS Store</a><a href="research-travel.html">旅行 Agent</a><a href="research-otel.html">Astronomy Shop</a><a href="research-eshop.html">eShop</a><a href="research-live.html" aria-current="page">实测记录</a><a href="research-findings.html">问题分析</a><a href="research-method.html">实验方法</a><a href="research-evidence.html">复现与来源</a></nav><section id="live"><h2>实际运行：业务链、故障与验收结果</h2>
+<p>环境：Apple Silicon / macOS，24 GiB 内存；Petclinic 用本地 JDK 21 与独立 Java 进程，AKS Store 用 Rust 商品服务和 Python 3.12 AI 服务。
+模型为已有的 Ollama <code>qwen3-vl:8b</code>（Q4_K_M），独立端口 <code>127.0.0.1:11435</code>。没有使用模型回放、固定回答或下游替身。</p>
+<p class="lead">累计执行 15 项业务测试：14 项通过，1 项浏览器结果验收失败。通过项包含错误行为复现。另有 1 项报告分页与链接测试通过。</p>
+<h3>Petclinic：7 个真实进程，6 项测试通过</h3>
+<p>启动 Config、Eureka、Gateway、Customers、Visits、Vets、GenAI。通过 Gateway 创建主人、宠物、就诊，再聚合读回；直接请求 GenAI，由真实模型新增主人和宠物，核对目标主人及实际关联。无效主人返回 400，兽医 REST 返回真实种子数据。</p>
+<p>停止 Visits 后，聚合接口仍返回 200，就诊记录变空；重启后恢复。日期实验另对比 Asia/Shanghai 与 UTC，确认日期漂移来自服务自身的日期处理。</p>
+<p>聊天经 Gateway 进入时，10.014 秒后返回 503；约 34 秒时轮询已查到新主人。这证明超时响应并未保证下游写入停止。直接请求 GenAI 的两个写入工具已验证，但不能据此认定默认聊天界面可用。</p>
+<p>未覆盖：浏览器聊天操作、兽医向量检索、MySQL、并发多用户和真实 OpenAI。请求耗时受本地机器负载与模型推理影响，本次不作性能基准。</p>
+<h3>AKS：真实商品与订单链，8 项后端测试通过</h3>
+<div class="chain">管理端 HTTP → 商品服务 → AI 服务 → 本地 LLM → 保存商品 → 商店 HTTP → 订单服务 → RabbitMQ → Makeline → MongoDB → 状态更新 → 重启 Makeline 后回读</div>
+<p>启动 6 个应用进程：Rust Product、Python AI、Node Order、Go Makeline、Vue 商店和管理端；另运行 RabbitMQ 4.3.5、MongoDB 8.0.14 与本地模型。前端采用上游 Vite 开发服务器，数据库采用项目支持的 MongoDB API 配置；这与 Compose 的 nginx / DocumentDB 部署有差别。</p>
+<p>真实生成的描述经管理端保存，商店能读到同一商品。测试订单 <code>4627</code> 经队列入库，再经管理端 HTTP 更新为后端 Complete=2；重启 Makeline 后读回完全一致。停止消费者时，下单仍返回 201；消费者重启后成功入库。同一订单提交两次，得到两个不同订单号，未见幂等去重。</p>
+<p>错误路径也已核对：AI 参数错误 422、停 AI 返回 500、批量导入 400 后部分商品已保存；Makeline 拒绝非法订单号并返回 400，但 Vite 管理端代理仍返回 200。</p>
+<p>同一商品描述输入生成 3 次，得到 3 个不同文本，耗时 29.93, 26.023, 26.665 秒。保存后的文字与读回字段一致；这只证明存储一致，不证明内容真实。</p>
+<h3>AKS 浏览器：下单成功，完成状态验收失败</h3>
+<p>浏览器实际选中生成商品 Research Rope，加入购物车并下单；管理端显示订单 <code>8999</code>。点击 Complete Order 后，页面显示 Completed。独立查询 Makeline 却得到 <code>status=1</code>，而 Go 枚举规定 Processing=1、Complete=2。验收断言 <code>1 == 2</code> 失败，已保留失败日志。</p>
+<p>根因是前后端状态契约不一致：Vue 把任何非零状态显示为 Completed，并把完成操作写为 1。页面另用不存在的 <code>id</code> 字段定位要移除的订单；完成当前订单时，列表首项消失，当前项仍留在列表。最小修正是统一状态值，并用 <code>orderId</code> 定位订单。</p>
+<figure><img src="evidence/aks-browser-completed.png" alt="管理端显示订单 8999 Completed，独立后端查询实际状态为 Processing" style="max-width:100%;border:1px solid #dce5e6"><figcaption class="meta">界面显示 Completed 只证明页面文案；数据库状态由独立请求核对。</figcaption></figure>
+<p>未覆盖：生产 nginx 镜像、DocumentDB / Azure、图片生成、真正支付配送和商品跨重启持久化。浏览器失败不能因后端 API 测试通过而忽略。</p>
+<p>3 次生成只证明本次观测到输出差异，不足以估计概率分布、失败率或可靠性。其中一条描述在仅提供“cotton、dog toy”标签的情况下，宣称不会造成噎塞风险；输入没有相应验证依据。此处只记录输入与输出之间的证据缺口，不把通顺文本判为业务正确。</p>
+<p>执行记录：<a href="evidence/petclinic-test.log">Petclinic 测试结果</a> · <a href="evidence/aks-test.log">AKS 测试结果</a> ·
+<a href="evidence/petclinic-results.json">Petclinic 请求／响应</a> · <a href="evidence/aks-results.json">AKS 请求／响应</a></p>
+<p>日期 A/B：<a href="evidence/petclinic-dates-test.log">测试结果</a> · <a href="evidence/petclinic-dates-results.json">两个时区的实际响应</a>。</p>
+<p>扩展实测：<a href="evidence/petclinic-extended-test.log">Petclinic 2 项</a> · <a href="evidence/petclinic-extended-results.json">网关与工具写入记录</a> · <a href="evidence/aks-orders-test.log">AKS 订单 4 项</a> · <a href="evidence/aks-orders-results.json">订单请求响应</a> · <a href="evidence/aks-browser-acceptance-test.log">浏览器验收失败</a> · <a href="evidence/aks-browser-acceptance-results.json">页面操作后的真实状态</a>。</p>
+</section><nav class="pager" aria-label="上一页和下一页"><a rel="prev" href="research-eshop.html">← eShop</a><a rel="next" href="research-findings.html">问题分析 →</a></nav><footer class="meta">同目录保留源码索引、请求响应、测试脚本和复现说明。未运行项目的架构结论只依据源码。</footer>
+</main><script>const destinations={"selection": "restapi-uncertainty-research.html", "petclinic": "research-petclinic.html", "aks-store": "research-aks-store.html", "travel": "research-travel.html", "otel": "research-otel.html", "eshop": "research-eshop.html", "live": "research-live.html", "findings": "research-findings.html", "method": "research-method.html", "reproduce": "research-evidence.html", "changes": "research-evidence.html"};const anchor=location.hash.slice(1);if(destinations[anchor] && !document.getElementById(anchor))location.replace(destinations[anchor]+"#"+anchor);</script></body></html>

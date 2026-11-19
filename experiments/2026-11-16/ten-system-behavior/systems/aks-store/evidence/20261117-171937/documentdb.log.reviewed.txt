@@ -1,0 +1,204 @@
+[ENTRYPOINT] DocumentDB container starting...
+[ENTRYPOINT] Log streaming will be enabled for PostgreSQL logs
+Setting up centralized log directory at /var/log/documentdb...
+Centralized log directory created with the following structure:
+  /var/log/documentdb/gateway_entrypoint.log
+  /var/log/documentdb/gateway.log
+  /var/log/documentdb/oss_server.log
+  /var/log/documentdb/postgres/pglog.log (will be symlinked)
+Using username: username
+Using owner: documentdb
+Using data path: /data
+Starting PostgreSQL server on port 9712...
+Ensuring proper permissions on data directory: /data
+Setting ownership of /data to documentdb user
+Setting permissions on /data
+Allowing external connections to PostgreSQL...
+Starting OSS server...
+[32mPostgreSQL major version 17(B[m
+[32mDirectory /data is empty, will initialize PostgreSQL data directory(B[m
+[32mStopping any existing postgres servers(B[m
+Stopped all PG instances on /data
+pg_ctl: directory "/data" is not a database cluster directory
+InitDatabaseExtended true /data
+Initializing PostgreSQL database in /data with preload libraries: pg_documentdb_core, pg_documentdb, pg_documentdb_extended_rum
+Removing contents of /data
+Calling initdb for /data
+The files belonging to this database system will be owned by user "documentdb".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.UTF-8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+
+Success. You can now start the database server using:
+
+    /usr/lib/postgresql/17/bin/pg_ctl -D /data -l logfile start
+
+shared_preload_libraries = 'pg_cron, pg_documentdb_core, pg_documentdb, pg_documentdb_extended_rum'
+cron.database_name = 'postgres'
+documentdb.enableBackgroundWorker = true
+documentdb.enableBackgroundWorkerJobs = true
+ssl = off
+[32mConfiguring PostgreSQL to allow access from any IP address(B[m
+[32mConfiguring PostgreSQL to use pg_documentdb_extended_rum extension instead of rum(B[m
+Starting postgres in /data
+Calling: /usr/lib/postgresql/17/bin/pg_ctl start -D /data -o "-p 9712" -l /data/pglog.log 
+waiting for server to start.... done
+server started
+create extension documentdb on port 9712 with version 'latest'.
+NOTICE:  installing required extension "documentdb_core"
+NOTICE:  installing required extension "pg_cron"
+NOTICE:  installing required extension "tsm_system_rows"
+NOTICE:  installing required extension "vector"
+NOTICE:  installing required extension "postgis"
+CREATE EXTENSION
+  oid  |  extname   | extowner | extnamespace | extrelocatable | extversion | extconfig | extcondition 
+-------+------------+----------+--------------+----------------+------------+-----------+--------------
+ 17940 | documentdb |       10 |         2200 | f              | 0.112-0    |           | 
+(1 row)
+
+CREATE EXTENSION
+Setting up custom user username with owner documentdb.
+            create_user            
+-----------------------------------
+ BSONHEX0d000000106f6b000100000000
+(1 row)
+
+OSS server started.
+[ENTRYPOINT] Setting up PostgreSQL log streaming...
+Setting up PostgreSQL log streaming from /var/log/documentdb/postgres/pglog.log...
+Creating symlink: /var/log/documentdb/postgres/pglog.log -> /data/pglog.log
+Starting log streaming from /var/log/documentdb/postgres/pglog.log with prefix [POSTGRES]...
+Log streaming started with PID: 109
+Starting log streaming from /var/log/postgresql/postgresql-17-main.log with prefix [POSTGRES-SYSTEM]...
+Log streaming started with PID: 111
+Starting log streaming from /var/log/documentdb/oss_server.log with prefix [OSS-SERVER]...
+Log streaming started with PID: 113
+Checking if PostgreSQL is running...
+PostgreSQL is running.
+[OSS-SERVER]  17940 | documentdb |       10 |         2200 | f              | 0.112-0    |           | 
+[OSS-SERVER] (1 row)
+[OSS-SERVER] 
+[POSTGRES] 2026-11-17 09:19:38.633 UTC [84] LOG:  rum library has update func 1, get func 1, cost estimate func 1
+[OSS-SERVER] CREATE EXTENSION
+[OSS-SERVER] Setting up custom user username with owner documentdb.
+[OSS-SERVER]             create_user            
+[POSTGRES] 2026-11-17 09:19:38.633 UTC [84] WARNING:  could not open directory "pg_documentdb_cursor_files": No such file or directory
+[OSS-SERVER] -----------------------------------
+[OSS-SERVER]  BSONHEX0d000000106f6b000100000000
+[POSTGRES] 2026-11-17 09:19:38.633 UTC [84] LOG:  Initialized pg_documentdb extension
+[OSS-SERVER] (1 row)
+[OSS-SERVER] 
+[POSTGRES] 2026-11-17 09:19:38.638 UTC [84] LOG:  starting PostgreSQL 17.10 (Debian 17.10-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+[POSTGRES] 2026-11-17 09:19:38.638 UTC [84] LOG:  listening on IPv4 address "0.0.0.0", port 9712
+[POSTGRES] 2026-11-17 09:19:38.638 UTC [84] LOG:  listening on IPv6 address "::", port 9712
+[POSTGRES] 2026-11-17 09:19:38.639 UTC [84] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.9712"
+[POSTGRES] 2026-11-17 09:19:38.641 UTC [87] LOG:  database system was shut down at 2026-11-17 09:19:38 UTC
+[POSTGRES] 2026-11-17 09:19:38.643 UTC [84] LOG:  database system is ready to accept connections
+[POSTGRES] 2026-11-17 09:19:38.646 UTC [91] LOG:  pg_cron scheduler started
+Updating GatewayListenPort in the configuration file...
+Updating PostgresPort in the configuration file...
+Starting gateway in the background...
+Waiting for gateway to be ready...
+Attempt 1/60: Gateway not ready yet, waiting...
+Waiting for PostgreSQL to be ready on localhost:9712...
+PostgreSQL is ready.
+Setting up custom user username with owner documentdb.
+Role username already exists.
+[line withheld]
+[2m2026-11-17T09:19:39.091333Z[0m [32m INFO[0m [2mdocumentdb_gateway[0m[2m:[0m Created Tokio runtime with 4 worker threads
+[2m2026-11-17T09:19:39.112642Z[0m [32m INFO[0m [2mdocumentdb_gateway[0m[2m:[0m TLS provider initialized successfully.
+[2m2026-11-17T09:19:39.112819Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::pool_manager[0m[2m:[0m SystemRequests pool initialized.
+[2m2026-11-17T09:19:39.112863Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::pool_manager[0m[2m:[0m PreAuthRequests pool initialized.
+[2m2026-11-17T09:19:39.112932Z[0m [33m WARN[0m [2mdocumentdb_gateway_core::configuration::pg_configuration[0m[2m:[0m Host Config file not able to be loaded: I/O error while processing request: No such file or directory (os error 2)
+[line withheld]
+[line withheld]
+[2m2026-11-17T09:19:39.116240Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::configuration::pg_configuration[0m[2m:[0m Config file polling watcher enabled on:  (1000ms)
+[line withheld]
+[2m2026-11-17T09:19:39.116383Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::tcp_listener[0m[2m:[0m Bound to IPv6 address [::]:10260.
+[2m2026-11-17T09:19:39.116392Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::tcp_listener[0m[2m:[0m Bound to IPv4 address 0.0.0.0:10260.
+[2m2026-11-17T09:19:39.116393Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TCP listener(s) bound to port 10260
+[2m2026-11-17T09:19:39.116394Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Unix socket disabled (not configured)
+[2m2026-11-17T09:19:39.117508Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::pool_manager[0m[2m:[0m Performing the cleanup of unused pools [3mevent_id[0m[2m=[0m2002
+[POSTGRES] 2026-11-17 09:19:39.080 UTC [132] FATAL:  database "documentdb" does not exist
+[2m2026-11-17T09:19:40.078583Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"2bb576f8-1969-4c9e-bee1-6cf27f18344f"
+Gateway is ready on localhost:10260
+[2m2026-11-17T09:19:40.078751Z[0m [31mERROR[0m [2mdocumentdb_gateway_core[0m[2m:[0m Failed to create TLS connection: Error { code: ErrorCode(5), cause: None }.
+[2m2026-11-17T09:19:40.078847Z[0m [31mERROR[0m [2mdocumentdb_gateway_core[0m[2m:[0m Failed to accept a TCP connection (IPv6): Request failed with error code InternalError, error_message_loggable: SSL handshake failed: Error { code: ErrorCode(5), cause: None }..
+Connection to localhost (::1) 10260 port [tcp/*] succeeded!
+No initialization data loaded (--skip-init-data was specified).
+To load data: use --init-data-path [PATH] for custom data, or remove --skip-init-data for built-in sample data.
+Starting gateway log streaming for existing logs...
+Gateway log file streaming started with PID: 150
+Gateway started with PID: 124
+
+=== DocumentDB is ready ===
+All logs are being streamed to docker logs with prefixes:
+  [POSTGRES] - PostgreSQL database logs (/var/log/documentdb/postgres/pglog.log)
+  [POSTGRES-SYSTEM] - System PostgreSQL logs (/var/log/postgresql/postgresql-17-main.log)
+  [OSS-SERVER] - OSS server logs (/var/log/documentdb/oss_server.log)
+  [ENTRYPOINT] - Entrypoint script logs (/var/log/documentdb/gateway_entrypoint.log)
+  [GATEWAY] - Gateway application logs (live output via tee)
+  [GATEWAY-FILE] - Gateway log file content (/var/log/documentdb/gateway.log)
+
+Centralized log directory structure:
+  /var/log/documentdb/
+  ├── gateway_entrypoint.log
+  ├── gateway.log
+  ├── oss_server.log
+  └── postgres/
+      └── pglog.log -> /data/pglog.log
+
+View all logs with: docker logs <container_name>
+View live logs with: docker logs -f <container_name>
+Filter specific logs: docker logs <container_name> | grep '[PREFIX]'
+Example: docker logs <container_name> | grep '[POSTGRES]'
+==========================
+
+[GATEWAY-FILE] [2m2026-11-17T09:19:39.116240Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::configuration::pg_configuration[0m[2m:[0m Config file polling watcher enabled on:  (1000ms)
+[line withheld]
+[GATEWAY-FILE] [2m2026-11-17T09:19:39.116383Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::tcp_listener[0m[2m:[0m Bound to IPv6 address [::]:10260.
+[GATEWAY-FILE] [2m2026-11-17T09:19:39.116392Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::tcp_listener[0m[2m:[0m Bound to IPv4 address 0.0.0.0:10260.
+[GATEWAY-FILE] [2m2026-11-17T09:19:39.116393Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TCP listener(s) bound to port 10260
+[GATEWAY-FILE] [2m2026-11-17T09:19:39.116394Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Unix socket disabled (not configured)
+[GATEWAY-FILE] [2m2026-11-17T09:19:39.117508Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::pool_manager[0m[2m:[0m Performing the cleanup of unused pools [3mevent_id[0m[2m=[0m2002
+[GATEWAY-FILE] [2m2026-11-17T09:19:40.078583Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"2bb576f8-1969-4c9e-bee1-6cf27f18344f"
+[GATEWAY-FILE] [2m2026-11-17T09:19:40.078751Z[0m [31mERROR[0m [2mdocumentdb_gateway_core[0m[2m:[0m Failed to create TLS connection: Error { code: ErrorCode(5), cause: None }.
+[GATEWAY-FILE] [2m2026-11-17T09:19:40.078847Z[0m [31mERROR[0m [2mdocumentdb_gateway_core[0m[2m:[0m Failed to accept a TCP connection (IPv6): Request failed with error code InternalError, error_message_loggable: SSL handshake failed: Error { code: ErrorCode(5), cause: None }..
+[POSTGRES] 2026-11-17 09:19:41.030 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-17 09:19:41.031 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-17 09:19:41.034 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-17 09:19:41.034 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[2m2026-11-17T09:19:41.401389Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"1e3c8f16-1591-46f5-b767-fee9a86f03e5"
+[2m2026-11-17T09:19:41.402843Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 1e3c8f16-1591-46f5-b767-fee9a86f03e5, client IP 172.23.0.5 [3mactivity_id[0m[2m=[0m"1e3c8f16-1591-46f5-b767-fee9a86f03e5"
+[2m2026-11-17T09:19:41.403226Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"fb9ef612-7628-4255-9d94-52a4c905b793"
+[2m2026-11-17T09:19:41.404120Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id fb9ef612-7628-4255-9d94-52a4c905b793, client IP 172.23.0.5 [3mactivity_id[0m[2m=[0m"fb9ef612-7628-4255-9d94-52a4c905b793"
+[GATEWAY-FILE] [2m2026-11-17T09:19:41.401389Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"1e3c8f16-1591-46f5-b767-fee9a86f03e5"
+[GATEWAY-FILE] [2m2026-11-17T09:19:41.402843Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 1e3c8f16-1591-46f5-b767-fee9a86f03e5, client IP 172.23.0.5 [3mactivity_id[0m[2m=[0m"1e3c8f16-1591-46f5-b767-fee9a86f03e5"
+[GATEWAY-FILE] [2m2026-11-17T09:19:41.403226Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"fb9ef612-7628-4255-9d94-52a4c905b793"
+[GATEWAY-FILE] [2m2026-11-17T09:19:41.404120Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id fb9ef612-7628-4255-9d94-52a4c905b793, client IP 172.23.0.5 [3mactivity_id[0m[2m=[0m"fb9ef612-7628-4255-9d94-52a4c905b793"
+[POSTGRES] 2026-11-17 09:19:43.034 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-17 09:19:43.035 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-17 09:19:43.038 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-17 09:19:43.038 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[2m2026-11-17T09:19:43.515064Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"1e3c8f16-1591-46f5-b767-fee9a86f03e5"
+[2m2026-11-17T09:19:43.515064Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"fb9ef612-7628-4255-9d94-52a4c905b793"
+[GATEWAY-FILE] [2m2026-11-17T09:19:43.515064Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"1e3c8f16-1591-46f5-b767-fee9a86f03e5"
+[GATEWAY-FILE] [2m2026-11-17T09:19:43.515064Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"fb9ef612-7628-4255-9d94-52a4c905b793"

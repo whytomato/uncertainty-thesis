@@ -1,0 +1,481 @@
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-11-09 10:52:02.819 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-09 10:52:02.819 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-09 10:52:02.819 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-09 10:52:02.821 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-09 10:52:02.826 UTC [32] LOG:  database system was shut down at 2026-11-09 10:41:07 UTC
+2026-11-09 10:52:02.842 UTC [1] LOG:  database system is ready to accept connections
+2026-11-09 10:52:07.816 UTC [43] FATAL:  role "root" does not exist
+2026-11-09 10:52:12.871 UTC [51] FATAL:  role "root" does not exist
+2026-11-09 10:52:15.286 UTC [54] ERROR:  syntax error at or near "$12" at character 687
+2026-11-09 10:52:15.286 UTC [54] STATEMENT:  /* otel-collector-ignore */ SET plan_cache_mode = force_generic_plan;PREPARE otel__27277917625712518 AS SELECT
+	    COALESCE(sa.datname, $1) AS datname,
+	    COALESCE(sa.usename, $2) AS usename,
+	    COALESCE(sa.client_addr::TEXT, $3) AS client_addr,
+	    COALESCE(sa.client_hostname, $4) AS client_hostname,
+	    COALESCE(sa.client_port::TEXT, $5) AS client_port,
+	    COALESCE(sa.query_start::TEXT, $6) AS query_start,
+	    COALESCE(sa.wait_event_type, $7) AS wait_event_type,
+	    COALESCE(sa.wait_event, $8) AS wait_event,
+	    COALESCE(sa.query_id::TEXT, $9) AS query_id,
+	    COALESCE(sa.pid::TEXT, $10) AS pid,
+	    COALESCE(sa.application_name::TEXT, $11) AS application_name,
+	    EXTRACT($12 FROM sa.query_start) AS _query_start_timestamp,
+	    sa.state,
+	    sa.query,
+	    CASE
+	    WHEN sa.state = $13 THEN
+	      EXTRACT($14 FROM (clock_timestamp() - sa.query_start)) * $15
+	    WHEN sa.state IN ($16 /*, ... */)
+	         AND sa.state_change IS NOT NULL THEN
+	      EXTRACT($17 FROM (sa.state_change - sa.query_start)) * $18
+	    ELSE
+	      $19
+	    END AS duration_ms,
+	    -- Blocking info
+	    COALESCE(pg_blocking_pids(sa.pid)::TEXT, $20) AS blocking_pids,
+	    CASE WHEN bl.waitstart IS NOT NULL
+	         THEN to_char(bl.waitstart AT TIME ZONE $21, $22)
+	         ELSE $23 END AS blocking_start_time,
+	    COALESCE(EXTRACT($24 FROM (clock_timestamp() - bl.waitstart))::BIGINT, $25) AS blocking_wait_duration,
+	    COALESCE(bl.mode, $26) AS blocking_lock_mode,
+	    COALESCE(bl.locktype, $27) AS blocking_lock_type,
+	    COALESCE(c.relname, $28) AS blocking_lock_relation,
+	    CASE WHEN sa.xact_start IS NOT NULL
+	         THEN to_char(sa.xact_start AT TIME ZONE $29, $30)
+	         ELSE $31 END AS blocking_transaction_start
+	FROM pg_stat_activity sa
+	LEFT JOIN LATERAL (
+	  SELECT mode, locktype, relation, waitstart
+	  FROM pg_locks
+	  WHERE pid = sa.pid AND NOT granted
+	  ORDER BY waitstart ASC NULLS LAST
+	  LIMIT $32
+	) bl ON $33
+	LEFT JOIN pg_class c
+	  ON  c.oid = bl.relation
+	WHERE
+	    coalesce(
+	      TRIM(sa.query),
+	      $34
+	    ) != $35
+	    
+	    AND sa.pid != pg_backend_pid()
+	    
+	    AND sa.query_start IS NOT NULL
+	    AND NOT (
+	    
+	      sa.query_start < TO_TIMESTAMP($36)
+	      AND sa.state = $37
+	      -- Keep idle-in-transaction sessions that are blocking others
+	      AND sa.pid NOT IN (
+	        SELECT unnest(pg_blocking_pids(pid))
+	        FROM   pg_stat_activity
+	        WHERE  cardinality(pg_blocking_pids(pid)) > $38
+	      )
+	    )
+	LIMIT $39;
+2026-11-09 10:52:15.286 UTC [54] ERROR:  prepared statement "otel__27277917625712518" does not exist
+2026-11-09 10:52:15.286 UTC [54] STATEMENT:  /* otel-collector-ignore */ DEALLOCATE PREPARE otel__27277917625712518
+2026-11-09 10:52:15.337 UTC [54] ERROR:  syntax error at or near "$12" at character 689
+2026-11-09 10:52:15.337 UTC [54] STATEMENT:  /* otel-collector-ignore */ SET plan_cache_mode = force_generic_plan;PREPARE otel__4021484349309401941 AS SELECT
+	    COALESCE(sa.datname, $1) AS datname,
+	    COALESCE(sa.usename, $2) AS usename,
+	    COALESCE(sa.client_addr::TEXT, $3) AS client_addr,
+	    COALESCE(sa.client_hostname, $4) AS client_hostname,
+	    COALESCE(sa.client_port::TEXT, $5) AS client_port,
+	    COALESCE(sa.query_start::TEXT, $6) AS query_start,
+	    COALESCE(sa.wait_event_type, $7) AS wait_event_type,
+	    COALESCE(sa.wait_event, $8) AS wait_event,
+	    COALESCE(sa.query_id::TEXT, $9) AS query_id,
+	    COALESCE(sa.pid::TEXT, $10) AS pid,
+	    COALESCE(sa.application_name::TEXT, $11) AS application_name,
+	    EXTRACT($12 FROM sa.query_start) AS _query_start_timestamp,
+	    sa.state,
+	    sa.query,
+	    CASE
+	    WHEN sa.state = $13 THEN
+	      EXTRACT($14 FROM (clock_timestamp() - sa.query_start)) * $15
+	    WHEN sa.state IN ($16 /*, ... */)
+	         AND sa.state_change IS NOT NULL THEN
+	      EXTRACT($17 FROM (sa.state_change - sa.query_start)) * $18
+	    ELSE
+	      $19
+	    END AS duration_ms,
+	    -- Blocking info
+	    COALESCE(pg_blocking_pids(sa.pid)::TEXT, $20) AS blocking_pids,
+	    CASE WHEN bl.waitstart IS NOT NULL
+	         THEN to_char(bl.waitstart AT TIME ZONE $21, $22)
+	         ELSE $23 END AS blocking_start_time,
+	    COALESCE(EXTRACT($24 FROM (clock_timestamp() - bl.waitstart))::BIGINT, $25) AS blocking_wait_duration,
+	    COALESCE(bl.mode, $26) AS blocking_lock_mode,
+	    COALESCE(bl.locktype, $27) AS blocking_lock_type,
+	    COALESCE(c.relname, $28) AS blocking_lock_relation,
+	    CASE WHEN sa.xact_start IS NOT NULL
+	         THEN to_char(sa.xact_start AT TIME ZONE $29, $30)
+	         ELSE $31 END AS blocking_transaction_start
+	FROM pg_stat_activity sa
+	LEFT JOIN LATERAL (
+	  SELECT mode, locktype, relation, waitstart
+	  FROM pg_locks
+	  WHERE pid = sa.pid AND NOT granted
+	  ORDER BY waitstart ASC NULLS LAST
+	  LIMIT $32
+	) bl ON $33
+	LEFT JOIN pg_class c
+	  ON  c.oid = bl.relation
+	WHERE
+	    coalesce(
+	      TRIM(sa.query),
+	      $34
+	    ) != $35
+	    
+	    AND sa.pid != pg_backend_pid()
+	    
+	    AND sa.query_start IS NOT NULL
+	    AND NOT (
+	    
+	      sa.query_start < TO_TIMESTAMP($36)
+	      AND sa.state = $37
+	      -- Keep idle-in-transaction sessions that are blocking others
+	      AND sa.pid NOT IN (
+	        SELECT unnest(pg_blocking_pids(pid))
+	        FROM   pg_stat_activity
+	        WHERE  cardinality(pg_blocking_pids(pid)) > $38
+	      )
+	    )
+	LIMIT $39;
+2026-11-09 10:52:15.337 UTC [54] ERROR:  prepared statement "otel__4021484349309401941" does not exist
+2026-11-09 10:52:15.337 UTC [54] STATEMENT:  /* otel-collector-ignore */ DEALLOCATE PREPARE otel__4021484349309401941
+2026-11-09 10:52:15.338 UTC [54] ERROR:  syntax error at or near "$3" at character 278
+2026-11-09 10:52:15.338 UTC [54] STATEMENT:  /* otel-collector-ignore */ SET plan_cache_mode = force_generic_plan;PREPARE otel__3572901684491608047 AS SELECT
+		coalesce(cast(client_addr as varchar), $1) AS client_addr,
+		coalesce(pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn), $2) AS replication_bytes_pending,
+		extract($3 from coalesce(write_lag, $4))::decimal AS write_lag_fractional,
+		extract($5 from coalesce(flush_lag, $6))::decimal AS flush_lag_fractional,
+		extract($7 from coalesce(replay_lag, $8))::decimal AS replay_lag_fractional
+		FROM pg_stat_replication;
+2026-11-09 10:52:15.338 UTC [54] ERROR:  prepared statement "otel__3572901684491608047" does not exist
+2026-11-09 10:52:15.338 UTC [54] STATEMENT:  /* otel-collector-ignore */ DEALLOCATE PREPARE otel__3572901684491608047
+2026-11-09 10:52:17.857 UTC [66] FATAL:  role "root" does not exist
+2026-11-09 10:52:22.886 UTC [73] FATAL:  role "root" does not exist
+2026-11-09 10:52:27.922 UTC [82] FATAL:  role "root" does not exist
+2026-11-09 10:52:32.959 UTC [91] FATAL:  role "root" does not exist
+2026-11-09 10:52:37.798 UTC [100] FATAL:  role "root" does not exist
+2026-11-09 10:52:42.828 UTC [107] FATAL:  role "root" does not exist
+2026-11-09 10:52:47.867 UTC [116] FATAL:  role "root" does not exist
+2026-11-09 10:52:52.899 UTC [124] FATAL:  role "root" does not exist
+2026-11-09 10:52:57.731 UTC [133] FATAL:  role "root" does not exist
+2026-11-09 10:53:02.764 UTC [140] FATAL:  role "root" does not exist
+2026-11-09 10:53:07.811 UTC [151] FATAL:  role "root" does not exist
+2026-11-09 10:53:12.851 UTC [158] FATAL:  role "root" does not exist
+2026-11-09 10:53:17.681 UTC [167] FATAL:  role "root" does not exist
+2026-11-09 10:53:22.707 UTC [175] FATAL:  role "root" does not exist
+2026-11-09 10:53:27.651 UTC [185] FATAL:  role "root" does not exist
+2026-11-09 10:53:32.688 UTC [193] FATAL:  role "root" does not exist
+2026-11-09 10:53:37.625 UTC [203] FATAL:  role "root" does not exist
+2026-11-09 10:53:42.657 UTC [211] FATAL:  role "root" does not exist
+2026-11-09 10:53:47.591 UTC [220] FATAL:  role "root" does not exist
+2026-11-09 10:53:52.621 UTC [228] FATAL:  role "root" does not exist
+2026-11-09 10:53:57.546 UTC [237] FATAL:  role "root" does not exist
+2026-11-09 10:54:02.572 UTC [245] FATAL:  role "root" does not exist
+2026-11-09 10:54:07.498 UTC [255] FATAL:  role "root" does not exist
+2026-11-09 10:54:12.525 UTC [263] FATAL:  role "root" does not exist
+2026-11-09 10:54:17.407 UTC [272] FATAL:  role "root" does not exist
+2026-11-09 10:54:22.435 UTC [280] FATAL:  role "root" does not exist
+2026-11-09 10:54:27.247 UTC [289] FATAL:  role "root" does not exist
+2026-11-09 10:54:32.274 UTC [297] FATAL:  role "root" does not exist
+2026-11-09 10:54:37.079 UTC [307] FATAL:  role "root" does not exist
+2026-11-09 10:54:42.110 UTC [314] FATAL:  role "root" does not exist
+2026-11-09 10:54:47.134 UTC [323] FATAL:  role "root" does not exist
+2026-11-09 10:54:52.159 UTC [331] FATAL:  role "root" does not exist
+2026-11-09 10:54:57.024 UTC [340] FATAL:  role "root" does not exist
+2026-11-09 10:55:02.060 UTC [348] FATAL:  role "root" does not exist
+2026-11-09 10:55:07.095 UTC [358] FATAL:  role "root" does not exist
+2026-11-09 10:55:12.127 UTC [366] FATAL:  role "root" does not exist
+2026-11-09 10:55:17.022 UTC [373] FATAL:  role "root" does not exist
+2026-11-09 10:55:22.071 UTC [381] FATAL:  role "root" does not exist
+2026-11-09 10:55:26.990 UTC [390] FATAL:  role "root" does not exist
+2026-11-09 10:55:32.016 UTC [398] FATAL:  role "root" does not exist
+2026-11-09 10:55:36.933 UTC [408] FATAL:  role "root" does not exist
+2026-11-09 10:55:41.957 UTC [416] FATAL:  role "root" does not exist
+2026-11-09 10:55:46.881 UTC [425] FATAL:  role "root" does not exist
+2026-11-09 10:55:51.903 UTC [433] FATAL:  role "root" does not exist
+2026-11-09 10:55:56.817 UTC [442] FATAL:  role "root" does not exist
+2026-11-09 10:56:01.840 UTC [450] FATAL:  role "root" does not exist
+2026-11-09 10:56:06.756 UTC [460] FATAL:  role "root" does not exist
+2026-11-09 10:56:11.779 UTC [468] FATAL:  role "root" does not exist
+2026-11-09 10:56:16.695 UTC [477] FATAL:  role "root" does not exist
+2026-11-09 10:56:21.718 UTC [485] FATAL:  role "root" does not exist
+2026-11-09 10:56:26.636 UTC [494] FATAL:  role "root" does not exist
+2026-11-09 10:56:31.709 UTC [501] FATAL:  role "root" does not exist
+2026-11-09 10:56:36.605 UTC [511] FATAL:  role "root" does not exist
+2026-11-09 10:56:41.653 UTC [519] FATAL:  role "root" does not exist
+2026-11-09 10:56:46.589 UTC [527] FATAL:  role "root" does not exist
+2026-11-09 10:56:51.614 UTC [535] FATAL:  role "root" does not exist
+2026-11-09 10:56:56.502 UTC [544] FATAL:  role "root" does not exist
+2026-11-09 10:57:01.527 UTC [552] FATAL:  role "root" does not exist
+2026-11-09 10:57:02.594 UTC [30] LOG:  checkpoint starting: time
+2026-11-09 10:57:02.608 UTC [30] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.015 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1D4EA10, redo lsn=0/1D4E9B8
+2026-11-09 10:57:06.421 UTC [562] FATAL:  role "root" does not exist
+2026-11-09 10:57:11.447 UTC [570] FATAL:  role "root" does not exist
+2026-11-09 10:57:16.474 UTC [579] FATAL:  role "root" does not exist
+2026-11-09 10:57:21.497 UTC [587] FATAL:  role "root" does not exist
+2026-11-09 10:57:26.369 UTC [596] FATAL:  role "root" does not exist
+2026-11-09 10:57:31.400 UTC [604] FATAL:  role "root" does not exist
+2026-11-09 10:57:36.282 UTC [614] FATAL:  role "root" does not exist
+2026-11-09 10:57:41.310 UTC [622] FATAL:  role "root" does not exist
+2026-11-09 10:57:46.193 UTC [631] FATAL:  role "root" does not exist
+2026-11-09 10:57:51.217 UTC [639] FATAL:  role "root" does not exist
+2026-11-09 10:57:56.093 UTC [648] FATAL:  role "root" does not exist
+2026-11-09 10:58:01.124 UTC [656] FATAL:  role "root" does not exist
+2026-11-09 10:58:06.145 UTC [666] FATAL:  role "root" does not exist
+2026-11-09 10:58:11.167 UTC [674] FATAL:  role "root" does not exist
+2026-11-09 10:58:16.023 UTC [683] FATAL:  role "root" does not exist
+2026-11-09 10:58:21.048 UTC [690] FATAL:  role "root" does not exist
+2026-11-09 10:58:26.074 UTC [699] FATAL:  role "root" does not exist
+2026-11-09 10:58:31.105 UTC [708] FATAL:  role "root" does not exist
+2026-11-09 10:58:35.941 UTC [717] FATAL:  role "root" does not exist
+2026-11-09 10:58:40.966 UTC [726] FATAL:  role "root" does not exist
+2026-11-09 10:58:45.847 UTC [734] FATAL:  role "root" does not exist
+2026-11-09 10:58:50.878 UTC [743] FATAL:  role "root" does not exist
+2026-11-09 10:58:55.776 UTC [751] FATAL:  role "root" does not exist
+2026-11-09 10:59:00.814 UTC [760] FATAL:  role "root" does not exist
+2026-11-09 10:59:05.711 UTC [769] FATAL:  role "root" does not exist
+2026-11-09 10:59:10.736 UTC [777] FATAL:  role "root" does not exist
+2026-11-09 10:59:15.764 UTC [786] FATAL:  role "root" does not exist
+2026-11-09 10:59:20.788 UTC [795] FATAL:  role "root" does not exist
+2026-11-09 10:59:25.670 UTC [802] FATAL:  role "root" does not exist
+2026-11-09 10:59:30.706 UTC [810] FATAL:  role "root" does not exist
+2026-11-09 10:59:35.740 UTC [819] FATAL:  role "root" does not exist
+2026-11-09 10:59:40.773 UTC [828] FATAL:  role "root" does not exist
+2026-11-09 10:59:45.584 UTC [836] FATAL:  role "root" does not exist
+2026-11-09 10:59:50.610 UTC [845] FATAL:  role "root" does not exist
+2026-11-09 10:59:55.499 UTC [853] FATAL:  role "root" does not exist
+2026-11-09 11:00:00.520 UTC [862] FATAL:  role "root" does not exist
+2026-11-09 11:00:05.412 UTC [871] FATAL:  role "root" does not exist
+2026-11-09 11:00:10.435 UTC [880] FATAL:  role "root" does not exist
+2026-11-09 11:00:15.324 UTC [888] FATAL:  role "root" does not exist
+2026-11-09 11:00:20.353 UTC [896] FATAL:  role "root" does not exist
+2026-11-09 11:00:25.267 UTC [904] FATAL:  role "root" does not exist
+2026-11-09 11:00:30.301 UTC [913] FATAL:  role "root" does not exist
+2026-11-09 11:00:35.333 UTC [921] FATAL:  role "root" does not exist
+2026-11-09 11:00:40.362 UTC [930] FATAL:  role "root" does not exist
+2026-11-09 11:00:45.210 UTC [938] FATAL:  role "root" does not exist
+2026-11-09 11:00:50.237 UTC [947] FATAL:  role "root" does not exist
+2026-11-09 11:00:55.149 UTC [954] FATAL:  role "root" does not exist
+2026-11-09 11:01:00.180 UTC [963] FATAL:  role "root" does not exist
+2026-11-09 11:01:05.099 UTC [973] FATAL:  role "root" does not exist
+2026-11-09 11:01:10.125 UTC [982] FATAL:  role "root" does not exist
+2026-11-09 11:01:15.040 UTC [989] FATAL:  role "root" does not exist
+2026-11-09 11:01:20.085 UTC [998] FATAL:  role "root" does not exist
+2026-11-09 11:01:25.008 UTC [1006] FATAL:  role "root" does not exist
+2026-11-09 11:01:30.038 UTC [1015] FATAL:  role "root" does not exist
+2026-11-09 11:01:34.957 UTC [1024] FATAL:  role "root" does not exist
+2026-11-09 11:01:39.986 UTC [1033] FATAL:  role "root" does not exist
+2026-11-09 11:01:45.019 UTC [1041] FATAL:  role "root" does not exist
+2026-11-09 11:01:50.053 UTC [1049] FATAL:  role "root" does not exist
+2026-11-09 11:01:54.891 UTC [1057] FATAL:  role "root" does not exist
+2026-11-09 11:01:59.922 UTC [1066] FATAL:  role "root" does not exist
+2026-11-09 11:02:04.954 UTC [1074] FATAL:  role "root" does not exist
+2026-11-09 11:02:09.984 UTC [1083] FATAL:  role "root" does not exist
+2026-11-09 11:02:14.854 UTC [1091] FATAL:  role "root" does not exist
+2026-11-09 11:02:19.878 UTC [1100] FATAL:  role "root" does not exist
+2026-11-09 11:02:24.792 UTC [1108] FATAL:  role "root" does not exist
+2026-11-09 11:02:29.817 UTC [1118] FATAL:  role "root" does not exist
+2026-11-09 11:02:34.731 UTC [1127] FATAL:  role "root" does not exist
+2026-11-09 11:02:39.753 UTC [1136] FATAL:  role "root" does not exist
+2026-11-09 11:02:44.671 UTC [1144] FATAL:  role "root" does not exist
+2026-11-09 11:02:49.695 UTC [1153] FATAL:  role "root" does not exist
+2026-11-09 11:02:54.717 UTC [1161] FATAL:  role "root" does not exist
+2026-11-09 11:02:59.629 UTC [1170] FATAL:  role "root" does not exist
+2026-11-09 11:03:04.651 UTC [1180] FATAL:  role "root" does not exist
+2026-11-09 11:03:09.568 UTC [1189] FATAL:  role "root" does not exist
+2026-11-09 11:03:14.592 UTC [1198] FATAL:  role "root" does not exist
+2026-11-09 11:03:19.510 UTC [1207] FATAL:  role "root" does not exist
+2026-11-09 11:03:24.542 UTC [1215] FATAL:  role "root" does not exist
+2026-11-09 11:03:29.465 UTC [1225] FATAL:  role "root" does not exist
+2026-11-09 11:03:34.505 UTC [1233] FATAL:  role "root" does not exist
+2026-11-09 11:03:39.437 UTC [1241] FATAL:  role "root" does not exist
+2026-11-09 11:03:44.474 UTC [1249] FATAL:  role "root" does not exist
+2026-11-09 11:03:49.401 UTC [1259] FATAL:  role "root" does not exist
+2026-11-09 11:03:54.437 UTC [1266] FATAL:  role "root" does not exist
+2026-11-09 11:03:59.326 UTC [1275] FATAL:  role "root" does not exist
+2026-11-09 11:04:04.367 UTC [1284] FATAL:  role "root" does not exist
+2026-11-09 11:04:09.115 UTC [1293] FATAL:  role "root" does not exist
+2026-11-09 11:04:14.146 UTC [1301] FATAL:  role "root" does not exist
+2026-11-09 11:04:19.031 UTC [1310] FATAL:  role "root" does not exist
+2026-11-09 11:04:24.070 UTC [1318] FATAL:  role "root" does not exist
+2026-11-09 11:04:29.111 UTC [1333] FATAL:  role "root" does not exist
+2026-11-09 11:04:34.168 UTC [1356] FATAL:  role "root" does not exist
+2026-11-09 11:04:39.041 UTC [1365] FATAL:  role "root" does not exist
+2026-11-09 11:04:44.085 UTC [1373] FATAL:  role "root" does not exist
+2026-11-09 11:04:49.114 UTC [1382] FATAL:  role "root" does not exist
+2026-11-09 11:04:54.143 UTC [1390] FATAL:  role "root" does not exist
+2026-11-09 11:04:59.015 UTC [1399] FATAL:  role "root" does not exist
+2026-11-09 11:05:04.040 UTC [1407] FATAL:  role "root" does not exist
+2026-11-09 11:05:06.455 UTC [57] ERROR:  permission denied for table orderitem
+2026-11-09 11:05:06.455 UTC [57] STATEMENT:  EXPLAIN(FORMAT JSON) EXECUTE otel__6719943484438746078(null, null, null, null, null, null);
+2026-11-09 11:05:06.456 UTC [57] ERROR:  permission denied for table shipping
+2026-11-09 11:05:06.456 UTC [57] STATEMENT:  EXPLAIN(FORMAT JSON) EXECUTE otel__703509588874330562(null, null, null, null, null, null, null, null, null, null);
+2026-11-09 11:05:06.457 UTC [57] ERROR:  permission denied for table order
+2026-11-09 11:05:06.457 UTC [57] STATEMENT:  EXPLAIN(FORMAT JSON) EXECUTE otel_3022977991459148789(null);
+2026-11-09 11:05:08.931 UTC [1416] FATAL:  role "root" does not exist
+2026-11-09 11:05:13.960 UTC [1424] FATAL:  role "root" does not exist
+2026-11-09 11:05:18.825 UTC [1433] FATAL:  role "root" does not exist
+2026-11-09 11:05:23.851 UTC [1441] FATAL:  role "root" does not exist
+2026-11-09 11:05:28.718 UTC [1451] FATAL:  role "root" does not exist
+2026-11-09 11:05:33.748 UTC [1460] FATAL:  role "root" does not exist
+2026-11-09 11:05:38.783 UTC [1469] FATAL:  role "root" does not exist
+2026-11-09 11:05:43.816 UTC [1477] FATAL:  role "root" does not exist
+2026-11-09 11:05:48.689 UTC [1486] FATAL:  role "root" does not exist
+2026-11-09 11:05:53.724 UTC [1494] FATAL:  role "root" does not exist
+2026-11-09 11:05:58.757 UTC [1504] FATAL:  role "root" does not exist
+2026-11-09 11:06:03.791 UTC [1528] FATAL:  role "root" does not exist
+2026-11-09 11:06:08.656 UTC [1538] FATAL:  role "root" does not exist
+2026-11-09 11:06:13.695 UTC [1546] FATAL:  role "root" does not exist
+2026-11-09 11:06:18.577 UTC [1555] FATAL:  role "root" does not exist
+2026-11-09 11:06:23.612 UTC [1563] FATAL:  role "root" does not exist
+2026-11-09 11:06:28.502 UTC [1572] FATAL:  role "root" does not exist
+2026-11-09 11:06:33.540 UTC [1580] FATAL:  role "root" does not exist
+2026-11-09 11:06:38.449 UTC [1591] FATAL:  role "root" does not exist
+2026-11-09 11:06:43.485 UTC [1599] FATAL:  role "root" does not exist
+2026-11-09 11:06:48.524 UTC [1608] FATAL:  role "root" does not exist
+2026-11-09 11:06:53.556 UTC [1616] FATAL:  role "root" does not exist
+2026-11-09 11:06:58.456 UTC [1625] FATAL:  role "root" does not exist
+2026-11-09 11:07:02.036 UTC [30] LOG:  checkpoint starting: time
+2026-11-09 11:07:02.653 UTC [30] LOG:  checkpoint complete: wrote 6 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.607 s, sync=0.002 s, total=0.618 s; sync files=7, longest=0.001 s, average=0.001 s; distance=3 kB, estimate=3 kB; lsn=0/1D4F9B0, redo lsn=0/1D4F920
+2026-11-09 11:07:03.499 UTC [1633] FATAL:  role "root" does not exist
+2026-11-09 11:07:08.546 UTC [1641] FATAL:  role "root" does not exist
+2026-11-09 11:07:13.607 UTC [1649] FATAL:  role "root" does not exist
+2026-11-09 11:07:18.452 UTC [1658] FATAL:  role "root" does not exist
+2026-11-09 11:07:23.501 UTC [1666] FATAL:  role "root" does not exist
+2026-11-09 11:07:28.411 UTC [1675] FATAL:  role "root" does not exist
+2026-11-09 11:07:33.462 UTC [1683] FATAL:  role "root" does not exist
+2026-11-09 11:07:37.284 UTC [1340] ERROR:  duplicate key value violates unique constraint "order_pkey"
+2026-11-09 11:07:37.284 UTC [1340] DETAIL:  Key (order_id)=(8c1d0d19-dc2d-11f1-8255-9a549b41f567) already exists.
+2026-11-09 11:07:37.284 UTC [1340] STATEMENT:  INSERT INTO accounting."order" (order_id)
+	VALUES ($1)
+2026-11-09 11:07:38.357 UTC [1693] FATAL:  role "root" does not exist
+2026-11-09 11:07:43.412 UTC [1700] FATAL:  role "root" does not exist
+2026-11-09 11:07:48.462 UTC [1709] FATAL:  role "root" does not exist
+2026-11-09 11:07:53.506 UTC [1717] FATAL:  role "root" does not exist
+2026-11-09 11:07:58.390 UTC [1725] FATAL:  role "root" does not exist
+2026-11-09 11:08:03.445 UTC [1734] FATAL:  role "root" does not exist
+2026-11-09 11:08:08.480 UTC [1750] FATAL:  role "root" does not exist
+2026-11-09 11:08:13.539 UTC [1757] FATAL:  role "root" does not exist
+2026-11-09 11:08:18.259 UTC [1766] FATAL:  role "root" does not exist
+2026-11-09 11:08:23.317 UTC [1774] FATAL:  role "root" does not exist
+2026-11-09 11:08:28.219 UTC [1782] FATAL:  role "root" does not exist
+2026-11-09 11:08:33.272 UTC [1790] FATAL:  role "root" does not exist
+2026-11-09 11:08:38.330 UTC [1800] FATAL:  role "root" does not exist
+2026-11-09 11:08:43.384 UTC [1808] FATAL:  role "root" does not exist
+2026-11-09 11:08:48.273 UTC [1817] FATAL:  role "root" does not exist
+2026-11-09 11:08:53.332 UTC [1825] FATAL:  role "root" does not exist
+2026-11-09 11:08:58.386 UTC [1834] FATAL:  role "root" does not exist
+2026-11-09 11:09:03.439 UTC [1843] FATAL:  role "root" does not exist
+2026-11-09 11:09:08.337 UTC [1852] FATAL:  role "root" does not exist
+2026-11-09 11:09:13.368 UTC [1859] FATAL:  role "root" does not exist
+2026-11-09 11:09:18.424 UTC [1868] FATAL:  role "root" does not exist
+2026-11-09 11:09:23.476 UTC [1876] FATAL:  role "root" does not exist
+2026-11-09 11:09:28.242 UTC [1884] FATAL:  role "root" does not exist
+2026-11-09 11:09:33.268 UTC [1892] FATAL:  role "root" does not exist
+2026-11-09 11:09:38.106 UTC [1901] FATAL:  role "root" does not exist
+2026-11-09 11:09:43.130 UTC [1909] FATAL:  role "root" does not exist
+2026-11-09 11:09:48.152 UTC [1917] FATAL:  role "root" does not exist
+2026-11-09 11:09:53.179 UTC [1925] FATAL:  role "root" does not exist
+2026-11-09 11:09:58.076 UTC [1934] FATAL:  role "root" does not exist
+2026-11-09 11:10:03.116 UTC [1943] FATAL:  role "root" does not exist
+2026-11-09 11:10:08.155 UTC [1952] FATAL:  role "root" does not exist
+2026-11-09 11:10:13.205 UTC [1961] FATAL:  role "root" does not exist
+2026-11-09 11:10:18.105 UTC [1969] FATAL:  role "root" does not exist
+2026-11-09 11:10:23.143 UTC [1978] FATAL:  role "root" does not exist
+2026-11-09 11:10:28.063 UTC [1986] FATAL:  role "root" does not exist
+2026-11-09 11:10:33.117 UTC [1995] FATAL:  role "root" does not exist
+2026-11-09 11:10:37.876 UTC [2004] FATAL:  role "root" does not exist
+2026-11-09 11:10:42.910 UTC [2013] FATAL:  role "root" does not exist
+2026-11-09 11:10:47.827 UTC [2021] FATAL:  role "root" does not exist
+2026-11-09 11:10:52.880 UTC [2030] FATAL:  role "root" does not exist
+2026-11-09 11:10:57.817 UTC [2038] FATAL:  role "root" does not exist
+2026-11-09 11:11:02.874 UTC [2047] FATAL:  role "root" does not exist
+2026-11-09 11:11:07.789 UTC [2056] FATAL:  role "root" does not exist
+2026-11-09 11:11:12.839 UTC [2065] FATAL:  role "root" does not exist
+2026-11-09 11:11:17.772 UTC [2073] FATAL:  role "root" does not exist
+2026-11-09 11:11:22.824 UTC [2082] FATAL:  role "root" does not exist
+2026-11-09 11:11:27.768 UTC [2090] FATAL:  role "root" does not exist
+2026-11-09 11:11:32.822 UTC [2098] FATAL:  role "root" does not exist
+2026-11-09 11:11:37.759 UTC [2107] FATAL:  role "root" does not exist
+2026-11-09 11:11:42.818 UTC [2116] FATAL:  role "root" does not exist
+2026-11-09 11:11:47.749 UTC [2124] FATAL:  role "root" does not exist
+2026-11-09 11:11:52.800 UTC [2132] FATAL:  role "root" does not exist
+2026-11-09 11:11:57.729 UTC [2140] FATAL:  role "root" does not exist
+2026-11-09 11:12:02.117 UTC [30] LOG:  checkpoint starting: time
+2026-11-09 11:12:02.231 UTC [30] LOG:  checkpoint complete: wrote 1 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.103 s, sync=0.004 s, total=0.114 s; sync files=2, longest=0.004 s, average=0.002 s; distance=0 kB, estimate=3 kB; lsn=0/1D4FD00, redo lsn=0/1D4FCA8
+2026-11-09 11:12:02.782 UTC [2149] FATAL:  role "root" does not exist
+2026-11-09 11:12:07.700 UTC [2158] FATAL:  role "root" does not exist
+2026-11-09 11:12:12.756 UTC [2167] FATAL:  role "root" does not exist
+2026-11-09 11:12:17.686 UTC [2175] FATAL:  role "root" does not exist
+2026-11-09 11:12:22.736 UTC [2184] FATAL:  role "root" does not exist
+2026-11-09 11:12:27.666 UTC [2192] FATAL:  role "root" does not exist
+2026-11-09 11:12:32.720 UTC [2201] FATAL:  role "root" does not exist
+2026-11-09 11:12:37.648 UTC [2211] FATAL:  role "root" does not exist
+2026-11-09 11:12:42.700 UTC [2220] FATAL:  role "root" does not exist
+2026-11-09 11:12:47.622 UTC [2228] FATAL:  role "root" does not exist
+2026-11-09 11:12:52.674 UTC [2236] FATAL:  role "root" does not exist
+2026-11-09 11:12:57.596 UTC [2245] FATAL:  role "root" does not exist
+2026-11-09 11:13:02.645 UTC [2254] FATAL:  role "root" does not exist
+2026-11-09 11:13:07.571 UTC [2263] FATAL:  role "root" does not exist
+2026-11-09 11:13:12.609 UTC [2272] FATAL:  role "root" does not exist
+2026-11-09 11:13:17.526 UTC [2280] FATAL:  role "root" does not exist
+2026-11-09 11:13:22.556 UTC [2289] FATAL:  role "root" does not exist
+2026-11-09 11:13:27.457 UTC [2297] FATAL:  role "root" does not exist
+2026-11-09 11:13:32.529 UTC [2306] FATAL:  role "root" does not exist
+2026-11-09 11:13:37.438 UTC [2314] FATAL:  role "root" does not exist
+2026-11-09 11:13:42.481 UTC [2323] FATAL:  role "root" does not exist
+2026-11-09 11:13:47.331 UTC [2331] FATAL:  role "root" does not exist
+2026-11-09 11:13:52.381 UTC [2339] FATAL:  role "root" does not exist
+2026-11-09 11:13:57.228 UTC [2347] FATAL:  role "root" does not exist
+2026-11-09 11:14:02.255 UTC [2356] FATAL:  role "root" does not exist
+2026-11-09 11:14:07.101 UTC [2365] FATAL:  role "root" does not exist
+2026-11-09 11:14:12.140 UTC [2373] FATAL:  role "root" does not exist
+2026-11-09 11:14:17.011 UTC [2382] FATAL:  role "root" does not exist
+2026-11-09 11:14:22.049 UTC [2390] FATAL:  role "root" does not exist
+2026-11-09 11:14:26.961 UTC [2398] FATAL:  role "root" does not exist
+2026-11-09 11:14:31.986 UTC [2407] FATAL:  role "root" does not exist
+2026-11-09 11:14:36.896 UTC [2416] FATAL:  role "root" does not exist
+2026-11-09 11:14:41.928 UTC [2425] FATAL:  role "root" does not exist
+2026-11-09 11:14:46.842 UTC [2433] FATAL:  role "root" does not exist
+2026-11-09 11:14:51.900 UTC [2442] FATAL:  role "root" does not exist
+2026-11-09 11:14:56.816 UTC [2450] FATAL:  role "root" does not exist
+2026-11-09 11:15:01.865 UTC [2459] FATAL:  role "root" does not exist
+2026-11-09 11:15:06.770 UTC [2468] FATAL:  role "root" does not exist
+2026-11-09 11:15:11.814 UTC [2476] FATAL:  role "root" does not exist
+2026-11-09 11:15:16.723 UTC [2484] FATAL:  role "root" does not exist
+2026-11-09 11:15:21.765 UTC [2493] FATAL:  role "root" does not exist
+2026-11-09 11:15:26.680 UTC [2500] FATAL:  role "root" does not exist
+2026-11-09 11:15:31.710 UTC [2509] FATAL:  role "root" does not exist
+2026-11-09 11:15:36.615 UTC [2518] FATAL:  role "root" does not exist
+2026-11-09 11:15:41.640 UTC [2527] FATAL:  role "root" does not exist
+2026-11-09 11:15:46.525 UTC [2535] FATAL:  role "root" does not exist
+2026-11-09 11:15:51.561 UTC [2544] FATAL:  role "root" does not exist
+2026-11-09 11:15:56.368 UTC [2552] FATAL:  role "root" does not exist
+2026-11-09 11:16:01.416 UTC [2561] FATAL:  role "root" does not exist
+2026-11-09 11:16:06.224 UTC [2570] FATAL:  role "root" does not exist
+2026-11-09 11:16:11.249 UTC [2580] FATAL:  role "root" does not exist
+2026-11-09 11:16:16.104 UTC [2588] FATAL:  role "root" does not exist
+2026-11-09 11:16:21.128 UTC [2597] FATAL:  role "root" does not exist
+2026-11-09 11:16:26.039 UTC [2605] FATAL:  role "root" does not exist
+2026-11-09 11:16:31.061 UTC [2613] FATAL:  role "root" does not exist
+2026-11-09 11:16:35.976 UTC [2622] FATAL:  role "root" does not exist
+2026-11-09 11:16:41.002 UTC [2631] FATAL:  role "root" does not exist
+2026-11-09 11:16:45.912 UTC [2639] FATAL:  role "root" does not exist
+2026-11-09 11:16:50.948 UTC [2648] FATAL:  role "root" does not exist
+2026-11-09 11:16:55.856 UTC [2657] FATAL:  role "root" does not exist
+2026-11-09 11:17:00.907 UTC [2666] FATAL:  role "root" does not exist
+2026-11-09 11:17:05.788 UTC [2688] FATAL:  role "root" does not exist
+2026-11-09 11:17:10.824 UTC [2697] FATAL:  role "root" does not exist
+2026-11-09 11:17:15.717 UTC [2705] FATAL:  role "root" does not exist
+2026-11-09 11:17:20.746 UTC [2714] FATAL:  role "root" does not exist
+2026-11-09 11:17:25.624 UTC [2722] FATAL:  role "root" does not exist

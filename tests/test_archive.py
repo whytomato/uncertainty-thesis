@@ -12,7 +12,8 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / 'catalog/manifest.json').read_text(encoding='utf-8'))['files']
 NAVIGATION = ['README.md', 'AGENTS.md', 'papers/README.md', 'proposal/选题记录.md',
-              'presentations/README.md', 'catalog/文件目录.md', 'catalog/归档说明.md']
+              'presentations/README.md', 'catalog/文件目录.md', 'catalog/归档说明.md',
+              'catalog/2026-11-19-audit/README.md', 'catalog/2026-11-19-audit/early.md']
 # The archived upstream READMEs link to files in their original repositories.
 UPSTREAM_EXCERPTS = [
     ROOT / 'experiments/2026-10-08-repository-screening/work/evidence/discovery',

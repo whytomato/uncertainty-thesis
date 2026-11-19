@@ -1,0 +1,20 @@
+[94mNOTICE[0m:   11/17/2026 10:13:43 AM                        main.py  166: Starting Onyx Model Server on http://0.0.0.0:9000/
+[94mNOTICE[0m:   11/17/2026 10:13:43 AM                        main.py  171: Model Server Version: v5.1.0
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+[94mNOTICE[0m:   11/17/2026 10:13:43 AM                        main.py   86: Torch GPU Detection: gpu_type=none
+[94mNOTICE[0m:   11/17/2026 10:13:43 AM                        main.py   77: Moving contents of temp_huggingface to huggingface cache.
+[94mNOTICE[0m:   11/17/2026 10:13:43 AM                        main.py   80: Moved contents of temp_huggingface to huggingface cache.
+[94mNOTICE[0m:   11/17/2026 10:13:43 AM                        main.py  112: Torch Threads: 4 (torch default: 4, cgroup cpu limit: None)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52972 - "GET /api/health HTTP/1.1" 200 OK
+[92mINFO[0m:     11/17/2026 10:14:16 AM                    encoders.py  202: [INF:eQzFaNho] Embedding 1 texts with 18 total characters with local model: ibm-granite/granite-embedding-97m-multilingual-r2
+[94mNOTICE[0m:   11/17/2026 10:14:16 AM                    encoders.py  104: Loading ibm-granite/granite-embedding-97m-multilingual-r2
+Loading weights:   0%|          | 0/74 [00:00<?, ?it/s]Loading weights: 100%|██████████| 74/74 [00:00<00:00, 1539.69it/s]
+[94mNOTICE[0m:   11/17/2026 10:14:23 AM      embedding_model_loader.py  176: Loaded ibm-granite/granite-embedding-97m-multilingual-r2 at revision 835ad14087e140460703cf0fae09f97d469d65c2 (device=cpu, dtype=torch.float32)
+[92mINFO[0m:     11/17/2026 10:14:23 AM                    encoders.py   83: RoPE pre-warm successful
+[92mINFO[0m:     11/17/2026 10:14:23 AM                    encoders.py  227: [INF:eQzFaNho] Successfully embedded 1 texts with 18 total characters with local model ibm-granite/granite-embedding-97m-multilingual-r2 in 7.00
+[92mINFO[0m:     11/17/2026 10:14:23 AM                    encoders.py  234: [INF:eQzFaNho] event=embedding_model texts=1 chars=18 model=ibm-granite/granite-embedding-97m-multilingual-r2 gpu=none elapsed=7.00
+[94mNOTICE[0m:   11/17/2026 10:14:23 AM                       utils.py   38: [INF:eQzFaNho] embed_text took 6.875230550765991 seconds
+INFO:     172.18.0.8:53984 - "POST /encoder/bi-encoder-embed HTTP/1.1" 200 OK

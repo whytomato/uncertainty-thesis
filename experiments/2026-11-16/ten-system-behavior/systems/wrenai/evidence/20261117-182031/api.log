@@ -1,0 +1,29 @@
+Waiting for qdrant to start...
+qdrant has started.
+Waiting for wren-ai-service to start...
+INFO:     Started server process [8]
+INFO:     Waiting for application startup.
+ERROR:    Traceback (most recent call last):
+  File "/app/.venv/lib/python3.12/site-packages/starlette/routing.py", line 694, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/usr/local/lib/python3.12/contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 211, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+  File "/usr/local/lib/python3.12/contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/src/__main__.py", line 32, in lifespan
+    app.state.service_container = create_service_container(pipe_components, settings)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/src/globals.py", line 47, in create_service_container
+    wren_ai_docs = fetch_wren_ai_docs(settings.doc_endpoint, settings.is_oss)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/src/utils.py", line 203, in fetch_wren_ai_docs
+    path, content = doc.split("\n")
+    ^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)
+
+ERROR:    Application startup failed. Exiting.
+Timeout: wren-ai-service did not start within 60 seconds

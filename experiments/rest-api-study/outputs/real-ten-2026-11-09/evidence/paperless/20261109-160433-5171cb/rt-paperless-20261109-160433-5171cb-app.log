@@ -1,0 +1,14 @@
+[2026-11-09 08:05:24,873] [ERROR] [django.request] Internal Server Error: /api/tags/
+Traceback (most recent call last):
+psycopg.OperationalError: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.14/site-packages/django/core/handlers/exception.py", line 42, in inner
+    response = self.handle_exception(exc)
+  File "/usr/local/lib/python3.14/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/usr/local/lib/python3.14/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    with self.wrap_database_errors:
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+django.db.utils.OperationalError: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+  . paperless_mail.mail.error_callback

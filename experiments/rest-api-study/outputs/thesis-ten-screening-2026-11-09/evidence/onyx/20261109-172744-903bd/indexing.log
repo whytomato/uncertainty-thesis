@@ -1,0 +1,22 @@
+[94mNOTICE[0m:   11/09/2026 09:44:19 AM                        main.py  166: Starting Onyx Model Server on http://0.0.0.0:9000/
+[94mNOTICE[0m:   11/09/2026 09:44:19 AM                        main.py  171: Model Server Version: v5.1.0
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+[94mNOTICE[0m:   11/09/2026 09:44:19 AM                        main.py   86: Torch GPU Detection: gpu_type=none
+[94mNOTICE[0m:   11/09/2026 09:44:19 AM                        main.py   77: Moving contents of temp_huggingface to huggingface cache.
+[94mNOTICE[0m:   11/09/2026 09:44:19 AM                        main.py   80: Moved contents of temp_huggingface to huggingface cache.
+[94mNOTICE[0m:   11/09/2026 09:44:19 AM                        main.py  112: Torch Threads: 4 (torch default: 4, cgroup cpu limit: None)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:48564 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     172.18.0.8:45164 - "GET /api/gpu-status HTTP/1.1" 200 OK
+[92mINFO[0m:     11/09/2026 09:46:40 AM                    encoders.py  202: [IDX:ysuSROCZ] Embedding 1 texts with 178 total characters with local model: ibm-granite/granite-embedding-97m-multilingual-r2
+[94mNOTICE[0m:   11/09/2026 09:46:40 AM                    encoders.py  104: Loading ibm-granite/granite-embedding-97m-multilingual-r2
+Loading weights:   0%|          | 0/74 [00:00<?, ?it/s]Loading weights:   3%|▎         | 2/74 [00:00<00:09,  7.93it/s]Loading weights: 100%|██████████| 74/74 [00:00<00:00, 292.12it/s]
+[94mNOTICE[0m:   11/09/2026 09:46:45 AM      embedding_model_loader.py  176: Loaded ibm-granite/granite-embedding-97m-multilingual-r2 at revision 835ad14087e140460703cf0fae09f97d469d65c2 (device=cpu, dtype=torch.float32)
+[92mINFO[0m:     11/09/2026 09:46:46 AM                    encoders.py   83: RoPE pre-warm successful
+[92mINFO[0m:     11/09/2026 09:46:46 AM                    encoders.py  227: [IDX:ysuSROCZ] Successfully embedded 1 texts with 178 total characters with local model ibm-granite/granite-embedding-97m-multilingual-r2 in 5.98
+[92mINFO[0m:     11/09/2026 09:46:46 AM                    encoders.py  234: [IDX:ysuSROCZ] event=embedding_model texts=1 chars=178 model=ibm-granite/granite-embedding-97m-multilingual-r2 gpu=none elapsed=5.98
+[94mNOTICE[0m:   11/09/2026 09:46:46 AM                       utils.py   38: [IDX:ysuSROCZ] embed_text took 5.982290029525757 seconds
+INFO:     172.18.0.9:35428 - "POST /encoder/bi-encoder-embed HTTP/1.1" 200 OK
+INFO:     172.18.0.8:48102 - "GET /api/gpu-status HTTP/1.1" 200 OK

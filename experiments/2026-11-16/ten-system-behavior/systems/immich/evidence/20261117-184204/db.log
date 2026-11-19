@@ -1,0 +1,100 @@
+Using SSD storage
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+You can change this by editing pg_hba.conf or using the option -A, or
+--auth-local and --auth-host, the next time you run initdb.
+2026-11-17 10:42:05.233 GMT [53] LOG:  skipping missing configuration file "/var/lib/postgresql/data/postgresql.override.conf"
+2026-11-17 10:42:05.234 GMT [53] LOG:  skipping missing configuration file "/var/lib/postgresql/data/postgresql.override.conf"
+waiting for server to start....2026-11-17 10:42:05.242 GMT [58] LOG:  skipping missing configuration file "/var/lib/postgresql/data/postgresql.override.conf"
+2026-11-17 10:42:05.243 GMT [58] LOG:  skipping missing configuration file "/var/lib/postgresql/data/postgresql.override.conf"
+2026-11-17 10:42:05.262 UTC [58] LOG:  starting PostgreSQL 14.19 (Debian 14.19-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-17 10:42:05.263 UTC [58] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-17 10:42:05.265 UTC [59] LOG:  database system was shut down at 2026-11-17 10:42:05 UTC
+2026-11-17 10:42:05.267 UTC [58] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-11-17 10:42:05.404 UTC [58] LOG:  received fast shutdown request
+2026-11-17 10:42:05.405 UTC [58] LOG:  aborting any active transactions
+2026-11-17 10:42:05.406 UTC [58] LOG:  background worker "logical replication launcher" (PID 68) exited with exit code 1
+2026-11-17 10:42:05.406 UTC [63] LOG:  shutting down
+2026-11-17 10:42:05.412 UTC [58] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-11-17 10:42:05.517 GMT [1] LOG:  skipping missing configuration file "/var/lib/postgresql/data/postgresql.override.conf"
+2026-11-17 10:42:05.517 GMT [1] LOG:  skipping missing configuration file "/var/lib/postgresql/data/postgresql.override.conf"
+2026-11-17 10:42:05.531 UTC [1] LOG:  starting PostgreSQL 14.19 (Debian 14.19-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-17 10:42:05.532 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-17 10:42:05.532 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-17 10:42:05.533 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-17 10:42:05.535 UTC [76] LOG:  database system was shut down at 2026-11-17 10:42:05 UTC
+2026-11-17 10:42:05.537 UTC [1] LOG:  database system is ready to accept connections
+2026-11-17 10:42:11.309 UTC [106] ERROR:  relation "system_metadata" does not exist at character 21
+2026-11-17 10:42:11.309 UTC [106] STATEMENT:  select "value" from "system_metadata" where "key" = $1
+2026-11-17 10:42:24.666 UTC [124] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:24.666 UTC [124] DETAIL:  Key ("ownerId", checksum)=(7f6a73c8-5146-49e2-80e7-df44a9577834, \x31a513ddb7aad2e63baa2e2d35a89c5c49c07551) already exists.
+2026-11-17 10:42:24.666 UTC [124] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:30.089 UTC [124] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:30.089 UTC [124] DETAIL:  Key ("ownerId", checksum)=(1dd0141b-3894-4eb4-bc25-9b6ae2ecdac5, \x95c5f048e05d2d1ce4c701f709dadc7f366d999b) already exists.
+2026-11-17 10:42:30.089 UTC [124] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:30.656 UTC [123] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:30.656 UTC [123] DETAIL:  Key ("ownerId", checksum)=(1dd0141b-3894-4eb4-bc25-9b6ae2ecdac5, \x95c5f048e05d2d1ce4c701f709dadc7f366d999b) already exists.
+2026-11-17 10:42:30.656 UTC [123] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:32.207 UTC [124] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:32.207 UTC [124] DETAIL:  Key ("ownerId", checksum)=(2ba7768e-257f-47eb-bcd0-dde0f154c0fc, \xeb501c6666019deda987f000bf73fa15d5a6e72b) already exists.
+2026-11-17 10:42:32.207 UTC [124] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:32.899 UTC [123] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:32.899 UTC [123] DETAIL:  Key ("ownerId", checksum)=(bc28e737-630a-47de-b2c5-0f36b94f6045, \x5c78baf7e92458f3903f5be1f9d49a1207d16019) already exists.
+2026-11-17 10:42:32.899 UTC [123] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:34.124 UTC [123] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:34.124 UTC [123] DETAIL:  Key ("ownerId", checksum)=(5655655b-cfa6-4913-8c94-a8de5bde517d, \x29cb5dd60fea2f565e47965369d1e55d00ac7320) already exists.
+2026-11-17 10:42:34.124 UTC [123] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:34.350 UTC [123] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:34.350 UTC [123] DETAIL:  Key ("ownerId", checksum)=(5655655b-cfa6-4913-8c94-a8de5bde517d, \x29cb5dd60fea2f565e47965369d1e55d00ac7320) already exists.
+2026-11-17 10:42:34.350 UTC [123] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:34.577 UTC [123] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:34.577 UTC [123] DETAIL:  Key ("ownerId", checksum)=(5655655b-cfa6-4913-8c94-a8de5bde517d, \x29cb5dd60fea2f565e47965369d1e55d00ac7320) already exists.
+2026-11-17 10:42:34.577 UTC [123] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:37.354 UTC [115] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:37.354 UTC [115] DETAIL:  Key ("ownerId", checksum)=(a28ec840-3b6b-45e2-9fe0-7acdf46d77d5, \x8c4b1d53814c3e4403684077289257fa1f8aa88c) already exists.
+2026-11-17 10:42:37.354 UTC [115] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:38.150 UTC [123] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:38.150 UTC [123] DETAIL:  Key ("ownerId", checksum)=(a43747fb-14ed-4baa-a09c-93592de28672, \x167bf0d15ed8779e2f054b902602787390dace26) already exists.
+2026-11-17 10:42:38.150 UTC [123] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:38.988 UTC [123] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:38.988 UTC [123] DETAIL:  Key ("ownerId", checksum)=(a43747fb-14ed-4baa-a09c-93592de28672, \x167bf0d15ed8779e2f054b902602787390dace26) already exists.
+2026-11-17 10:42:38.988 UTC [123] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *
+2026-11-17 10:42:39.367 UTC [115] ERROR:  duplicate key value violates unique constraint "UQ_assets_owner_checksum"
+2026-11-17 10:42:39.367 UTC [115] DETAIL:  Key ("ownerId", checksum)=(a43747fb-14ed-4baa-a09c-93592de28672, \x167bf0d15ed8779e2f054b902602787390dace26) already exists.
+2026-11-17 10:42:39.367 UTC [115] STATEMENT:  insert into "asset" ("ownerId", "libraryId", "checksum", "checksumAlgorithm", "originalPath", "fileCreatedAt", "fileModifiedAt", "localDateTime", "type", "duration", "visibility", "originalFileName") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning *

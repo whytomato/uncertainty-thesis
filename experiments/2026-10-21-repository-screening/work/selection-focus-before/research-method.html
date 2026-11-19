@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实验方法 · REST / AI 微服务研究</title><style>
+:root{color-scheme:light;--ink:#243641;--muted:#5a6e75;--line:#dce5e6;--accent:#136568}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:var(--ink);font:15px/1.75 system-ui,-apple-system,"PingFang SC",sans-serif}
+main{max-width:1300px;margin:auto;padding:28px 26px 60px}h1{font-size:30px;line-height:1.4}h2{font-size:22px;margin:0 0 16px}h3{font-size:18px;margin:20px 0 8px}
+a{color:var(--accent);text-underline-offset:3px}.meta,small{color:var(--muted);font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}nav a{padding:7px 12px;background:white;border:1px solid var(--line);border-radius:5px;text-decoration:none}
+section{background:white;border:1px solid var(--line);border-radius:8px;padding:24px;margin:20px 0;scroll-margin-top:16px}
+.lead{border-left:4px solid var(--accent);padding:12px 18px;background:#eaf3ef;font-size:17px}
+.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px;font-size:14px}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}th{background:#eef4f2}td:first-child{min-width:150px}
+.chain{padding:12px;background:#f3f6f5;border-radius:4px;font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+.badge{display:inline-block;background:#eaf3ef;padding:3px 8px;border-radius:4px;font-size:12px;margin-left:6px}
+code{font-size:13px;overflow-wrap:anywhere}li{margin:8px 0}details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:650px){main{padding:18px 12px}section{padding:16px}h1{font-size:25px}}
+@media(max-width:900px){table{min-width:0;table-layout:fixed;font-size:13px}th,td{padding:10px 7px;overflow-wrap:anywhere}td:first-child{min-width:0}}
+@media print{nav{display:none}body{background:white}main{padding:0}section{border:0;padding:10px 0}table{min-width:0;font-size:11px}tr{break-inside:avoid}}
+
+main{max-width:1120px}header{padding-top:10px}.page-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+h1{margin:12px 0}.topnav{position:sticky;top:0;z-index:5;background:#f5f7f6ed;backdrop-filter:blur(12px);padding:12px 0;margin:18px 0 0}
+nav a[aria-current="page"]{background:var(--accent);color:white;border-color:var(--accent)}
+.pager{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+.pager a{max-width:45%}.flow{border-left:2px solid #c4d9d2;padding-left:16px;margin:24px 0}
+h4{margin:0 0 8px;font-size:15px}h4 small{font-weight:400;margin-left:10px}
+section>h2{font-size:21px}.flow p{margin:8px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{display:block;background:white;border:1px solid var(--line);border-radius:8px;padding:20px;text-decoration:none}.card h2{font-size:19px;margin:0 0 9px}.card p{color:var(--ink);margin:0}
+@media(max-width:650px){.topnav{position:static}nav a{font-size:13px;padding:6px 9px}th,td{font-size:12px}.page-meta{display:block}}
+</style></head><body><main>
+<header><div class="page-meta"><span>REST API · 微服务 · AI / Agent</span><span>2026-10-21 · 15 / 16</span></div>
+<h1>实验方法</h1><p class="meta">源码版本和运行记录见“复现与来源”。点击服务名可查看源码。</p></header>
+<nav class="topnav" aria-label="报告分页"><a href="restapi-uncertainty-research.html">选库结论</a><a href="research-petclinic.html">1. Petclinic</a><a href="research-heroes.html">2. Quarkus 英雄</a><a href="research-travel.html">3. 旅行 Agent</a><a href="research-banking.html">4. 银行 Demo</a><a href="research-shopping.html">5. 购物 Agent</a><a href="research-aks-store.html">6. AKS Store</a><a href="research-smartfix.html">7. SmartFix</a><a href="research-eshop.html">8. eShop</a><a href="research-otel.html">9. Astronomy Shop</a><a href="research-boutique.html">10. Online Boutique</a><a href="research-live.html">实测记录</a><a href="research-findings.html">问题分析</a><a href="research-papers.html">论文与实验设计</a><a href="research-method.html" aria-current="page">实验方法</a><a href="research-evidence.html">复现与来源</a></nav><section id="method"><h2>实验安排</h2><p>Petclinic 的实验从 REST 聚合和 AI 写入开始；Quarkus 记录模型调用、重试及固定故事降级；Travel Agent 核对工具选择和预订状态。Online Banking 可补充银行业务，Shopping Agent 可检查模型参数与订单金额。Travel 与 Shopping 出自同一作者、结构相近，适合作业务对照，不宜算成两种独立架构。</p>
+<p>AKS、SmartFix、eShop、Astronomy Shop 和 Online Boutique 可补充专题实验。观察时应分清生成文字、默认值处理、远端操作的完成状态和模型采样差异。代码缺陷或兜底逻辑本身不能证明随机性。</p>
+<p>每次实验固定仓库及配置提交、依赖、模型摘要、提示词和初始数据。重置状态后再比较，同一对话中的连续请求和新对话中的重复请求分别记录。</p>
+<p>同时保存请求与响应、服务或工具执行记录、最终业务状态。模型回复成功或 HTTP 返回 200 后，仍要查询数据库或业务接口，确认操作完成且数据完整。</p>
+<p>先确认正常流程，再一次改变一个条件，例如停掉下游、缺少输入字段、调整温度或重复请求。主动停服务用于测试故障处理，不用于估计自然故障概率。</p>
+<p>记录观察者、时间、结果和待确认的问题。不同文本可能对应相同业务结果，空数组可能来自无数据或调用失败，返回 400 后也可能已有部分写入。结论从记录中得出，不预先指定“不确定性真值”。</p>
+<p>前三个仓库已补充到具体 REST、工具参数和状态变化：<a href="research-petclinic.html#experiments">Petclinic 的 P1–P3</a>、<a href="research-heroes.html#experiments">Quarkus 的 H1–H3</a>、<a href="research-travel.html#experiments">Travel 的 T1–T4</a>。<a href="research-papers.html">论文与实验设计</a>说明这些方案怎样使用 PSUM、UncerTest、HYPpOTesT、SAUP 和 UProp，以及哪些前提尚未满足。</p></section><nav class="pager" aria-label="上一页和下一页"><a rel="prev" href="research-papers.html">← 论文与实验设计</a><a rel="next" href="research-evidence.html">复现与来源 →</a></nav><footer class="meta">资料日期：2026-10-20—21。未部署的系统仅作源码分析。</footer>
+</main><script>const destinations={"selection": "restapi-uncertainty-research.html", "petclinic": "research-petclinic.html", "heroes": "research-heroes.html", "travel": "research-travel.html", "banking": "research-banking.html", "shopping": "research-shopping.html", "aks-store": "research-aks-store.html", "smartfix": "research-smartfix.html", "eshop": "research-eshop.html", "otel": "research-otel.html", "boutique": "research-boutique.html", "live": "research-live.html", "findings": "research-findings.html", "papers": "research-papers.html", "method": "research-method.html", "reproduce": "research-evidence.html", "changes": "research-evidence.html"};const anchor=location.hash.slice(1);if(destinations[anchor] && !document.getElementById(anchor))location.replace(destinations[anchor]+"#"+anchor);</script></body></html>

@@ -1,0 +1,94 @@
+
+   ___                   _                ____                        _
+  / _ \ _   _  __ _ _ __| | ___   _ ___  / ___| _   _ _ __   ___ _ __| |__   ___ _ __ ___   ___  ___
+ | | | | | | |/ _` | '__| |/ / | | / __| \___ \| | | | '_ \ / _ \ '__| '_ \ / _ \ '__/ _ \ / _ \/ __|
+ | |_| | |_| | (_| | |  |   <| |_| \__ \  ___) | |_| | |_) |  __/ |  | | | |  __/ | | (_) |  __/\__ \
+  \__\_\\__,_|\__,_|_|  |_|\_\\__,_|___/ |____/ \__,_| .__/ \___|_|  |_| |_|\___|_|  \___/ \___||___/
+  _   _                                              |_|
+ | | | | ___ _ __ ___   ___  ___
+ | |_| |/ _ \ '__/ _ \ / _ \/ __|
+ |  _  |  __/ | | (_) |  __/\__ \
+ |_| |_|\___|_|  \___/ \___||___/
+
+
+                                                                            Powered by Quarkus 3.40.1
+2026-11-04 17:10:04,376 WARN  [org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder] (main) HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: HeroesResource#replaceAllHeroes(List)
+2026-11-04 17:10:04,400 WARN  [org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder] (main) HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: HeroesResource#replaceAllHeroes(List)
+2026-11-04 17:10:04,873 WARN  [io.micrometer.core.instrument.MeterRegistry] (vert.x-eventloop-thread-1) This Gauge has been already registered (MeterId{name='postgresql.queue.size', tags=[tag(clientName=<default>),tag(clientType=sql)]}), the registration will be ignored. Note that subsequent logs will be logged at debug level.
+2026-11-04 17:10:04,977 INFO  [io.quarkus] (main) rest-heroes 1.0 on JVM (powered by Quarkus 3.40.1) started in 1.188s. Listening on: http://127.0.0.1:42003
+2026-11-04 17:10:04,978 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-11-04 17:10:04,978 INFO  [io.quarkus] (main) Installed features: [cdi, config-yaml, hibernate-orm, hibernate-reactive, hibernate-reactive-panache, hibernate-validator, kubernetes, micrometer, opentelemetry, qute, reactive-pg-client, rest, rest-jackson, rest-qute, smallrye-context-propagation, smallrye-health, smallrye-openapi, swagger-ui, vertx]
+2026-11-04 17:10:05,836 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-9) Finding a random hero
+2026-11-04 17:10:05,984 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-9) Found random hero: Hero{id=451, name='Spider-Man', otherName='Peter Parker', level=93, picture='https://raw.githubusercontent.com/quarkusio/quarkus-super-heroes/characterdata/images/peter-parker--4751586759819899264.jpg', powers='Acrobatics, Agility, Durability, Enhanced Senses, Intelligence, Reflexes, Stamina, Super Speed, Super Strength, Accelerated Healing, Animal Attributes, Animal Oriented Powers, Cold Resistance, Dexterity, Endurance, Enhanced Hearing, Enhanced Memory, Enhanced Sight, Enhanced Smell, Enhanced Touch, Gliding, Heat Resistance, Indomitable Will, Jump, Pressure Points, Stealth, Surface Scaling, Toxin and Disease Resistance, Wallcrawling, Weapon-based Powers, Web Creation, Danger Sense, Energy Blasts'}
+2026-11-04 17:10:20,375 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-3) Persisting hero: Hero{id=null, name='Smoke c5f7b5b36e', otherName='null', level=20, picture='https://example.test/smoke.png', powers='Test fixture record created through original API'}
+2026-11-04 17:10:20,400 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-3) New Hero created with URI http://127.0.0.1:42003/api/heroes/5001
+2026-11-04 17:10:20,402 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-7) Finding hero by id = 5001
+2026-11-04 17:10:20,415 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-7) Found hero: Hero{id=5001, name='Smoke c5f7b5b36e', otherName='null', level=20, picture='https://example.test/smoke.png', powers='Test fixture record created through original API'}
+2026-11-04 17:10:20,423 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-5) Replacing hero: Hero{id=5001, name='Smoke c5f7b5b36e Updated', otherName='null', level=20, picture='https://example.test/smoke.png', powers='Test fixture record created through original API'}
+2026-11-04 17:10:20,432 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-5) Hero replaced with new values Hero{id=5001, name='Smoke c5f7b5b36e Updated', otherName='null', level=20, picture='https://example.test/smoke.png', powers='Test fixture record created through original API'}
+2026-11-04 17:10:20,433 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-1) Finding hero by id = 5001
+2026-11-04 17:10:20,440 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-1) Found hero: Hero{id=5001, name='Smoke c5f7b5b36e Updated', otherName='null', level=20, picture='https://example.test/smoke.png', powers='Test fixture record created through original API'}
+2026-11-04 17:10:20,448 INFO  [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-8) Partially updating hero: Hero{id=5001, name='null', otherName='Smoke alias', level=null, picture='null', powers='null'}
+2026-11-04 17:10:20,453 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-8) Hero updated with new values Hero{id=5001, name='Smoke c5f7b5b36e Updated', otherName='Smoke alias', level=20, picture='https://example.test/smoke.png', powers='Test fixture record created through original API'}
+2026-11-04 17:10:20,455 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-4) Finding hero by id = 5001
+2026-11-04 17:10:20,456 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-4) Found hero: Hero{id=5001, name='Smoke c5f7b5b36e Updated', otherName='Smoke alias', level=20, picture='https://example.test/smoke.png', powers='Test fixture record created through original API'}
+2026-11-04 17:10:20,458 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-6) Deleting hero by id = 5001
+2026-11-04 17:10:20,465 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-6) Hero deleted with 5001
+2026-11-04 17:10:20,466 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-0) Finding hero by id = 5001
+2026-11-04 17:10:20,468 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-0) No hero found with id 5001
+2026-11-04 17:10:20,597 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-2) Finding a random hero
+2026-11-04 17:10:20,601 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-2) Found random hero: Hero{id=701, name='Stupendous Man', otherName='Calvin', level=4, picture='https://raw.githubusercontent.com/quarkusio/quarkus-super-heroes/characterdata/images/calvin--1954201231783737521.jpg', powers='Flight, Fear Manipulation'}
+2026-11-04 17:10:20,718 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-9) Finding hero by id = 701
+2026-11-04 17:10:20,723 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-9) Found hero: Hero{id=701, name='Stupendous Man', otherName='Calvin', level=4, picture='https://raw.githubusercontent.com/quarkusio/quarkus-super-heroes/characterdata/images/calvin--1954201231783737521.jpg', powers='Flight, Fear Manipulation'}
+2026-11-04 17:13:58,345 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-7) Persisting hero: Hero{id=null, name='Restart f75569e27a', otherName='null', level=12, picture='https://example.test/restart.png', powers='Temporary persistence smoke record'}
+2026-11-04 17:13:58,357 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-7) New Hero created with URI http://127.0.0.1:42003/api/heroes/5002
+2026-11-04 17:13:58,358 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-5) Finding hero by id = 5002
+2026-11-04 17:13:58,361 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-5) Found hero: Hero{id=5002, name='Restart f75569e27a', otherName='null', level=12, picture='https://example.test/restart.png', powers='Temporary persistence smoke record'}
+2026-11-04 17:13:58,462 INFO  [io.quarkus] (Shutdown thread) rest-heroes stopped in 0.050s
+
+   ___                   _                ____                        _
+  / _ \ _   _  __ _ _ __| | ___   _ ___  / ___| _   _ _ __   ___ _ __| |__   ___ _ __ ___   ___  ___
+ | | | | | | |/ _` | '__| |/ / | | / __| \___ \| | | | '_ \ / _ \ '__| '_ \ / _ \ '__/ _ \ / _ \/ __|
+ | |_| | |_| | (_| | |  |   <| |_| \__ \  ___) | |_| | |_) |  __/ |  | | | |  __/ | | (_) |  __/\__ \
+  \__\_\\__,_|\__,_|_|  |_|\_\\__,_|___/ |____/ \__,_| .__/ \___|_|  |_| |_|\___|_|  \___/ \___||___/
+  _   _                                              |_|
+ | | | | ___ _ __ ___   ___  ___
+ | |_| |/ _ \ '__/ _ \ / _ \/ __|
+ |  _  |  __/ | | (_) |  __/\__ \
+ |_| |_|\___|_|  \___/ \___||___/
+
+
+                                                                            Powered by Quarkus 3.40.1
+2026-11-04 17:13:59,412 WARN  [org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder] (main) HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: HeroesResource#replaceAllHeroes(List)
+2026-11-04 17:13:59,442 WARN  [org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder] (main) HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: HeroesResource#replaceAllHeroes(List)
+2026-11-04 17:13:59,958 WARN  [io.micrometer.core.instrument.MeterRegistry] (vert.x-eventloop-thread-1) This Gauge has been already registered (MeterId{name='postgresql.queue.size', tags=[tag(clientName=<default>),tag(clientType=sql)]}), the registration will be ignored. Note that subsequent logs will be logged at debug level.
+2026-11-04 17:14:00,083 INFO  [io.quarkus] (main) rest-heroes 1.0 on JVM (powered by Quarkus 3.40.1) started in 1.309s. Listening on: http://127.0.0.1:42003
+2026-11-04 17:14:00,083 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-11-04 17:14:00,083 INFO  [io.quarkus] (main) Installed features: [cdi, config-yaml, hibernate-orm, hibernate-reactive, hibernate-reactive-panache, hibernate-validator, kubernetes, micrometer, opentelemetry, qute, reactive-pg-client, rest, rest-jackson, rest-qute, smallrye-context-propagation, smallrye-health, smallrye-openapi, swagger-ui, vertx]
+2026-11-04 17:14:00,768 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-7) Finding a random hero
+2026-11-04 17:14:00,927 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-7) Found random hero: Hero{id=2801, name='The Comedian', otherName='Edward Morgan Blake', level=53, picture='https://raw.githubusercontent.com/quarkusio/quarkus-super-heroes/characterdata/images/edward-morgan-blake--109040097030877935.jpg', powers='Marksmanship, Peak Human Condition, Stamina, Weapons Master, Agility, Master Tactician, Master Martial Artist'}
+2026-11-04 17:14:00,961 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-8) Finding hero by id = 5002
+2026-11-04 17:14:00,981 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-8) Found hero: Hero{id=5002, name='Restart f75569e27a', otherName='null', level=12, picture='https://example.test/restart.png', powers='Temporary persistence smoke record'}
+2026-11-04 17:14:00,987 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-0) Deleting hero by id = 5002
+2026-11-04 17:14:01,007 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-0) Hero deleted with 5002
+2026-11-04 17:14:01,009 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-6) Finding hero by id = 5002
+2026-11-04 17:14:01,015 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-6) No hero found with id 5002
+2026-11-04 17:14:13,426 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-1) Finding a random hero
+2026-11-04 17:14:13,432 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-1) Found random hero: Hero{id=4901, name='Nightcrawler', otherName='Kurt Wagner', level=81, picture='https://raw.githubusercontent.com/quarkusio/quarkus-super-heroes/characterdata/images/kurt-wagner--8775499062682563802.jpg', powers='Durability, Stamina, Accelerated Healing, Acrobatics, Agility, Animal Attributes, Enhanced Senses, Natural Weapons, Reflexes, Stealth, Teleportation'}
+2026-11-04 17:32:52,504 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-3) Persisting hero: Hero{id=null, name='Precise 94548f78ba', otherName='null', level=20, picture='https://example.test/precise.png', powers='Temporary live CRUD timing fixture'}
+2026-11-04 17:32:52,525 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-3) New Hero created with URI http://127.0.0.1:42003/api/heroes/5051
+2026-11-04 17:32:52,527 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-9) Finding hero by id = 5051
+2026-11-04 17:32:52,536 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-9) Found hero: Hero{id=5051, name='Precise 94548f78ba', otherName='null', level=20, picture='https://example.test/precise.png', powers='Temporary live CRUD timing fixture'}
+2026-11-04 17:32:52,539 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-2) Replacing hero: Hero{id=5051, name='Precise 94548f78ba Updated', otherName='null', level=20, picture='https://example.test/precise.png', powers='Temporary live CRUD timing fixture'}
+2026-11-04 17:32:52,548 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-2) Hero replaced with new values Hero{id=5051, name='Precise 94548f78ba Updated', otherName='null', level=20, picture='https://example.test/precise.png', powers='Temporary live CRUD timing fixture'}
+2026-11-04 17:32:52,549 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-5) Finding hero by id = 5051
+2026-11-04 17:32:52,550 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-5) Found hero: Hero{id=5051, name='Precise 94548f78ba Updated', otherName='null', level=20, picture='https://example.test/precise.png', powers='Temporary live CRUD timing fixture'}
+2026-11-04 17:32:52,554 INFO  [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-4) Partially updating hero: Hero{id=5051, name='null', otherName='Precise alias', level=null, picture='null', powers='null'}
+2026-11-04 17:32:52,557 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-4) Hero updated with new values Hero{id=5051, name='Precise 94548f78ba Updated', otherName='Precise alias', level=20, picture='https://example.test/precise.png', powers='Temporary live CRUD timing fixture'}
+2026-11-04 17:32:52,558 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-7) Finding hero by id = 5051
+2026-11-04 17:32:52,564 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-7) Found hero: Hero{id=5051, name='Precise 94548f78ba Updated', otherName='Precise alias', level=20, picture='https://example.test/precise.png', powers='Temporary live CRUD timing fixture'}
+2026-11-04 17:32:52,570 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-8) Deleting hero by id = 5051
+2026-11-04 17:32:52,574 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-8) Hero deleted with 5051
+2026-11-04 17:32:52,575 DEBUG [io.quarkus.sample.superheroes.hero.service.HeroService] (vert.x-eventloop-thread-0) Finding hero by id = 5051
+2026-11-04 17:32:52,576 DEBUG [io.quarkus.sample.superheroes.hero.rest.HeroResource] (vert.x-eventloop-thread-0) No hero found with id 5051
+2026-11-05 11:09:05,290 INFO  [io.quarkus] (main) rest-heroes stopped in 11.563s

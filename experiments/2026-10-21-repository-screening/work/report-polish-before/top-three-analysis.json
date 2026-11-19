@@ -1,0 +1,51 @@
+{
+  "purpose": "从代码和仓库自动生成不确定性模型，以 SysML v2 表达",
+  "status": "source-screening; extraction and generation not implemented",
+  "runtime_actions": 0,
+  "systems": {
+    "petclinic": {
+      "reason": "首选样本。服务目录、Spring REST 注解、工具声明和实体保存位置都较集中，可以从同一仓库追踪服务组成、调用和数据变化。",
+      "extract": "Gateway 路由与聚合、GenAI 工具到 Customers REST、Owner / Pet 字段及保存动作、超时与空列表分支。",
+      "boundary": "服务发现地址和模型实际选择的工具需要结合配置或运行证据；Visits 聚合与 AI 工具是两条路径。源码不能给出各结果的发生概率。",
+      "role": "第一套完整分析样本",
+      "sources": [
+        "p-route",
+        "p-tools",
+        "p-rest",
+        "p-owner",
+        "p-pet",
+        "p-aggregate"
+      ]
+    },
+    "heroes": {
+      "reason": "适合与 Petclinic 并列做首批样本。OpenAPI、REST 客户端、故障处理注解和生成服务边界明确，便于核对自动提取的调用关系。",
+      "extract": "Fights / Narration 的 API 契约、REST 调用、超时与重试、两层兜底，以及解说进入图片生成的依赖。",
+      "boundary": "业务胜负由普通代码计算并保存，AI 输出只进入解说和图片展示。生成式接口实现、运行 profile 和 gRPC / Kafka 支路需单独识别。",
+      "role": "接口与异常分支对照样本",
+      "sources": [
+        "h-api",
+        "h-client",
+        "h-service",
+        "h-model",
+        "h-image",
+        "h-config"
+      ]
+    },
+    "travel": {
+      "reason": "适合在首批样本之后覆盖 Agent。工具、HTTP 契约、控制器和预订状态相互对应，还能追踪回答进入长期记忆的路径。",
+      "extract": "Agent → MCP 工具 → REST 代理 → BookingsService；创建 / 取消状态、房间和车辆 available、记忆提取与存储。",
+      "boundary": "源码给出可用工具及条件，实际调用顺序由模型选择。三项预订没有统一提交事务；预订内存和 MongoDB 记忆需分别表示。",
+      "role": "动态工具选择与状态依赖扩展",
+      "sources": [
+        "t-entry",
+        "t-flights-tools",
+        "t-flights-api",
+        "t-flights-controller",
+        "t-hotels-service",
+        "t-cars-service",
+        "t-record",
+        "t-memory"
+      ]
+    }
+  }
+}

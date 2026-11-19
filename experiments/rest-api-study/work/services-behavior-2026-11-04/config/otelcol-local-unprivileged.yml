@@ -1,0 +1,6 @@
+# Local acceptance profile: no Docker control socket and no host filesystem access.
+# Business traces/logs and application/database/Kafka/Redis metrics remain enabled.
+service:
+  pipelines:
+    metrics:
+      receivers: [http_check/frontend-proxy, nginx, otlp, redis, postgresql, prometheus/ad, span_metrics, kafkametrics]

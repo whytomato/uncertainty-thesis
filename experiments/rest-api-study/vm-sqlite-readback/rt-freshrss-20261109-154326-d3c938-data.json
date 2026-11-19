@@ -1,0 +1,141 @@
+{
+  "volume": "rt-freshrss-20261109-154326-d3c938-data",
+  "source_file": "/home/whytomato.guest/.local/share/docker/volumes/rt-freshrss-20261109-154326-d3c938-data/_data/users/coverage/db.sqlite",
+  "main_sha256": "af618ad910db298b7541a87132e078384ca59f3ac7aa3cd86f796aac0f305926",
+  "matching": "Exact row equality on the archived test SQL fields, in this run only. record_index is zero-based. Rows absent from the remaining database are not substituted.",
+  "trace_sha256": {
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/tests/test_freshrss_live.py": "648e4ab3aa4a9e1b4f4e7f43891ac25d34474930a8dbe5df5fd4ae44a2e093ee",
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json": "711d1c1cd3935ad6798d4bd5f1a1fc3acfab70af0f247efd30e5e912db0cdd81"
+  },
+  "tables": [
+    {
+      "table": "category",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "distinct_historical_rows": 2,
+      "current_projected_row_count": 2,
+      "matched_rows": [
+        {
+          "row": {
+            "id": 2,
+            "name": "Research"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json",
+            "record_index": 17
+          }
+        },
+        {
+          "row": {
+            "id": 1,
+            "name": "Uncategorized"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json",
+            "record_index": 10
+          }
+        }
+      ]
+    },
+    {
+      "table": "entry",
+      "columns": [
+        "guid",
+        "id",
+        "id_feed",
+        "is_favorite",
+        "is_read",
+        "title"
+      ],
+      "distinct_historical_rows": 3,
+      "current_projected_row_count": 2,
+      "matched_rows": [
+        {
+          "row": {
+            "guid": "coverage-1",
+            "id": 1794210210916195,
+            "id_feed": 2,
+            "is_favorite": 1,
+            "is_read": 1,
+            "title": "Inspection 739"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json",
+            "record_index": 22
+          }
+        },
+        {
+          "row": {
+            "guid": "coverage-1",
+            "id": 1794210275903804,
+            "id_feed": 3,
+            "is_favorite": 0,
+            "is_read": 0,
+            "title": "Inspection 739"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json",
+            "record_index": 38
+          }
+        }
+      ]
+    },
+    {
+      "table": "feed",
+      "columns": [
+        "category",
+        "id",
+        "name",
+        "url"
+      ],
+      "distinct_historical_rows": 4,
+      "current_projected_row_count": 3,
+      "matched_rows": [
+        {
+          "row": {
+            "category": 1,
+            "id": 1,
+            "name": "FreshRSS releases",
+            "url": "https://github.com/FreshRSS/FreshRSS/releases.atom"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json",
+            "record_index": 10
+          }
+        },
+        {
+          "row": {
+            "category": 2,
+            "id": 2,
+            "name": "Research feed",
+            "url": "http://origin.test:8000/feed.xml"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json",
+            "record_index": 17
+          }
+        },
+        {
+          "row": {
+            "category": 1,
+            "id": 3,
+            "name": "Recovery feed",
+            "url": "http://origin.test:8000/recovery.xml"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json",
+            "record_index": 38
+          }
+        }
+      ]
+    }
+  ],
+  "terminal_table_counts": {
+    "category": 2,
+    "entry": 2,
+    "feed": 3
+  },
+  "http_fixture_readback": []
+}

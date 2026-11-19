@@ -1,0 +1,158 @@
+{
+  "volume": "rt-vikunja-20261109-152406-23ed55-db",
+  "source_file": "/home/whytomato.guest/.local/share/docker/volumes/rt-vikunja-20261109-152406-23ed55-db/_data/vikunja.db",
+  "main_sha256": "97e8d54f8a7255106f66cf1b213c4a4d7b558d21310b1c2bfedc3d0d526dddda",
+  "matching": "Exact row equality on the archived test SQL fields, in this run only. record_index is zero-based. Rows absent from the remaining database are not substituted.",
+  "trace_sha256": {
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/tests/test_vikunja_live.py": "2d2609e452b51fb89dc7e84db4adfd4fbbaf659c7cdc99ac7dd8cd09aefe03d5",
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json": "fb4280890a7f5106af2660133a3d7991412ad8598855a467077ab350ae3f3d33"
+  },
+  "tables": [
+    {
+      "table": "label_tasks",
+      "columns": [
+        "id",
+        "label_id",
+        "task_id"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "id": 1,
+            "label_id": 1,
+            "task_id": 1
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json",
+            "record_index": 18
+          }
+        }
+      ]
+    },
+    {
+      "table": "labels",
+      "columns": [
+        "id",
+        "title"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "id": 1,
+            "title": "recovery"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json",
+            "record_index": 18
+          }
+        }
+      ]
+    },
+    {
+      "table": "projects",
+      "columns": [
+        "id",
+        "owner_id",
+        "title"
+      ],
+      "distinct_historical_rows": 2,
+      "current_projected_row_count": 2,
+      "matched_rows": [
+        {
+          "row": {
+            "id": 1,
+            "owner_id": 1,
+            "title": "Inbox"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json",
+            "record_index": 8
+          }
+        },
+        {
+          "row": {
+            "id": 2,
+            "owner_id": 1,
+            "title": "Coverage project"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json",
+            "record_index": 10
+          }
+        }
+      ]
+    },
+    {
+      "table": "task_comments",
+      "columns": [
+        "comment",
+        "id",
+        "task_id"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "comment": "Independent state witness",
+            "id": 1,
+            "task_id": 1
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json",
+            "record_index": 18
+          }
+        }
+      ]
+    },
+    {
+      "table": "tasks",
+      "columns": [
+        "done",
+        "id",
+        "project_id",
+        "title"
+      ],
+      "distinct_historical_rows": 3,
+      "current_projected_row_count": 2,
+      "matched_rows": [
+        {
+          "row": {
+            "done": 1,
+            "id": 1,
+            "project_id": 2,
+            "title": "Inspect pump"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json",
+            "record_index": 34
+          }
+        },
+        {
+          "row": {
+            "done": 0,
+            "id": 2,
+            "project_id": 2,
+            "title": "Recovery task"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json",
+            "record_index": 31
+          }
+        }
+      ]
+    }
+  ],
+  "terminal_table_counts": {
+    "label_tasks": 1,
+    "labels": 1,
+    "projects": 2,
+    "task_comments": 1,
+    "tasks": 2
+  },
+  "http_fixture_readback": []
+}

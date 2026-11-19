@@ -1,0 +1,83 @@
+Accounting service started
+[CORECLR_ENABLE_PROFILING, 1]
+[CORECLR_PROFILER, {918728DD-259F-4A6A-AC2B-B85E1B658318}]
+[CORECLR_PROFILER_PATH, /app/OpenTelemetry.AutoInstrumentation.Native.so]
+[DOTNET_RUNNING_IN_CONTAINER, true]
+[DOTNET_STARTUP_HOOKS, /app/OpenTelemetry.AutoInstrumentation.StartupHook.dll]
+[DOTNET_VERSION, 10.0.14]
+[KAFKA_ADDR, kafka:9092]
+[KAFKA_TOPIC, orders]
+[OTEL_DOTNET_AUTO_HOME, /app]
+[OTEL_DOTNET_AUTO_REDIRECT_ENABLED, false]
+[OTEL_DOTNET_AUTO_RULE_ENGINE_ENABLED, false]
+[OTEL_DOTNET_AUTO_TRACES_ADDITIONAL_SOURCES, Accounting.Consumer]
+[OTEL_DOTNET_AUTO_TRACES_ENTITYFRAMEWORKCORE_INSTRUMENTATION_ENABLED, false]
+[OTEL_EXPORTER_OTLP_ENDPOINT, http://otel-collector:4318]
+[OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION, explicit_bucket_histogram]
+[OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE, cumulative]
+[OTEL_RESOURCE_ATTRIBUTES, service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low]
+[OTEL_SERVICE_NAME, accounting]
+info: Accounting.Consumer[2004181748]
+      Connecting to Kafka: kafka:9092
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /app
+fail: Accounting.Consumer[1614771908]
+      Consume error: Subscribed topic not available: orders: Broker: Unknown topic or partition
+      Confluent.Kafka.ConsumeException: Subscribed topic not available: orders: Broker: Unknown topic or partition
+         at Confluent.Kafka.Consumer`2.Consume(Int32 millisecondsTimeout)
+         at Confluent.Kafka.Consumer`2.Consume(CancellationToken cancellationToken)
+         at Accounting.Consumer.ExecuteAsync(CancellationToken stoppingToken) in /src/Accounting/Consumer.cs:line 64
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "0e384469-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "141eac24-c733-4396-9234-aee26352833a", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "0f4f8d51-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "03b58dd2-c289-44c5-9bb4-d825a9e5647d", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "0f73c47f-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "3ba8abaa-e568-4965-afc8-067e8f062033", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "0f9c3547-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "c2fb5e55-93cf-4160-8333-c6a74bbc1d3c", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "0fc95a3a-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "b46fc420-81ec-4750-8069-89d5c7c37f1b", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "0fe6e22a-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "10638c5d-db7f-48d7-b685-22958c17d03f", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "0ffe8098-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "c811bfa7-3c68-4b68-ab5b-129d51028fcd", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "103821be-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "e34e9a5a-de65-4f1a-8c2f-ec0c28ab96fe", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "1056bedf-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "74e8b932-4558-40a3-b8fc-535ef25e6738", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "107f7370-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "779273f5-c2bd-474e-877f-d5ee346003f8", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "109f142d-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "96497479-3b45-456a-8f75-3fe5b9b5b692", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "10c4897e-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "e744ccc9-0610-4688-9110-74eaaf588235", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "10e65e07-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "4a8698f0-9974-4219-8a29-8a0f10368708", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "10fdaa2c-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "4e03b15e-8e3a-48b2-911f-5ee555402dbf", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "112d0c3d-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "5611e477-41db-425a-b133-f1bb3bcd99f7", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "114d2aa3-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "a77c154e-78a5-47e1-afa0-bebd686fe517", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "118d16d8-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "e5cd86b9-6822-433d-85e7-e3436f22e911", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "11aa47e0-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "4526c0ed-eda4-409f-ad7d-c7604d202544", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "11cded41-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "5351791a-714d-4a2a-8eb1-1a014931cf3c", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "11e8333b-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "833d9fcd-39db-4da3-b9c1-6dc2f25f9ddd", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "120502f1-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "9435b509-37d0-4114-a97a-8cd4d0fd6fcb", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "12255f38-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "91162781-34f8-4333-8691-4705b61a9b06", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "1252b015-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "42a92a87-0c69-4e0d-a83a-d001328040c7", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "127a7fe5-e26e-11f1-b903-b21cc4e22ca5", "shippingTrackingId": "e1afd045-ceae-4d28-b51a-6df00c835bbc", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.

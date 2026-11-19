@@ -1,0 +1,547 @@
+Enabling OpenSearch Security Plugin
+Enabling execution of install_demo_configuration.sh for OpenSearch Security Plugin 
+[line withheld]
+[line withheld]
+[line withheld]
+ For more details, please visit: https://opensearch.org/docs/latest/install-and-configure/install-opensearch/docker/
+### OpenSearch Security Demo Installer
+### ** Warning: Do not use on production or public reachable systems **
+OpenSearch install type: rpm/deb on Linux 7.0.0-38-generic aarch64
+OpenSearch config dir: /usr/share/opensearch/config/
+OpenSearch config file: /usr/share/opensearch/config/opensearch.yml
+OpenSearch bin dir: /usr/share/opensearch/bin/
+OpenSearch plugins dir: /usr/share/opensearch/plugins/
+OpenSearch lib dir: /usr/share/opensearch/lib/
+Detected OpenSearch Version: 3.6.0
+Detected OpenSearch Security Version: 3.6.0.0
+[line withheld]
+### Success
+### Execute this script now on all your nodes and then start all nodes
+### OpenSearch Security will be automatically initialized.
+### If you like to change the runtime configuration 
+### change the files in ../../../config/opensearch-security and execute: 
+sudo "/usr/share/opensearch/plugins/opensearch-security/tools/securityadmin.sh" -cd "/usr/share/opensearch/config/opensearch-security" -icl -key "/usr/share/opensearch/config/kirk-key.pem" -cert "/usr/share/opensearch/config/kirk.pem" -cacert "/usr/share/opensearch/config/root-ca.pem" -nhnv
+### or run ./securityadmin_demo.sh
+### To use the Security Plugin ConfigurationGUI
+[line withheld]
+### (Ignore the SSL certificate warning because we installed self-signed demo certificates)
+Enabling execution of OPENSEARCH_HOME/bin/opensearch-performance-analyzer/performance-analyzer-agent-cli for OpenSearch Performance Analyzer Plugin
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: Unknown module: org.apache.arrow.memory.core specified to --add-opens
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction
+WARNING: Please consider reporting this to the maintainers of class net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/usr/share/opensearch/lib/jna-5.16.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[2026-11-17T10:13:32,327][WARN ][stderr                   ] [187898f69e93] Nov 17, 2026 10:13:32 AM org.opensearch.javaagent.bootstrap.AgentPolicy setPolicy
+[2026-11-17T10:13:32,327][WARN ][stderr                   ] [187898f69e93] INFO: Policy attached successfully: org.opensearch.bootstrap.OpenSearchPolicy@43719e98
+[2026-11-17T10:13:32,333][INFO ][o.o.n.Node               ] [187898f69e93] version[3.6.0], pid[1], build[tar/4ca747d8d47f80162db323019357447126732e35/2026-04-04T06:02:53.715432718Z], OS[Linux/7.0.0-38-generic/aarch64], JVM[Eclipse Adoptium/OpenJDK 64-Bit Server VM/25.0.2/25.0.2+10-LTS]
+[2026-11-17T10:13:32,333][INFO ][o.o.n.Node               ] [187898f69e93] JVM home [/usr/share/opensearch/jdk], using bundled JDK/JRE [true]
+[2026-11-17T10:13:32,333][INFO ][o.o.n.Node               ] [187898f69e93] JVM arguments [-Xshare:auto, -Dopensearch.networkaddress.cache.ttl=60, -Dopensearch.networkaddress.cache.negative.ttl=10, -XX:+AlwaysPreTouch, -Xss1m, -Djava.awt.headless=true, -Dfile.encoding=UTF-8, -Djna.nosys=true, -XX:-OmitStackTraceInFastThrow, -XX:+ShowCodeDetailsInExceptionMessages, -Dio.netty.noUnsafe=true, -Dio.netty.noKeySetOptimization=true, -Dio.netty.recycler.maxCapacityPerThread=0, -Dio.netty.allocator.numDirectArenas=0, -Dlog4j.shutdownHookEnabled=false, -Dlog4j2.disable.jmx=true, -Djava.locale.providers=SPI,CLDR, -Xms1g, -Xmx1g, -XX:+UseG1GC, -XX:G1ReservePercent=25, -XX:InitiatingHeapOccupancyPercent=30, -Djava.io.tmpdir=/tmp/opensearch-7259995817553918292, -XX:+HeapDumpOnOutOfMemoryError, -XX:HeapDumpPath=data, -XX:ErrorFile=logs/hs_err_pid%p.log, -Xlog:gc*,gc+age=trace,safepoint:file=logs/gc.log:utctime,pid,tags:filecount=32,filesize=64m, --add-modules=jdk.incubator.vector, -javaagent:agent/opensearch-agent.jar, --add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED, -Dorg.apache.lucene.store.MMapDirectory.sharedArenaMaxPermits=1, -XX:+UseCompactObjectHeaders, -Dclk.tck=100, -Djdk.attach.allowAttachSelf=true, -Djava.security.policy=/usr/share/opensearch/config/opensearch-performance-analyzer/opensearch_security.policy, --add-opens=jdk.attach/sun.tools.attach=ALL-UNNAMED, -Dopensearch.cgroups.hierarchy.override=/, -Xms1g, -Xmx1g, -XX:MaxDirectMemorySize=536870912, -Dopensearch.path.home=/usr/share/opensearch, -Dopensearch.path.conf=/usr/share/opensearch/config, -Dopensearch.distribution.type=tar, -Dopensearch.bundled_jdk=true]
+[2026-11-17T10:13:32,356][WARN ][o.o.p.PluginsService     ] [187898f69e93] Missing plugin [workload-management], dependency of [opensearch-security]
+[2026-11-17T10:13:32,356][WARN ][o.o.p.PluginsService     ] [187898f69e93] Some features of this plugin may not function without the dependencies being installed.
+
+[2026-11-17T10:13:32,423][WARN ][stderr                   ] [187898f69e93] Nov 17, 2026 10:13:32 AM org.apache.lucene.internal.vectorization.PanamaVectorizationProvider <init>
+[2026-11-17T10:13:32,423][WARN ][stderr                   ] [187898f69e93] INFO: Java vector incubator API enabled; uses preferredBitSize=128; FMA enabled
+[2026-11-17T10:13:32,842][INFO ][o.o.c.b.JarHell          ] [187898f69e93] Plugin [opensearch-neural-search] extends multiple plugins/modules that share common dependencies: [file:/usr/share/opensearch/modules/transport-grpc/grpc-util-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/transport-grpc-3.6.0.jar, file:/usr/share/opensearch/modules/transport-grpc/protobufs-1.3.0.jar, file:/usr/share/opensearch/modules/transport-grpc/failureaccess-1.0.2.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-protobuf-lite-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-protobuf-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-netty-shaded-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/transport-grpc-spi-3.6.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-stub-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/guava-33.2.1-jre.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-api-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/perfmark-api-0.27.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-services-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-core-1.75.0.jar]. This is expected when extended plugins share common ancestors.
+[2026-11-17T10:13:32,910][INFO ][o.o.s.s.t.SSLConfig      ] [187898f69e93] SSL dual mode is disabled
+[2026-11-17T10:13:32,911][INFO ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] OpenSearch Config path is /usr/share/opensearch/config
+[2026-11-17T10:13:33,201][INFO ][o.o.s.s.SslSettingsManager] [187898f69e93] TLS HTTP Provider                    : JDK
+[2026-11-17T10:13:33,201][INFO ][o.o.s.s.SslSettingsManager] [187898f69e93] Enabled TLS protocols for HTTP layer : [TLSv1.3, TLSv1.2]
+[2026-11-17T10:13:33,201][INFO ][o.o.s.s.SslSettingsManager] [187898f69e93] TLS Transport Client Provider             : JDK
+[2026-11-17T10:13:33,201][INFO ][o.o.s.s.SslSettingsManager] [187898f69e93] TLS Transport Server Provider             : JDK
+[2026-11-17T10:13:33,201][INFO ][o.o.s.s.SslSettingsManager] [187898f69e93] Enabled TLS protocols for Transport layer : [TLSv1.3, TLSv1.2]
+[2026-11-17T10:13:33,343][INFO ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] Clustername: docker-cluster
+[2026-11-17T10:13:33,357][WARN ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] Directory /usr/share/opensearch/config has insecure file permissions (should be 0700)
+[2026-11-17T10:13:33,357][WARN ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] File /usr/share/opensearch/config/esnode-key.pem has insecure file permissions (should be 0600)
+[2026-11-17T10:13:33,357][WARN ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] File /usr/share/opensearch/config/securityadmin_demo.sh has insecure file permissions (should be 0600)
+[2026-11-17T10:13:33,357][WARN ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] File /usr/share/opensearch/config/kirk-key.pem has insecure file permissions (should be 0600)
+[2026-11-17T10:13:33,357][WARN ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] File /usr/share/opensearch/config/root-ca.pem has insecure file permissions (should be 0600)
+[2026-11-17T10:13:33,357][WARN ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] File /usr/share/opensearch/config/kirk.pem has insecure file permissions (should be 0600)
+[2026-11-17T10:13:33,357][WARN ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] File /usr/share/opensearch/config/esnode.pem has insecure file permissions (should be 0600)
+[2026-11-17T10:13:33,898][ERROR][o.o.p.c.c.PluginSettings ] [187898f69e93] Loading config file /usr/share/opensearch/config/opensearch-performance-analyzer/performance-analyzer.properties failed with error: org.opensearch.performanceanalyzer.commons.config.ConfigFileException: java.io.FileNotFoundException: /usr/share/opensearch/config/opensearch-performance-analyzer/performance-analyzer.properties (No such file or directory). Disabling plugin.
+[2026-11-17T10:13:33,898][INFO ][o.o.p.c.c.PluginSettings ] [187898f69e93] Config: metricsLocation: /dev/shm/performanceanalyzer/, metricsDeletionInterval: 1, httpsEnabled: false, cleanup-metrics-db-files: false, batch-metrics-retention-period-minutes: 7, rpc-port: 9650, webservice-port 9600
+[2026-11-17T10:13:33,969][ERROR][o.o.p.c.c.StatsCollector ] [187898f69e93] Error in loading metadata for folderLocation: /usr/share/opensearch/config/opensearch-performance-analyzer/, fileLocation: plugin-stats-metadata
+java.io.FileNotFoundException: /usr/share/opensearch/config/opensearch-performance-analyzer/plugin-stats-metadata (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:109)
+	at org.opensearch.performanceanalyzer.commons.collectors.StatsCollector.loadMetadata(StatsCollector.java:158)
+	at org.opensearch.performanceanalyzer.commons.collectors.StatsCollector.instance(StatsCollector.java:73)
+	at org.opensearch.performanceanalyzer.PerformanceAnalyzerPlugin.scheduleRcaCollectors(PerformanceAnalyzerPlugin.java:268)
+	at org.opensearch.performanceanalyzer.PerformanceAnalyzerPlugin.<init>(PerformanceAnalyzerPlugin.java:214)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.opensearch.plugins.PluginsService.loadPlugin(PluginsService.java:880)
+	at org.opensearch.plugins.PluginsService.loadBundle(PluginsService.java:831)
+	at org.opensearch.plugins.PluginsService.loadBundles(PluginsService.java:626)
+	at org.opensearch.plugins.PluginsService.<init>(PluginsService.java:227)
+	at org.opensearch.node.Node.<init>(Node.java:555)
+	at org.opensearch.node.Node.<init>(Node.java:483)
+	at org.opensearch.bootstrap.Bootstrap$5.<init>(Bootstrap.java:250)
+	at org.opensearch.bootstrap.Bootstrap.setup(Bootstrap.java:250)
+	at org.opensearch.bootstrap.Bootstrap.init(Bootstrap.java:412)
+	at org.opensearch.bootstrap.OpenSearch.init(OpenSearch.java:168)
+	at org.opensearch.bootstrap.OpenSearch.execute(OpenSearch.java:159)
+	at org.opensearch.common.cli.EnvironmentAwareCommand.execute(EnvironmentAwareCommand.java:110)
+	at org.opensearch.cli.Command.mainWithoutErrorHandling(Command.java:138)
+	at org.opensearch.cli.Command.main(Command.java:101)
+	at org.opensearch.bootstrap.OpenSearch.main(OpenSearch.java:125)
+	at org.opensearch.bootstrap.OpenSearch.main(OpenSearch.java:91)
+[2026-11-17T10:13:33,970][INFO ][o.o.p.c.SearchBackPressureStatsCollector] [187898f69e93] SearchBackPressureStatsCollector started
+[2026-11-17T10:13:34,173][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Loading 2 QueryBuilderProtoConverter extensions from other plugins
+[2026-11-17T10:13:34,174][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Discovered QueryBuilderProtoConverter extension: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter (handles: KNN)
+[2026-11-17T10:13:34,174][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Discovered QueryBuilderProtoConverter extension: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter (handles: HYBRID)
+[2026-11-17T10:13:34,174][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Successfully loaded 2 QueryBuilderProtoConverter extensions
+[2026-11-17T10:13:34,174][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Found 1 gRPC interceptor providers, will initialize during component creation
+[2026-11-17T10:13:34,175][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Successfully loaded 0 GrpcServiceFactory extensions
+[2026-11-17T10:13:34,175][INFO ][o.o.i.r.ReindexModulePlugin] [187898f69e93] ReindexPlugin reloadSPI called
+[2026-11-17T10:13:34,176][INFO ][o.o.i.r.ReindexModulePlugin] [187898f69e93] Unable to find any implementation for RemoteReindexExtension
+[2026-11-17T10:13:34,269][INFO ][o.o.s.r.ResourceActionGroupsHelper] [187898f69e93] Registered 3 action-groups for workflow
+[2026-11-17T10:13:34,269][INFO ][o.o.s.r.ResourceActionGroupsHelper] [187898f69e93] Registered 3 action-groups for workflow_state
+[2026-11-17T10:13:34,270][INFO ][o.o.s.r.ResourceActionGroupsHelper] [187898f69e93] Registered 3 action-groups for anomaly-detector
+[2026-11-17T10:13:34,270][INFO ][o.o.s.r.ResourceActionGroupsHelper] [187898f69e93] Registered 3 action-groups for forecaster
+[2026-11-17T10:13:34,271][INFO ][o.o.s.r.ResourceActionGroupsHelper] [187898f69e93] Registered 3 action-groups for ml-model-group
+[2026-11-17T10:13:34,272][INFO ][o.o.s.r.ResourceActionGroupsHelper] [187898f69e93] Registered 3 action-groups for report-definition
+[2026-11-17T10:13:34,272][INFO ][o.o.s.r.ResourceActionGroupsHelper] [187898f69e93] Registered 3 action-groups for report-instance
+[2026-11-17T10:13:34,273][INFO ][o.o.j.JobSchedulerPlugin ] [187898f69e93] Loaded scheduler extension: opensearch_time_series_analytics, index: .opendistro-anomaly-detector-jobs
+[2026-11-17T10:13:34,273][INFO ][o.o.j.JobSchedulerPlugin ] [187898f69e93] Loaded scheduler extension: opendistro-index-management, index: .opendistro-ism-config
+[2026-11-17T10:13:34,274][INFO ][o.o.j.JobSchedulerPlugin ] [187898f69e93] Loaded scheduler extension: opensearch_sap_job, index: .opensearch-sap--job
+[2026-11-17T10:13:34,291][INFO ][o.o.j.JobSchedulerPlugin ] [187898f69e93] Loaded scheduler extension: reports-scheduler, index: .opendistro-reports-definitions
+[2026-11-17T10:13:34,291][INFO ][o.o.j.JobSchedulerPlugin ] [187898f69e93] Loaded scheduler extension: scheduled_experiment_job, index: .search-relevance-scheduled-experiment-jobs
+[2026-11-17T10:13:34,292][INFO ][o.o.j.JobSchedulerPlugin ] [187898f69e93] Loaded scheduler extension: opensearch_ml_commons_jobs, index: .plugins-ml-jobs
+[2026-11-17T10:13:34,293][INFO ][o.o.j.JobSchedulerPlugin ] [187898f69e93] Loaded scheduler extension: scheduler_geospatial_ip2geo_datasource, index: .scheduler-geospatial-ip2geo-datasource
+[2026-11-17T10:13:34,294][INFO ][o.o.j.JobSchedulerPlugin ] [187898f69e93] Loaded scheduler extension: async-query-scheduler, index: .async-query-scheduler
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [aggs-matrix-stats]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [analysis-common]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [cache-common]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [geo]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [ingest-common]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [ingest-geoip]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [ingest-user-agent]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [lang-expression]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [lang-mustache]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [lang-painless]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [mapper-extras]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [opensearch-dashboards]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [parent-join]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [percolator]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [rank-eval]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [reindex]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [repository-url]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [rule-framework]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [search-pipeline-common]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [store-subdirectory]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [systemd]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [transport-grpc]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded module [transport-netty4]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-alerting]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-anomaly-detection]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-asynchronous-search]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-cross-cluster-replication]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-custom-codecs]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-flow-framework]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-geospatial]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-index-management]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-job-scheduler]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-knn]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-ltr]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-ml]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-neural-search]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-notifications]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-notifications-core]
+[2026-11-17T10:13:34,307][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-observability]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-performance-analyzer]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-reports-scheduler]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-search-relevance]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-security]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-security-analytics]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-skills]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-sql]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-system-templates]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [opensearch-ubi]
+[2026-11-17T10:13:34,308][INFO ][o.o.p.PluginsService     ] [187898f69e93] loaded plugin [query-insights]
+[2026-11-17T10:13:34,315][INFO ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] Disabled https compression by default to mitigate BREACH attacks. You can enable it by setting 'http.compression: true' in opensearch.yml
+[2026-11-17T10:13:34,324][DEPRECATION][o.o.d.c.s.Settings       ] [187898f69e93] [node.max_local_storage_nodes] setting was deprecated in OpenSearch and will be removed in a future release! See the breaking changes documentation for the next major version.
+[2026-11-17T10:13:34,330][INFO ][o.o.e.NodeEnvironment    ] [187898f69e93] using [1] data paths, mounts [[/usr/share/opensearch/data (/dev/root)]], net usable_space [78.8gb], net total_space [115.1gb], types [ext4]
+[2026-11-17T10:13:34,330][INFO ][o.o.e.NodeEnvironment    ] [187898f69e93] heap size [1gb], compressed ordinary object pointers [true]
+[2026-11-17T10:13:34,344][INFO ][o.o.n.Node               ] [187898f69e93] node name [187898f69e93], node ID [bsk5uC-kRKWfPJqcXuxXHw], cluster name [docker-cluster], roles [ingest, remote_cluster_client, data, cluster_manager]
+[2026-11-17T10:13:34,371][INFO ][o.o.e.ExtensionsManager  ] [187898f69e93] ExtensionsManager initialized
+[2026-11-17T10:13:34,979][WARN ][stderr                   ] [187898f69e93] SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+[2026-11-17T10:13:34,979][WARN ][stderr                   ] [187898f69e93] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-11-17T10:13:34,979][WARN ][stderr                   ] [187898f69e93] SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[2026-11-17T10:13:35,180][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index _na_ from [false] to [true]
+[2026-11-17T10:13:35,180][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index _na_.
+[2026-11-17T10:13:35,180][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index _na_ with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:35,251][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index _na_ from [false] to [true]
+[2026-11-17T10:13:35,251][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index _na_.
+[2026-11-17T10:13:35,251][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index _na_ with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:35,854][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Loaded 1 gRPC interceptors into chain
+[2026-11-17T10:13:35,854][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for MATCH_ALL: org.opensearch.transport.grpc.proto.request.search.query.MatchAllQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for MATCH_NONE: org.opensearch.transport.grpc.proto.request.search.query.MatchNoneQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for TERM: org.opensearch.transport.grpc.proto.request.search.query.TermQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for TERMS: org.opensearch.transport.grpc.proto.request.search.query.TermsQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for MATCH_PHRASE: org.opensearch.transport.grpc.proto.request.search.query.MatchPhraseQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for MULTI_MATCH: org.opensearch.transport.grpc.proto.request.search.query.MultiMatchQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for BOOL: org.opensearch.transport.grpc.proto.request.search.query.BoolQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for SCRIPT: org.opensearch.transport.grpc.proto.request.search.query.ScriptQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for EXISTS: org.opensearch.transport.grpc.proto.request.search.query.ExistsQueryBuilderProtoConverter
+[2026-11-17T10:13:35,855][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for REGEXP: org.opensearch.transport.grpc.proto.request.search.query.RegexpQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for WILDCARD: org.opensearch.transport.grpc.proto.request.search.query.WildcardQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for GEO_BOUNDING_BOX: org.opensearch.transport.grpc.proto.request.search.query.GeoBoundingBoxQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for GEO_DISTANCE: org.opensearch.transport.grpc.proto.request.search.query.GeoDistanceQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for NESTED: org.opensearch.transport.grpc.proto.request.search.query.NestedQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for IDS: org.opensearch.transport.grpc.proto.request.search.query.IdsQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for RANGE: org.opensearch.transport.grpc.proto.request.search.query.RangeQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for TERMS_SET: org.opensearch.transport.grpc.proto.request.search.query.TermsSetQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for CONSTANT_SCORE: org.opensearch.transport.grpc.proto.request.search.query.ConstantScoreQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for FUZZY: org.opensearch.transport.grpc.proto.request.search.query.FuzzyQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for PREFIX: org.opensearch.transport.grpc.proto.request.search.query.PrefixQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for MATCH: org.opensearch.transport.grpc.proto.request.search.query.MatchQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for MATCH_BOOL_PREFIX: org.opensearch.transport.grpc.proto.request.search.query.MatchBoolPrefixQueryBuilderProtoConverter
+[2026-11-17T10:13:35,856][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for MATCH_PHRASE_PREFIX: org.opensearch.transport.grpc.proto.request.search.query.MatchPhrasePrefixQueryBuilderProtoConverter
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for FUNCTION_SCORE: org.opensearch.transport.grpc.proto.request.search.query.functionscore.FunctionScoreQueryBuilderProtoConverter
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Set registry on 24 converters
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterRegistryImpl] [187898f69e93] Registered 24 built-in query converters
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Injecting registry and registering 2 external QueryBuilderProtoConverter(s)
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Processing external converter: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter (handles: KNN)
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Injected registry into converter: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for KNN: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Processing external converter: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter (handles: HYBRID)
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Injected registry into converter: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Registered query converter for HYBRID: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Successfully injected registry and registered all 2 external converters
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [187898f69e93] Set registry on 26 converters
+[2026-11-17T10:13:35,857][INFO ][o.o.t.g.GrpcPlugin       ] [187898f69e93] Updated registry on all converters to include external converters
+[2026-11-17T10:13:35,879][WARN ][stderr                   ] [187898f69e93] SLF4J(W): No SLF4J providers were found.
+[2026-11-17T10:13:35,879][WARN ][stderr                   ] [187898f69e93] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[2026-11-17T10:13:35,879][WARN ][stderr                   ] [187898f69e93] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-11-17T10:13:35,935][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Message routing enabled: true
+[2026-11-17T10:13:35,964][WARN ][o.o.s.c.Salt             ] [187898f69e93] If you plan to use field masking pls configure compliance salt e1ukloTsQlOgPquJ to be a random string of 16 chars length identical on all nodes
+[2026-11-17T10:13:35,964][WARN ][o.o.s.c.Salt             ] [187898f69e93] If you plan to use field masking pls configure compliance salt e1ukloTsQlOgPquJ to be a random string of 16 chars length identical on all nodes
+[2026-11-17T10:13:35,980][WARN ][o.o.s.c.Salt             ] [187898f69e93] If you plan to use field masking pls configure compliance salt e1ukloTsQlOgPquJ to be a random string of 16 chars length identical on all nodes
+[2026-11-17T10:13:35,983][INFO ][o.o.s.f.SecurityFilter   ] [187898f69e93] <NONE> indices are made immutable.
+[2026-11-17T10:13:36,004][INFO ][o.o.l.b.LTRCircuitBreakerService] [187898f69e93] Registered memory breaker.
+[2026-11-17T10:13:36,012][INFO ][o.o.t.b.CircuitBreakerService] [187898f69e93] Registered memory breaker.
+[2026-11-17T10:13:36,121][INFO ][o.o.r.m.c.i.SdkClientFactory] [187898f69e93] Using local opensearch cluster as metadata store.
+[2026-11-17T10:13:36,242][INFO ][o.o.s.e.ExperimentTaskManager] [187898f69e93] ExperimentTaskManager initialized with batch size 2 (processors: 4)
+[2026-11-17T10:13:36,253][INFO ][o.o.r.m.c.i.SdkClientFactory] [187898f69e93] Using local opensearch cluster as metadata store.
+[line withheld]
+[2026-11-17T10:13:36,442][INFO ][o.o.p.i.c.s.LocalIndexLifecycleManager] [187898f69e93] Setting Query Insights delete after to [7]
+[2026-11-17T10:13:36,513][INFO ][o.o.r.m.c.i.SdkClientFactory] [187898f69e93] Using local opensearch cluster as metadata store.
+[2026-11-17T10:13:36,525][INFO ][o.o.m.b.MLCircuitBreakerService] [187898f69e93] Registered ML memory breaker.
+[2026-11-17T10:13:36,525][INFO ][o.o.m.b.MLCircuitBreakerService] [187898f69e93] Registered ML disk breaker.
+[2026-11-17T10:13:36,525][INFO ][o.o.m.b.MLCircuitBreakerService] [187898f69e93] Registered ML native memory breaker.
+[2026-11-17T10:13:36,580][INFO ][o.r.Reflections          ] [187898f69e93] Reflections took 27 ms to scan 1 urls, producing 39 keys and 101 values 
+[2026-11-17T10:13:36,592][INFO ][o.r.Reflections          ] [187898f69e93] Reflections took 1 ms to scan 1 urls, producing 3 keys and 5 values 
+[2026-11-17T10:13:36,594][INFO ][o.r.Reflections          ] [187898f69e93] Reflections took 1 ms to scan 1 urls, producing 5 keys and 23 values 
+[2026-11-17T10:13:36,603][INFO ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] plugin-additional-permissions.yml not found on classpath for plugin plugin:org.opensearch.jobscheduler.JobSchedulerPlugin, using empty permissions
+[2026-11-17T10:13:36,605][INFO ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] plugin-additional-permissions.yml not found on classpath for plugin plugin:org.opensearch.flowframework.FlowFrameworkPlugin, using empty permissions
+[2026-11-17T10:13:36,605][INFO ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] plugin-additional-permissions.yml not found on classpath for plugin plugin:org.opensearch.reportsscheduler.ReportsSchedulerPlugin, using empty permissions
+[2026-11-17T10:13:36,885][INFO ][o.o.t.NettyAllocator     ] [187898f69e93] creating NettyAllocator with the following configs: [name=unpooled, suggested_max_allocation_size=256kb, factors={opensearch.unsafe.use_unpooled_allocator=null, g1gc_enabled=true, g1gc_region_size=1mb, heap_size=1gb}]
+[2026-11-17T10:13:36,888][INFO ][o.o.s.s.t.SSLConfig      ] [187898f69e93] SSL dual mode is disabled
+[2026-11-17T10:13:36,949][INFO ][o.o.d.DiscoveryModule    ] [187898f69e93] using discovery type [single-node] and seed hosts providers [settings]
+[2026-11-17T10:13:37,217][WARN ][o.o.g.DanglingIndicesState] [187898f69e93] gateway.auto_import_dangling_indices is disabled, dangling indices will not be automatically detected or imported and must be managed manually
+[2026-11-17T10:13:37,227][WARN ][o.o.m.a.p.TransportPredictionStreamTaskAction] [187898f69e93] StreamTransportService is not available.
+[2026-11-17T10:13:37,438][WARN ][o.o.m.a.e.TransportExecuteStreamTaskAction] [187898f69e93] StreamTransportService is not available.
+[2026-11-17T10:13:37,411][INFO ][o.o.p.h.c.PerformanceAnalyzerConfigAction] [187898f69e93] PerformanceAnalyzer Enabled: false
+[2026-11-17T10:13:37,425][INFO ][o.o.n.Node               ] [187898f69e93] initialized
+[2026-11-17T10:13:37,425][INFO ][o.o.n.Node               ] [187898f69e93] starting ...
+[2026-11-17T10:13:37,451][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [windows_logtype.json] log type
+[2026-11-17T10:13:37,451][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [waf_logtype.json] log type
+[2026-11-17T10:13:37,451][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [vpcflow_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [test_windows_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [s3_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [others_web_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [others_proxy_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [others_macos_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [others_compliance_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [others_cloud_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [others_apt_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [others_application_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [okta_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [network_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [netflow_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [m365_logtype.json] log type
+[2026-11-17T10:13:37,452][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [linux_logtype.json] log type
+[2026-11-17T10:13:37,453][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [gworkspace_logtype.json] log type
+[2026-11-17T10:13:37,453][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [github_logtype.json] log type
+[2026-11-17T10:13:37,453][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [dns_logtype.json] log type
+[2026-11-17T10:13:37,453][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [cloudtrail_logtype.json] log type
+[2026-11-17T10:13:37,453][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [azure_logtype.json] log type
+[2026-11-17T10:13:37,453][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [apache_access_logtype.json] log type
+[2026-11-17T10:13:37,453][INFO ][o.o.s.l.BuiltinLogTypeLoader] [187898f69e93] Loaded [ad_ldap_logtype.json] log type
+[2026-11-17T10:13:37,504][INFO ][o.o.t.TransportService   ] [187898f69e93] publish_address {172.18.0.4:9300}, bound_addresses {[::]:9300}
+[2026-11-17T10:13:37,504][INFO ][o.o.t.TransportService   ] [187898f69e93] Remote clusters initialized successfully.
+[2026-11-17T10:13:37,568][INFO ][o.o.c.c.Coordinator      ] [187898f69e93] setting initial configuration to VotingConfiguration{bsk5uC-kRKWfPJqcXuxXHw}
+[2026-11-17T10:13:37,712][INFO ][o.o.c.s.ClusterManagerService] [187898f69e93] Tasks batched with key: org.opensearch.cluster.coordination.JoinHelper, count:3 and sample tasks: elected-as-cluster-manager ([1] nodes joined)[{187898f69e93}{bsk5uC-kRKWfPJqcXuxXHw}{IXk6j9F_Q7C_rCH4g5fBIA}{172.18.0.4}{172.18.0.4:9300}{dimr}{shard_indexing_pressure_enabled=true} elect leader, _BECOME_CLUSTER_MANAGER_TASK_, _FINISH_ELECTION_], term: 1, version: 1, delta: cluster-manager node changed {previous [], current [{187898f69e93}{bsk5uC-kRKWfPJqcXuxXHw}{IXk6j9F_Q7C_rCH4g5fBIA}{172.18.0.4}{172.18.0.4:9300}{dimr}{shard_indexing_pressure_enabled=true}]}
+[2026-11-17T10:13:37,724][INFO ][o.o.c.c.CoordinationState] [187898f69e93] cluster UUID set to [zMJRZdIsSu6Gf8SHHLctSw]
+[2026-11-17T10:13:37,733][INFO ][o.o.c.s.ClusterApplierService] [187898f69e93] cluster-manager node changed {previous [], current [{187898f69e93}{bsk5uC-kRKWfPJqcXuxXHw}{IXk6j9F_Q7C_rCH4g5fBIA}{172.18.0.4}{172.18.0.4:9300}{dimr}{shard_indexing_pressure_enabled=true}]}, term: 1, version: 1, reason: Publication{term=1, version=1}
+[2026-11-17T10:13:37,736][INFO ][o.o.t.i.IndexManagement  ] [187898f69e93] Candidate custom result indices are empty.
+[2026-11-17T10:13:37,736][INFO ][o.o.t.i.IndexManagement  ] [187898f69e93] Candidate custom result indices are empty.
+[2026-11-17T10:13:37,736][INFO ][o.o.t.c.ClusterEventListener] [187898f69e93] Cluster is not recovered yet.
+[2026-11-17T10:13:37,743][INFO ][o.o.i.i.ManagedIndexCoordinator] [187898f69e93] Cache cluster manager node onClusterManager time: 1794910417743
+[2026-11-17T10:13:37,745][WARN ][o.o.p.c.s.h.ConfigOverridesClusterSettingHandler] [187898f69e93] Config override setting update called with empty string. Ignoring.
+[2026-11-17T10:13:37,747][INFO ][o.o.d.PeerFinder         ] [187898f69e93] setting findPeersInterval to [1s] as node commission status = [true] for local node [{187898f69e93}{bsk5uC-kRKWfPJqcXuxXHw}{IXk6j9F_Q7C_rCH4g5fBIA}{172.18.0.4}{172.18.0.4:9300}{dimr}{shard_indexing_pressure_enabled=true}]
+[2026-11-17T10:13:37,754][INFO ][o.o.h.AbstractHttpServerTransport] [187898f69e93] publish_address {172.18.0.4:9200}, bound_addresses {[::]:9200}
+[2026-11-17T10:13:37,754][INFO ][o.o.n.Node               ] [187898f69e93] started
+[2026-11-17T10:13:37,755][INFO ][o.o.s.c.ConfigurationRepository] [187898f69e93] Will attempt to create index .opendistro_security and default configs if they are absent
+[2026-11-17T10:13:37,755][INFO ][o.o.s.c.ConfigurationRepository] [187898f69e93] Background init thread started. Install default config?: true
+[2026-11-17T10:13:37,755][INFO ][o.o.s.OpenSearchSecurityPlugin] [187898f69e93] 0 OpenSearch Security modules loaded so far: []
+[2026-11-17T10:13:37,755][INFO ][o.o.s.c.ConfigurationRepository] [187898f69e93] Wait for cluster to be available ...
+[2026-11-17T10:13:37,757][INFO ][o.o.t.c.HashRing         ] [187898f69e93] Node added: [bsk5uC-kRKWfPJqcXuxXHw]
+[2026-11-17T10:13:37,759][INFO ][o.o.t.c.HashRing         ] [187898f69e93] Add data node to version hash ring: bsk5uC-kRKWfPJqcXuxXHw
+[2026-11-17T10:13:37,759][INFO ][o.o.t.c.HashRing         ] [187898f69e93] All nodes with known version: {bsk5uC-kRKWfPJqcXuxXHw=ADNodeInfo{version=3.6.0, isEligibleDataNode=true}}
+[2026-11-17T10:13:37,759][INFO ][o.o.t.c.HashRing         ] [187898f69e93] Rebuild hash ring for realtime with cooldown, nodeChangeEvents size 0
+[2026-11-17T10:13:37,759][INFO ][o.o.t.c.HashRing         ] [187898f69e93] Build version hash ring successfully
+[2026-11-17T10:13:37,760][INFO ][o.o.t.c.ADDataMigrator   ] [187898f69e93] Start migrating AD data
+[2026-11-17T10:13:37,760][INFO ][o.o.t.c.ADDataMigrator   ] [187898f69e93] AD job index doesn't exist, no need to migrate
+[2026-11-17T10:13:37,760][INFO ][o.o.t.c.ClusterEventListener] [187898f69e93] Init version hash ring successfully
+[2026-11-17T10:13:37,768][INFO ][o.o.c.s.ClusterManagerTaskThrottler] [187898f69e93] Starting cluster manager throttling as all nodes are higher than or equal to 2.5.0
+[2026-11-17T10:13:37,768][INFO ][o.o.g.GatewayService     ] [187898f69e93] recovered [0] indices into cluster_state
+[2026-11-17T10:13:37,770][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opensearch-sap-log-types-config from [false] to [true]
+[2026-11-17T10:13:37,770][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opensearch-sap-log-types-config.
+[2026-11-17T10:13:37,770][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opensearch-sap-log-types-config with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:37,778][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opensearch-sap-log-types-config/VQEaFqtnSACOS3zWiO8IzA]
+[2026-11-17T10:13:37,808][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opensearch-sap-log-types-config from [true] to [true]
+[2026-11-17T10:13:37,825][INFO ][o.o.c.m.MetadataCreateIndexService] [187898f69e93] [.opensearch-sap-log-types-config] creating index, cause [auto(sap-logtype api)], templates [], shards [1]/[1]
+[2026-11-17T10:13:37,827][INFO ][o.o.c.r.a.AllocationService] [187898f69e93] updating number_of_replicas to [0] for indices [.opensearch-sap-log-types-config]
+[2026-11-17T10:13:37,845][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opensearch-sap-log-types-config from [false] to [true]
+[2026-11-17T10:13:37,845][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opensearch-sap-log-types-config.
+[2026-11-17T10:13:37,845][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opensearch-sap-log-types-config with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:37,845][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opensearch-sap-log-types-config/VQEaFqtnSACOS3zWiO8IzA]
+[2026-11-17T10:13:37,846][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opensearch-sap-log-types-config from [true] to [true]
+[2026-11-17T10:13:37,912][INFO ][o.o.c.r.a.AllocationService] [187898f69e93] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[.opensearch-sap-log-types-config][0]]]).
+[2026-11-17T10:13:37,928][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Loading builtin types!
+[2026-11-17T10:13:37,929][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Indexing [432] fieldMappingDocs from logTypes: 24
+[2026-11-17T10:13:37,984][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Indexing [432] fieldMappingDocs
+[2026-11-17T10:13:38,020][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opensearch-sap-log-types-config from [false] to [true]
+[2026-11-17T10:13:38,020][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opensearch-sap-log-types-config.
+[2026-11-17T10:13:38,020][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opensearch-sap-log-types-config with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,021][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opensearch-sap-log-types-config/VQEaFqtnSACOS3zWiO8IzA]
+[2026-11-17T10:13:38,029][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opensearch-sap-log-types-config/VQEaFqtnSACOS3zWiO8IzA] update_mapping [_doc]
+[2026-11-17T10:13:38,061][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opensearch-sap-log-types-config from [false] to [true]
+[2026-11-17T10:13:38,062][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opensearch-sap-log-types-config.
+[2026-11-17T10:13:38,062][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opensearch-sap-log-types-config with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,062][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opensearch-sap-log-types-config/VQEaFqtnSACOS3zWiO8IzA]
+[2026-11-17T10:13:38,065][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opensearch-sap-log-types-config/VQEaFqtnSACOS3zWiO8IzA] update_mapping [_doc]
+[2026-11-17T10:13:38,181][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Loaded [432] field mapping docs successfully!
+[2026-11-17T10:13:38,189][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Indexing [23] customLogTypes
+[2026-11-17T10:13:38,203][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Loaded [23] customLogType docs successfully!
+[2026-11-17T10:13:38,203][INFO ][o.o.s.SecurityAnalyticsPlugin] [187898f69e93] LogType config index successfully created and builtin log types loaded
+[2026-11-17T10:13:38,755][INFO ][o.o.s.i.DetectorIndexManagementService] [187898f69e93] info deleteOldIndices
+[2026-11-17T10:13:38,758][INFO ][o.o.s.i.DetectorIndexManagementService] [187898f69e93] No Old Correlation Indices to delete
+[2026-11-17T10:13:38,759][INFO ][o.o.s.i.DetectorIndexManagementService] [187898f69e93] info deleteOldIndices
+[2026-11-17T10:13:38,759][INFO ][o.o.s.i.DetectorIndexManagementService] [187898f69e93] No Old IOC Findings Indices to delete
+[2026-11-17T10:13:38,759][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Indexing [23] customLogTypes
+[2026-11-17T10:13:38,760][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,760][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,760][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,761][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,763][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [true] to [true]
+[2026-11-17T10:13:38,764][INFO ][o.o.c.m.MetadataCreateIndexService] [187898f69e93] [.opendistro_security] creating index, cause [api], templates [], shards [1]/[1]
+[2026-11-17T10:13:38,764][INFO ][o.o.c.r.a.AllocationService] [187898f69e93] updating number_of_replicas to [0] for indices [.opendistro_security]
+[2026-11-17T10:13:38,775][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Indexing [23] customLogTypes
+[2026-11-17T10:13:38,793][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,794][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,794][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,795][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,797][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [true] to [true]
+[2026-11-17T10:13:38,825][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Loaded [23] customLogType docs successfully!
+[2026-11-17T10:13:38,831][INFO ][o.o.c.r.a.AllocationService] [187898f69e93] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[.opendistro_security][0]]]).
+[2026-11-17T10:13:38,834][INFO ][o.o.s.l.LogTypeService   ] [187898f69e93] Loaded [23] customLogType docs successfully!
+[2026-11-17T10:13:38,845][INFO ][o.o.s.c.ConfigurationRepository] [187898f69e93] Index .opendistro_security created?: true
+[2026-11-17T10:13:38,845][INFO ][o.o.s.c.ConfigurationRepository] [187898f69e93] Node started, try to initialize it. Wait for at least yellow cluster state....
+[2026-11-17T10:13:38,848][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'config' with /usr/share/opensearch/config/opensearch-security/config.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+[2026-11-17T10:13:38,865][DEPRECATION][o.o.d.s.s.DeprecatedSettings] [187898f69e93] In OpenSearch 3.6.0 the setting 'transport_enabled' is deprecated, it should be removed from the relevant config file using the following location information: In AuthcDomain, using http_authenticator=HttpAuthenticator [challenge=true, type=null, config={}], authentication_backend=AuthcBackend [type=org.opensearch.security.auth.internal.InternalAuthenticationBackend, config={}]
+[2026-11-17T10:13:38,869][INFO ][o.o.s.i.DetectorIndexManagementService] [187898f69e93] info deleteOldIndices
+[2026-11-17T10:13:38,869][INFO ][o.o.s.i.DetectorIndexManagementService] [187898f69e93] No Old Alert Indices to delete
+[2026-11-17T10:13:38,870][INFO ][o.o.s.i.DetectorIndexManagementService] [187898f69e93] info deleteOldIndices
+[2026-11-17T10:13:38,870][INFO ][o.o.s.i.DetectorIndexManagementService] [187898f69e93] No Old Finding Indices to delete
+[2026-11-17T10:13:38,872][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,872][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,872][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,873][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,874][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] create_mapping
+[2026-11-17T10:13:38,890][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'config' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:38,890][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'roles' with /usr/share/opensearch/config/opensearch-security/roles.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+[2026-11-17T10:13:38,894][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,894][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,894][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,895][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,896][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] update_mapping [_doc]
+[2026-11-17T10:13:38,913][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'roles' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:38,913][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'rolesmapping' with /usr/share/opensearch/config/opensearch-security/roles_mapping.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+[2026-11-17T10:13:38,916][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,916][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,916][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,916][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,918][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] update_mapping [_doc]
+[2026-11-17T10:13:38,933][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'rolesmapping' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:38,934][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'internalusers' with /usr/share/opensearch/config/opensearch-security/internal_users.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+[2026-11-17T10:13:38,937][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,937][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,937][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,937][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,939][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] update_mapping [_doc]
+[2026-11-17T10:13:38,953][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'internalusers' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:38,953][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'actiongroups' with /usr/share/opensearch/config/opensearch-security/action_groups.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+[2026-11-17T10:13:38,955][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,955][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,955][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,956][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,957][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] update_mapping [_doc]
+[2026-11-17T10:13:38,974][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'actiongroups' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:38,975][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'tenants' with /usr/share/opensearch/config/opensearch-security/tenants.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+[2026-11-17T10:13:38,977][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,977][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,977][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,977][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,979][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] update_mapping [_doc]
+[2026-11-17T10:13:38,993][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'tenants' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:38,993][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'nodesdn' with /usr/share/opensearch/config/opensearch-security/nodes_dn.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=true
+[2026-11-17T10:13:38,994][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:38,994][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:38,995][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:38,995][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:38,996][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] update_mapping [_doc]
+[2026-11-17T10:13:39,008][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'nodesdn' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:39,008][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'allowlist' with /usr/share/opensearch/config/opensearch-security/allowlist.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=true
+[2026-11-17T10:13:39,010][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:39,010][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:39,010][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:39,010][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:39,012][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] update_mapping [_doc]
+[2026-11-17T10:13:39,025][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'allowlist' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:39,025][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Will update 'audit' with /usr/share/opensearch/config/opensearch-security/audit.yml and populate it with empty doc if file missing and populateEmptyIfFileMissing=false
+[2026-11-17T10:13:39,031][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .opendistro_security from [false] to [true]
+[2026-11-17T10:13:39,031][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opendistro_security.
+[2026-11-17T10:13:39,031][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .opendistro_security with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:39,032][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ]
+[2026-11-17T10:13:39,033][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [.opendistro_security/-rANbvtPQrOIbUrC8eA0XQ] update_mapping [_doc]
+[2026-11-17T10:13:39,047][INFO ][o.o.s.s.ConfigHelper     ] [187898f69e93] Doc with id 'audit' and version 2 is updated in .opendistro_security index.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing on REST API is enabled.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] [AUTHENTICATED, GRANTED_PRIVILEGES] are excluded from REST API auditing.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing on Transport API is enabled.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] [AUTHENTICATED, GRANTED_PRIVILEGES] are excluded from Transport API auditing.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing of request body is enabled.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Bulk requests resolution is disabled during request auditing.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Index resolution is enabled during request auditing.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Sensitive headers exclusion from auditing is enabled.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing requests from kibanaserver users is disabled.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing request headers <NONE> is disabled.
+[2026-11-17T10:13:39,101][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing request url params <NONE> is disabled.
+[2026-11-17T10:13:39,102][WARN ][o.o.s.a.r.AuditMessageRouter] [187898f69e93] No endpoint configured for categories [BAD_HEADERS, FAILED_LOGIN, MISSING_PRIVILEGES, GRANTED_PRIVILEGES, OPENDISTRO_SECURITY_INDEX_ATTEMPT, SSL_EXCEPTION, AUTHENTICATED, INDEX_EVENT, COMPLIANCE_DOC_READ, COMPLIANCE_DOC_WRITE, COMPLIANCE_EXTERNAL_CONFIG, COMPLIANCE_INTERNAL_CONFIG_READ, COMPLIANCE_INTERNAL_CONFIG_WRITE], using default endpoint
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing of external configuration is disabled.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing of internal configuration is enabled.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing only metadata information for read request is enabled.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing will watch {} for read requests.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing read operation requests from kibanaserver users is disabled.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing only metadata information for write request is enabled.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing diffs for write requests is disabled.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing write operation requests from kibanaserver users is disabled.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Auditing will watch <NONE> for write requests.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] .opendistro_security is used as internal security index.
+[2026-11-17T10:13:39,102][INFO ][o.o.s.a.i.AuditLogImpl   ] [187898f69e93] Internal index used for posting audit logs is null
+[2026-11-17T10:13:39,102][INFO ][o.o.s.c.ConfigurationRepository] [187898f69e93] Hot-reloading of audit configuration is enabled
+[2026-11-17T10:13:39,102][INFO ][o.o.s.c.ConfigurationRepository] [187898f69e93] Node '187898f69e93' initialized
+[2026-11-17T10:13:47,586][INFO ][o.o.m.a.MLModelAutoReDeployer] [187898f69e93] Index not found, not performing auto reloading!
+[2026-11-17T10:13:47,587][INFO ][o.o.m.c.MLCommonsClusterManagerEventListener] [187898f69e93] Starting ML sync up job...
+[2026-11-17T10:13:57,424][INFO ][o.o.m.e.i.MLIndicesHandler] [187898f69e93] Using initIndexWithoutThreadContext method to create index: .plugins-ml-config
+[2026-11-17T10:13:57,447][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .plugins-ml-config from [false] to [true]
+[2026-11-17T10:13:57,447][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .plugins-ml-config.
+[2026-11-17T10:13:57,447][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .plugins-ml-config with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:57,450][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.plugins-ml-config/n2lFSD-7QMO5YGDnalxH-w]
+[2026-11-17T10:13:57,457][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .plugins-ml-config from [true] to [true]
+[2026-11-17T10:13:57,474][INFO ][o.o.c.m.MetadataCreateIndexService] [187898f69e93] [.plugins-ml-config] creating index, cause [api], templates [], shards [1]/[1]
+[2026-11-17T10:13:57,475][INFO ][o.o.c.r.a.AllocationService] [187898f69e93] updating number_of_replicas to [0] for indices [.plugins-ml-config]
+[2026-11-17T10:13:57,500][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .plugins-ml-config from [false] to [true]
+[2026-11-17T10:13:57,500][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .plugins-ml-config.
+[2026-11-17T10:13:57,500][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index .plugins-ml-config with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:13:57,500][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[.plugins-ml-config/n2lFSD-7QMO5YGDnalxH-w]
+[2026-11-17T10:13:57,503][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index .plugins-ml-config from [true] to [true]
+[2026-11-17T10:13:57,532][INFO ][o.o.c.r.a.AllocationService] [187898f69e93] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[.plugins-ml-config][0]]]).
+[2026-11-17T10:13:57,545][INFO ][o.o.m.e.i.MLIndicesHandler] [187898f69e93] create index:.plugins-ml-config
+[2026-11-17T10:13:57,584][INFO ][o.o.m.c.MLSyncUpCron     ] [187898f69e93] ML configuration initialized successfully
+[2026-11-17T10:14:06,389][INFO ][o.o.c.s.ClusterSettings  ] [187898f69e93] updating [cluster.search.request.slowlog.threshold.warn] from [-1] to [5s]
+[2026-11-17T10:14:06,389][INFO ][o.o.c.s.ClusterSettings  ] [187898f69e93] updating [cluster.search.request.slowlog.threshold.info] from [-1] to [2s]
+[2026-11-17T10:14:06,389][INFO ][o.o.c.s.ClusterSettings  ] [187898f69e93] updating [cluster.search.request.slowlog.threshold.debug] from [-1] to [1s]
+[2026-11-17T10:14:06,389][INFO ][o.o.c.s.ClusterSettings  ] [187898f69e93] updating [cluster.search.request.slowlog.threshold.trace] from [-1] to [500ms]
+[2026-11-17T10:14:06,389][INFO ][o.o.c.s.ClusterSettings  ] [187898f69e93] updating [cluster.search.request.slowlog.level] from [TRACE] to [INFO]
+[2026-11-17T10:14:06,389][INFO ][o.o.c.s.ClusterSettings  ] [187898f69e93] updating [action.auto_create_index] from [true] to [false]
+[2026-11-17T10:14:06,408][INFO ][o.o.n.p.f.NormalizationProcessorFactory] [187898f69e93] Creating search phase results processor of type [normalization-processor] with normalization [MinMaxScoreNormalizationTechnique(TECHNIQUE_NAME=min_max)] and combination [ArithmeticMeanScoreCombinationTechnique(TECHNIQUE_NAME=arithmetic_mean, weights=[0.5, 0.5])]
+[2026-11-17T10:14:06,418][INFO ][o.o.n.p.f.NormalizationProcessorFactory] [187898f69e93] Creating search phase results processor of type [normalization-processor] with normalization [MinMaxScoreNormalizationTechnique(TECHNIQUE_NAME=min_max)] and combination [ArithmeticMeanScoreCombinationTechnique(TECHNIQUE_NAME=arithmetic_mean, weights=[0.5, 0.5])]
+[2026-11-17T10:14:06,422][INFO ][o.o.n.p.f.NormalizationProcessorFactory] [187898f69e93] Creating search phase results processor of type [normalization-processor] with normalization [ZScoreNormalizationTechnique(TECHNIQUE_NAME=z_score)] and combination [ArithmeticMeanScoreCombinationTechnique(TECHNIQUE_NAME=arithmetic_mean, weights=[0.5, 0.5])]
+[2026-11-17T10:14:06,430][INFO ][o.o.n.p.f.NormalizationProcessorFactory] [187898f69e93] Creating search phase results processor of type [normalization-processor] with normalization [ZScoreNormalizationTechnique(TECHNIQUE_NAME=z_score)] and combination [ArithmeticMeanScoreCombinationTechnique(TECHNIQUE_NAME=arithmetic_mean, weights=[0.5, 0.5])]
+[2026-11-17T10:14:06,438][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index security-auditlog-2026.11.17 from [false] to [true]
+[2026-11-17T10:14:06,438][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index security-auditlog-2026.11.17.
+[2026-11-17T10:14:06,438][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index security-auditlog-2026.11.17 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,439][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A]
+[2026-11-17T10:14:06,440][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index security-auditlog-2026.11.17 from [true] to [true]
+[2026-11-17T10:14:06,440][INFO ][o.o.c.m.MetadataCreateIndexService] [187898f69e93] [security-auditlog-2026.11.17] creating index, cause [api], templates [], shards [1]/[1]
+[2026-11-17T10:14:06,441][INFO ][o.o.c.r.a.AllocationService] [187898f69e93] updating number_of_replicas to [0] for indices [security-auditlog-2026.11.17]
+[2026-11-17T10:14:06,450][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index security-auditlog-2026.11.17 from [false] to [true]
+[2026-11-17T10:14:06,450][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index security-auditlog-2026.11.17.
+[2026-11-17T10:14:06,450][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index security-auditlog-2026.11.17 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,450][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A]
+[2026-11-17T10:14:06,451][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index security-auditlog-2026.11.17 from [true] to [true]
+[2026-11-17T10:14:06,456][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2 from [false] to [true]
+[2026-11-17T10:14:06,456][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2.
+[2026-11-17T10:14:06,456][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,457][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2/aogsb5SIR7S3tIDv0YjGnw]
+[2026-11-17T10:14:06,458][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2 from [true] to [true]
+[2026-11-17T10:14:06,470][INFO ][o.o.c.m.MetadataCreateIndexService] [187898f69e93] [danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2] creating index, cause [api], templates [], shards [1]/[1]
+[2026-11-17T10:14:06,484][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2 from [false] to [true]
+[2026-11-17T10:14:06,484][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2.
+[2026-11-17T10:14:06,484][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,485][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2/aogsb5SIR7S3tIDv0YjGnw]
+[2026-11-17T10:14:06,485][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2 from [true] to [true]
+[2026-11-17T10:14:06,503][INFO ][o.o.s.a.s.InternalOpenSearchSink] [187898f69e93] Created audit log index 'security-auditlog-2026.11.17'
+[2026-11-17T10:14:06,509][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index security-auditlog-2026.11.17 from [false] to [true]
+[2026-11-17T10:14:06,509][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index security-auditlog-2026.11.17.
+[2026-11-17T10:14:06,509][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index security-auditlog-2026.11.17 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,510][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A]
+[2026-11-17T10:14:06,512][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A] create_mapping
+[2026-11-17T10:14:06,536][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index security-auditlog-2026.11.17 from [false] to [true]
+[2026-11-17T10:14:06,537][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index security-auditlog-2026.11.17.
+[2026-11-17T10:14:06,537][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index security-auditlog-2026.11.17 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,537][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A]
+[2026-11-17T10:14:06,541][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A] update_mapping [_doc]
+[2026-11-17T10:14:06,566][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index security-auditlog-2026.11.17 from [false] to [true]
+[2026-11-17T10:14:06,566][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index security-auditlog-2026.11.17.
+[2026-11-17T10:14:06,566][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index security-auditlog-2026.11.17 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,566][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A]
+[2026-11-17T10:14:06,590][INFO ][o.o.n.p.f.NormalizationProcessorFactory] [187898f69e93] Creating search phase results processor of type [normalization-processor] with normalization [MinMaxScoreNormalizationTechnique(TECHNIQUE_NAME=min_max)] and combination [ArithmeticMeanScoreCombinationTechnique(TECHNIQUE_NAME=arithmetic_mean, weights=[0.5, 0.5])]
+[2026-11-17T10:14:06,597][INFO ][o.o.n.p.f.NormalizationProcessorFactory] [187898f69e93] Creating search phase results processor of type [normalization-processor] with normalization [ZScoreNormalizationTechnique(TECHNIQUE_NAME=z_score)] and combination [ArithmeticMeanScoreCombinationTechnique(TECHNIQUE_NAME=arithmetic_mean, weights=[0.5, 0.5])]
+[2026-11-17T10:14:06,606][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index security-auditlog-2026.11.17 from [false] to [true]
+[2026-11-17T10:14:06,607][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index security-auditlog-2026.11.17.
+[2026-11-17T10:14:06,607][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index security-auditlog-2026.11.17 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,607][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A]
+[2026-11-17T10:14:06,609][INFO ][o.o.c.m.MetadataMappingService] [187898f69e93] [security-auditlog-2026.11.17/7Sl15cD0QjaJr69szj5q1A] update_mapping [_doc]
+[2026-11-17T10:14:06,625][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2 from [false] to [true]
+[2026-11-17T10:14:06,626][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2.
+[2026-11-17T10:14:06,626][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:14:06,626][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2/aogsb5SIR7S3tIDv0YjGnw]
+[2026-11-17T10:14:07,368][WARN ][o.o.c.InternalClusterInfoService] [187898f69e93] No resource usage stats available for node: 187898f69e93
+[2026-11-17T10:14:36,890][WARN ][o.o.c.InternalClusterInfoService] [187898f69e93] No resource usage stats available for node: 187898f69e93
+[2026-11-17T10:15:04,746][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index top_queries-2026.11.17-89288 from [false] to [true]
+[2026-11-17T10:15:04,748][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index top_queries-2026.11.17-89288.
+[2026-11-17T10:15:04,748][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index top_queries-2026.11.17-89288 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:15:04,750][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[top_queries-2026.11.17-89288/_jBh5wU5SVO7KeBirNpivg]
+[2026-11-17T10:15:04,754][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index top_queries-2026.11.17-89288 from [true] to [true]
+[2026-11-17T10:15:04,769][INFO ][o.o.c.m.MetadataCreateIndexService] [187898f69e93] [top_queries-2026.11.17-89288] creating index, cause [api], templates [], shards [1]/[1]
+[2026-11-17T10:15:04,770][INFO ][o.o.c.r.a.AllocationService] [187898f69e93] updating number_of_replicas to [0] for indices [top_queries-2026.11.17-89288]
+[2026-11-17T10:15:04,788][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index top_queries-2026.11.17-89288 from [false] to [true]
+[2026-11-17T10:15:04,788][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index top_queries-2026.11.17-89288.
+[2026-11-17T10:15:04,788][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Initialized index top_queries-2026.11.17-89288 with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-11-17T10:15:04,789][INFO ][o.o.p.PluginsService     ] [187898f69e93] PluginService:onIndexModule index:[top_queries-2026.11.17-89288/_jBh5wU5SVO7KeBirNpivg]
+[2026-11-17T10:15:04,790][INFO ][o.o.i.MergeSchedulerConfig] [187898f69e93] Updating autoThrottle for index top_queries-2026.11.17-89288 from [true] to [true]
+[2026-11-17T10:15:06,216][WARN ][o.o.c.InternalClusterInfoService] [187898f69e93] No resource usage stats available for node: 187898f69e93
+[2026-11-17T10:18:32,191][INFO ][o.o.j.s.JobSweeper       ] [187898f69e93] Running full sweep
+[2026-11-17T10:18:32,376][INFO ][o.o.i.i.PluginVersionSweepCoordinator] [187898f69e93] Canceling sweep ism plugin version job

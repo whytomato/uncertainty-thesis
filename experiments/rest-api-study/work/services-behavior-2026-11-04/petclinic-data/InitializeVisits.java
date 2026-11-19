@@ -1,0 +1,1 @@
+import java.sql.*; import java.nio.file.*; class InitializeVisits { public static void main(String[] a) throws Exception {try(var c=DriverManager.getConnection(a[0],"SA","");var s=c.createStatement()){for(var q:Files.readString(Path.of(a[1])).split(";\n")){if(!q.isBlank())s.execute(q);}s.execute("SHUTDOWN");}}}

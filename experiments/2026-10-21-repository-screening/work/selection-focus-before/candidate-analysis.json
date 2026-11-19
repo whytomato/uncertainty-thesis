@@ -1,0 +1,349 @@
+[
+  {
+    "id": "petclinic",
+    "name": "Spring Petclinic Microservices",
+    "function": "宠物诊所的主人、宠物、就诊记录和兽医管理。",
+    "architecture": "Customers、Visits、Vets、GenAI 是独立进程；Gateway 聚合 REST；Config 与 Eureka 提供配置和发现。",
+    "chain": "POST /chatclient → LLM → addOwnerToPetclinic → Customers REST → 数据库；另有 GET /api/gateway/owners/{id} → Customers + Visits。",
+    "why": "主人、宠物和就诊记录容易核对，可以用来检查 REST 聚合结果，以及模型调用工具后是否真正写入。",
+    "limit": "测试使用原生 HSQLDB 和本地模型。兽医 RAG、缺少 Visits 工具的影响、默认聊天的上下文隔离尚待验证。",
+    "test": "已实测 REST、两个 AI 写入工具、下游恢复及网关聊天；发现网关返回 503 后仍发生写入。浏览器与 RAG 未验收。",
+    "sources": [
+      [
+        "ApiGatewayController.java",
+        "详情聚合与空列表降级"
+      ],
+      [
+        "PetclinicTools.java",
+        "四个 AI 工具"
+      ],
+      [
+        "AIDataProvider.java",
+        "工具到业务服务"
+      ],
+      [
+        "PetclinicChatClient.java",
+        "聊天入口与异常处理"
+      ]
+    ],
+    "rank": 1,
+    "priority": "第 1 位 · 主选 · REST 聚合与 AI 写入",
+    "ranking_reason": "REST 聚合和 AI 工具写入都在同一系统里，能把输入、调用过程与最终记录逐项对上，因此排在首位。"
+  },
+  {
+    "id": "heroes",
+    "name": "Quarkus Super Heroes",
+    "function": "英雄、反派和地点管理，发起对战、统计结果，并生成对战叙述或图片。",
+    "architecture": "Heroes、Villains、Fights、Narration 独立部署；业务主要走 REST，地点服务用 gRPC，统计通过 Kafka 接收事件。",
+    "chain": "POST /api/fights/narrate → Fights → POST /api/narration → LangChain4j → OpenAI；对战结果另由 Fights 保存。",
+    "why": "可以分别核对对战结果、生成叙述和下游故障。REST 调用集中，且叙述服务和调用方都有明确的降级代码，适合观察错误是否被固定文字掩盖。",
+    "limit": "未部署。AI 集成默认关闭；dev/test 使用 WireMock，真实模型需启用 openai 配置并提供密钥。叙述服务失败会返回固定故事，Fights 也有自己的兜底。对战本身是演示逻辑，胜负与模型生成文字需分开分析。",
+    "test": "仅核查部署文件、REST 契约、服务调用和模型配置；未构建、启动或执行测试。",
+    "sources": [
+      [
+        "deploy/docker-compose/java25.yml",
+        "独立服务部署"
+      ],
+      [
+        "NarrationService.java",
+        "模型与固定叙述兜底"
+      ],
+      [
+        "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+        "业务服务到 AI 服务"
+      ],
+      [
+        "rest-narration/src/main/resources/application.properties",
+        "真实模型与 WireMock 配置"
+      ]
+    ],
+    "rank": 2,
+    "priority": "第 2 位 · 主选 · 内部 AI REST 调用与降级",
+    "ranking_reason": "业务服务通过 REST 调用独立的 AI 叙述服务。超时、重试和固定故事兜底都有明确代码，便于沿调用链追查结果来源。"
+  },
+  {
+    "id": "travel",
+    "name": "Spring AI Travel Agent",
+    "function": "航班、酒店、租车查询与预订、修改、取消。",
+    "architecture": "中央 Spring AI Agent + 三个 MCP Server + 三个业务微服务；业务状态存于内存，Agent 长短期记忆另有 MongoDB 配置。",
+    "chain": "GET /api/v1/agent → 模型 → createFlightBooking 等 MCP 工具 → POST /api/v1/bookings → 业务预订状态。",
+    "why": "Agent、MCP 和业务 REST 的分工明确，适合核对模型答复、工具结果和预订状态。",
+    "limit": "已分析源码。运行需要 Java 25、Bedrock Claude 和 MongoDB 向量记忆；只要航班存在，代码就会确认预订，不包含航司出票和付款确认。",
+    "test": "未部署；需修正 Compose 中 flights-microserivce 的拼写，并准备 Java 25、MongoDB 和 Bedrock 模型权限。函数 mock 不计为系统实测。",
+    "sources": [
+      [
+        "AgentController.java",
+        "Agent 入口"
+      ],
+      [
+        "BookingsTools.java",
+        "MCP 工具"
+      ],
+      [
+        "BookingsApi.java",
+        "共享 REST 契约"
+      ],
+      [
+        "BookingsService.java",
+        "确认与取消逻辑"
+      ],
+      [
+        "BookingsRepository.java",
+        "原生内存状态"
+      ],
+      [
+        "compose.yaml",
+        "部署拼写问题"
+      ]
+    ],
+    "rank": 3,
+    "priority": "第 3 位 · 主选 · Agent 决策到 REST 预订",
+    "ranking_reason": "模型会选择工具、填写参数并触发预订，执行顺序会影响最终状态。业务接口能读回结果，比只查看生成文字更容易确认操作是否完成。"
+  },
+  {
+    "id": "banking",
+    "name": "Online Banking Demo",
+    "function": "账户、交易和转账，另有预算分析、聊天助手及开户流程。",
+    "architecture": "C# 账户、交易、转账等业务服务；Python Agent 服务通过 REST 查询业务数据；Go 消费 Redis Streams 事件。",
+    "chain": "POST /api/chat → Chatbot Agent → get_user_accounts / get_user_transactions → 账户／交易 REST；另有 POST /api/transfers → Transaction 两次写入。",
+    "why": "核对账户数据、Agent 工具结果和最终答复，再观察转账借记、贷记两次调用失败时留下的状态。银行业务可与电商、诊所案例对照。",
+    "limit": "未部署。聊天依赖 Azure AI Foundry 与身份凭据；未配置时返回 503。Compose 的核心业务默认 UseInMemoryDatabase=true，不能当作 Cosmos DB 持久化验证。已查聊天工具主要用于查询、分析，不把转账 API 自动归入聊天工具能力。",
+    "test": "仅核查 Compose、工具的实际 HTTP 请求、转账调用和模型初始化；不采用 README 的测试数量作为本轮实测结果。",
+    "sources": [
+      [
+        "docker-compose.yml",
+        "进程与内存配置"
+      ],
+      [
+        "agent_tools.py",
+        "工具到业务 REST"
+      ],
+      [
+        "agent_service.py",
+        "Foundry Agent 初始化"
+      ],
+      [
+        "TransferExecutor.cs",
+        "转账的借记与贷记"
+      ],
+      [
+        "src/account-service/account-service.csproj",
+        ".NET 目标版本"
+      ]
+    ],
+    "rank": 4,
+    "priority": "第 4 位 · 扩展优先 · 业务数据、工具错误与模型答复",
+    "ranking_reason": "账户、交易和转账的服务边界及 REST 调用明确，可补充银行业务。已查 AI 查询和转账写入是两条路径，所以排在能由 Agent 直接触发预订的 Travel 之后。"
+  },
+  {
+    "id": "shopping",
+    "name": "Spring AI Shopping Agent",
+    "function": "查询、比较商品，以及创建、修改和取消订单。",
+    "architecture": "商品和订单是两个独立 REST 服务，各配一个 MCP Server；中央 Agent 调用工具，React 提供聊天页面。",
+    "chain": "GET /api/v1/agent → Bedrock → Orders MCP createOrder → POST /api/v1/orders → 订单内存仓库。",
+    "why": "商品价格、工具参数和订单总额都能逐项核对。订单服务按请求中的 unitPrice 计算总额，适合研究模型提供的价格是否与商品目录一致，以及重复调用是否重复建单。",
+    "limit": "未部署。需要 Java 25、Bedrock Claude、Cohere embedding 与 MongoDB 向量记忆。商品和订单保存在内存，不包含实际支付；已查 createOrder 路径未回查商品服务的价格。它与旅行 Agent 来自同一作者，架构相近，适合作业务对照，不宜当成完全独立的架构样本。",
+    "test": "仅核查 Compose、MCP 到 REST 代理、订单写入和总额计算；未运行模型或业务服务。",
+    "sources": [
+      [
+        "compose.yaml",
+        "独立部署与 API 地址"
+      ],
+      [
+        "AgentController.java",
+        "Agent 入口与工具"
+      ],
+      [
+        "OrdersTools.java",
+        "MCP 订单工具"
+      ],
+      [
+        "OrdersApi.java",
+        "订单 REST 契约"
+      ],
+      [
+        "OrdersService.java",
+        "建单及总额计算"
+      ],
+      [
+        "OrdersRepository.java",
+        "内存仓库"
+      ]
+    ],
+    "rank": 5,
+    "priority": "第 5 位 · 扩展优先 · 模型参数与订单金额",
+    "ranking_reason": "目录价格、工具参数和订单金额可以逐项核对，能看到 AI 参数如何影响业务数据。它的业务服务比 Travel 少，两者结构也相近。"
+  },
+  {
+    "id": "aks-store",
+    "name": "AKS Store Demo",
+    "function": "宠物用品电商：商品管理、下单、队列处理；AI 辅助生成商品描述和图片。",
+    "architecture": "Rust 商品服务、Python AI 服务、JavaScript 订单服务、Go 订单处理服务；订单另依赖 RabbitMQ 和 DocumentDB。",
+    "chain": "POST /ai/generate/description → AI 服务 /generate/description → 真实模型；客户端随后 POST / 保存商品，再 GET /{id} 核对。",
+    "why": "生成描述和保存商品分两次请求完成，便于核对输入、生成文字和保存后的字段。项目自带本地兼容模型配置，可直接用于实验。",
+    "limit": "已运行商品、AI、商店、管理端、订单、RabbitMQ、Makeline 和 MongoDB。采用原生进程及 Vite 开发服务器，未验证生产 nginx、DocumentDB、Azure 或图片生成。商品仍为内存状态。描述生成路径没有自主 Agent。",
+    "test": "后端已走通 AI 商品到订单完成及持久化，并验证数据库和队列恢复。浏览器完成订单时，页面与数据库状态不一致，验收失败。",
+    "sources": [
+      [
+        "src/product-service/src/app.rs",
+        "商品与 AI REST 入口"
+      ],
+      [
+        "src/ai-service/routers/description_generator.py",
+        "真实模型调用"
+      ],
+      [
+        "src/product-service/src/routes/products.rs",
+        "商品写入与导入"
+      ],
+      [
+        "src/product-service/src/routes/ai.rs",
+        "HTTP 代理",
+        "async fn proxy_post"
+      ]
+    ],
+    "rank": 6,
+    "priority": "第 6 位 · 专题对照 · AI 商品生成与异步订单",
+    "ranking_reason": "微服务和内部 AI HTTP 调用明确，但生成后的保存请求由客户端发起。模型直接驱动的后端操作较少，排在 Agent 写入类候选之后。"
+  },
+  {
+    "id": "smartfix",
+    "name": "SmartFix",
+    "function": "查询设备和维修历史、检索手册、生成排障建议，必要时建立维修工单。",
+    "architecture": "8 个独立 FastAPI 进程：编排、RAG、设备、安全、历史、备件、工单和 LLM；通过 HTTP 调用，Vue 提供页面。",
+    "chain": "POST /orchestrate → Equipment / History / RAG / Safety → Spare Parts → LLM /llm/generate → Ollama；按分支 POST /tickets/create。",
+    "why": "各步 HTTP 调用都有执行记录，工单也能查询。可以据此检查下游错误传到了哪里、模型失败后是否改用模板，以及答复声称派单时是否确实建了工单。",
+    "limit": "未部署。设备、历史和备件主要是预置数据，工单保存在内存。LLM 失败会切换模型并最终返回 offline-fallback-synthesis；安全服务也有规则兜底。这是教学应用，不能把预置数据或兜底答案当作真实设备观测和模型推理。",
+    "test": "仅核查 8 个启动命令、HTTP 编排、Ollama 调用和工单存储；未下载模型或运行系统。",
+    "sources": [
+      [
+        "docker-compose.yml",
+        "8 个独立 API 进程"
+      ],
+      [
+        "services/orchestrator/main.py",
+        "跨服务调用与错误处理"
+      ],
+      [
+        "services/llm/main.py",
+        "模型调用与离线兜底"
+      ],
+      [
+        "services/tickets/main.py",
+        "工单写入与查询"
+      ],
+      [
+        "services/safety/guardrails.py",
+        "安全模型与规则兜底"
+      ]
+    ],
+    "rank": 7,
+    "priority": "第 7 位 · 专题对照 · 故障传播与兜底掩盖",
+    "ranking_reason": "REST 调用连着检索、安全判断和模型生成，容易找到错误变成空对象或固定文字的位置。业务数据和存储较简化，作为微服务业务样本的代表性弱于前列。"
+  },
+  {
+    "id": "eshop",
+    "name": "dotnet/eShop",
+    "function": "商品、购物车、订单、库存、付款和可选购物助手。",
+    "architecture": "Catalog、Basket、Ordering 等业务服务；Aspire 启动，PostgreSQL／pgvector、Redis、RabbitMQ；AI 为可选能力。",
+    "chain": "ChatState 的 SearchCatalog / AddToCart 工具 → 商品检索或购物车服务；订单 REST 与库存确认、付款后扣减通过事件衔接。",
+    "why": "适合分别核对 AI 选品、加购物车和订单状态，并观察库存查询与实际扣减之间的变化。",
+    "limit": "已分析源码。AI 默认关闭，Ollama 开关写在 AppHost 中。部署所需组件较多；Basket 使用 gRPC，异步流程通过事件总线传递，聊天工具不包含支付。",
+    "test": "未部署。旧 EF InMemory 测试不计入系统实测。",
+    "sources": [
+      [
+        "AppHost.cs",
+        "部署与 AI 开关"
+      ],
+      [
+        "ChatState.cs",
+        "实际聊天工具"
+      ],
+      [
+        "CatalogAI.cs",
+        "向量模型"
+      ],
+      [
+        "OrderStatusChangedToAwaitingValidationIntegrationEventHandler.cs",
+        "库存校验"
+      ],
+      [
+        "OrderStatusChangedToPaidIntegrationEventHandler.cs",
+        "付款后扣减"
+      ]
+    ],
+    "rank": 8,
+    "priority": "第 8 位 · 专题对照 · AI 选品与异步库存",
+    "ranking_reason": "业务服务划分清楚，能观察 AI 选品后的状态变化。不过，购物车使用 gRPC，库存通过事件处理，REST 只覆盖其中一部分。"
+  },
+  {
+    "id": "otel",
+    "name": "OpenTelemetry Astronomy Shop",
+    "function": "购物车、结算、支付、发货，以及购物 Agent。",
+    "architecture": "多语言业务微服务；Agent 工具调用前端 REST，内部结算主要走 gRPC，也有消息和观测组件。",
+    "chain": "POST /prompt → Agent checkout 工具 → POST /api/checkout → gRPC PlaceOrder → 支付、配送。",
+    "why": "已有链路追踪，可对照工具输入输出、HTTP 响应、gRPC 错误和业务步骤。",
+    "limit": "已分析源码。服务较多，内部使用多种协议；USE_VCR=True 默认启用回放，测试真实模型时需关闭并记录模型配置。支付和配送均为演示。",
+    "test": "未部署。旧报告的合成后端与工具测试不计入系统实测。",
+    "sources": [
+      [
+        "src/agent/src/agents/agents.py",
+        "Agent 装配"
+      ],
+      [
+        "src/agent/src/agents/llm.py",
+        "默认录制回放"
+      ],
+      [
+        "src/shared/tools.py",
+        "checkout HTTP 工具"
+      ],
+      [
+        "src/frontend/pages/api/checkout.ts",
+        "HTTP 到 gRPC"
+      ],
+      [
+        "src/checkout/main.go",
+        "支付后配送顺序"
+      ]
+    ],
+    "rank": 9,
+    "priority": "第 9 位 · 专题对照 · Agent 到多协议业务链",
+    "ranking_reason": "已有链路追踪代码，AI 也能触发业务操作，便于研究跨协议调用。内部 REST 较少，测试真实模型前还需关闭默认回放。"
+  },
+  {
+    "id": "boutique",
+    "name": "Online Boutique",
+    "function": "商品浏览、购物车、结算，以及根据房间图片推荐商品的可选 AI 助手。",
+    "architecture": "商品、购物车、支付、配送、结算等独立服务，内部主要用 gRPC；Go 前端通过 HTTP 调用 Python 购物助手。",
+    "chain": "POST /bot → Frontend → Shopping Assistant POST / → Gemini 图片描述 → AlloyDB 向量检索 → Gemini 推荐；下单另走 /cart/checkout → gRPC。",
+    "why": "服务部署和内部调用清楚，可以对照图片描述、检索候选和推荐商品 ID。AI 推荐与结算分开，便于分别观察它们对后续购物的影响。",
+    "limit": "未部署。需启用 shopping-assistant 与 alloydb 组件，并准备 Google Cloud、Secret Manager、AlloyDB 和模型访问。源码写死 gemini-1.5-flash 与 models/embedding-001，部署前需核对可用性。助手只有推荐能力；演示支付、配送不代表外部履约。内部主要是 gRPC，纯 REST 实验优先级低于 Quarkus。",
+    "test": "仅核查 Kubernetes 部署、前端 HTTP 转发和实际 RAG 调用；未创建云资源或验证模型可用性。",
+    "sources": [
+      [
+        "kustomize/components/shopping-assistant/shoppingassistantservice.yaml",
+        "助手独立部署"
+      ],
+      [
+        "src/frontend/main.go",
+        "HTTP 路由"
+      ],
+      [
+        "src/frontend/handlers.go",
+        "HTTP 转发"
+      ],
+      [
+        "shoppingassistantservice.py",
+        "图片、检索与模型调用"
+      ],
+      [
+        "protos/demo.proto",
+        "业务 gRPC 契约"
+      ]
+    ],
+    "rank": 10,
+    "priority": "第 10 位 · 专题对照 · 可选 RAG 与商品推荐",
+    "ranking_reason": "微服务结构清楚，但 REST 主要在助手入口，AI 推荐与业务写入也分开。它与本次研究重点的重合较少，排在最后。"
+  }
+]

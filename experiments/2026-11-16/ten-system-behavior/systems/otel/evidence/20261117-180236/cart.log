@@ -1,0 +1,655 @@
+warn: Program[0]
+      Failed to start OpAMP client
+      System.Net.WebSockets.WebSocketException (0x80004005): Unable to connect to the remote server
+       ---> System.Net.Http.HttpRequestException: Resource temporarily unavailable (opamp-server:4320)
+       ---> System.Net.Sockets.SocketException (11): Resource temporarily unavailable
+         at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+         at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+         at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at System.Net.Http.HttpConnectionPool.ConnectToTcpHostAsync(String host, Int32 port, HttpRequestMessage initialRequest, Boolean async, CancellationToken cancellationToken)
+         at System.Net.Http.HttpConnectionPool.ConnectAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+         at System.Net.Http.HttpConnectionPool.CreateHttp11ConnectionAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+         at System.Net.Http.HttpConnectionPool.InjectNewHttp11ConnectionAsync(QueueItem queueItem)
+         at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+         at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+         at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+         at System.Net.Http.SocketsHttpHandler.<SendAsync>g__CreateHandlerAndSendAsync|118_0(HttpRequestMessage request, CancellationToken cancellationToken)
+         at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+         at System.Net.WebSockets.WebSocketHandle.ConnectAsync(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken, ClientWebSocketOptions options)
+         at System.Net.WebSockets.ClientWebSocket.ConnectAsyncCore(Uri uri, HttpMessageInvoker invoker, CancellationToken cancellationToken)
+         at OpenTelemetry.OpAmp.Client.Internal.Transport.WebSocket.WsTransport.StartAsync(CancellationToken token)
+         at OpenTelemetry.OpAmp.Client.Internal.OpAmpPipe.StartAsync(CancellationToken token)
+         at OpenTelemetry.OpAmp.Client.OpAmpClient.StartAsync(CancellationToken token)
+         at OpAmpClientSetup.StartAsync(String endpoint, Resource resource, Boolean skipTlsCertificateVerification) in /usr/src/app/src/OpAmpClientSetup.cs:line 61
+         at Program.<Main>$(String[] args) in /usr/src/app/src/Program.cs:line 107
+info: cart.cartstore.ValkeyCartStore[2141337855]
+      Successfully connected to Redis
+info: OpenFeature.Hosting.HostedFeatureLifecycleService[200]
+      Initializing the Feature Lifecycle Manager for state Starting.
+info: OpenFeature.Hosting.Internal.FeatureLifecycleManager[200]
+      Starting initialization of the feature provider
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://[::]:7070
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /usr/src/app
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=readiness
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-6f004358ade5487899da5e1416f89da0, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-6f004358ade5487899da5e1416f89da0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-8b1330c4f51240c2bfa892fb0fc03d1f
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-82a187144bc34851bf819715c9b19c1b
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-da5643c686cb4112bd1eb41a0dbfdf3c
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-499af17d42354e269a3d17e9bde0e3c0
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-10e805dc7b43416dac017aab887943db, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-10e805dc7b43416dac017aab887943db, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-10e805dc7b43416dac017aab887943db
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-a01367d1335d43a79511eb6fbb07fe88
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-ee963dd338514fe29d43cda637392f12, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-ee963dd338514fe29d43cda637392f12, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-ee963dd338514fe29d43cda637392f12
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-3360f37e17dc432aa49f10e69bd11361
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e3a76e6f92cd446bbaeb909de4ebac41
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-e2fef1bb8ac44997b4275fd5d2064624
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-4ba5c1c21fb14da5ac19c05b28f86db5
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-b916e7acac534f998044e1ad23d37e28
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-84e5d9fc27f04f5b88be4717078b2073
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-485d6456c4e9448eb4eef20499380551, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-485d6456c4e9448eb4eef20499380551, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-485d6456c4e9448eb4eef20499380551
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-c4f1def707f5476eb84eb98576b7f3ab
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-720816d632d04368809d482ec07dc1d4, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[911421920]
+      EmptyCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[133092716]
+      AddItemAsync called with userId=uml-720816d632d04368809d482ec07dc1d4, productId=0PUK6V6EV0, quantity=1
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4
+info: cart.cartstore.ValkeyCartStore[1662118147]
+      GetCartAsync called with userId=uml-720816d632d04368809d482ec07dc1d4

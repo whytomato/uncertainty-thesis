@@ -1,0 +1,47 @@
+{
+  "original_sha256": "f3ee5152794dd8f7b1911ec37307218a6cd51cc13de04b4697112b64de38bda2",
+  "services": {
+    "adservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7"
+    },
+    "shippingservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7"
+    },
+    "checkoutservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7"
+    },
+    "currencyservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7"
+    },
+    "emailservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7"
+    },
+    "productcatalogservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7"
+    },
+    "frontend": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+      "ports": [
+        "127.0.0.1:45100:8080"
+      ]
+    },
+    "recommendationservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7"
+    },
+    "loadgenerator": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator:v0.10.7",
+      "profiles": [
+        "load-test"
+      ]
+    },
+    "cartservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7"
+    },
+    "redis-cart": {
+      "image": "redis:alpine"
+    },
+    "paymentservice": {
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7"
+    }
+  }
+}

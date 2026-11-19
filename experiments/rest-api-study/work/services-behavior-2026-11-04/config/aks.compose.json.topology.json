@@ -1,0 +1,119 @@
+{
+  "original_sha256": "e690a104887931199cf813b63ee67e64a178aa2728a2fc70ca81214eed215893",
+  "services": {
+    "documentdb": {
+      "image": "ghcr.io/documentdb/documentdb/documentdb-local:pg17-0.112.0",
+      "ports": [
+        "127.0.0.1:45300:10260"
+      ],
+      "networks": [
+        "backend_services"
+      ]
+    },
+    "rabbitmq": {
+      "image": "rabbitmq:4.3.2-management-alpine",
+      "ports": [
+        "127.0.0.1:45303:15672",
+        "127.0.0.1:45304:5672"
+      ],
+      "networks": [
+        "backend_services"
+      ]
+    },
+    "order-service": {
+      "ports": [
+        "127.0.0.1:45306:3000"
+      ],
+      "networks": [
+        "backend_services"
+      ],
+      "depends_on": {
+        "rabbitmq": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "makeline-service": {
+      "ports": [
+        "127.0.0.1:45309:3001"
+      ],
+      "networks": [
+        "backend_services"
+      ],
+      "depends_on": {
+        "rabbitmq": {
+          "condition": "service_healthy"
+        },
+        "documentdb": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "product-service": {
+      "ports": [
+        "127.0.0.1:45312:3002"
+      ],
+      "networks": [
+        "backend_services"
+      ]
+    },
+    "store-front": {
+      "ports": [
+        "127.0.0.1:45380:8080"
+      ],
+      "networks": [
+        "backend_services"
+      ],
+      "depends_on": [
+        "product-service",
+        "order-service"
+      ]
+    },
+    "store-admin": {
+      "ports": [
+        "127.0.0.1:45381:8081"
+      ],
+      "networks": [
+        "backend_services"
+      ],
+      "depends_on": [
+        "product-service",
+        "makeline-service"
+      ]
+    },
+    "virtual-customer": {
+      "networks": [
+        "backend_services"
+      ],
+      "depends_on": {
+        "order-service": {
+          "condition": "service_healthy"
+        }
+      },
+      "profiles": [
+        "load-test"
+      ]
+    },
+    "virtual-worker": {
+      "networks": [
+        "backend_services"
+      ],
+      "depends_on": {
+        "makeline-service": {
+          "condition": "service_healthy"
+        }
+      },
+      "profiles": [
+        "load-test"
+      ]
+    },
+    "ai-service": {
+      "ports": [
+        "127.0.0.1:45327:5001"
+      ],
+      "networks": [
+        "backend_services"
+      ]
+    }
+  }
+}

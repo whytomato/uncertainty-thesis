@@ -1,0 +1,301 @@
+{
+  "original_sha256": "4e9dc350f6c034f09f356036e527f8dd7a3fd781d1e53a30f1ffc24e2a6b42c3",
+  "services": {
+    "account-opening-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8004,
+          "published": "45610",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "account-opening-worker": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      }
+    },
+    "account-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "45618",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "ai-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8002,
+          "published": "45622",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "authority-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "45626",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "banker-copilot-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "authority-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8005,
+          "published": "45630",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "budget-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "transaction-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8003,
+          "published": "45634",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "chatbot-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "user-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8001,
+          "published": "45638",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "event-processor": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      }
+    },
+    "gateway": {
+      "image": "nginx:1.25-alpine",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "account-service": {
+          "condition": "service_started",
+          "required": true
+        },
+        "transaction-service": {
+          "condition": "service_started",
+          "required": true
+        },
+        "transfer-service": {
+          "condition": "service_started",
+          "required": true
+        },
+        "user-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "target": 80,
+          "published": "45600",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "redis": {
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 6379,
+          "published": "45650",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "transaction-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "45654",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "transfer-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "account-service": {
+          "condition": "service_started",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "transaction-service": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "45658",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "ui-app": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "gateway": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "45680",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "user-service": {
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "45666",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    }
+  }
+}

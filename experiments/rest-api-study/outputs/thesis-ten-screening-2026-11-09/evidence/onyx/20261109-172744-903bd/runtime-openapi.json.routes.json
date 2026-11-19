@@ -1,0 +1,6385 @@
+{
+  "original_sha256": "4e8a4a9d69851077cf6f7f18e18e2c08d9f5613d3c18e86b9d045300d001d73c",
+  "paths": {
+    "/password/change-password": {
+      "post": {
+        "operationId": "change_my_password",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/password/reset_password": {
+      "post": {
+        "operationId": "admin_reset_user_password",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/get-user-chat-sessions": {
+      "get": {
+        "operationId": "get_user_chat_sessions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/update-chat-session-temperature": {
+      "put": {
+        "operationId": "update_chat_session_temperature",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/update-chat-session-reasoning": {
+      "put": {
+        "operationId": "update_chat_session_reasoning",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/update-chat-session-model": {
+      "put": {
+        "operationId": "update_chat_session_model",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/get-chat-session/{session_id}": {
+      "get": {
+        "operationId": "get_chat_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/create-chat-session": {
+      "post": {
+        "operationId": "create_new_chat_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/rename-chat-session": {
+      "put": {
+        "operationId": "rename_chat_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/chat-session/{session_id}": {
+      "patch": {
+        "operationId": "patch_chat_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/delete-all-chat-sessions": {
+      "delete": {
+        "operationId": "delete_all_chat_sessions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/delete-chat-session/{session_id}": {
+      "delete": {
+        "operationId": "delete_chat_session_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/incognito-availability": {
+      "get": {
+        "operationId": "get_incognito_availability",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/end-incognito-session/{session_id}": {
+      "post": {
+        "operationId": "end_incognito_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/send-chat-message": {
+      "post": {
+        "operationId": "handle_send_chat_message",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/set-message-as-latest": {
+      "put": {
+        "operationId": "set_message_as_latest",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/set-preferred-response": {
+      "put": {
+        "operationId": "set_preferred_response_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/create-chat-message-feedback": {
+      "post": {
+        "operationId": "create_chat_feedback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/remove-chat-message-feedback": {
+      "delete": {
+        "operationId": "remove_chat_feedback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/max-selected-document-tokens": {
+      "get": {
+        "operationId": "get_max_document_tokens",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/available-context-tokens/{session_id}": {
+      "get": {
+        "operationId": "get_available_context_tokens_for_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/seed-chat-session-from-slack": {
+      "post": {
+        "operationId": "seed_chat_from_slack",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/file/{file_id}": {
+      "get": {
+        "operationId": "fetch_chat_file",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/search": {
+      "get": {
+        "operationId": "search_chats",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/chat-session/{session_id}/resume-stream": {
+      "get": {
+        "operationId": "resume_chat_stream",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/chat/stop-chat-session/{chat_session_id}": {
+      "post": {
+        "operationId": "stop_chat_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/query/valid-tags": {
+      "get": {
+        "operationId": "get_tags",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/document/document-size-info": {
+      "get": {
+        "operationId": "get_document_info",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/document/chunk-info": {
+      "get": {
+        "operationId": "get_chunk_info",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/users/admin-access": {
+      "patch": {
+        "operationId": "set_user_admin_access_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/users/craft-enabled": {
+      "patch": {
+        "operationId": "set_user_craft_access",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/users/test-upsert-user": {
+      "post": {
+        "operationId": "test_upsert_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/users/accepted": {
+      "get": {
+        "operationId": "list_accepted_users",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/users/accepted/all": {
+      "get": {
+        "operationId": "list_all_accepted_users",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/users/counts": {
+      "get": {
+        "operationId": "get_user_counts",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/users/invited": {
+      "get": {
+        "operationId": "list_invited_users",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/users": {
+      "get": {
+        "operationId": "list_all_users",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/users/download": {
+      "get": {
+        "operationId": "download_users_csv",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/users": {
+      "put": {
+        "operationId": "bulk_invite_users",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/remove-invited-user": {
+      "patch": {
+        "operationId": "remove_invited_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/deactivate-user": {
+      "patch": {
+        "operationId": "deactivate_user_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/delete-user": {
+      "delete": {
+        "operationId": "delete_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/activate-user": {
+      "patch": {
+        "operationId": "activate_user_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/valid-domains": {
+      "get": {
+        "operationId": "get_valid_domains",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "list_all_users_basic_info",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/me/permissions": {
+      "get": {
+        "operationId": "get_current_user_permissions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "verify_user_logged_in",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/temperature-default": {
+      "patch": {
+        "operationId": "update_user_temperature_default_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/reasoning-effort-default": {
+      "patch": {
+        "operationId": "update_user_reasoning_effort_default_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/temperature-override-enabled": {
+      "patch": {
+        "operationId": "update_user_temperature_override_enabled_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/shortcut-enabled": {
+      "patch": {
+        "operationId": "update_user_shortcut_enabled_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/paste-as-tile": {
+      "patch": {
+        "operationId": "update_user_paste_as_tile_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auto-scroll": {
+      "patch": {
+        "operationId": "update_user_auto_scroll_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/theme-preference": {
+      "patch": {
+        "operationId": "update_user_theme_preference_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/language": {
+      "patch": {
+        "operationId": "update_user_language_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/chat-background": {
+      "patch": {
+        "operationId": "update_user_chat_background_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/default-app-mode": {
+      "patch": {
+        "operationId": "update_user_default_app_mode_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/default-model": {
+      "patch": {
+        "operationId": "update_user_default_model_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/personalization": {
+      "patch": {
+        "operationId": "update_user_personalization_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/pinned-assistants": {
+      "patch": {
+        "operationId": "set_pinned_personas_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/assistant-list/update/{assistant_id}": {
+      "patch": {
+        "operationId": "update_user_assistant_visibility_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/assistant/preferences": {
+      "get": {
+        "operationId": "get_user_assistant_preferences",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/assistant/{assistant_id}/preferences": {
+      "patch": {
+        "operationId": "update_assistant_preferences_for_user_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/files/recent": {
+      "get": {
+        "operationId": "get_recent_files",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/oauth-test/claims": {
+      "get": {
+        "operationId": "get_oauth_login_claims",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/search": {
+      "post": {
+        "operationId": "admin_search",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/doc-boosts": {
+      "get": {
+        "operationId": "get_most_boosted_docs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "document_boost_update",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/doc-hidden": {
+      "post": {
+        "operationId": "document_hidden_update",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/genai-api-key/validate": {
+      "get": {
+        "operationId": "validate_existing_genai_api_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/deletion-attempt": {
+      "post": {
+        "operationId": "create_deletion_attempt_for_connector_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/indexing/failed-documents": {
+      "get": {
+        "operationId": "get_failed_documents",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/opensearch-health": {
+      "get": {
+        "operationId": "read_resource_health",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/opensearch-health/popup": {
+      "post": {
+        "operationId": "claim_resource_popup",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/google-drive/service-account-credential": {
+      "put": {
+        "operationId": "upsert_service_account_credential",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/gmail/service-account-credential": {
+      "put": {
+        "operationId": "upsert_gmail_service_account_credential",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector-group-restrictions": {
+      "get": {
+        "operationId": "get_connector_group_restrictions_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/google-drive/check-auth/{credential_id}": {
+      "get": {
+        "operationId": "check_drive_tokens",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/file/upload": {
+      "post": {
+        "operationId": "upload_files_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/{connector_id}/files": {
+      "get": {
+        "operationId": "list_connector_files",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/{connector_id}/files/update": {
+      "post": {
+        "operationId": "update_connector_files",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector": {
+      "get": {
+        "operationId": "get_connectors_by_credential",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_connector_from_model",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/failed-indexing-status": {
+      "get": {
+        "operationId": "get_currently_failed_indexing_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/status": {
+      "get": {
+        "operationId": "get_connector_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/indexing-status": {
+      "post": {
+        "operationId": "get_connector_indexing_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector-with-mock-credential": {
+      "post": {
+        "operationId": "create_connector_with_mock_credential",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector-with-credential": {
+      "post": {
+        "operationId": "create_connector_with_credential",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/{connector_id}": {
+      "patch": {
+        "operationId": "update_connector_from_model",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_connector_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector/run-once": {
+      "post": {
+        "operationId": "connector_run_once",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector/gmail/authorize/{credential_id}": {
+      "get": {
+        "operationId": "gmail_auth",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector/google-drive/authorize/{credential_id}": {
+      "get": {
+        "operationId": "google_drive_auth",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector/gmail/callback": {
+      "get": {
+        "operationId": "gmail_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector/google-drive/callback": {
+      "get": {
+        "operationId": "google_drive_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector": {
+      "get": {
+        "operationId": "get_connectors",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/indexed-sources": {
+      "get": {
+        "operationId": "get_indexed_sources",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector/{connector_id}": {
+      "get": {
+        "operationId": "get_connector_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector-request": {
+      "post": {
+        "operationId": "submit_connector_request",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector-status": {
+      "get": {
+        "operationId": "get_basic_connector_indexing_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential": {
+      "get": {
+        "operationId": "list_credentials_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/similar-credentials/{source_type}": {
+      "get": {
+        "operationId": "get_cc_source_full_info",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential/{credential_id}": {
+      "delete": {
+        "operationId": "delete_credential_by_id_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "update_credential_data",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential/swap": {
+      "put": {
+        "operationId": "swap_credentials_for_connector",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/credential": {
+      "post": {
+        "operationId": "create_credential_from_model",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "list_credentials",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/credential/private-key": {
+      "post": {
+        "operationId": "create_credential_with_private_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/credential/{credential_id}": {
+      "get": {
+        "operationId": "get_credential_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "update_credential_from_model",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_credential_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential/private-key/{credential_id}": {
+      "put": {
+        "operationId": "update_credential_private_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential/{credential_id}/sharing": {
+      "put": {
+        "operationId": "update_credential_sharing_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/credential/force/{credential_id}": {
+      "delete": {
+        "operationId": "force_delete_credential_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential/{credential_id}/capability-check": {
+      "post": {
+        "operationId": "trigger_capability_check",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential/{credential_id}/capability-report": {
+      "get": {
+        "operationId": "get_capability_report",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential/capability-reports": {
+      "get": {
+        "operationId": "list_capability_reports_for_source",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/credential/{credential_id}/binding-check": {
+      "post": {
+        "operationId": "check_credential_binding",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/draft-credential/binding-check": {
+      "post": {
+        "operationId": "check_draft_credential_binding",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector-checks/plan": {
+      "post": {
+        "operationId": "plan_draft_checks",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector-checks/runs": {
+      "post": {
+        "operationId": "start_draft_check_run",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector-checks/runs/{run_id}/cancel": {
+      "post": {
+        "operationId": "cancel_draft_check_run",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/connector-checks/runs/{run_id}": {
+      "get": {
+        "operationId": "get_draft_check_run",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/input_prompt": {
+      "get": {
+        "operationId": "list_input_prompts",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_input_prompt",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/input_prompt/{input_prompt_id}": {
+      "get": {
+        "operationId": "get_input_prompt",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_input_prompt",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_input_prompt",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/input_prompt/{input_prompt_id}/hide": {
+      "post": {
+        "operationId": "hide_input_prompt_for_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/input_prompt/{input_prompt_id}": {
+      "delete": {
+        "operationId": "delete_public_input_prompt",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/index-attempts": {
+      "get": {
+        "operationId": "get_cc_pair_index_attempts",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/index-attempt/{index_attempt_id}/stage-metrics": {
+      "get": {
+        "operationId": "get_index_attempt_stage_metrics",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/runs": {
+      "get": {
+        "operationId": "get_cc_pair_runs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/runs/resolve": {
+      "post": {
+        "operationId": "resolve_cc_pair_runs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/runs/resolvable-count": {
+      "get": {
+        "operationId": "get_resolvable_cc_pair_runs_count",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/runs/resolve-matching": {
+      "post": {
+        "operationId": "resolve_matching_cc_pair_runs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/throughput": {
+      "get": {
+        "operationId": "get_cc_pair_throughput",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/index-attempt/{index_attempt_id}/cancel": {
+      "post": {
+        "operationId": "cancel_index_attempt",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}": {
+      "get": {
+        "operationId": "get_cc_pair_full_info",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/hierarchy-breakdown": {
+      "get": {
+        "operationId": "get_cc_pair_hierarchy_breakdown",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/status": {
+      "put": {
+        "operationId": "update_cc_pair_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/name": {
+      "put": {
+        "operationId": "update_cc_pair_name",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/property": {
+      "put": {
+        "operationId": "update_cc_pair_property",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/release-indexing-hold": {
+      "post": {
+        "operationId": "release_indexing_hold",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/last_pruned": {
+      "get": {
+        "operationId": "get_cc_pair_last_pruned",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/prune": {
+      "post": {
+        "operationId": "prune_cc_pair",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/get-docs-sync-status": {
+      "get": {
+        "operationId": "get_docs_sync_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/errors": {
+      "get": {
+        "operationId": "get_cc_pair_indexing_errors",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/connector/{connector_id}/credential/{credential_id}": {
+      "put": {
+        "operationId": "associate_credential_to_connector",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "dissociate_credential_from_connector",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/index-monitoring/overview": {
+      "get": {
+        "operationId": "get_indexing_overview",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/index-monitoring/connectors": {
+      "get": {
+        "operationId": "get_indexing_connectors",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/index-monitoring/runs/resolvable-count": {
+      "get": {
+        "operationId": "get_resolvable_indexing_runs_count",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/index-monitoring/runs/resolve": {
+      "post": {
+        "operationId": "resolve_indexing_runs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/index-monitoring/runs": {
+      "get": {
+        "operationId": "get_indexing_runs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/edit/plan": {
+      "post": {
+        "operationId": "plan_cc_pair_edit",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/edit/plan/{plan_id}": {
+      "get": {
+        "operationId": "get_cc_pair_edit_plan",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/edit/apply": {
+      "post": {
+        "operationId": "apply_cc_pair_edit",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/edit/checks": {
+      "post": {
+        "operationId": "start_cc_pair_edit_checks",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/edit/files": {
+      "post": {
+        "operationId": "stage_cc_pair_edit_files",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/indexing/targeted-reindex": {
+      "post": {
+        "operationId": "submit_targeted_reindex",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/indexing/targeted-reindex/{job_id}": {
+      "get": {
+        "operationId": "get_targeted_reindex_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects": {
+      "get": {
+        "operationId": "get_projects",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/create": {
+      "post": {
+        "operationId": "create_project",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/file/upload": {
+      "post": {
+        "operationId": "upload_user_files",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/{project_id}": {
+      "get": {
+        "operationId": "get_project",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "update_project",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_project",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/files/{project_id}": {
+      "get": {
+        "operationId": "get_files_in_project",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/{project_id}/files/{file_id}": {
+      "delete": {
+        "operationId": "unlink_user_file_from_project",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "link_user_file_to_project",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/{project_id}/instructions": {
+      "get": {
+        "operationId": "get_project_instructions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "upsert_project_instructions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/{project_id}/details": {
+      "get": {
+        "operationId": "get_project_details",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/file/{file_id}": {
+      "delete": {
+        "operationId": "delete_user_file",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "get_user_file",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/file/statuses": {
+      "post": {
+        "operationId": "get_user_file_statuses",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/{project_id}/move_chat_session": {
+      "post": {
+        "operationId": "move_chat_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/remove_chat_session": {
+      "post": {
+        "operationId": "remove_chat_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/session/{chat_session_id}/token-count": {
+      "get": {
+        "operationId": "get_chat_session_project_token_count",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/session/{chat_session_id}/files": {
+      "get": {
+        "operationId": "get_chat_session_project_files",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/projects/{project_id}/token-count": {
+      "get": {
+        "operationId": "get_project_total_token_count",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/webapp/{path}": {
+      "get": {
+        "operationId": "get_webapp",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/webapp": {
+      "get": {
+        "operationId": "get_webapp",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/static-preview/{token}/{path}": {
+      "get": {
+        "operationId": "read_static_preview",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions": {
+      "get": {
+        "operationId": "list_sessions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}": {
+      "get": {
+        "operationId": "get_session_details",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/skills/reload": {
+      "post": {
+        "operationId": "reload_session_skills",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/sandbox-status": {
+      "get": {
+        "operationId": "get_sandbox_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/pre-provisioned-check": {
+      "get": {
+        "operationId": "check_pre_provisioned_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/generate-name": {
+      "post": {
+        "operationId": "generate_session_name",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/name": {
+      "put": {
+        "operationId": "update_session_name",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/public": {
+      "patch": {
+        "operationId": "set_session_public",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/restore": {
+      "post": {
+        "operationId": "restore_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/snapshot": {
+      "post": {
+        "operationId": "create_session_snapshot",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/opencode-history-snapshot": {
+      "post": {
+        "operationId": "create_session_opencode_history_snapshot",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/artifacts": {
+      "get": {
+        "operationId": "list_artifacts",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/output-cards": {
+      "get": {
+        "operationId": "get_output_cards",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/output-cards/viewed": {
+      "patch": {
+        "operationId": "view_output_cards",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/output-cards/{artifact_id}/viewed": {
+      "patch": {
+        "operationId": "view_output_card",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/outputs": {
+      "get": {
+        "operationId": "get_output_inventory",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/files": {
+      "get": {
+        "operationId": "list_directory",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/artifacts/{path}": {
+      "get": {
+        "operationId": "download_artifact",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/export-docx/{path}": {
+      "get": {
+        "operationId": "export_docx",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/pptx-preview/{path}": {
+      "get": {
+        "operationId": "get_pptx_preview",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/output-thumbnail/{path}": {
+      "get": {
+        "operationId": "get_output_thumbnail",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/webapp-info": {
+      "get": {
+        "operationId": "get_webapp_info",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/webapp-download": {
+      "get": {
+        "operationId": "download_webapp",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/download-directory/{path}": {
+      "get": {
+        "operationId": "download_directory",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/upload": {
+      "post": {
+        "operationId": "upload_file_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/files/{path}": {
+      "delete": {
+        "operationId": "delete_file_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/scheduled-run-context": {
+      "get": {
+        "operationId": "get_session_scheduled_run_context",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/scheduled-run-events": {
+      "get": {
+        "operationId": "get_session_scheduled_run_events",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/static-preview/{path}": {
+      "post": {
+        "operationId": "create_static_preview",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/messages": {
+      "get": {
+        "operationId": "list_messages",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/send-message": {
+      "post": {
+        "operationId": "send_message",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/subagents/{subagent_session_id}/send-message": {
+      "post": {
+        "operationId": "send_subagent_message",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/interrupt": {
+      "post": {
+        "operationId": "interrupt_message",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/turns/active": {
+      "get": {
+        "operationId": "get_active_interactive_turn",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/turns/{turn_id}": {
+      "get": {
+        "operationId": "get_interactive_turn",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/sessions/{session_id}/turns/{turn_id}/events": {
+      "get": {
+        "operationId": "get_interactive_turn_events",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/user-library/tree": {
+      "get": {
+        "operationId": "get_library_tree",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/user-library/upload": {
+      "post": {
+        "operationId": "upload_files",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/user-library/upload-zip": {
+      "post": {
+        "operationId": "upload_zip",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/user-library/directories": {
+      "post": {
+        "operationId": "create_directory",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/user-library/files/{document_id}": {
+      "delete": {
+        "operationId": "delete_file",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/scheduled-tasks": {
+      "get": {
+        "operationId": "list_scheduled_tasks",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_task",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/scheduled-tasks/{task_id}": {
+      "get": {
+        "operationId": "get_task",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_task",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_task",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/scheduled-tasks/{task_id}/run-now": {
+      "post": {
+        "operationId": "run_now",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/scheduled-tasks/{task_id}/runs": {
+      "get": {
+        "operationId": "list_task_runs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/scheduled-tasks/{task_id}/action-policies": {
+      "get": {
+        "operationId": "list_task_action_policies",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/apps/{external_app_id}/credentials": {
+      "post": {
+        "operationId": "upsert_user_credentials",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "disconnect_user_from_external_app",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/apps": {
+      "get": {
+        "operationId": "list_external_apps",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/apps/connect/{request_id}/decision": {
+      "post": {
+        "operationId": "resolve_connect_app_request",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/apps/{external_app_id}/oauth/start": {
+      "get": {
+        "operationId": "start_external_app_oauth",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/apps/oauth/callback": {
+      "post": {
+        "operationId": "handle_external_app_oauth_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/debug/opencode-logs/stream": {
+      "get": {
+        "operationId": "stream_opencode_logs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/approvals/sessions/{session_id}": {
+      "get": {
+        "operationId": "list_session_approvals",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/approvals/sessions/{session_id}/status": {
+      "get": {
+        "operationId": "list_session_approval_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/approvals/sessions/{session_id}/live": {
+      "get": {
+        "operationId": "list_live_approvals",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/approvals/{approval_id}/decision": {
+      "post": {
+        "operationId": "submit_decision",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/action-policies/{kind}/{target_id}": {
+      "get": {
+        "operationId": "get_personal_action_policies",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/action-policies": {
+      "get": {
+        "operationId": "list_personal_action_policies",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/action-policies/{gated_app_id}": {
+      "put": {
+        "operationId": "save_personal_action_policies",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/admin/action-policies/{kind}/{target_id}": {
+      "get": {
+        "operationId": "get_workspace_action_policies",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/admin/action-policies": {
+      "get": {
+        "operationId": "list_workspace_action_policies",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/admin/apps/built-in": {
+      "post": {
+        "operationId": "create_built_in_external_app",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/admin/apps/{external_app_id}": {
+      "patch": {
+        "operationId": "update_external_app_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_external_app_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/admin/apps/custom": {
+      "post": {
+        "operationId": "create_custom_external_app",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/admin/apps": {
+      "get": {
+        "operationId": "list_external_apps_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/admin/apps/built-in/options": {
+      "get": {
+        "operationId": "list_built_in_external_apps",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/build/admin/base-instructions": {
+      "get": {
+        "operationId": "get_base_instructions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/image-generation/generate": {
+      "post": {
+        "operationId": "generate_image",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/document-set": {
+      "post": {
+        "operationId": "create_document_set",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_document_set",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/document-set/{document_set_id}": {
+      "delete": {
+        "operationId": "delete_document_set",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "get_document_set",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/document-set": {
+      "get": {
+        "operationId": "list_document_sets_for_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/document-set-public": {
+      "get": {
+        "operationId": "document_set_public",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/hierarchy-nodes": {
+      "get": {
+        "operationId": "list_accessible_hierarchy_nodes",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/hierarchy-nodes/documents": {
+      "post": {
+        "operationId": "list_accessible_hierarchy_node_documents",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/hierarchy-nodes/search": {
+      "get": {
+        "operationId": "search_hierarchy_nodes",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search": {
+      "post": {
+        "operationId": "search",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/set-new-search-settings": {
+      "post": {
+        "operationId": "set_new_search_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/cancel-new-embedding": {
+      "post": {
+        "operationId": "cancel_new_embedding",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/delete-search-settings": {
+      "delete": {
+        "operationId": "delete_search_settings_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/get-current-search-settings": {
+      "get": {
+        "operationId": "get_current_search_settings_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/get-secondary-search-settings": {
+      "get": {
+        "operationId": "get_secondary_search_settings_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/reindex-progress": {
+      "get": {
+        "operationId": "get_reindex_progress",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/cc-pair-ids-backfill-progress": {
+      "get": {
+        "operationId": "get_cc_pair_ids_backfill_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/cc-pair-access-mode": {
+      "put": {
+        "operationId": "update_cc_pair_access_mode",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/reindex-errors": {
+      "get": {
+        "operationId": "get_reindex_errors",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/reindex/port/resume": {
+      "post": {
+        "operationId": "resume_paused_port",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/get-all-search-settings": {
+      "get": {
+        "operationId": "get_all_search_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/update-inference-settings": {
+      "post": {
+        "operationId": "update_saved_search_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/unstructured-api-key-set": {
+      "get": {
+        "operationId": "unstructured_api_key_set",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/upsert-unstructured-api-key": {
+      "put": {
+        "operationId": "upsert_unstructured_api_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search-settings/delete-unstructured-api-key": {
+      "delete": {
+        "operationId": "delete_unstructured_api_key_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/slack-app/channel": {
+      "post": {
+        "operationId": "create_slack_channel_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "list_slack_channel_configs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/slack-app/channel/{slack_channel_config_id}": {
+      "patch": {
+        "operationId": "patch_slack_channel_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_slack_channel_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/slack-app/bots": {
+      "post": {
+        "operationId": "create_bot",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "list_bots",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/slack-app/bots/{slack_bot_id}": {
+      "patch": {
+        "operationId": "patch_bot",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_bot",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "get_bot_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/slack-app/bots/{bot_id}/config": {
+      "get": {
+        "operationId": "list_bot_configs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/discord-bot/config": {
+      "get": {
+        "operationId": "get_bot_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_bot_request",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_bot_config_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/discord-bot/service-api-key": {
+      "delete": {
+        "operationId": "delete_service_api_key_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/discord-bot/guilds": {
+      "get": {
+        "operationId": "list_guild_configs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_guild_request",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/discord-bot/guilds/{config_id}": {
+      "get": {
+        "operationId": "get_guild_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "update_guild_request",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_guild_request",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/discord-bot/guilds/{config_id}/channels": {
+      "get": {
+        "operationId": "list_channel_configs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/discord-bot/guilds/{guild_config_id}/channels/{channel_config_id}": {
+      "patch": {
+        "operationId": "update_channel_request",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/persona/{persona_id}/public": {
+      "patch": {
+        "operationId": "patch_user_persona_public_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/persona": {
+      "post": {
+        "operationId": "create_persona",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "list_personas",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/persona/{persona_id}": {
+      "patch": {
+        "operationId": "update_persona",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_persona",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "get_persona",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/persona/labels": {
+      "get": {
+        "operationId": "get_labels",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_label",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/persona/{persona_id}/share": {
+      "patch": {
+        "operationId": "share_persona",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/persona/{persona_id}/transfer-ownership": {
+      "post": {
+        "operationId": "transfer_persona_ownership_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/persona/{persona_id}/share/me": {
+      "delete": {
+        "operationId": "leave_persona_shares",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/persona/{persona_id}/avatar": {
+      "get": {
+        "operationId": "get_persona_avatar",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/persona/{persona_id}/listed": {
+      "patch": {
+        "operationId": "patch_persona_visibility",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/persona/{persona_id}/featured": {
+      "patch": {
+        "operationId": "patch_persona_featured_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/persona": {
+      "get": {
+        "operationId": "list_personas_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/persona/{persona_id}/undelete": {
+      "patch": {
+        "operationId": "undelete_persona",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/persona/upload-image": {
+      "post": {
+        "operationId": "upload_file",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/persona/label/{label_id}": {
+      "patch": {
+        "operationId": "patch_persona_label",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_label",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/agents": {
+      "get": {
+        "operationId": "get_agents_paginated",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/agents/display-priorities": {
+      "patch": {
+        "operationId": "patch_agents_display_priorities",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/agents": {
+      "get": {
+        "operationId": "get_agents_admin_paginated",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/default-assistant/configuration": {
+      "get": {
+        "operationId": "get_default_assistant_configuration",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/default-assistant": {
+      "patch": {
+        "operationId": "update_default_assistant",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/default-assistant/tools": {
+      "patch": {
+        "operationId": "update_default_assistant_tools",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/notifications": {
+      "get": {
+        "operationId": "get_notifications_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/notifications/summary": {
+      "get": {
+        "operationId": "get_notifications_summary_api",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/notifications/dismiss-all": {
+      "post": {
+        "operationId": "dismiss_all_notifications_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/notifications/{notification_id}/dismiss": {
+      "post": {
+        "operationId": "dismiss_notification_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/banner": {
+      "get": {
+        "operationId": "get_admin_banner_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "upsert_admin_banner",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_admin_banner",
+        "responses": [
+          "204",
+          "422"
+        ]
+      }
+    },
+    "/tool/openapi": {
+      "get": {
+        "operationId": "list_openapi_tools",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/tool/{tool_id}": {
+      "get": {
+        "operationId": "get_custom_tool",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/tool/{tool_id}/preferences": {
+      "patch": {
+        "operationId": "update_tool_user_preferences",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/tool": {
+      "get": {
+        "operationId": "list_tools",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/tool/custom": {
+      "post": {
+        "operationId": "create_custom_tool",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/tool/custom/{tool_id}": {
+      "put": {
+        "operationId": "update_custom_tool",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_custom_tool",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/tool/status": {
+      "patch": {
+        "operationId": "update_tools_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/tool/custom/validate": {
+      "post": {
+        "operationId": "validate_tool",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth-config/initiate": {
+      "post": {
+        "operationId": "initiate_oauth_flow",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth-config/callback": {
+      "post": {
+        "operationId": "handle_oauth_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth-config/{oauth_config_id}/token": {
+      "delete": {
+        "operationId": "revoke_oauth_token",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/oauth-config/pkce-support": {
+      "post": {
+        "operationId": "check_pkce_support",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/oauth-config/test/initiate": {
+      "post": {
+        "operationId": "initiate_oauth_test",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/oauth-config/test/callback": {
+      "post": {
+        "operationId": "complete_oauth_test",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/oauth-config/create": {
+      "post": {
+        "operationId": "create_oauth_config_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/oauth-config": {
+      "get": {
+        "operationId": "list_oauth_configs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/oauth-config/{oauth_config_id}": {
+      "get": {
+        "operationId": "get_oauth_config_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "update_oauth_config_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_oauth_config_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user-oauth-token/status": {
+      "get": {
+        "operationId": "get_user_oauth_token_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "readiness",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "healthcheck",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/auth/type": {
+      "get": {
+        "operationId": "get_auth_type",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/version": {
+      "get": {
+        "operationId": "get_version",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/versions": {
+      "get": {
+        "operationId": "get_versions",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/onyx-api/connector-docs/{cc_pair_id}": {
+      "get": {
+        "operationId": "get_docs_by_connector_credential_pair",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/onyx-api/ingestion": {
+      "get": {
+        "operationId": "get_ingestion_docs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "upsert_ingestion_doc",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/onyx-api/ingestion/{document_id}": {
+      "delete": {
+        "operationId": "delete_ingestion_doc",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/settings": {
+      "get": {
+        "operationId": "fetch_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/settings": {
+      "patch": {
+        "operationId": "admin_patch_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/security": {
+      "get": {
+        "operationId": "get_security_settings_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "put_security_settings_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/security/pinned-fields": {
+      "get": {
+        "operationId": "get_pinned_fields_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/sso/provider-type": {
+      "get": {
+        "operationId": "list_supported_sso_provider_types",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/sso/provider": {
+      "get": {
+        "operationId": "list_sso_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_sso_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/sso/provider/{provider_id}": {
+      "patch": {
+        "operationId": "update_sso_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_sso_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/sso/provider/{provider_id}/enabled": {
+      "post": {
+        "operationId": "set_sso_provider_enabled_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/sso/provider/{provider_id}/handoff": {
+      "get": {
+        "operationId": "sso_provider_handoff_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/sso/domain/records": {
+      "post": {
+        "operationId": "sso_domain_records_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/sso/domain/verify-dns": {
+      "post": {
+        "operationId": "verify_sso_domain_via_dns_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/custom-provider-names": {
+      "get": {
+        "operationId": "fetch_custom_provider_names",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/built-in/options": {
+      "get": {
+        "operationId": "fetch_llm_options",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/built-in/options/{provider_name}": {
+      "get": {
+        "operationId": "fetch_llm_provider_options",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/test": {
+      "post": {
+        "operationId": "test_llm_configuration",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/test/default": {
+      "post": {
+        "operationId": "test_default_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/provider": {
+      "get": {
+        "operationId": "list_llm_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "put_llm_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/provider/{provider_id}": {
+      "get": {
+        "operationId": "get_llm_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_llm_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/router-models": {
+      "get": {
+        "operationId": "list_router_model_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/model-routing": {
+      "patch": {
+        "operationId": "update_model_routing",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/decision-provider": {
+      "put": {
+        "operationId": "put_decision_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/decision-provider/test": {
+      "post": {
+        "operationId": "test_decision_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/default": {
+      "post": {
+        "operationId": "set_provider_as_default",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/default-vision": {
+      "post": {
+        "operationId": "set_provider_as_default_vision",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/default-chat-naming": {
+      "post": {
+        "operationId": "set_provider_as_default_chat_naming",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "clear_default_chat_naming",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/default-craft": {
+      "post": {
+        "operationId": "set_provider_as_default_craft",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "clear_default_craft",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/default-search-selection": {
+      "post": {
+        "operationId": "set_provider_as_default_search_selection",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "clear_default_search_selection",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/decision-model": {
+      "get": {
+        "operationId": "get_decision_model_configuration",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "set_decision_model",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_decision_model",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/auto-config": {
+      "get": {
+        "operationId": "get_auto_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/vision-providers": {
+      "get": {
+        "operationId": "get_vision_capable_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/provider-contextual-cost": {
+      "get": {
+        "operationId": "get_provider_contextual_cost",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/bedrock/available-models": {
+      "post": {
+        "operationId": "get_bedrock_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/ollama/available-models": {
+      "post": {
+        "operationId": "get_ollama_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/typesafe/available-models": {
+      "post": {
+        "operationId": "get_typesafe_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/openrouter/available-models": {
+      "post": {
+        "operationId": "get_openrouter_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/lm-studio/available-models": {
+      "post": {
+        "operationId": "get_lm_studio_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/litellm/available-models": {
+      "post": {
+        "operationId": "get_litellm_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/bifrost/available-models": {
+      "post": {
+        "operationId": "get_bifrost_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/nebius-tokenfactory/available-models": {
+      "post": {
+        "operationId": "get_nebius_tokenfactory_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/openai-compatible/available-models": {
+      "post": {
+        "operationId": "get_openai_compatible_server_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/vercel-ai-gateway/available-models": {
+      "post": {
+        "operationId": "get_vercel_ai_gateway_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/llm/portkey/available-models": {
+      "post": {
+        "operationId": "get_portkey_available_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/kg/exposed": {
+      "get": {
+        "operationId": "get_kg_exposed",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/kg/reset": {
+      "put": {
+        "operationId": "reset_kg",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/kg/config": {
+      "get": {
+        "operationId": "get_kg_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "enable_or_disable_kg",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/kg/entity-types": {
+      "get": {
+        "operationId": "get_kg_entity_types",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "update_kg_entity_types",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/llm/provider/{provider_id}/models": {
+      "get": {
+        "operationId": "list_llm_provider_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/llm/provider": {
+      "get": {
+        "operationId": "list_llm_provider_basics",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/llm/persona/{persona_id}/providers": {
+      "get": {
+        "operationId": "list_llm_providers_for_persona",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/code-interpreter/health": {
+      "get": {
+        "operationId": "get_code_interpreter_health",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/code-interpreter": {
+      "get": {
+        "operationId": "get_code_interpreter",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "update_code_interpreter",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/image-generation/test": {
+      "post": {
+        "operationId": "test_image_generation",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/image-generation/config": {
+      "post": {
+        "operationId": "create_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "get_all_configs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/image-generation/config/{image_provider_id}/credentials": {
+      "get": {
+        "operationId": "get_config_credentials",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/image-generation/config/{image_provider_id}": {
+      "put": {
+        "operationId": "update_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_config",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/image-generation/config/{image_provider_id}/default": {
+      "post": {
+        "operationId": "set_config_as_default",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "unset_config_as_default",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/embedding/test-embedding": {
+      "post": {
+        "operationId": "test_embedding_configuration",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/embedding": {
+      "get": {
+        "operationId": "list_embedding_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/embedding/embedding-provider": {
+      "get": {
+        "operationId": "list_embedding_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "put_cloud_embedding_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/embedding/embedding-provider/{provider_type}": {
+      "get": {
+        "operationId": "get_embedding_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_embedding_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/web-search/search": {
+      "post": {
+        "operationId": "execute_web_search",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/web-search/search-lite": {
+      "post": {
+        "operationId": "execute_web_search_lite",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/web-search/open-urls": {
+      "post": {
+        "operationId": "execute_open_urls",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/search-providers": {
+      "get": {
+        "operationId": "list_search_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "upsert_search_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/search-providers/{provider_id}": {
+      "delete": {
+        "operationId": "delete_search_provider",
+        "responses": [
+          "204",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/search-providers/{provider_id}/activate": {
+      "post": {
+        "operationId": "activate_search_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/search-providers/{provider_id}/deactivate": {
+      "post": {
+        "operationId": "deactivate_search_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/search-providers/test": {
+      "post": {
+        "operationId": "test_search_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/content-providers": {
+      "get": {
+        "operationId": "list_content_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "upsert_content_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/content-providers/{provider_id}": {
+      "delete": {
+        "operationId": "delete_content_provider",
+        "responses": [
+          "204",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/content-providers/{provider_id}/activate": {
+      "post": {
+        "operationId": "activate_content_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/content-providers/reset-default": {
+      "post": {
+        "operationId": "reset_content_provider_default",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/content-providers/{provider_id}/deactivate": {
+      "post": {
+        "operationId": "deactivate_content_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/web-search/content-providers/test": {
+      "post": {
+        "operationId": "test_content_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/tracing/providers": {
+      "get": {
+        "operationId": "list_tracing_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "upsert_tracing_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/tracing/providers/{provider_type}": {
+      "delete": {
+        "operationId": "disconnect_tracing_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/tracing/providers/test": {
+      "post": {
+        "operationId": "test_tracing_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/tracing/providers/{provider_type}/adopt-env": {
+      "post": {
+        "operationId": "adopt_env_tracing_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/providers": {
+      "get": {
+        "operationId": "list_voice_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "upsert_voice_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/providers/{provider_id}": {
+      "delete": {
+        "operationId": "delete_voice_provider_endpoint",
+        "responses": [
+          "204",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/providers/{provider_id}/activate-stt": {
+      "post": {
+        "operationId": "activate_stt_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/providers/{provider_id}/deactivate-stt": {
+      "post": {
+        "operationId": "deactivate_stt_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/providers/{provider_id}/activate-tts": {
+      "post": {
+        "operationId": "activate_tts_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/providers/{provider_id}/deactivate-tts": {
+      "post": {
+        "operationId": "deactivate_tts_provider_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/providers/test": {
+      "post": {
+        "operationId": "test_voice_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/providers/{provider_id}/voices": {
+      "get": {
+        "operationId": "get_provider_voices",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/voice/voices": {
+      "get": {
+        "operationId": "get_voices_by_type",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/voice/status": {
+      "get": {
+        "operationId": "get_voice_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/voice/transcribe": {
+      "post": {
+        "operationId": "transcribe_audio",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/voice/synthesize": {
+      "post": {
+        "operationId": "synthesize_speech",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/voice/settings": {
+      "patch": {
+        "operationId": "update_voice_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/voice/ws-token": {
+      "post": {
+        "operationId": "get_ws_token",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/cost-overrides": {
+      "get": {
+        "operationId": "list_cost_overrides",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_cost_override_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/cost-overrides/{model_configuration_id}": {
+      "put": {
+        "operationId": "update_cost_override_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_cost_override_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/usage": {
+      "get": {
+        "operationId": "get_my_usage",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/usage/export": {
+      "get": {
+        "operationId": "export_usage",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/usage/system": {
+      "get": {
+        "operationId": "get_system_usage",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/usage/reset": {
+      "post": {
+        "operationId": "reset_usage",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/api-key": {
+      "get": {
+        "operationId": "list_api_keys",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_api_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/api-key/{api_key_id}": {
+      "get": {
+        "operationId": "get_api_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "update_existing_api_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_api_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/api-key/{api_key_id}/regenerate": {
+      "post": {
+        "operationId": "regenerate_existing_api_key",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/connector/oauth/authorize/{source}": {
+      "get": {
+        "operationId": "oauth_authorize",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/connector/oauth/callback/{source}": {
+      "get": {
+        "operationId": "oauth_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/connector/oauth/details/{source}": {
+      "get": {
+        "operationId": "oauth_details",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated": {
+      "post": {
+        "operationId": "create_federated_connector",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "get_federated_connectors",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/{id}/entities": {
+      "get": {
+        "operationId": "get_entities",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/{id}/credentials/schema": {
+      "get": {
+        "operationId": "get_credentials_schema",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/sources/{source}/configuration/schema": {
+      "get": {
+        "operationId": "get_configuration_schema_by_source",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/sources/{source}/credentials/schema": {
+      "get": {
+        "operationId": "get_credentials_schema_by_source",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/sources/{source}/credentials/validate": {
+      "post": {
+        "operationId": "validate_credentials",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/{id}/entities/validate": {
+      "head": {
+        "operationId": "validate_entities",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/{id}/authorize": {
+      "get": {
+        "operationId": "get_authorize_url",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/callback": {
+      "post": {
+        "operationId": "handle_oauth_callback_generic",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/oauth-status": {
+      "get": {
+        "operationId": "get_user_oauth_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/{id}": {
+      "get": {
+        "operationId": "get_federated_connector_detail",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "update_federated_connector_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_federated_connector_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/federated/{id}/oauth": {
+      "delete": {
+        "operationId": "disconnect_oauth_token",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/oauth/client-metadata": {
+      "get": {
+        "operationId": "get_mcp_oauth_client_metadata",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/mcp/oauth/connect": {
+      "post": {
+        "operationId": "connect_user_oauth",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/oauth/callback": {
+      "post": {
+        "operationId": "process_oauth_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/user-credentials": {
+      "post": {
+        "operationId": "save_user_credentials",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/user-credentials/{server_id}": {
+      "delete": {
+        "operationId": "delete_user_credentials",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/server/{server_id}/preferences": {
+      "patch": {
+        "operationId": "update_mcp_user_preferences",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/servers/persona/{assistant_id}": {
+      "get": {
+        "operationId": "get_mcp_servers_for_assistant",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/servers": {
+      "get": {
+        "operationId": "get_mcp_servers_for_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/servers/craft": {
+      "get": {
+        "operationId": "get_craft_mcp_servers_for_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/mcp/server/{server_id}/tools": {
+      "get": {
+        "operationId": "user_list_mcp_tools_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/probe": {
+      "post": {
+        "operationId": "stream_admin_mcp_probe",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/oauth/discover": {
+      "post": {
+        "operationId": "discover_admin_oauth",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/oauth/connect": {
+      "post": {
+        "operationId": "connect_admin_oauth",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/server/{server_id}/tools": {
+      "get": {
+        "operationId": "admin_list_mcp_tools_by_id",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/server/{server_id}/tools/snapshots": {
+      "get": {
+        "operationId": "get_mcp_server_tools_snapshots",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/servers/{server_id}": {
+      "get": {
+        "operationId": "get_mcp_server_detail",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/tools": {
+      "get": {
+        "operationId": "get_all_mcp_tools",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/server/{server_id}/status": {
+      "patch": {
+        "operationId": "update_mcp_server_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/servers": {
+      "get": {
+        "operationId": "get_mcp_servers_for_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/server/{server_id}/db-tools": {
+      "get": {
+        "operationId": "get_mcp_server_db_tools",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/servers/create": {
+      "post": {
+        "operationId": "upsert_mcp_server",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/servers/update": {
+      "post": {
+        "operationId": "update_mcp_server_with_tools",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/setup": {
+      "post": {
+        "operationId": "setup_mcp_server",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/server": {
+      "post": {
+        "operationId": "create_mcp_server_simple",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/mcp/server/{server_id}": {
+      "patch": {
+        "operationId": "update_mcp_server_simple",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_mcp_server_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills": {
+      "get": {
+        "operationId": "list_skills_for_current_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/bulk": {
+      "post": {
+        "operationId": "bulk_update_skills",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/{skill_id}/enabled": {
+      "put": {
+        "operationId": "set_skill_enabled_for_current_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/{skill_id}": {
+      "get": {
+        "operationId": "fetch_skill_for_current_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/{skill_id}/preview": {
+      "get": {
+        "operationId": "preview_skill_for_current_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom": {
+      "post": {
+        "operationId": "create_custom_skill",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/batch": {
+      "post": {
+        "operationId": "create_custom_skills_batch",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/github/preview": {
+      "post": {
+        "operationId": "preview_github_skills",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/github/import": {
+      "post": {
+        "operationId": "import_github_skills",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/editor": {
+      "post": {
+        "operationId": "create_custom_skill_from_editor",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/{skill_id}/edit": {
+      "get": {
+        "operationId": "fetch_custom_skill_for_edit",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/bundle/inspect": {
+      "post": {
+        "operationId": "inspect_custom_skill_bundle_upload",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/{skill_id}/bundle": {
+      "put": {
+        "operationId": "replace_current_user_skill_bundle",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/{skill_id}/files": {
+      "post": {
+        "operationId": "upload_current_user_skill_files",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "remove_current_user_skill_file",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/{skill_id}": {
+      "patch": {
+        "operationId": "patch_current_user_skill",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_current_user_skill",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/{skill_id}/share": {
+      "get": {
+        "operationId": "fetch_custom_skill_sharing",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "share_current_user_skill",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/skills/custom/{skill_id}/transfer-ownership": {
+      "post": {
+        "operationId": "transfer_current_user_skill_ownership",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/pats/scopes": {
+      "get": {
+        "operationId": "list_selectable_scopes",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/pats": {
+      "get": {
+        "operationId": "list_tokens",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_token",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/user/pats/{token_id}": {
+      "delete": {
+        "operationId": "delete_token",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/captcha/oauth-verify": {
+      "post": {
+        "operationId": "verify_oauth_captcha",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth-provider/metadata": {
+      "get": {
+        "operationId": "metadata",
+        "responses": [
+          "200"
+        ]
+      },
+      "options": {
+        "operationId": "metadata",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/oauth-provider/register": {
+      "post": {
+        "operationId": "register",
+        "responses": [
+          "200"
+        ]
+      },
+      "options": {
+        "operationId": "register",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/oauth-provider/authorize": {
+      "get": {
+        "operationId": "authorize",
+        "responses": [
+          "200"
+        ]
+      },
+      "post": {
+        "operationId": "authorize",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/oauth-provider/token": {
+      "post": {
+        "operationId": "token",
+        "responses": [
+          "200"
+        ]
+      },
+      "options": {
+        "operationId": "token",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/oauth-provider/revoke": {
+      "post": {
+        "operationId": "revoke",
+        "responses": [
+          "200"
+        ]
+      },
+      "options": {
+        "operationId": "revoke",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/oauth-provider/introspect": {
+      "get": {
+        "operationId": "introspect",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth-provider/consent": {
+      "get": {
+        "operationId": "consent_details",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "decide_consent",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth-provider/grants": {
+      "get": {
+        "operationId": "connected_clients",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth-provider/grants/{grant_id}": {
+      "delete": {
+        "operationId": "disconnect_client",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "auth:redis.login",
+        "responses": [
+          "200",
+          "400",
+          "204",
+          "422"
+        ]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "auth:redis.logout",
+        "responses": [
+          "200",
+          "401",
+          "204",
+          "422"
+        ]
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "operationId": "register:register",
+        "responses": [
+          "201",
+          "400",
+          "422"
+        ]
+      }
+    },
+    "/auth/forgot-password": {
+      "post": {
+        "operationId": "reset:forgot_password",
+        "responses": [
+          "202",
+          "422"
+        ]
+      }
+    },
+    "/auth/reset-password": {
+      "post": {
+        "operationId": "reset:reset_password",
+        "responses": [
+          "200",
+          "400",
+          "422"
+        ]
+      }
+    },
+    "/auth/request-verify-token": {
+      "post": {
+        "operationId": "verify:request-token",
+        "responses": [
+          "202",
+          "422"
+        ]
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "operationId": "verify:verify",
+        "responses": [
+          "200",
+          "400",
+          "422"
+        ]
+      }
+    },
+    "/users/me": {
+      "get": {
+        "operationId": "users:current_user",
+        "responses": [
+          "200",
+          "401",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "users:patch_current_user",
+        "responses": [
+          "200",
+          "401",
+          "400",
+          "422"
+        ]
+      }
+    },
+    "/users/{id}": {
+      "get": {
+        "operationId": "users:user",
+        "responses": [
+          "200",
+          "401",
+          "403",
+          "404",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "users:patch_user",
+        "responses": [
+          "200",
+          "401",
+          "403",
+          "404",
+          "400",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "users:delete_user",
+        "responses": [
+          "204",
+          "401",
+          "403",
+          "404",
+          "422"
+        ]
+      }
+    },
+    "/auth/mobile/login": {
+      "post": {
+        "operationId": "auth:mobile-bearer.login",
+        "responses": [
+          "200",
+          "400",
+          "422"
+        ]
+      }
+    },
+    "/auth/mobile/logout": {
+      "post": {
+        "operationId": "auth:mobile-bearer.logout",
+        "responses": [
+          "200",
+          "401",
+          "422"
+        ]
+      }
+    },
+    "/auth/mobile/refresh": {
+      "post": {
+        "operationId": "auth:mobile-bearer.refresh",
+        "responses": [
+          "200",
+          "401",
+          "422"
+        ]
+      }
+    },
+    "/auth/mobile/sso/exchange": {
+      "post": {
+        "operationId": "sso_exchange",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/saml/authorize": {
+      "get": {
+        "operationId": "saml_login",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/auth/saml/callback": {
+      "get": {
+        "operationId": "saml_login_callback_get",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "saml_login_callback_post",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/saml/{provider_name}/authorize": {
+      "get": {
+        "operationId": "saml_login_for_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/saml/logout": {
+      "post": {
+        "operationId": "saml_logout",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/oidc/{provider_name}/authorize": {
+      "get": {
+        "operationId": "oidc_login_for_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/oidc/callback": {
+      "get": {
+        "operationId": "oidc_login_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/oidc/{provider_name}/callback": {
+      "get": {
+        "operationId": "oidc_login_callback_for_provider",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/sso/discover": {
+      "post": {
+        "operationId": "discover_sso_providers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "auth:redis.refresh",
+        "responses": [
+          "200",
+          "401",
+          "204",
+          "422"
+        ]
+      }
+    },
+    "/metrics": {
+      "get": {
+        "operationId": "metrics",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/manage/admin/user-group": {
+      "get": {
+        "operationId": "list_user_groups",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_user_group",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}": {
+      "get": {
+        "operationId": "get_user_group",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_user_group",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_user_group",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/user-groups/minimal": {
+      "get": {
+        "operationId": "list_minimal_user_groups",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/permissions/registry": {
+      "get": {
+        "operationId": "get_permission_registry",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}/permissions": {
+      "get": {
+        "operationId": "get_user_group_permissions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "set_user_group_permissions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/rename": {
+      "patch": {
+        "operationId": "rename_user_group_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}/incognito": {
+      "patch": {
+        "operationId": "patch_user_group_incognito",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}/data-access-cc-pairs": {
+      "put": {
+        "operationId": "set_user_group_data_access_cc_pairs_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}/managed-cc-pairs": {
+      "put": {
+        "operationId": "set_group_managed_cc_pairs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}/add-users": {
+      "post": {
+        "operationId": "add_users",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}/agents": {
+      "patch": {
+        "operationId": "update_group_agents",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}/document-sets": {
+      "patch": {
+        "operationId": "update_group_document_sets",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/user-group/{user_group_id}/manager": {
+      "put": {
+        "operationId": "set_group_manager",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/analytics/admin/query": {
+      "get": {
+        "operationId": "get_query_analytics",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/analytics/admin/user": {
+      "get": {
+        "operationId": "get_user_analytics",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/analytics/admin/onyxbot": {
+      "get": {
+        "operationId": "get_onyxbot_analytics",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/analytics/admin/persona/messages": {
+      "get": {
+        "operationId": "get_persona_messages",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/analytics/admin/persona/unique-users": {
+      "get": {
+        "operationId": "get_persona_unique_users",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/analytics/assistant/{assistant_id}/stats": {
+      "get": {
+        "operationId": "get_assistant_stats",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/chat-sessions": {
+      "get": {
+        "operationId": "admin_get_chat_sessions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/chat-session-history": {
+      "get": {
+        "operationId": "get_chat_session_history",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/chat-session-history/{chat_session_id}": {
+      "get": {
+        "operationId": "get_chat_session_admin",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/query-history/list": {
+      "get": {
+        "operationId": "list_all_query_history_exports",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/query-history/start-export": {
+      "post": {
+        "operationId": "start_query_history_export",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/query-history/export-status": {
+      "get": {
+        "operationId": "get_query_history_export_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/query-history/download": {
+      "get": {
+        "operationId": "download_query_history_csv",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/query/standard-answer": {
+      "get": {
+        "operationId": "get_standard_answer",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search/search-flow-classification": {
+      "post": {
+        "operationId": "search_flow_classification",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search/send-search-message": {
+      "post": {
+        "operationId": "handle_send_search_message",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/search/search-history": {
+      "get": {
+        "operationId": "get_search_history",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/standard-answer": {
+      "post": {
+        "operationId": "create_standard_answer",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "list_standard_answers",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/standard-answer/{standard_answer_id}": {
+      "patch": {
+        "operationId": "patch_standard_answer",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_standard_answer",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/standard-answer/category": {
+      "post": {
+        "operationId": "create_standard_answer_category",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "list_standard_answer_categories",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/standard-answer/category/{standard_answer_category_id}": {
+      "patch": {
+        "operationId": "patch_standard_answer_category",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_standard_answer_category",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth/connector/confluence/callback": {
+      "post": {
+        "operationId": "confluence_oauth_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth/connector/confluence/accessible-resources": {
+      "get": {
+        "operationId": "confluence_oauth_accessible_resources",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth/connector/confluence/finalize": {
+      "post": {
+        "operationId": "confluence_oauth_finalize",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth/connector/google-drive/callback": {
+      "post": {
+        "operationId": "handle_google_drive_oauth_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth/connector/slack/callback": {
+      "post": {
+        "operationId": "handle_slack_oauth_callback",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/oauth/prepare-authorization-request": {
+      "post": {
+        "operationId": "prepare_authorization_request",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/sync-permissions": {
+      "get": {
+        "operationId": "get_cc_pair_latest_sync",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "sync_cc_pair",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/sync-groups": {
+      "get": {
+        "operationId": "get_cc_pair_latest_group_sync",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "sync_cc_pair_groups",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/data-access": {
+      "get": {
+        "operationId": "get_cc_pair_data_access",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "set_cc_pair_data_access",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/cc-pair/{cc_pair_id}/manage-access": {
+      "get": {
+        "operationId": "get_cc_pair_manage_access",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "set_cc_pair_manage_access",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/manage/admin/manage-access-prefill": {
+      "get": {
+        "operationId": "get_manage_access_prefill",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/evals/eval_run": {
+      "post": {
+        "operationId": "eval_run",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/hooks/specs": {
+      "get": {
+        "operationId": "get_hook_point_specs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/hooks": {
+      "get": {
+        "operationId": "list_hooks",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_hook",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/hooks/{hook_id}": {
+      "get": {
+        "operationId": "get_hook",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "update_hook",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_hook",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/hooks/{hook_id}/activate": {
+      "post": {
+        "operationId": "activate_hook",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/hooks/{hook_id}/validate": {
+      "post": {
+        "operationId": "validate_hook",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/hooks/{hook_id}/deactivate": {
+      "post": {
+        "operationId": "deactivate_hook",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/hooks/{hook_id}/execution-logs": {
+      "get": {
+        "operationId": "list_hook_execution_logs",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/gateway/v1/models": {
+      "get": {
+        "operationId": "gateway_list_models",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/gateway/v1/chat/completions": {
+      "post": {
+        "operationId": "gateway_chat_completions",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/gateway/v1/responses": {
+      "post": {
+        "operationId": "gateway_responses",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/gateway/v1/messages": {
+      "post": {
+        "operationId": "gateway_anthropic_messages",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/gateway/v1/messages/count_tokens": {
+      "post": {
+        "operationId": "gateway_anthropic_count_tokens",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/enterprise-settings": {
+      "put": {
+        "operationId": "admin_ee_put_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/enterprise-settings/logo": {
+      "put": {
+        "operationId": "put_logo",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/enterprise-settings/custom-analytics-script": {
+      "put": {
+        "operationId": "upload_custom_analytics_script",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/enterprise-settings/scim/token": {
+      "get": {
+        "operationId": "get_active_scim_token",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_scim_token",
+        "responses": [
+          "201",
+          "422"
+        ]
+      }
+    },
+    "/admin/token-rate-limits/global": {
+      "get": {
+        "operationId": "get_global_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_global_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/token-rate-limits/rate-limit/{token_rate_limit_id}": {
+      "put": {
+        "operationId": "update_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/token-rate-limits/user-groups": {
+      "get": {
+        "operationId": "get_all_group_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/token-rate-limits/user-group/{group_id}": {
+      "get": {
+        "operationId": "get_group_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_group_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/token-rate-limits/user-group/{group_id}/rate-limit/{rate_limit_id}": {
+      "put": {
+        "operationId": "update_group_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_group_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/token-rate-limits/users": {
+      "get": {
+        "operationId": "get_user_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_user_token_limit_settings",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/enterprise-settings/refresh-token": {
+      "post": {
+        "operationId": "refresh_access_token",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/enterprise-settings": {
+      "get": {
+        "operationId": "ee_fetch_settings",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/enterprise-settings/logotype": {
+      "get": {
+        "operationId": "fetch_logotype",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/enterprise-settings/logo": {
+      "get": {
+        "operationId": "fetch_logo",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/enterprise-settings/custom-analytics-script": {
+      "get": {
+        "operationId": "fetch_custom_analytics_script",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/admin/usage-report": {
+      "post": {
+        "operationId": "generate_report",
+        "responses": [
+          "204",
+          "422"
+        ]
+      },
+      "get": {
+        "operationId": "fetch_usage_reports",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/usage-report/{report_name}": {
+      "get": {
+        "operationId": "read_usage_report",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/log-export": {
+      "post": {
+        "operationId": "start_log_export",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/log-export/{export_id}": {
+      "get": {
+        "operationId": "get_log_export_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/log-export/{export_id}/download": {
+      "get": {
+        "operationId": "download_log_export",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/license": {
+      "get": {
+        "operationId": "get_license_status",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_license",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/license/seats": {
+      "get": {
+        "operationId": "get_seat_usage",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/license/claim": {
+      "post": {
+        "operationId": "claim_license",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/license/upload": {
+      "post": {
+        "operationId": "upload_license",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/license/refresh": {
+      "post": {
+        "operationId": "refresh_license_cache_endpoint",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/license/downgrade": {
+      "post": {
+        "operationId": "downgrade_to_community",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/billing/create-checkout-session": {
+      "post": {
+        "operationId": "create_checkout_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/billing/create-customer-portal-session": {
+      "post": {
+        "operationId": "create_customer_portal_session",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/billing/billing-information": {
+      "get": {
+        "operationId": "get_billing_information",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/billing/seats/update": {
+      "post": {
+        "operationId": "update_seats",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/billing/end-trial": {
+      "post": {
+        "operationId": "end_trial",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/admin/billing/stripe-publishable-key": {
+      "get": {
+        "operationId": "get_stripe_publishable_key",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/admin/billing/reset-connection": {
+      "post": {
+        "operationId": "reset_stripe_connection",
+        "responses": [
+          "200",
+          "422"
+        ]
+      }
+    },
+    "/scim/v2/ServiceProviderConfig": {
+      "get": {
+        "operationId": "get_service_provider_config",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/scim/v2/ResourceTypes": {
+      "get": {
+        "operationId": "get_resource_types",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/scim/v2/Schemas": {
+      "get": {
+        "operationId": "get_schemas",
+        "responses": [
+          "200"
+        ]
+      }
+    },
+    "/scim/v2/Users": {
+      "get": {
+        "operationId": "list_users",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_user",
+        "responses": [
+          "201",
+          "422"
+        ]
+      }
+    },
+    "/scim/v2/Users/{user_id}": {
+      "get": {
+        "operationId": "get_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "replace_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_user",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_user",
+        "responses": [
+          "204",
+          "422"
+        ]
+      }
+    },
+    "/scim/v2/Groups": {
+      "get": {
+        "operationId": "list_groups",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "post": {
+        "operationId": "create_group",
+        "responses": [
+          "201",
+          "422"
+        ]
+      }
+    },
+    "/scim/v2/Groups/{group_id}": {
+      "get": {
+        "operationId": "get_group",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "put": {
+        "operationId": "replace_group",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_group",
+        "responses": [
+          "200",
+          "422"
+        ]
+      },
+      "delete": {
+        "operationId": "delete_group",
+        "responses": [
+          "204",
+          "422"
+        ]
+      }
+    }
+  }
+}

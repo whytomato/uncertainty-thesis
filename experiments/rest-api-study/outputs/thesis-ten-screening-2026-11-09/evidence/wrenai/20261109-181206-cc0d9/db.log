@@ -1,0 +1,82 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-11-09 10:12:06.931 UTC [34] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-11-09 10:12:07.802 UTC [40] LOG:  starting PostgreSQL 15.2 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 12.2.1_git20220924-r4) 12.2.1 20220924, 64-bit
+2026-11-09 10:12:07.802 UTC [40] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-09 10:12:07.806 UTC [43] LOG:  database system was shut down at 2026-11-09 10:12:07 UTC
+2026-11-09 10:12:07.807 UTC [40] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-11-09 10:12:07.935 UTC [40] LOG:  received fast shutdown request
+2026-11-09 10:12:07.937 UTC [40] LOG:  aborting any active transactions
+2026-11-09 10:12:07.938 UTC [40] LOG:  background worker "logical replication launcher" (PID 46) exited with exit code 1
+2026-11-09 10:12:07.938 UTC [41] LOG:  shutting down
+2026-11-09 10:12:07.938 UTC [41] LOG:  checkpoint starting: shutdown immediate
+2026-11-09 10:12:07.962 UTC [41] LOG:  checkpoint complete: wrote 918 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.015 s, total=0.025 s; sync files=250, longest=0.008 s, average=0.001 s; distance=4222 kB, estimate=4222 kB
+2026-11-09 10:12:07.964 UTC [40] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-11-09 10:12:08.049 UTC [1] LOG:  starting PostgreSQL 15.2 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 12.2.1_git20220924-r4) 12.2.1 20220924, 64-bit
+2026-11-09 10:12:08.049 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-09 10:12:08.049 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-09 10:12:08.051 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-09 10:12:08.053 UTC [56] LOG:  database system was shut down at 2026-11-09 10:12:07 UTC
+2026-11-09 10:12:08.054 UTC [1] LOG:  database system is ready to accept connections
+2026-11-09 10:17:08.135 UTC [54] LOG:  checkpoint starting: time
+2026-11-09 10:17:16.409 UTC [54] LOG:  checkpoint complete: wrote 83 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=8.260 s, sync=0.007 s, total=8.275 s; sync files=44, longest=0.004 s, average=0.001 s; distance=401 kB, estimate=401 kB
+2026-11-09 10:22:08.432 UTC [54] LOG:  checkpoint starting: time
+2026-11-09 10:22:13.304 UTC [54] LOG:  checkpoint complete: wrote 49 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.860 s, sync=0.006 s, total=4.873 s; sync files=29, longest=0.004 s, average=0.001 s; distance=206 kB, estimate=381 kB
+2026-11-09 10:24:50.474 UTC [1] LOG:  received fast shutdown request
+2026-11-09 10:24:50.475 UTC [1] LOG:  aborting any active transactions
+2026-11-09 10:24:50.475 UTC [138] FATAL:  terminating connection due to administrator command
+2026-11-09 10:24:50.476 UTC [1] LOG:  background worker "logical replication launcher" (PID 59) exited with exit code 1
+2026-11-09 10:24:50.477 UTC [54] LOG:  shutting down
+2026-11-09 10:24:50.478 UTC [54] LOG:  checkpoint starting: shutdown immediate
+2026-11-09 10:24:50.484 UTC [54] LOG:  checkpoint complete: wrote 71 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.003 s, total=0.007 s; sync files=30, longest=0.002 s, average=0.001 s; distance=468 kB, estimate=468 kB
+2026-11-09 10:24:50.485 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-11-09 10:24:51.090 UTC [1] LOG:  starting PostgreSQL 15.2 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 12.2.1_git20220924-r4) 12.2.1 20220924, 64-bit
+2026-11-09 10:24:51.090 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-09 10:24:51.090 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-09 10:24:51.092 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-09 10:24:51.095 UTC [29] LOG:  database system was shut down at 2026-11-09 10:24:50 UTC
+2026-11-09 10:24:51.096 UTC [1] LOG:  database system is ready to accept connections
+2026-11-09 10:25:41.025 UTC [63] ERROR:  function round(double precision, integer) does not exist at character 257
+2026-11-09 10:25:41.025 UTC [63] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+2026-11-09 10:25:41.025 UTC [63] STATEMENT:  CREATE TEMPORARY VIEW ibis_postgres_metadata_ev56oq6mnrdrvftymvzi4sapdm AS SELECT ranked_statuses."status", ranked_statuses.status_amount, ranked_statuses.percentage, ranked_statuses."rank" FROM (SELECT status_totals."status", status_totals.status_amount, ROUND(CAST(status_totals.status_amount * 100.0 AS DOUBLE PRECISION) / total_amount.total_amount, 2) AS percentage, DENSE_RANK() OVER (ORDER BY status_totals.status_amount DESC NULLS LAST) AS "rank" FROM (SELECT public_orders."status", SUM(public_orders.amount) AS status_amount FROM (SELECT public_orders.amount, public_orders."status" FROM (SELECT __source.amount AS amount, __source."status" AS "status" FROM research."public".orders AS __source) AS public_orders) AS public_orders GROUP BY public_orders."status") AS status_totals CROSS JOIN (SELECT SUM(public_orders.amount) AS total_amount FROM (SELECT public_orders.amount, public_orders."status" FROM (SELECT __source.amount AS amount, __source."status" AS "status" FROM research."public".orders AS __source) AS public_orders) AS public_orders) AS total_amount) AS ranked_statuses WHERE ranked_statuses."rank" = 1 LIMIT 1

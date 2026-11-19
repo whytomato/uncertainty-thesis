@@ -1,0 +1,1200 @@
+        firstName: "Bob",
+        lastName: "Jones",
+        age: 35,
+        city: "San Francisco",
+        country: "USA",
+        isActive: true,
+        createdAt: new Date("2024-02-20T14:15:00Z"),
+        preferences: {
+            newsletter: false,
+            notifications: true,
+            theme: "light"
+        },
+        tags: ["standard"]
+    },
+    {
+        _id: "user3",
+        username: "carol_wilson",
+        email: "carol.wilson@example.com",
+        firstName: "Carol",
+        lastName: "Wilson",
+        age: 42,
+        city: "New York",
+        country: "USA",
+        isActive: false,
+        createdAt: new Date("2024-03-10T09:45:00Z"),
+        preferences: {
+            newsletter: true,
+            notifications: false,
+            theme: "light"
+        },
+        tags: ["premium", "vip"]
+    },
+    {
+        _id: "user4",
+        username: "david_lee",
+        email: "david.lee@example.com",
+        firstName: "David",
+        lastName: "Lee",
+        age: 31,
+        city: "Austin",
+        country: "USA",
+        isActive: true,
+        createdAt: new Date("2024-04-05T16:20:00Z"),
+        preferences: {
+            newsletter: true,
+            notifications: true,
+            theme: "dark"
+        },
+        tags: ["standard", "developer"]
+    },
+    {
+        _id: "user5",
+        username: "eve_brown",
+        email: "eve.brown@example.com",
+        firstName: "Eve",
+        lastName: "Brown",
+        age: 26,
+        city: "Portland",
+        country: "USA",
+        isActive: true,
+        createdAt: new Date("2024-05-12T11:00:00Z"),
+        preferences: {
+            newsletter: true,
+            notifications: false,
+            theme: "auto"
+        },
+        tags: ["premium", "beta_tester"]
+    }
+]);
+
+print("Created " + db.users.countDocuments() + " users in the users collection");
+
+// Create indexes for better query performance
+db.users.createIndex({ "email": 1 }, { unique: true });
+db.users.createIndex({ "username": 1 }, { unique: true });
+db.users.createIndex({ "city": 1 });
+db.users.createIndex({ "tags": 1 });
+
+print("Created indexes on users collection");
+---- End init data: 01-users.js" ----
+[2m2026-11-09T10:41:43.178218Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"79a9639f-3857-493b-84d3-12c3a6864c31"
+[2m2026-11-09T10:41:43.180266Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 79a9639f-3857-493b-84d3-12c3a6864c31, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"79a9639f-3857-493b-84d3-12c3a6864c31"
+[2m2026-11-09T10:41:43.188122Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"24040795-9756-466a-b529-621a66d4adfe"
+[2m2026-11-09T10:41:43.189137Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 24040795-9756-466a-b529-621a66d4adfe, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"24040795-9756-466a-b529-621a66d4adfe"
+[2m2026-11-09T10:41:43.236774Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"86466bdb-ed17-483a-b99e-8d4064ead34e"
+[2m2026-11-09T10:41:43.236826Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"3ce1d0be-1432-4f33-a234-c5642d334fea"
+Initializing users collection...
+[2m2026-11-09T10:41:43.257645Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 86466bdb-ed17-483a-b99e-8d4064ead34e, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"86466bdb-ed17-483a-b99e-8d4064ead34e"
+[2m2026-11-09T10:41:43.257864Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 3ce1d0be-1432-4f33-a234-c5642d334fea, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"3ce1d0be-1432-4f33-a234-c5642d334fea"
+[2m2026-11-09T10:41:43.258235Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[2m2026-11-09T10:41:43.258272Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m24040795-9756-466a-b529-621a00000007 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[2m2026-11-09T10:41:43.264618Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m86466bdb-ed17-483a-b99e-8d400000000e [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mDocumentDBError [3moperation_name[0m[2m=[0munknown [3merror_message_loggable[0m[2m=[0mCommand 'atlasVersion' not found. [3merror_code[0m[2m=[0m59 [3msub_status[0m[2m=[0m [3msub_status_code[0m[2m=[0m [3merror_hint[0m[2m=[0m [3merror_file_name[0m[2m=[0m [3merror_file_line_num[0m[2m=[0m [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[2m2026-11-09T10:41:43.264845Z[0m [32m INFO[0m [2mtokio_postgres::connection[0m[2m:[0m NOTICE: creating collection
+[2m2026-11-09T10:41:43.267587Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[2m2026-11-09T10:41:43.267619Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m3ce1d0be-1432-4f33-a234-c56400000010 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+Created 5 users in the users collection
+[POSTGRES] 2026-11-09 10:41:43.012 UTC [166] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:41:43.012 UTC [166] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:41:43.012 UTC [166] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:41:43.258 UTC [184] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:41:43.258 UTC [184] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:41:43.258 UTC [184] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:41:43.262 UTC [184] LOG:  database sampledb has collections: false
+[POSTGRES] 2026-11-09 10:41:43.264 UTC [184] LOG:  Creating and returning documentdb_data.documents_1 for the sentinel database sampledb
+[POSTGRES] 2026-11-09 10:41:43.267 UTC [187] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:41:43.267 UTC [187] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:41:43.267 UTC [187] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:41:43.585 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:43.587 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:43.590 UTC [190] LOG:  Found one request for CreateIndex with index_id: 3 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:43.591 UTC [190] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:43.591 UTC [190] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:43.592 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:43.593 UTC [190] LOG:  Trying to create index with serial 1 for index_id: 3 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:43.595 UTC [190] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 3 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:43.596 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:45.590 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:45.592 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:45.599 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:45.600 UTC [195] LOG:  Found one request for CreateIndex with index_id: 4 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:45.600 UTC [195] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:45.600 UTC [195] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:45.607 UTC [195] LOG:  Trying to create index with serial 1 for index_id: 4 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:45.611 UTC [195] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 4 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:45.612 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:47.601 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:47.602 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:47.609 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:47.610 UTC [199] LOG:  Found one request for CreateIndex with index_id: 5 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:47.611 UTC [199] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:47.611 UTC [199] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:47.618 UTC [199] LOG:  Trying to create index with serial 1 for index_id: 5 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:47.623 UTC [201] LOG:  Vacuum[index=19072,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:41:47.623 UTC [199] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 5 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:47.625 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+Created indexes on users collection
+[2m2026-11-09T10:41:50.114074Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"79a9639f-3857-493b-84d3-12c3a6864c31"
+[2m2026-11-09T10:41:50.114366Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"24040795-9756-466a-b529-621a66d4adfe"
+[2m2026-11-09T10:41:50.114461Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"3ce1d0be-1432-4f33-a234-c5642d334fea"
+[2m2026-11-09T10:41:50.114537Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"86466bdb-ed17-483a-b99e-8d4064ead34e"
+[2026-11-09 10:41:50] Successfully executed: 01-users.js
+Executing initialization script: 02-products.js
+[2026-11-09 10:41:50] Full path: /home/documentdb/gateway/sample-data/02-products.js
+---- Begin init data: 02-products.js" ----
+// Initialize products collection with sample data
+print("Initializing products collection...");
+
+// Switch to the sampledb database
+use('sampledb');
+
+// Create products collection and insert sample products
+db.products.insertMany([
+    {
+        _id: "prod1",
+        name: "Wireless Bluetooth Headphones",
+        description: "High-quality wireless headphones with noise cancellation",
+        category: "Electronics",
+        brand: "AudioTech",
+        price: 199.99,
+        currency: "USD",
+        inStock: true,
+        stockQuantity: 150,
+        sku: "AT-WBH-001",
+        specifications: {
+            batteryLife: "30 hours",
+            connectivity: ["Bluetooth 5.0", "USB-C"],
+            weight: "250g",
+            color: "Black"
+        },
+        ratings: {
+            average: 4.5,
+            totalReviews: 1247
+        },
+        tags: ["wireless", "bluetooth", "noise-cancellation"],
+        createdAt: new Date("2024-01-10T08:00:00Z"),
+        updatedAt: new Date("2024-06-15T12:30:00Z")
+    },
+    {
+        _id: "prod2",
+        name: "Organic Coffee Beans",
+        description: "Premium organic coffee beans from Colombia",
+        category: "Food & Beverages",
+        brand: "Mountain Roast",
+        price: 24.99,
+        currency: "USD",
+        inStock: true,
+        stockQuantity: 500,
+        sku: "MR-OCB-500",
+        specifications: {
+            origin: "Colombia",
+            roastLevel: "Medium",
+            weight: "500g",
+            organic: true
+        },
+        ratings: {
+            average: 4.8,
+            totalReviews: 892
+        },
+        tags: ["organic", "coffee", "fair-trade"],
+        createdAt: new Date("2024-02-05T10:15:00Z"),
+        updatedAt: new Date("2024-06-10T09:20:00Z")
+    },
+    {
+        _id: "prod3",
+        name: "Smart Fitness Watch",
+        description: "Advanced fitness tracker with heart rate monitoring and GPS",
+        category: "Electronics",
+        brand: "FitTrack",
+        price: 299.99,
+        currency: "USD",
+        inStock: true,
+        stockQuantity: 75,
+        sku: "FT-SFW-002",
+        specifications: {
+            batteryLife: "7 days",
+            waterResistance: "50m",
+            sensors: ["Heart Rate", "GPS", "Accelerometer", "Gyroscope"],
+            compatibility: ["iOS", "Android"]
+        },
+        ratings: {
+            average: 4.3,
+            totalReviews: 654
+        },
+        tags: ["fitness", "smartwatch", "gps", "health"],
+        createdAt: new Date("2024-03-20T14:30:00Z"),
+        updatedAt: new Date("2024-06-18T16:45:00Z")
+    },
+    {
+        _id: "prod4",
+        name: "Eco-Friendly Water Bottle",
+        description: "Sustainable stainless steel water bottle with temperature retention",
+        category: "Lifestyle",
+        brand: "EcoBottle",
+        price: 29.99,
+        currency: "USD",
+        inStock: true,
+        stockQuantity: 300,
+        sku: "EB-EFWB-750",
+        specifications: {
+            material: "Stainless Steel",
+            capacity: "750ml",
+            insulation: "Double-wall vacuum",
+            hotRetention: "12 hours",
+            coldRetention: "24 hours"
+        },
+        ratings: {
+            average: 4.6,
+            totalReviews: 445
+        },
+        tags: ["eco-friendly", "stainless-steel", "insulated"],
+        createdAt: new Date("2024-04-15T11:00:00Z"),
+        updatedAt: new Date("2024-06-12T13:30:00Z")
+    },
+    {
+        _id: "prod5",
+        name: "Professional Camera Lens",
+        description: "High-quality 85mm portrait lens for professional photography",
+        category: "Photography",
+        brand: "LensMaster",
+        price: 899.99,
+        currency: "USD",
+        inStock: true,
+        stockQuantity: 25,
+        sku: "LM-PCL-85",
+        specifications: {
+            focalLength: "85mm",
+            aperture: "f/1.4",
+            mount: "Canon EF",
+            weight: "950g",
+            elements: "11 elements in 8 groups"
+        },
+        ratings: {
+            average: 4.9,
+            totalReviews: 178
+        },
+        tags: ["photography", "lens", "portrait", "professional"],
+        createdAt: new Date("2024-05-01T09:30:00Z"),
+        updatedAt: new Date("2024-06-20T15:15:00Z")
+    }
+]);
+
+print("Created " + db.products.countDocuments() + " products in the products collection");
+
+// Create indexes for better query performance
+db.products.createIndex({ "category": 1 });
+db.products.createIndex({ "brand": 1 });
+db.products.createIndex({ "price": 1 });
+db.products.createIndex({ "tags": 1 });
+db.products.createIndex({ "sku": 1 }, { unique: true });
+
+print("Created indexes on products collection");
+---- End init data: 02-products.js" ----
+[2m2026-11-09T10:41:50.304462Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"e766dd18-4b69-4972-9e55-60931c193d66"
+[2m2026-11-09T10:41:50.306249Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id e766dd18-4b69-4972-9e55-60931c193d66, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"e766dd18-4b69-4972-9e55-60931c193d66"
+[2m2026-11-09T10:41:50.314208Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"70dfc4a4-6954-4d59-9a0d-d9663b685a1f"
+[2m2026-11-09T10:41:50.315397Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 70dfc4a4-6954-4d59-9a0d-d9663b685a1f, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"70dfc4a4-6954-4d59-9a0d-d9663b685a1f"
+[2m2026-11-09T10:41:50.366104Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"7597b679-5eb8-4f5d-b5d2-f32411f2b1bd"
+[2m2026-11-09T10:41:50.366115Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"66a6fbc3-f22a-4fc3-b897-b7356c7f74a8"
+Initializing products collection...
+[2m2026-11-09T10:41:50.388349Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 7597b679-5eb8-4f5d-b5d2-f32411f2b1bd, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"7597b679-5eb8-4f5d-b5d2-f32411f2b1bd"
+[2m2026-11-09T10:41:50.389257Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 66a6fbc3-f22a-4fc3-b897-b7356c7f74a8, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"66a6fbc3-f22a-4fc3-b897-b7356c7f74a8"
+[2m2026-11-09T10:41:50.389593Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[2m2026-11-09T10:41:50.389623Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m70dfc4a4-6954-4d59-9a0d-d96600000008 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[2m2026-11-09T10:41:50.392161Z[0m [32m INFO[0m [2mtokio_postgres::connection[0m[2m:[0m NOTICE: creating collection
+[2m2026-11-09T10:41:50.392378Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m7597b679-5eb8-4f5d-b5d2-f3240000000f [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mDocumentDBError [3moperation_name[0m[2m=[0munknown [3merror_message_loggable[0m[2m=[0mCommand 'atlasVersion' not found. [3merror_code[0m[2m=[0m59 [3msub_status[0m[2m=[0m [3msub_status_code[0m[2m=[0m [3merror_hint[0m[2m=[0m [3merror_file_name[0m[2m=[0m [3merror_file_line_num[0m[2m=[0m [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[2m2026-11-09T10:41:50.395002Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[2m2026-11-09T10:41:50.395026Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m66a6fbc3-f22a-4fc3-b897-b73500000010 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+Created 5 products in the products collection
+[POSTGRES] 2026-11-09 10:41:49.611 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:49.613 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:49.619 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:49.620 UTC [202] LOG:  Found one request for CreateIndex with index_id: 6 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:49.620 UTC [202] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:49.620 UTC [202] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:49.625 UTC [202] LOG:  Trying to create index with serial 1 for index_id: 6 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:49.629 UTC [205] LOG:  Vacuum[index=19073,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:41:49.629 UTC [202] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 6 and collectionId: 2
+[POSTGRES] 2026-11-09 10:41:49.631 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:50.389 UTC [225] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:41:50.389 UTC [225] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:41:50.389 UTC [225] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:41:50.391 UTC [225] LOG:  Sentinel table exists for sampledb - can colocate
+[POSTGRES] 2026-11-09 10:41:50.391 UTC [225] CONTEXT:  SQL statement "SELECT documentdb_api.create_collection($1, $2)"
+[POSTGRES] 2026-11-09 10:41:50.391 UTC [225] STATEMENT:  SELECT * FROM documentdb_api.insert($1, $2, $3, NULL)
+[POSTGRES] 2026-11-09 10:41:50.391 UTC [225] LOG:  Returning existing documents_1 for the sentinel table for sampledb.system.dbSentinel
+[POSTGRES] 2026-11-09 10:41:50.391 UTC [225] CONTEXT:  SQL statement "SELECT documentdb_api.create_collection($1, $2)"
+[POSTGRES] 2026-11-09 10:41:50.391 UTC [225] STATEMENT:  SELECT * FROM documentdb_api.insert($1, $2, $3, NULL)
+[POSTGRES] 2026-11-09 10:41:50.394 UTC [227] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:41:50.394 UTC [227] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:41:50.394 UTC [227] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:41:50.898 UTC [90] LOG:  Starting documentdb_bg_worker_leader with databaseName postgres and role documentdb_bg_worker_role
+[POSTGRES] 2026-11-09 10:41:51.619 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:51.620 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:51.626 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:51.627 UTC [228] LOG:  Found one request for CreateIndex with index_id: 8 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:51.627 UTC [228] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:51.627 UTC [228] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:51.632 UTC [228] LOG:  Trying to create index with serial 1 for index_id: 8 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:51.638 UTC [231] LOG:  Vacuum[index=19091,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:41:51.638 UTC [228] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 8 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:51.640 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:53.627 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:53.629 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:53.635 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:53.636 UTC [234] LOG:  Found one request for CreateIndex with index_id: 9 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:53.636 UTC [234] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:53.636 UTC [234] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:53.640 UTC [234] LOG:  Trying to create index with serial 1 for index_id: 9 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:53.645 UTC [237] LOG:  Vacuum[index=19092,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:41:53.646 UTC [234] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 9 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:53.647 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:55.634 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:55.635 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:55.637 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:55.638 UTC [241] LOG:  Found one request for CreateIndex with index_id: 10 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:55.638 UTC [241] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:55.638 UTC [241] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:55.640 UTC [241] LOG:  Trying to create index with serial 1 for index_id: 10 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:55.642 UTC [243] LOG:  Vacuum[index=19093,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:41:55.642 UTC [241] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 10 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:55.642 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:57.638 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:57.639 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:57.645 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:57.645 UTC [246] LOG:  Found one request for CreateIndex with index_id: 11 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:57.645 UTC [246] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:57.645 UTC [246] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:57.648 UTC [246] LOG:  Trying to create index with serial 1 for index_id: 11 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:57.651 UTC [249] LOG:  Vacuum[index=19094,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:41:57.652 UTC [246] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 11 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:57.652 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+Created indexes on products collection
+[2m2026-11-09T10:42:00.444507Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"e766dd18-4b69-4972-9e55-60931c193d66"
+[2m2026-11-09T10:42:00.444830Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"70dfc4a4-6954-4d59-9a0d-d9663b685a1f"
+[2m2026-11-09T10:42:00.444924Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"66a6fbc3-f22a-4fc3-b897-b7356c7f74a8"
+[2m2026-11-09T10:42:00.444986Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"7597b679-5eb8-4f5d-b5d2-f32411f2b1bd"
+[POSTGRES] 2026-11-09 10:41:59.649 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:59.650 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:41:59.652 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:41:59.653 UTC [252] LOG:  Found one request for CreateIndex with index_id: 12 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:59.653 UTC [252] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:41:59.653 UTC [252] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:41:59.655 UTC [252] LOG:  Trying to create index with serial 1 for index_id: 12 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:59.657 UTC [252] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 12 and collectionId: 3
+[POSTGRES] 2026-11-09 10:41:59.658 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:00.005 UTC [91] LOG:  cron job 4 starting: SELECT documentdb_api_internal.cursor_directory_cleanup();
+[POSTGRES] 2026-11-09 10:42:00.007 UTC [91] LOG:  cron job 1 starting: CALL documentdb_api_internal.delete_expired_rows();
+[POSTGRES] 2026-11-09 10:42:00.010 UTC [91] LOG:  cron job 4 completed: 1 row
+[POSTGRES] 2026-11-09 10:42:00.012 UTC [91] LOG:  cron job 1 COMMAND completed: CALL 
+[2026-11-09 10:42:00] Successfully executed: 02-products.js
+Executing initialization script: 03-orders.js
+[2026-11-09 10:42:00] Full path: /home/documentdb/gateway/sample-data/03-orders.js
+---- Begin init data: 03-orders.js" ----
+// Initialize orders collection with sample data
+print("Initializing orders collection...");
+
+// Switch to the sampledb database
+use('sampledb');
+
+// Create orders collection and insert sample orders
+db.orders.insertMany([
+    {
+        _id: "order1",
+        orderNumber: "ORD-2024-001",
+        userId: "user1",
+        customerInfo: {
+            email: "alice.smith@example.com",
+            firstName: "Alice",
+            lastName: "Smith"
+        },
+        items: [
+            {
+                productId: "prod1",
+                productName: "Wireless Bluetooth Headphones",
+                quantity: 1,
+                unitPrice: 199.99,
+                totalPrice: 199.99
+            },
+            {
+                productId: "prod4",
+                productName: "Eco-Friendly Water Bottle",
+                quantity: 2,
+                unitPrice: 29.99,
+                totalPrice: 59.98
+            }
+        ],
+        orderSummary: {
+            subtotal: 259.97,
+            tax: 20.80,
+            shipping: 9.99,
+            total: 290.76
+        },
+        status: "delivered",
+        paymentMethod: "credit_card",
+        shippingAddress: {
+            street: "123 Main St",
+            city: "Seattle",
+            state: "WA",
+            postalCode: "98101",
+            country: "USA"
+        },
+        orderDate: new Date("2024-06-01T10:30:00Z"),
+        shippedDate: new Date("2024-06-02T14:15:00Z"),
+        deliveredDate: new Date("2024-06-05T16:20:00Z")
+    },
+    {
+        _id: "order2",
+        orderNumber: "ORD-2024-002",
+        userId: "user2",
+        customerInfo: {
+            email: "bob.jones@example.com",
+            firstName: "Bob",
+            lastName: "Jones"
+        },
+        items: [
+            {
+                productId: "prod2",
+                productName: "Organic Coffee Beans",
+                quantity: 3,
+                unitPrice: 24.99,
+                totalPrice: 74.97
+            }
+        ],
+        orderSummary: {
+            subtotal: 74.97,
+            tax: 6.00,
+            shipping: 5.99,
+            total: 86.96
+        },
+        status: "shipped",
+        paymentMethod: "paypal",
+        shippingAddress: {
+            street: "456 Oak Ave",
+            city: "San Francisco",
+            state: "CA",
+            postalCode: "94102",
+            country: "USA"
+        },
+        orderDate: new Date("2024-06-10T15:45:00Z"),
+        shippedDate: new Date("2024-06-11T09:30:00Z")
+    },
+    {
+        _id: "order3",
+        orderNumber: "ORD-2024-003",
+        userId: "user4",
+        customerInfo: {
+            email: "david.lee@example.com",
+            firstName: "David",
+            lastName: "Lee"
+        },
+        items: [
+            {
+                productId: "prod3",
+                productName: "Smart Fitness Watch",
+                quantity: 1,
+                unitPrice: 299.99,
+                totalPrice: 299.99
+            },
+            {
+                productId: "prod4",
+                productName: "Eco-Friendly Water Bottle",
+                quantity: 1,
+                unitPrice: 29.99,
+                totalPrice: 29.99
+            }
+        ],
+        orderSummary: {
+            subtotal: 329.98,
+            tax: 26.40,
+            shipping: 0.00,
+            total: 356.38
+        },
+        status: "processing",
+        paymentMethod: "credit_card",
+        shippingAddress: {
+            street: "789 Pine St",
+            city: "Austin",
+            state: "TX",
+            postalCode: "73301",
+            country: "USA"
+        },
+        orderDate: new Date("2024-06-18T12:15:00Z")
+    },
+    {
+        _id: "order4",
+        orderNumber: "ORD-2024-004",
+        userId: "user5",
+        customerInfo: {
+            email: "eve.brown@example.com",
+            firstName: "Eve",
+            lastName: "Brown"
+        },
+        items: [
+            {
+                productId: "prod5",
+                productName: "Professional Camera Lens",
+                quantity: 1,
+                unitPrice: 899.99,
+                totalPrice: 899.99
+            }
+        ],
+        orderSummary: {
+            subtotal: 899.99,
+            tax: 72.00,
+            shipping: 15.99,
+            total: 987.98
+        },
+        status: "pending",
+        paymentMethod: "bank_transfer",
+        shippingAddress: {
+            street: "321 Cedar Blvd",
+            city: "Portland",
+            state: "OR",
+            postalCode: "97201",
+            country: "USA"
+        },
+        orderDate: new Date("2024-06-20T14:30:00Z")
+    }
+]);
+
+print("Created " + db.orders.countDocuments() + " orders in the orders collection");
+
+// Create indexes for better query performance
+db.orders.createIndex({ "userId": 1 });
+db.orders.createIndex({ "orderNumber": 1 }, { unique: true });
+db.orders.createIndex({ "status": 1 });
+db.orders.createIndex({ "orderDate": 1 });
+db.orders.createIndex({ "customerInfo.email": 1 });
+
+print("Created indexes on orders collection");
+---- End init data: 03-orders.js" ----
+[2m2026-11-09T10:42:00.638466Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"da87cddd-5592-4635-90bc-e48d79d1a1d6"
+[2m2026-11-09T10:42:00.640426Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id da87cddd-5592-4635-90bc-e48d79d1a1d6, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"da87cddd-5592-4635-90bc-e48d79d1a1d6"
+[2m2026-11-09T10:42:00.648328Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"a65067b1-396e-4b02-ba20-7fbafe7f021b"
+[2m2026-11-09T10:42:00.649362Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id a65067b1-396e-4b02-ba20-7fbafe7f021b, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"a65067b1-396e-4b02-ba20-7fbafe7f021b"
+[2m2026-11-09T10:42:00.699803Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"6dcaf53b-677f-45ec-8e99-2ceeae53a89c"
+[2m2026-11-09T10:42:00.699816Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"2b1c4576-857d-4e00-8d02-494ebfe04017"
+Initializing orders collection...
+[2m2026-11-09T10:42:00.721433Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 6dcaf53b-677f-45ec-8e99-2ceeae53a89c, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"6dcaf53b-677f-45ec-8e99-2ceeae53a89c"
+[2m2026-11-09T10:42:00.721645Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 2b1c4576-857d-4e00-8d02-494ebfe04017, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"2b1c4576-857d-4e00-8d02-494ebfe04017"
+[2m2026-11-09T10:42:00.722009Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[2m2026-11-09T10:42:00.722036Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0ma65067b1-396e-4b02-ba20-7fba00000007 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[2m2026-11-09T10:42:00.724659Z[0m [32m INFO[0m [2mtokio_postgres::connection[0m[2m:[0m NOTICE: creating collection
+[2m2026-11-09T10:42:00.725294Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m6dcaf53b-677f-45ec-8e99-2cee00000010 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mDocumentDBError [3moperation_name[0m[2m=[0munknown [3merror_message_loggable[0m[2m=[0mCommand 'atlasVersion' not found. [3merror_code[0m[2m=[0m59 [3msub_status[0m[2m=[0m [3msub_status_code[0m[2m=[0m [3merror_hint[0m[2m=[0m [3merror_file_name[0m[2m=[0m [3merror_file_line_num[0m[2m=[0m [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[2m2026-11-09T10:42:00.726553Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[2m2026-11-09T10:42:00.727767Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m2b1c4576-857d-4e00-8d02-494e0000000f [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+Created 4 orders in the orders collection
+[POSTGRES] 2026-11-09 10:42:00.721 UTC [277] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:42:00.721 UTC [277] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:42:00.721 UTC [277] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:42:00.724 UTC [277] LOG:  Sentinel table exists for sampledb - can colocate
+[POSTGRES] 2026-11-09 10:42:00.724 UTC [277] CONTEXT:  SQL statement "SELECT documentdb_api.create_collection($1, $2)"
+[POSTGRES] 2026-11-09 10:42:00.724 UTC [277] STATEMENT:  SELECT * FROM documentdb_api.insert($1, $2, $3, NULL)
+[POSTGRES] 2026-11-09 10:42:00.724 UTC [277] LOG:  Returning existing documents_1 for the sentinel table for sampledb.system.dbSentinel
+[POSTGRES] 2026-11-09 10:42:00.724 UTC [277] CONTEXT:  SQL statement "SELECT documentdb_api.create_collection($1, $2)"
+[POSTGRES] 2026-11-09 10:42:00.724 UTC [277] STATEMENT:  SELECT * FROM documentdb_api.insert($1, $2, $3, NULL)
+[POSTGRES] 2026-11-09 10:42:00.726 UTC [279] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:42:00.726 UTC [279] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:42:00.726 UTC [279] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:42:01.659 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:01.662 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:01.669 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:01.669 UTC [283] LOG:  Found one request for CreateIndex with index_id: 14 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:01.670 UTC [283] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:42:01.670 UTC [283] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:01.674 UTC [283] LOG:  Trying to create index with serial 1 for index_id: 14 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:01.678 UTC [286] LOG:  Vacuum[index=19114,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:42:01.678 UTC [283] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 14 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:01.680 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:03.671 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:03.672 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:03.678 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:03.679 UTC [289] LOG:  Found one request for CreateIndex with index_id: 15 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:03.680 UTC [289] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:42:03.680 UTC [289] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:03.685 UTC [289] LOG:  Trying to create index with serial 1 for index_id: 15 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:03.691 UTC [289] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 15 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:03.692 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:05.683 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:05.684 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:05.690 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:05.691 UTC [294] LOG:  Found one request for CreateIndex with index_id: 16 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:05.691 UTC [294] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:42:05.691 UTC [294] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:05.696 UTC [294] LOG:  Trying to create index with serial 1 for index_id: 16 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:05.700 UTC [296] LOG:  Vacuum[index=19117,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:42:05.700 UTC [294] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 16 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:05.701 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:07.690 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:07.693 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:07.700 UTC [299] LOG:  Found one request for CreateIndex with index_id: 17 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:07.700 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:07.700 UTC [299] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:42:07.700 UTC [299] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:07.707 UTC [299] LOG:  Trying to create index with serial 1 for index_id: 17 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:07.714 UTC [302] LOG:  Vacuum[index=19118,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:42:07.715 UTC [299] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 17 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:07.716 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:09.698 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:09.701 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:09.708 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:09.708 UTC [305] LOG:  Found one request for CreateIndex with index_id: 18 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:09.709 UTC [305] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:42:09.709 UTC [305] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:09.714 UTC [305] LOG:  Trying to create index with serial 1 for index_id: 18 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:09.718 UTC [308] LOG:  Vacuum[index=19119,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:42:09.719 UTC [305] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 18 and collectionId: 4
+[POSTGRES] 2026-11-09 10:42:09.720 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+Created indexes on orders collection
+[2m2026-11-09T10:42:10.584926Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"da87cddd-5592-4635-90bc-e48d79d1a1d6"
+[2m2026-11-09T10:42:10.585044Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"a65067b1-396e-4b02-ba20-7fbafe7f021b"
+[2m2026-11-09T10:42:10.585099Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"6dcaf53b-677f-45ec-8e99-2ceeae53a89c"
+[2m2026-11-09T10:42:10.585126Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"2b1c4576-857d-4e00-8d02-494ebfe04017"
+[2026-11-09 10:42:10] Successfully executed: 03-orders.js
+Executing initialization script: 04-analytics.js
+[2026-11-09 10:42:10] Full path: /home/documentdb/gateway/sample-data/04-analytics.js
+---- Begin init data: 04-analytics.js" ----
+// Initialize analytics collection with sample data
+print("Initializing analytics collection...");
+
+// Switch to the sampledb database
+use('sampledb');
+
+// Create analytics collection and insert sample analytics data
+db.analytics.insertMany([
+    {
+        _id: "analytics_2024_06",
+        period: "2024-06",
+        type: "monthly_summary",
+        metrics: {
+            totalUsers: 5,
+            activeUsers: 4,
+            newUsers: 2,
+            totalOrders: 4,
+            totalRevenue: 1721.08,
+            averageOrderValue: 430.27,
+            topSellingProducts: [
+                { productId: "prod5", productName: "Professional Camera Lens", quantitySold: 1, revenue: 899.99 },
+                { productId: "prod1", productName: "Wireless Bluetooth Headphones", quantitySold: 1, revenue: 199.99 },
+                { productId: "prod3", productName: "Smart Fitness Watch", quantitySold: 1, revenue: 299.99 }
+            ],
+            categoryBreakdown: [
+                { category: "Electronics", orders: 2, revenue: 499.98 },
+                { category: "Photography", orders: 1, revenue: 899.99 },
+                { category: "Food & Beverages", orders: 1, revenue: 74.97 },
+                { category: "Lifestyle", orders: 3, revenue: 119.96 }
+            ]
+        },
+        generatedAt: new Date("2024-07-01T00:00:00Z")
+    },
+    {
+        _id: "user_activity_2024_06_20",
+        date: "2024-06-20",
+        type: "daily_user_activity",
+        activities: [
+            {
+                userId: "user1",
+                actions: [
+                    { action: "login", timestamp: new Date("2024-06-20T08:30:00Z") },
+                    { action: "view_product", productId: "prod2", timestamp: new Date("2024-06-20T08:35:00Z") },
+                    { action: "view_orders", timestamp: new Date("2024-06-20T08:40:00Z") }
+                ]
+            },
+            {
+                userId: "user5",
+                actions: [
+                    { action: "login", timestamp: new Date("2024-06-20T14:15:00Z") },
+                    { action: "view_product", productId: "prod5", timestamp: new Date("2024-06-20T14:20:00Z") },
+                    { action: "add_to_cart", productId: "prod5", timestamp: new Date("2024-06-20T14:25:00Z") },
+                    { action: "place_order", orderId: "order4", timestamp: new Date("2024-06-20T14:30:00Z") }
+                ]
+            }
+        ]
+    }
+]);
+
+print("Created " + db.analytics.countDocuments() + " analytics records");
+
+// Create indexes for analytics queries
+db.analytics.createIndex({ "period": 1 });
+db.analytics.createIndex({ "type": 1 });
+db.analytics.createIndex({ "date": 1 });
+
+print("Created indexes on analytics collection");
+
+// Create some aggregation views for common queries
+print("Setting up sample aggregation examples...");
+
+// Example aggregation: User order summary
+print("Sample aggregation - User order summary:");
+db.orders.aggregate([
+    {
+        $group: {
+            _id: "$userId",
+            totalOrders: { $sum: 1 },
+            totalSpent: { $sum: "$orderSummary.total" },
+            averageOrderValue: { $avg: "$orderSummary.total" }
+        }
+    },
+    {
+        $sort: { totalSpent: -1 }
+    }
+]).forEach(printjson);
+
+print("Sample data initialization completed!");
+---- End init data: 04-analytics.js" ----
+[2m2026-11-09T10:42:10.738964Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"7188251a-a09b-4932-bfa0-d60942214f31"
+[2m2026-11-09T10:42:10.740663Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 7188251a-a09b-4932-bfa0-d60942214f31, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"7188251a-a09b-4932-bfa0-d60942214f31"
+[2m2026-11-09T10:42:10.748359Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"8bf991ed-e850-4061-95f3-9f37a93bf8f2"
+[2m2026-11-09T10:42:10.749416Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 8bf991ed-e850-4061-95f3-9f37a93bf8f2, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"8bf991ed-e850-4061-95f3-9f37a93bf8f2"
+[2m2026-11-09T10:42:10.798000Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"2720777c-2726-46c9-8969-cb087a0d477e"
+[2m2026-11-09T10:42:10.798046Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"2b01d4ad-2481-4103-a84e-ae943cfbac51"
+Initializing analytics collection...
+[2m2026-11-09T10:42:10.818877Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 2b01d4ad-2481-4103-a84e-ae943cfbac51, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"2b01d4ad-2481-4103-a84e-ae943cfbac51"
+[2m2026-11-09T10:42:10.819087Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 2720777c-2726-46c9-8969-cb087a0d477e, client IP 127.0.0.1 [3mactivity_id[0m[2m=[0m"2720777c-2726-46c9-8969-cb087a0d477e"
+[2m2026-11-09T10:42:10.819462Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[2m2026-11-09T10:42:10.819489Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m8bf991ed-e850-4061-95f3-9f3700000007 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[2m2026-11-09T10:42:10.821953Z[0m [32m INFO[0m [2mtokio_postgres::connection[0m[2m:[0m NOTICE: creating collection
+[2m2026-11-09T10:42:10.822400Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m2720777c-2726-46c9-8969-cb080000000f [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mDocumentDBError [3moperation_name[0m[2m=[0munknown [3merror_message_loggable[0m[2m=[0mCommand 'atlasVersion' not found. [3merror_code[0m[2m=[0m59 [3msub_status[0m[2m=[0m [3msub_status_code[0m[2m=[0m [3merror_hint[0m[2m=[0m [3merror_file_name[0m[2m=[0m [3merror_file_line_num[0m[2m=[0m [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[2m2026-11-09T10:42:10.823887Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[2m2026-11-09T10:42:10.823906Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m2b01d4ad-2481-4103-a84e-ae9400000010 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+Created 2 analytics records
+[POSTGRES] 2026-11-09 10:42:10.819 UTC [330] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:42:10.819 UTC [330] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:42:10.819 UTC [330] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:42:10.821 UTC [330] LOG:  Sentinel table exists for sampledb - can colocate
+[POSTGRES] 2026-11-09 10:42:10.821 UTC [330] CONTEXT:  SQL statement "SELECT documentdb_api.create_collection($1, $2)"
+[POSTGRES] 2026-11-09 10:42:10.821 UTC [330] STATEMENT:  SELECT * FROM documentdb_api.insert($1, $2, $3, NULL)
+[POSTGRES] 2026-11-09 10:42:10.821 UTC [330] LOG:  Returning existing documents_1 for the sentinel table for sampledb.system.dbSentinel
+[POSTGRES] 2026-11-09 10:42:10.821 UTC [330] CONTEXT:  SQL statement "SELECT documentdb_api.create_collection($1, $2)"
+[POSTGRES] 2026-11-09 10:42:10.821 UTC [330] STATEMENT:  SELECT * FROM documentdb_api.insert($1, $2, $3, NULL)
+[POSTGRES] 2026-11-09 10:42:10.823 UTC [332] ERROR:  function documentdb_api.get_parameter(boolean, boolean, text[]) does not exist at character 8
+[POSTGRES] 2026-11-09 10:42:10.823 UTC [332] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[POSTGRES] 2026-11-09 10:42:10.823 UTC [332] STATEMENT:  SELECT documentdb_api.get_parameter($1, $2, $3)
+[POSTGRES] 2026-11-09 10:42:11.708 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:11.710 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:11.717 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:11.717 UTC [334] LOG:  Found one request for CreateIndex with index_id: 20 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:11.718 UTC [334] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:42:11.718 UTC [334] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:11.722 UTC [334] LOG:  Trying to create index with serial 1 for index_id: 20 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:11.725 UTC [336] LOG:  Vacuum[index=19137,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:42:11.726 UTC [334] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 20 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:11.727 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:13.720 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:13.723 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:13.729 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:13.729 UTC [339] LOG:  Found one request for CreateIndex with index_id: 21 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:13.730 UTC [339] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:42:13.730 UTC [339] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:13.733 UTC [339] LOG:  Trying to create index with serial 1 for index_id: 21 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:13.737 UTC [342] LOG:  Vacuum[index=19138,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:42:13.738 UTC [339] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 21 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:13.739 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+Created indexes on analytics collection
+Setting up sample aggregation examples...
+Sample aggregation - User order summary:
+{
+  _id: 'user5',
+  totalOrders: 1,
+  totalSpent: 987.98,
+  averageOrderValue: 987.98
+}
+{
+  _id: 'user4',
+  totalOrders: 1,
+  totalSpent: 356.38,
+  averageOrderValue: 356.38
+}
+{
+  _id: 'user1',
+  totalOrders: 1,
+  totalSpent: 290.76,
+  averageOrderValue: 290.76
+}
+{
+  _id: 'user2',
+  totalOrders: 1,
+  totalSpent: 86.96,
+  averageOrderValue: 86.96
+}
+Sample data initialization completed!
+[2m2026-11-09T10:42:15.862208Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"7188251a-a09b-4932-bfa0-d60942214f31"
+[2m2026-11-09T10:42:15.862392Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"2b01d4ad-2481-4103-a84e-ae943cfbac51"
+[2m2026-11-09T10:42:15.862435Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"8bf991ed-e850-4061-95f3-9f37a93bf8f2"
+[2m2026-11-09T10:42:15.862471Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"2720777c-2726-46c9-8969-cb087a0d477e"
+[2026-11-09 10:42:15] Successfully executed: 04-analytics.js
+Processed 4 initialization script(s)
+Sample data initialization completed!
+Database initialization completed successfully!
+Sample data initialization completed.
+
+Sample data has been loaded into the 'sampledb' database with the following collections:
+  - users (5 sample users)
+  - products (5 sample products)
+  - orders (4 sample orders)
+  - analytics (sample metrics and activity data)
+
+Connect to your DocumentDB instance and use: use('sampledb')
+Starting gateway log streaming for existing logs...
+Gateway log file streaming started with PID: 352
+Gateway started with PID: 124
+
+=== DocumentDB is ready ===
+All logs are being streamed to docker logs with prefixes:
+  [POSTGRES] - PostgreSQL database logs (/var/log/documentdb/postgres/pglog.log)
+  [POSTGRES-SYSTEM] - System PostgreSQL logs (/var/log/postgresql/postgresql-17-main.log)
+  [OSS-SERVER] - OSS server logs (/var/log/documentdb/oss_server.log)
+  [ENTRYPOINT] - Entrypoint script logs (/var/log/documentdb/gateway_entrypoint.log)
+  [GATEWAY] - Gateway application logs (live output via tee)
+  [GATEWAY-FILE] - Gateway log file content (/var/log/documentdb/gateway.log)
+
+Centralized log directory structure:
+  /var/log/documentdb/
+  ├── gateway_entrypoint.log
+  ├── gateway.log
+  ├── oss_server.log
+  └── postgres/
+      └── pglog.log -> /data/pglog.log
+
+View all logs with: docker logs <container_name>
+View live logs with: docker logs -f <container_name>
+Filter specific logs: docker logs <container_name> | grep '[PREFIX]'
+Example: docker logs <container_name> | grep '[POSTGRES]'
+==========================
+
+[GATEWAY-FILE] [2m2026-11-09T10:42:10.819462Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[GATEWAY-FILE] [2m2026-11-09T10:42:10.819489Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m8bf991ed-e850-4061-95f3-9f3700000007 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[GATEWAY-FILE] [2m2026-11-09T10:42:10.821953Z[0m [32m INFO[0m [2mtokio_postgres::connection[0m[2m:[0m NOTICE: creating collection
+[GATEWAY-FILE] [2m2026-11-09T10:42:10.822400Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m2720777c-2726-46c9-8969-cb080000000f [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mDocumentDBError [3moperation_name[0m[2m=[0munknown [3merror_message_loggable[0m[2m=[0mCommand 'atlasVersion' not found. [3merror_code[0m[2m=[0m59 [3msub_status[0m[2m=[0m [3msub_status_code[0m[2m=[0m [3merror_hint[0m[2m=[0m [3merror_file_name[0m[2m=[0m [3merror_file_line_num[0m[2m=[0m [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[GATEWAY-FILE] [2m2026-11-09T10:42:10.823887Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::postgres::conn_mgmt::query_dispatch[0m[2m:[0m Error executing postgres request: Postgres operation failed: Postgres db error, code=42883, hint=No function matches the given name and argument types. You might need to add explicit type casts., file=parse_func.c, line=629
+[GATEWAY-FILE] [2m2026-11-09T10:42:10.823906Z[0m [31mERROR[0m [2mdocumentdb_gateway_core::telemetry::log_request_fail[0m[2m:[0m User request failed. [3mactivity_id[0m[2m=[0m2b01d4ad-2481-4103-a84e-ae9400000010 [3mevent_id[0m[2m=[0m2101 [3merror_source[0m[2m=[0mPostgresError [3moperation_name[0m[2m=[0mGetParameter [3merror_message_loggable[0m[2m=[0mfunction documentdb_api.get_parameter(boolean, boolean, text[]) does not exist [3merror_code[0m[2m=[0m [3msub_status[0m[2m=[0m42883 [3msub_status_code[0m[2m=[0m52461700 [3merror_hint[0m[2m=[0mNo function matches the given name and argument types. You might need to add explicit type casts. [3merror_file_name[0m[2m=[0mparse_func.c [3merror_file_line_num[0m[2m=[0m629 [3mbacktrace[0m[2m=[0mSome(<disabled>)
+[GATEWAY-FILE] [2m2026-11-09T10:42:15.862208Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"7188251a-a09b-4932-bfa0-d60942214f31"
+[GATEWAY-FILE] [2m2026-11-09T10:42:15.862392Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"2b01d4ad-2481-4103-a84e-ae943cfbac51"
+[GATEWAY-FILE] [2m2026-11-09T10:42:15.862435Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"8bf991ed-e850-4061-95f3-9f37a93bf8f2"
+[GATEWAY-FILE] [2m2026-11-09T10:42:15.862471Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"2720777c-2726-46c9-8969-cb087a0d477e"
+[POSTGRES] 2026-11-09 10:42:15.733 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:15.734 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:15.737 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:15.737 UTC [345] LOG:  Found one request for CreateIndex with index_id: 22 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:15.737 UTC [345] LOG:  cmdType is C
+[POSTGRES] 2026-11-09 10:42:15.737 UTC [345] STATEMENT:  CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:15.739 UTC [345] LOG:  Trying to create index with serial 1 for index_id: 22 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:15.742 UTC [348] LOG:  Vacuum[index=19139,vacuumCleanup=0] emptyEntryPages=0, emptyEntries=0, emptyPostingTrees=0, prunedEntries=0, prunedPages=0,prunedPostingTrees=0, postingPagesDeleted=0, emptyPostingPages=0, numBacktracks=0, isNewBulkDelete=0, numEntryPages=0, numDataPages=0, numVoidPages=0
+[POSTGRES] 2026-11-09 10:42:15.742 UTC [345] LOG:  Trying to mark invalid index as valid and remove index build request from queue for index_id: 22 and collectionId: 5
+[POSTGRES] 2026-11-09 10:42:15.742 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:17.741 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:17.743 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:17.751 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:17.751 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:19.749 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:19.751 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:19.757 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:19.758 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:21.762 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:21.763 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:21.766 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:21.766 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:23.773 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:23.777 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:23.788 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:23.788 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:25.787 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:25.789 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:25.793 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:25.794 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:27.796 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:27.797 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:27.803 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:27.804 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:29.808 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:29.810 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:29.817 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:29.817 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:31.826 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:31.828 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:31.835 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:31.835 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:33.840 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:33.841 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:33.848 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:33.848 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:35.851 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:35.853 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:35.859 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:35.859 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:37.862 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:37.863 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:37.865 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:37.866 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:39.869 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:39.871 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:39.874 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:39.874 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:41.874 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:41.875 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:41.878 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:41.878 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:43.878 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:43.879 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:43.881 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:43.882 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:45.886 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:45.887 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:45.890 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:45.890 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:47.890 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:47.891 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:47.894 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:47.894 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:49.893 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:49.894 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:49.897 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:49.897 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:51.899 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:51.900 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:51.902 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:51.903 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:53.903 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:53.905 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:53.907 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:53.908 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:55.907 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:55.908 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:55.912 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:55.912 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:57.913 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:57.914 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:57.921 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:57.922 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:59.922 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:42:59.925 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:42:59.932 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:42:59.933 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:00.001 UTC [91] LOG:  cron job 4 starting: SELECT documentdb_api_internal.cursor_directory_cleanup();
+[POSTGRES] 2026-11-09 10:43:00.002 UTC [91] LOG:  cron job 1 starting: CALL documentdb_api_internal.delete_expired_rows();
+[POSTGRES] 2026-11-09 10:43:00.007 UTC [91] LOG:  cron job 4 completed: 1 row
+[POSTGRES] 2026-11-09 10:43:00.010 UTC [91] LOG:  cron job 1 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:01.935 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:01.936 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:01.938 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:01.939 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:03.941 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:03.943 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:03.948 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:03.949 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:05.949 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:05.950 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:05.956 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:05.957 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:07.957 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:07.959 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:07.966 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:07.966 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:09.966 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:09.967 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:09.973 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:09.974 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:11.973 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:11.976 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:11.982 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:11.983 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:13.982 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:13.984 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:13.991 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:13.991 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:15.990 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:15.992 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:15.998 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:15.998 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:17.996 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:17.998 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:18.005 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:18.006 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:20.005 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:20.007 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:20.012 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:20.013 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:22.012 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:22.014 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:22.021 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:22.021 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:24.024 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:24.026 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:24.031 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:24.031 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:26.033 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:26.034 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:26.040 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:26.040 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:28.041 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:28.043 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:28.050 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:28.050 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:30.050 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:30.051 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:30.058 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:30.058 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:32.063 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:32.064 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:32.071 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:32.071 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:34.069 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:34.070 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:34.073 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:34.075 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:36.073 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:36.074 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:36.079 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:36.080 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:38.079 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:38.080 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:38.085 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:38.087 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:40.086 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:40.087 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:40.095 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:40.095 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:42.094 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:42.096 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:42.106 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:42.106 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:44.105 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:44.107 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:44.113 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:44.113 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:46.113 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:46.115 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:46.121 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:46.121 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:48.121 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:48.123 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:48.131 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:48.131 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:50.130 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:50.131 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:50.137 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:50.137 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:52.137 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:52.139 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:52.145 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:52.145 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:54.145 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:54.147 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:54.153 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:54.154 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:56.152 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:56.152 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:56.155 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:56.155 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:58.156 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:43:58.157 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:43:58.163 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:43:58.163 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:00.001 UTC [91] LOG:  cron job 4 starting: SELECT documentdb_api_internal.cursor_directory_cleanup();
+[POSTGRES] 2026-11-09 10:44:00.003 UTC [91] LOG:  cron job 1 starting: CALL documentdb_api_internal.delete_expired_rows();
+[POSTGRES] 2026-11-09 10:44:00.009 UTC [91] LOG:  cron job 4 completed: 1 row
+[POSTGRES] 2026-11-09 10:44:00.010 UTC [91] LOG:  cron job 1 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:00.162 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:00.163 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:00.169 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:00.169 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[2m2026-11-09T10:44:01.382931Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"59f2df8a-ccef-4da8-a511-0f3ccf134794"
+[2m2026-11-09T10:44:01.384608Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 59f2df8a-ccef-4da8-a511-0f3ccf134794, client IP 172.23.0.7 [3mactivity_id[0m[2m=[0m"59f2df8a-ccef-4da8-a511-0f3ccf134794"
+[2m2026-11-09T10:44:01.386342Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"34074ccf-5a45-41ed-aca6-61cfc9a851fe"
+[2m2026-11-09T10:44:01.388914Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 34074ccf-5a45-41ed-aca6-61cfc9a851fe, client IP 172.23.0.7 [3mactivity_id[0m[2m=[0m"34074ccf-5a45-41ed-aca6-61cfc9a851fe"
+[GATEWAY-FILE] [2m2026-11-09T10:44:01.382931Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"59f2df8a-ccef-4da8-a511-0f3ccf134794"
+[GATEWAY-FILE] [2m2026-11-09T10:44:01.384608Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 59f2df8a-ccef-4da8-a511-0f3ccf134794, client IP 172.23.0.7 [3mactivity_id[0m[2m=[0m"59f2df8a-ccef-4da8-a511-0f3ccf134794"
+[GATEWAY-FILE] [2m2026-11-09T10:44:01.386342Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"34074ccf-5a45-41ed-aca6-61cfc9a851fe"
+[GATEWAY-FILE] [2m2026-11-09T10:44:01.388914Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 34074ccf-5a45-41ed-aca6-61cfc9a851fe, client IP 172.23.0.7 [3mactivity_id[0m[2m=[0m"34074ccf-5a45-41ed-aca6-61cfc9a851fe"
+[POSTGRES] 2026-11-09 10:44:02.168 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:02.170 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:02.174 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:02.175 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:04.174 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:04.174 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:04.178 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:04.178 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:06.178 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:06.182 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:06.185 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:06.187 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:08.185 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:08.187 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:08.188 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:08.190 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:10.187 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:10.189 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:10.193 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:10.195 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:12.194 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:12.195 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:12.196 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:12.198 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:14.197 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:14.198 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:14.203 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:14.203 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:16.207 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:16.209 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:16.215 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:16.216 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:18.214 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:18.215 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:18.221 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:18.222 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:20.222 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:20.223 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:20.231 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:20.231 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:22.231 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:22.234 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:22.239 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:22.239 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:24.242 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:24.244 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:24.250 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:24.250 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:26.253 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:26.254 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:26.257 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:26.257 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:28.258 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:28.260 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:28.266 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:28.267 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:30.266 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:30.267 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:30.272 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:30.272 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:32.276 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:32.277 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:32.282 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:32.282 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:34.284 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:34.287 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:34.292 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:34.293 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[2m2026-11-09T10:44:36.080603Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"79c66357-f6e3-4f2b-92a6-faf9e8deb397"
+[2m2026-11-09T10:44:36.084081Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 79c66357-f6e3-4f2b-92a6-faf9e8deb397, client IP 172.23.0.1 [3mactivity_id[0m[2m=[0m"79c66357-f6e3-4f2b-92a6-faf9e8deb397"
+[2m2026-11-09T10:44:36.085650Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"48152a28-3d3a-4663-a000-c2fe66927a98"
+[2m2026-11-09T10:44:36.086949Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 48152a28-3d3a-4663-a000-c2fe66927a98, client IP 172.23.0.1 [3mactivity_id[0m[2m=[0m"48152a28-3d3a-4663-a000-c2fe66927a98"
+[POSTGRES] 2026-11-09 10:44:36.291 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:36.294 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:36.297 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:36.300 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[GATEWAY-FILE] [2m2026-11-09T10:44:36.080603Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"79c66357-f6e3-4f2b-92a6-faf9e8deb397"
+[GATEWAY-FILE] [2m2026-11-09T10:44:36.084081Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 79c66357-f6e3-4f2b-92a6-faf9e8deb397, client IP 172.23.0.1 [3mactivity_id[0m[2m=[0m"79c66357-f6e3-4f2b-92a6-faf9e8deb397"
+[GATEWAY-FILE] [2m2026-11-09T10:44:36.085650Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m Accepted new TCP connection [3mactivity_id[0m[2m=[0m"48152a28-3d3a-4663-a000-c2fe66927a98"
+[GATEWAY-FILE] [2m2026-11-09T10:44:36.086949Z[0m [32m INFO[0m [2mdocumentdb_gateway_core[0m[2m:[0m TLS TCP connection established - Connection Id 48152a28-3d3a-4663-a000-c2fe66927a98, client IP 172.23.0.1 [3mactivity_id[0m[2m=[0m"48152a28-3d3a-4663-a000-c2fe66927a98"
+[POSTGRES] 2026-11-09 10:44:38.298 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:38.299 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:38.303 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:38.304 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:40.302 UTC [91] LOG:  cron job 2 starting: CALL documentdb_api_internal.build_index_concurrently(1);
+[POSTGRES] 2026-11-09 10:44:40.303 UTC [91] LOG:  cron job 3 starting: CALL documentdb_api_internal.build_index_concurrently(2);
+[POSTGRES] 2026-11-09 10:44:40.309 UTC [91] LOG:  cron job 2 COMMAND completed: CALL 
+[POSTGRES] 2026-11-09 10:44:40.310 UTC [91] LOG:  cron job 3 COMMAND completed: CALL 
+[2m2026-11-09T10:44:42.133839Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"48152a28-3d3a-4663-a000-c2fe66927a98"
+[2m2026-11-09T10:44:42.133825Z[0m [32m INFO[0m [2mdocumentdb_gateway_core::service::connection_loop::stream_driver[0m[2m:[0m Connection closed. [3mactivity_id[0m[2m=[0m"79c66357-f6e3-4f2b-92a6-faf9e8deb397"

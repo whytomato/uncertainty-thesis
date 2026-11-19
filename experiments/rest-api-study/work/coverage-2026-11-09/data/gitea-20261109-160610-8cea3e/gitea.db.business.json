@@ -1,0 +1,145 @@
+{
+  "original_sha256": "f0033606b11b1242d3873e4a8e43faa739571eefbe2d83adf81e9002d28cf1c5",
+  "tables": {
+    "repository": {
+      "sql": "SELECT id,name,default_branch,num_issues,num_closed_issues FROM \"repository\" ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "default_branch",
+        "num_issues",
+        "num_closed_issues"
+      ],
+      "rows": [
+        [
+          1,
+          "database-recovery",
+          "main",
+          2,
+          1
+        ]
+      ]
+    },
+    "issue": {
+      "sql": "SELECT id,repo_id,\"index\",name,content,is_closed,is_pull,num_comments,created_unix,updated_unix,closed_unix FROM \"issue\" ORDER BY id",
+      "columns": [
+        "id",
+        "repo_id",
+        "index",
+        "name",
+        "content",
+        "is_closed",
+        "is_pull",
+        "num_comments",
+        "created_unix",
+        "updated_unix",
+        "closed_unix"
+      ],
+      "rows": [
+        [
+          1,
+          1,
+          1,
+          "Persistent issue",
+          "Acceptance payload",
+          1,
+          0,
+          1,
+          1794211574,
+          1794211575,
+          1794211575
+        ],
+        [
+          2,
+          1,
+          2,
+          "Recovered after real SQLite write lock",
+          "Exactly one successful write after lock release",
+          0,
+          0,
+          0,
+          1794211575,
+          1794211575,
+          0
+        ]
+      ]
+    },
+    "comment": {
+      "sql": "SELECT id,type,issue_id,label_id,content,created_unix,updated_unix FROM \"comment\" ORDER BY id",
+      "columns": [
+        "id",
+        "type",
+        "issue_id",
+        "label_id",
+        "content",
+        "created_unix",
+        "updated_unix"
+      ],
+      "rows": [
+        [
+          1,
+          0,
+          1,
+          0,
+          "Independent database witness",
+          1794211574,
+          1794211574
+        ],
+        [
+          2,
+          7,
+          1,
+          1,
+          "1",
+          1794211574,
+          1794211574
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          "",
+          1794211575,
+          1794211575
+        ]
+      ]
+    },
+    "label": {
+      "sql": "SELECT id,repo_id,name,color,num_issues,num_closed_issues FROM \"label\" ORDER BY id",
+      "columns": [
+        "id",
+        "repo_id",
+        "name",
+        "color",
+        "num_issues",
+        "num_closed_issues"
+      ],
+      "rows": [
+        [
+          1,
+          1,
+          "recovery",
+          "#0066cc",
+          1,
+          1
+        ]
+      ]
+    },
+    "issue_label": {
+      "sql": "SELECT id,issue_id,label_id FROM \"issue_label\" ORDER BY id",
+      "columns": [
+        "id",
+        "issue_id",
+        "label_id"
+      ],
+      "rows": [
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

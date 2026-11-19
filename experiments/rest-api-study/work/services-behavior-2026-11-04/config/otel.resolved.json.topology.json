@@ -1,0 +1,641 @@
+{
+  "original_sha256": "c15fc3ce47859b582f0b1d62d4ca2ad8ac3108559d024ad7b0154d1f5b4a36c7",
+  "services": {
+    "accounting": {
+      "image": "ghcr.io/open-telemetry/demo:latest-accounting",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      }
+    },
+    "ad": {
+      "image": "ghcr.io/open-telemetry/demo:latest-ad",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9555,
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "target": 9465,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "astronomy-db": {
+      "image": "postgres:18.6",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 5432,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "cart": {
+      "image": "ghcr.io/open-telemetry/demo:latest-cart",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "opamp-server": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        },
+        "valkey-cart": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 7070,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "checkout": {
+      "image": "ghcr.io/open-telemetry/demo:latest-checkout",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "cart": {
+          "condition": "service_started",
+          "required": true
+        },
+        "currency": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "email": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "kafka": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        },
+        "payment": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "product-catalog": {
+          "condition": "service_started",
+          "required": true
+        },
+        "shipping": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 5050,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "currency": {
+      "image": "ghcr.io/open-telemetry/demo:latest-currency",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 7001,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "email": {
+      "image": "ghcr.io/open-telemetry/demo:latest-email",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 6060,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "flagd": {
+      "image": "ghcr.io/open-feature/flagd:v0.16.0",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8013,
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "target": 8016,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "flagd-ui": {
+      "image": "ghcr.io/open-telemetry/demo:latest-flagd-ui",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 4000,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "fraud-detection": {
+      "image": "ghcr.io/open-telemetry/demo:latest-fraud-detection",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      }
+    },
+    "frontend": {
+      "image": "ghcr.io/open-telemetry/demo:latest-frontend",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "ad": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "cart": {
+          "condition": "service_started",
+          "required": true
+        },
+        "checkout": {
+          "condition": "service_started",
+          "required": true
+        },
+        "currency": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "image-provider": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        },
+        "product-catalog": {
+          "condition": "service_started",
+          "required": true
+        },
+        "quote": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "recommendation": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "shipping": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "frontend-proxy": {
+      "image": "ghcr.io/open-telemetry/demo:latest-frontend-proxy",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd-ui": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "frontend": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "grafana": {
+          "condition": "service_started",
+          "required": true
+        },
+        "jaeger": {
+          "condition": "service_started",
+          "required": true
+        },
+        "load-generator": {
+          "condition": "service_started",
+          "required": true
+        },
+        "opamp-server": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "telemetry-docs": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "8080",
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "target": 10000,
+          "published": "10000",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "grafana": {
+      "image": "grafana/grafana:13.2.1",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 3000,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "image-provider": {
+      "image": "ghcr.io/open-telemetry/demo:latest-image-provider",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8081,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "jaeger": {
+      "image": "quay.io/jaegertracing/jaeger:2.21.0",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 16686,
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "target": 4317,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "kafka": {
+      "image": "ghcr.io/open-telemetry/demo:latest-kafka",
+      "networks": {
+        "default": null
+      }
+    },
+    "load-generator": {
+      "image": "ghcr.io/open-telemetry/demo:latest-load-generator",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "frontend": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8089,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "opamp-server": {
+      "image": "ghcr.io/open-telemetry/demo:latest-opamp-server",
+      "networks": {
+        "default": null
+      }
+    },
+    "opensearch": {
+      "image": "ghcr.io/open-telemetry/demo:latest-opensearch",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9200,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "otel-collector": {
+      "image": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.160.0",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "jaeger": {
+          "condition": "service_started",
+          "required": true
+        },
+        "opamp-server": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "opensearch": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 4317,
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "target": 4318,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "payment": {
+      "image": "ghcr.io/open-telemetry/demo:latest-payment",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 50051,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "product-catalog": {
+      "image": "ghcr.io/open-telemetry/demo:latest-product-catalog",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "astronomy-db": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "opamp-server": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 3550,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "prometheus": {
+      "image": "quay.io/prometheus/prometheus:v3.13.3",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9090,
+          "published": "9090",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "quote": {
+      "image": "ghcr.io/open-telemetry/demo:latest-quote",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8090,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "recommendation": {
+      "image": "ghcr.io/open-telemetry/demo:latest-recommendation",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        },
+        "product-catalog": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9001,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "shipping": {
+      "image": "ghcr.io/open-telemetry/demo:latest-shipping",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 50050,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "telemetry-docs": {
+      "image": "ghcr.io/open-telemetry/demo:latest-telemetry-docs",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8000,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "valkey-cart": {
+      "image": "ghcr.io/valkey-io/valkey:9.1.2-alpine3.24",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 6379,
+          "protocol": "tcp"
+        }
+      ]
+    }
+  }
+}

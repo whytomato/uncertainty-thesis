@@ -1,0 +1,39 @@
+Accounting service started
+[CORECLR_ENABLE_PROFILING, 1]
+[CORECLR_PROFILER, {918728DD-259F-4A6A-AC2B-B85E1B658318}]
+[CORECLR_PROFILER_PATH, /app/OpenTelemetry.AutoInstrumentation.Native.so]
+[DOTNET_RUNNING_IN_CONTAINER, true]
+[DOTNET_STARTUP_HOOKS, /app/OpenTelemetry.AutoInstrumentation.StartupHook.dll]
+[DOTNET_VERSION, 10.0.14]
+[KAFKA_ADDR, kafka:9092]
+[KAFKA_TOPIC, orders]
+[OTEL_DOTNET_AUTO_HOME, /app]
+[OTEL_DOTNET_AUTO_REDIRECT_ENABLED, false]
+[OTEL_DOTNET_AUTO_RULE_ENGINE_ENABLED, false]
+[OTEL_DOTNET_AUTO_TRACES_ADDITIONAL_SOURCES, Accounting.Consumer]
+[OTEL_DOTNET_AUTO_TRACES_ENTITYFRAMEWORKCORE_INSTRUMENTATION_ENABLED, false]
+[OTEL_EXPORTER_OTLP_ENDPOINT, http://otel-collector:4318]
+[OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION, explicit_bucket_histogram]
+[OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE, cumulative]
+[OTEL_RESOURCE_ATTRIBUTES, service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low]
+[OTEL_SERVICE_NAME, accounting]
+info: Accounting.Consumer[2004181748]
+      Connecting to Kafka: kafka:9092
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /app
+fail: Accounting.Consumer[1614771908]
+      Consume error: Subscribed topic not available: orders: Broker: Unknown topic or partition
+      Confluent.Kafka.ConsumeException: Subscribed topic not available: orders: Broker: Unknown topic or partition
+         at Confluent.Kafka.Consumer`2.Consume(Int32 millisecondsTimeout)
+         at Confluent.Kafka.Consumer`2.Consume(CancellationToken cancellationToken)
+         at Accounting.Consumer.ExecuteAsync(CancellationToken stoppingToken) in /src/Accounting/Consumer.cs:line 64
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "386c1977-e26d-11f1-8246-8ed7b33f2a64", "shippingTrackingId": "22df730e-f369-40c6-8eaf-632fddc1653c", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.
+Cannot load library libgssapi_krb5.so.2 
+Error: libgssapi_krb5.so.2: cannot open shared object file: No such file or directory
+info: Accounting.Consumer[722003269]
+      Order details: { "orderId": "39c2ba92-e26d-11f1-8246-8ed7b33f2a64", "shippingTrackingId": "27e3cc56-3da2-47e3-88e1-fcd33dba2397", "shippingCost": { "currencyCode": "USD", "units": "8", "nanos": 990000000 }, "shippingAddress": { "streetAddress": "123 Research Street", "city": "Mountain View", "state": "CA", "country": "United States", "zipCode": "94043" }, "items": [ { "item": { "productId": "0PUK6V6EV0", "quantity": 1 }, "cost": { "currencyCode": "USD", "units": "175" } } ] }.

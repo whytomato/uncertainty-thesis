@@ -1,0 +1,164 @@
+[
+  {
+    "id": "petclinic",
+    "name": "Spring Petclinic Microservices",
+    "priority": "首选：跨服务状态与 Agent 写入",
+    "function": "宠物诊所的主人、宠物、就诊记录和兽医管理。",
+    "architecture": "Customers、Visits、Vets、GenAI 是独立进程；Gateway 聚合 REST；Config 与 Eureka 提供配置和发现。",
+    "chain": "POST /chatclient → LLM → addOwnerToPetclinic → Customers REST → 数据库；另有 GET /api/gateway/owners/{id} → Customers + Visits。",
+    "why": "业务对象简单，读写结果可独立核对，既能测普通 REST 聚合，也能测模型选择工具后产生的业务状态。",
+    "limit": "此次使用原生 HSQLDB 和本地模型。兽医 RAG 的预生成向量、Visits 工具缺失、默认聊天上下文隔离均须另查；未覆盖全部功能。",
+    "test": "已实测 REST、两个 AI 写入工具、下游恢复及网关聊天；发现网关返回 503 后仍发生写入。浏览器与 RAG 未验收。",
+    "sources": [
+      [
+        "ApiGatewayController.java",
+        "详情聚合与空列表降级"
+      ],
+      [
+        "PetclinicTools.java",
+        "四个 AI 工具"
+      ],
+      [
+        "AIDataProvider.java",
+        "工具到业务服务"
+      ],
+      [
+        "PetclinicChatClient.java",
+        "聊天入口与异常处理"
+      ]
+    ]
+  },
+  {
+    "id": "aks-store",
+    "name": "AKS Store Demo",
+    "priority": "首选：轻量 AI → REST → 商品状态",
+    "function": "宠物用品电商：商品管理、下单、队列处理；AI 辅助生成商品描述和图片。",
+    "architecture": "Rust 商品服务、Python AI 服务、JavaScript 订单服务、Go 订单处理服务；订单另依赖 RabbitMQ 和 DocumentDB。",
+    "chain": "POST /ai/generate/description → AI 服务 /generate/description → 真实模型；客户端随后 POST / 保存商品，再 GET /{id} 核对。",
+    "why": "模型输出与业务写入分开，容易记录输入、输出和最终商品字段。源码原生支持本地兼容模型，无需为实验另写业务服务。",
+    "limit": "已运行商品、AI、商店、管理端、订单、RabbitMQ、Makeline 和 MongoDB。采用原生进程及 Vite 开发服务器，未验证生产 nginx、DocumentDB、Azure 或图片生成。商品仍为内存状态。描述生成路径没有自主 Agent。",
+    "test": "后端已走通 AI 商品到订单完成及持久化；浏览器下单成功，但点击完成后页面与数据库状态不一致，验收失败。",
+    "sources": [
+      [
+        "src/product-service/src/app.rs",
+        "商品与 AI REST 入口"
+      ],
+      [
+        "src/ai-service/routers/description_generator.py",
+        "真实模型调用"
+      ],
+      [
+        "src/product-service/src/routes/products.rs",
+        "商品写入与导入"
+      ],
+      [
+        "src/product-service/src/routes/ai.rs",
+        "HTTP 代理",
+        "async fn proxy_post"
+      ]
+    ]
+  },
+  {
+    "id": "travel",
+    "name": "Spring AI Travel Agent",
+    "priority": "第三个建议部署：Agent／MCP／REST",
+    "function": "航班、酒店、租车查询与预订、修改、取消。",
+    "architecture": "中央 Spring AI Agent + 三个 MCP Server + 三个业务微服务；业务状态存于内存，Agent 长短期记忆另有 MongoDB 配置。",
+    "chain": "GET /api/v1/agent → 模型 → createFlightBooking 等 MCP 工具 → POST /api/v1/bookings → 业务预订状态。",
+    "why": "五个候选中 Agent 到 MCP 再到业务 REST 的层次最清楚；适合比较模型答复、工具结果和实际预订状态是否一致。",
+    "limit": "仅核查源码，未运行。当前为 Java 25、Bedrock Claude 和 MongoDB 向量记忆配置；业务预订只是示例，航班存在即 CONFIRMED，没有真实航司出票或付款确认。",
+    "test": "未部署。明确准备条件：修正 Compose 的 flights-microserivce 拼写；准备 Java 25、MongoDB 与 Bedrock 模型访问。不能用函数 mock 宣称旅行系统跑通。",
+    "sources": [
+      [
+        "AgentController.java",
+        "Agent 入口"
+      ],
+      [
+        "BookingsTools.java",
+        "MCP 工具"
+      ],
+      [
+        "BookingsApi.java",
+        "共享 REST 契约"
+      ],
+      [
+        "BookingsService.java",
+        "确认与取消逻辑"
+      ],
+      [
+        "BookingsRepository.java",
+        "原生内存状态"
+      ],
+      [
+        "compose.yaml",
+        "部署拼写问题"
+      ]
+    ]
+  },
+  {
+    "id": "otel",
+    "name": "OpenTelemetry Astronomy Shop",
+    "priority": "扩展：多协议传播与可观测性",
+    "function": "购物车、结算、支付、发货，以及购物 Agent。",
+    "architecture": "多语言业务微服务；Agent 工具调用前端 REST，内部结算主要走 gRPC，也有消息和观测组件。",
+    "chain": "POST /prompt → Agent checkout 工具 → POST /api/checkout → gRPC PlaceOrder → 支付、配送。",
+    "why": "链路追踪和跨服务调用现成，适合把工具输入输出、HTTP 结果、gRPC 错误与业务步骤对齐。",
+    "limit": "仅核查当前固定源码。不是纯 REST 内部架构，部署较重；默认 USE_VCR=True，必须关闭回放并记录真实模型配置才能测模型行为。支付配送为演示业务。",
+    "test": "本轮未部署。旧报告的合成后端／工具测试不计入跑通数量。",
+    "sources": [
+      [
+        "src/agent/src/agents/agents.py",
+        "Agent 装配"
+      ],
+      [
+        "src/agent/src/agents/llm.py",
+        "默认录制回放"
+      ],
+      [
+        "src/shared/tools.py",
+        "checkout HTTP 工具"
+      ],
+      [
+        "src/frontend/pages/api/checkout.ts",
+        "HTTP 到 gRPC"
+      ],
+      [
+        "src/checkout/main.go",
+        "支付后配送顺序"
+      ]
+    ]
+  },
+  {
+    "id": "eshop",
+    "name": "dotnet/eShop",
+    "priority": "扩展：AI 购物与异步库存订单",
+    "function": "商品、购物车、订单、库存、付款和可选购物助手。",
+    "architecture": "Catalog、Basket、Ordering 等业务服务；Aspire 启动，PostgreSQL／pgvector、Redis、RabbitMQ；AI 为可选能力。",
+    "chain": "ChatState 的 SearchCatalog / AddToCart 工具 → 商品检索或购物车服务；订单 REST 与库存确认、付款后扣减通过事件衔接。",
+    "why": "可以把 AI 选商品、加购物车与后续订单状态分开验证；适合分析读到的库存和实际扣减之间的状态变化。",
+    "limit": "仅核查当前固定源码；AI 默认不启用，Ollama 开关当前写在 AppHost 代码中。系统较重，Basket 含 gRPC，事件总线不是 REST；不能说聊天 Agent 能完成支付。",
+    "test": "本轮未部署，旧 EF InMemory 测试不计入跑通数量。",
+    "sources": [
+      [
+        "AppHost.cs",
+        "部署与 AI 开关"
+      ],
+      [
+        "ChatState.cs",
+        "实际聊天工具"
+      ],
+      [
+        "CatalogAI.cs",
+        "向量模型"
+      ],
+      [
+        "OrderStatusChangedToAwaitingValidationIntegrationEventHandler.cs",
+        "库存校验"
+      ],
+      [
+        "OrderStatusChangedToPaidIntegrationEventHandler.cs",
+        "付款后扣减"
+      ]
+    ]
+  }
+]

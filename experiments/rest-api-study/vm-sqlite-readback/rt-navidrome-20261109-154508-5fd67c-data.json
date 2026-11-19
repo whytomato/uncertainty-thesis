@@ -1,0 +1,129 @@
+{
+  "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+  "source_file": "/home/whytomato.guest/.local/share/docker/volumes/rt-navidrome-20261109-154508-5fd67c-data/_data/navidrome.db",
+  "main_sha256": "d50f3106814fa39906cbf28b016a5f26a53579ff03059872fd3ed5ffb60eb551",
+  "matching": "Exact row equality on the archived test SQL fields, in this run only. record_index is zero-based. Rows absent from the remaining database are not substituted.",
+  "trace_sha256": {
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/tests/test_navidrome_live.py": "44aa7c2edd7301ba4f665fa6647ccc253e3ff87546dcd3348fb8bd44d20481d2",
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/navidrome/20261109-154508-5fd67c/events.json": "e5f88152a4cc151d05b851b658739d35388c3a1a54a0b2b3b87d8b09f8a2e425"
+  },
+  "tables": [
+    {
+      "table": "annotation",
+      "columns": [
+        "item_id",
+        "item_type",
+        "play_count",
+        "starred",
+        "user_id"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "item_id": "3PpF5wyCjtIIiDXQXhr3jl",
+            "item_type": "media_file",
+            "play_count": 0,
+            "starred": 1,
+            "user_id": "0mMvwX8c4GZXthQQbulwEA"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/navidrome/20261109-154508-5fd67c/events.json",
+            "record_index": 23
+          }
+        }
+      ]
+    },
+    {
+      "table": "media_file",
+      "columns": [
+        "id",
+        "path",
+        "title"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "id": "3PpF5wyCjtIIiDXQXhr3jl",
+            "path": "research-tone.wav",
+            "title": "research-tone"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/navidrome/20261109-154508-5fd67c/events.json",
+            "record_index": 15
+          }
+        }
+      ]
+    },
+    {
+      "table": "playlist",
+      "columns": [
+        "id",
+        "name",
+        "owner_id",
+        "song_count"
+      ],
+      "distinct_historical_rows": 2,
+      "current_projected_row_count": 2,
+      "matched_rows": [
+        {
+          "row": {
+            "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+            "name": "Research playlist",
+            "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+            "song_count": 1
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/navidrome/20261109-154508-5fd67c/events.json",
+            "record_index": 19
+          }
+        },
+        {
+          "row": {
+            "id": "6SWHsMj8Iif5Ou5mxVAxD4",
+            "name": "Recovery playlist",
+            "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+            "song_count": 0
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/navidrome/20261109-154508-5fd67c/events.json",
+            "record_index": 43
+          }
+        }
+      ]
+    },
+    {
+      "table": "playlist_tracks",
+      "columns": [
+        "id",
+        "media_file_id",
+        "playlist_id"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "id": 1,
+            "media_file_id": "3PpF5wyCjtIIiDXQXhr3jl",
+            "playlist_id": "3TFV1LnPgYmLBEUsAQ9fzP"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/navidrome/20261109-154508-5fd67c/events.json",
+            "record_index": 19
+          }
+        }
+      ]
+    }
+  ],
+  "terminal_table_counts": {
+    "annotation": 1,
+    "media_file": 1,
+    "playlist": 2,
+    "playlist_tracks": 1
+  },
+  "http_fixture_readback": []
+}

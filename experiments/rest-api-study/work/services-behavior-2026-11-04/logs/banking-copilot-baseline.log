@@ -1,0 +1,33 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+{"manifest_id": "banker-copilot-read-tools", "read_tools": 15, "write_tools": 0, "methods": ["GET"], "upstreams": ["account-opening-service", "account-service", "ai-service", "transaction-service", "transfer-service", "user-service"], "event": "Tool manifest loaded", "logger": "banker-copilot-service", "level": "info", "timestamp": "2026-11-04T10:03:37.955373Z"}
+{"credential_mode": "simple", "event": "COSMOS_DB_ENDPOINT not set \u2014 using in-memory session store and trace sink. Traces from this process are NOT replayable.", "logger": "banker-copilot-service", "level": "warning", "timestamp": "2026-11-04T10:03:37.955463Z"}
+{"max_concurrent": 4, "max_depth": 2, "tool_budget": 20, "wall_clock_s": 60, "event": "Fan-out limits loaded", "logger": "banker-copilot-service", "level": "info", "timestamp": "2026-11-04T10:03:37.973566Z"}
+{"per_run_additional_tool_budget": 0, "max_assessment_iterations": 2, "event": "Assessment limits loaded", "logger": "banker-copilot-service", "level": "info", "timestamp": "2026-11-04T10:03:37.975297Z"}
+ERROR:    Traceback (most recent call last):
+  File "/usr/lib/python3.12/site-packages/starlette/routing.py", line 661, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/fastapi/routing.py", line 233, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/fastapi/routing.py", line 233, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app/lifespan.py", line 173, in lifespan
+    app.state.supervisor_mode = supervisor_mode()
+                                ^^^^^^^^^^^^^^^^^
+  File "/app/app/planner/supervisor_model.py", line 113, in supervisor_mode
+    raise ConfigurationError(
+app.config.ConfigurationError: COPILOT_SUPERVISOR_MODE=foundry, but the supervisor cannot reach a model: FOUNDRY_PROJECT_ENDPOINT is unset. Set COPILOT_SUPERVISOR_MODE=deterministic to run without a model deliberately.
+
+ERROR:    Application startup failed. Exiting.

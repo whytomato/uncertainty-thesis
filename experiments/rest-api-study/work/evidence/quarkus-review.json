@@ -1,0 +1,286 @@
+{
+  "repository": "https://github.com/quarkusio/quarkus-super-heroes",
+  "sha": "0d5a6a32dbfc387f52be407a8f5a515881c9cf00",
+  "upstream_head": "e195d0a36d6d863213bbfe527db64cb51b3637f5",
+  "checked_at_local_date": "2026-10-28",
+  "status": "source_review_complete_runtime_blocked",
+  "upstream_business_delta": "git diff --name-only baseline upstream -- rest-narration/src rest-narration/pom.xml rest-fights/src returned empty",
+  "runtime": {
+    "tests_executed": false,
+    "application_started": false,
+    "real_model_called": false,
+    "docker": null,
+    "podman": null,
+    "quarkus_cli": null,
+    "quarkus_mcp_tools_found": [],
+    "application_artifacts": [],
+    "excluded_artifact": "scripts/jmeter/.mvn/wrapper/maven-wrapper.jar is a build wrapper, not an application",
+    "localhost_8087": {
+      "initial_sandbox_result": "EPERM 1; not evidence of absent server",
+      "verified_outside_sandbox": "ECONNREFUSED 61"
+    },
+    "blockers": [
+      "Required quarkus_callTool / quarkus_start / quarkus_skills are unavailable in the session tool inventory.",
+      "Repository instructions prohibit manual Maven/Gradle invocation; no such invocation was attempted.",
+      "No application JAR/class/native runner exists in the checkout.",
+      "Prebuilt containers are documented, but neither Docker nor Podman is installed."
+    ],
+    "instructions": {
+      "path": "rest-narration/AGENTS.md",
+      "lines": [
+        19,
+        24
+      ],
+      "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/AGENTS.md#L19-L24"
+    },
+    "testing_instructions": {
+      "path": "rest-narration/AGENTS.md",
+      "lines": [
+        39,
+        54
+      ],
+      "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/AGENTS.md#L39-L54"
+    },
+    "container_reference": {
+      "path": "docs/src/main/resources/content/running-locally.md",
+      "lines": [
+        6,
+        8
+      ],
+      "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/docs/src/main/resources/content/running-locally.md#L6-L8"
+    }
+  },
+  "findings": [
+    {
+      "id": "default-ai-disabled",
+      "claim": "Unqualified/default configuration disables OpenAI integration. This configuration normally applies to production, absent an explicit override.",
+      "evidence": [
+        {
+          "path": "rest-narration/src/main/resources/application.properties",
+          "lines": [
+            4,
+            17
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/resources/application.properties#L4-L17"
+        }
+      ],
+      "boundary": "Configuration is verified; disabled-profile behavior is asserted by the repository test, not executed here."
+    },
+    {
+      "id": "dev-test-wiremock",
+      "claim": "dev/test enables the OpenAI adapter but routes it to local WireMock; openai profile enables live base URL and disables WireMock.",
+      "evidence": [
+        {
+          "path": "rest-narration/src/main/resources/application.properties",
+          "lines": [
+            21,
+            35
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/resources/application.properties#L21-L35"
+        }
+      ],
+      "boundary": "Dev-mode or test-mode success does not establish a real model invocation."
+    },
+    {
+      "id": "false-fallback-result",
+      "claim": "narrateFallback ignores its Fight parameter and always returns a fixed story with victory for the forces of good. A villain-winning fight can therefore produce a contradictory fallback narration.",
+      "evidence": [
+        {
+          "path": "rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java",
+          "lines": [
+            18,
+            25
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java#L18-L25"
+        },
+        {
+          "path": "rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java",
+          "lines": [
+            65,
+            72
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java#L65-L72"
+        },
+        {
+          "path": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+          "lines": [
+            369,
+            385
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java#L369-L385"
+        }
+      ],
+      "boundary": "Direct source fact and reachable-input reasoning; not a live reproduction.",
+      "minimum_recommendation": "For a research experiment, classify this response as fallback/failure separately from successful model narration. If changing the application, replace fabricated outcome with explicit narration-unavailable feedback or a fact-only rendering of the supplied winner; keep an observable fallback marker."
+    },
+    {
+      "id": "two-fallback-layers",
+      "claim": "FightService has its own retries, timeout, circuit breaker and narration fallback. Although FightConfig annotation defaults to a connection-failure message, application.properties overrides it with the same fixed heroic-victory story. Thus both fallback layers can mask failures as apparent successful narration.",
+      "evidence": [
+        {
+          "path": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+          "lines": [
+            248,
+            250
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java#L248-L250"
+        },
+        {
+          "path": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+          "lines": [
+            277,
+            285
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java#L277-L285"
+        },
+        {
+          "path": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/config/FightConfig.java",
+          "lines": [
+            47,
+            52
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/config/FightConfig.java#L47-L52"
+        },
+        {
+          "path": "rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java",
+          "lines": [
+            65,
+            72
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java#L65-L72"
+        },
+        {
+          "path": "rest-fights/src/main/resources/application.properties",
+          "lines": [
+            75,
+            75
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-fights/src/main/resources/application.properties#L75"
+        }
+      ],
+      "correction": "2026-10-28 continuation: inspected effective application override and corrected earlier interface-default-only inference."
+    },
+    {
+      "id": "winner-not-llm",
+      "claim": "FightService decides the winner using levels plus Random before narration. Narrative generation receives a specified winner and loser; the LLM does not decide the winner in this implementation.",
+      "evidence": [
+        {
+          "path": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+          "lines": [
+            309,
+            347
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java#L309-L347"
+        },
+        {
+          "path": "rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java",
+          "lines": [
+            41,
+            63
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java#L41-L63"
+        }
+      ]
+    },
+    {
+      "id": "tests-are-not-model-acceptance",
+      "claim": "NarrationServiceTests uses WireMock, NarrationResourceTest injects a mocked NarrationService, and the disabled profile test expects the constant fallback. These validate adapter/control paths, not model semantics.",
+      "evidence": [
+        {
+          "path": "rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/service/NarrationServiceTests.java",
+          "lines": [
+            105,
+            134
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/service/NarrationServiceTests.java#L105-L134"
+        },
+        {
+          "path": "rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/service/NarrationServiceTests.java",
+          "lines": [
+            137,
+            191
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/service/NarrationServiceTests.java#L137-L191"
+        },
+        {
+          "path": "rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/service/NarrationServiceDisabledTests.java",
+          "lines": [
+            40,
+            51
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/service/NarrationServiceDisabledTests.java#L40-L51"
+        },
+        {
+          "path": "rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/rest/NarrationResourceTest.java",
+          "lines": [
+            53,
+            67
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/rest/NarrationResourceTest.java#L53-L67"
+        }
+      ]
+    },
+    {
+      "id": "fixed-wiremock-response",
+      "claim": "Default WireMock mapping checks a prompt prefix and always returns a Han Solo/Storm Trooper hero-victory response. It does not derive the content from the current fight.",
+      "evidence": [
+        {
+          "path": "rest-narration/src/test/resources/wiremock/mappings/narration.json",
+          "lines": [
+            20,
+            52
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/test/resources/wiremock/mappings/narration.json#L20-L52"
+        }
+      ],
+      "boundary": "This is a deliberate mock fixture, not evidence of a real model defect."
+    },
+    {
+      "id": "prompt-fixture-drift",
+      "claim": "The prompt bans overt violence, but stored success fixture includes deadly shots and incapacitation. Current equality checks therefore do not verify the prompt content constraints.",
+      "evidence": [
+        {
+          "path": "rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java",
+          "lines": [
+            35,
+            39
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java#L35-L39"
+        },
+        {
+          "path": "rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/service/NarrationServiceTests.java",
+          "lines": [
+            30,
+            30
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/test/java/io/quarkus/sample/superheroes/narration/service/NarrationServiceTests.java#L30-L30"
+        }
+      ],
+      "boundary": "Fixture inconsistency; no current model-safety conclusion."
+    },
+    {
+      "id": "no-degradation-field",
+      "claim": "The narration endpoint returns text/plain string; no structured origin or degradation field is defined. Resource returns the narration string directly.",
+      "evidence": [
+        {
+          "path": "rest-narration/src/main/resources/openapi/openapi.yml",
+          "lines": [
+            41,
+            59
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/resources/openapi/openapi.yml#L41-L59"
+        },
+        {
+          "path": "rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/rest/NarrationResource.java",
+          "lines": [
+            23,
+            30
+          ],
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/rest/NarrationResource.java#L23-L30"
+        }
+      ]
+    }
+  ],
+  "recommended_research_scope": "Use Petclinic for the first reproducible baseline; retain Super Heroes as a second-stage distributed and generative-system case. Run Narration adapter smoke via Dev MCP, then separately run repeated real-model calls with fixed fight inputs and record output semantics, provider call receipt, retries and fallback occurrence. Never label WireMock or disabled-integration output as model run-through.",
+  "business_code_modified": false
+}

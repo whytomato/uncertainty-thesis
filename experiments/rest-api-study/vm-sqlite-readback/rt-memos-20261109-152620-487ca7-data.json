@@ -1,0 +1,110 @@
+{
+  "volume": "rt-memos-20261109-152620-487ca7-data",
+  "source_file": "/home/whytomato.guest/.local/share/docker/volumes/rt-memos-20261109-152620-487ca7-data/_data/memos_prod.db",
+  "main_sha256": "b36f31fc30e0f6fdb32b27a56527ac0b168774655d0eeb3c450d1264e5d304ca",
+  "matching": "Exact row equality on the archived test SQL fields, in this run only. record_index is zero-based. Rows absent from the remaining database are not substituted.",
+  "trace_sha256": {
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/tests/test_memos_live.py": "3b2d83c9bab5c37751c4535da8368ca126c110a7a9c7feda823947aec7b0b2e1",
+    "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152620-487ca7/events.json": "0e1d44840a41795e6419e8435ee1e7b549b8fb7b083ab58619e097326ecfbdd8"
+  },
+  "tables": [
+    {
+      "table": "memo",
+      "columns": [
+        "content",
+        "creator_id",
+        "id",
+        "row_status",
+        "space_id",
+        "uid",
+        "visibility"
+      ],
+      "distinct_historical_rows": 4,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "content": "After real lock",
+            "creator_id": 1,
+            "id": 3,
+            "row_status": "NORMAL",
+            "space_id": null,
+            "uid": "SucQjVa6PYb6QbvJxYiwKR",
+            "visibility": "PRIVATE"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152620-487ca7/events.json",
+            "record_index": 27
+          }
+        }
+      ]
+    },
+    {
+      "table": "memo_relation",
+      "columns": [
+        "memo_id",
+        "related_memo_id",
+        "type"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 0,
+      "matched_rows": []
+    },
+    {
+      "table": "space",
+      "columns": [
+        "id",
+        "title",
+        "uid"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "id": 1,
+            "title": "Coverage space",
+            "uid": "b1d95a10-af82-4292-9cd0-c34dc7b5e015"
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152620-487ca7/events.json",
+            "record_index": 8
+          }
+        }
+      ]
+    },
+    {
+      "table": "space_member",
+      "columns": [
+        "role",
+        "space_id",
+        "status",
+        "user_id"
+      ],
+      "distinct_historical_rows": 1,
+      "current_projected_row_count": 1,
+      "matched_rows": [
+        {
+          "row": {
+            "role": "ADMIN",
+            "space_id": 1,
+            "status": "ACTIVE",
+            "user_id": 1
+          },
+          "historical_observation": {
+            "trace": "experiments/rest-api-study/outputs/real-ten-2026-11-09/evidence/memos/20261109-152620-487ca7/events.json",
+            "record_index": 8
+          }
+        }
+      ]
+    }
+  ],
+  "terminal_table_counts": {
+    "memo": 1,
+    "memo_relation": 0,
+    "reaction": 0,
+    "space": 1,
+    "space_member": 1
+  },
+  "http_fixture_readback": []
+}

@@ -1,0 +1,134 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-11-09 09:28:37.461 UTC [35] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-11-09 09:28:37.652 UTC [41] LOG:  starting PostgreSQL 15.2 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 12.2.1_git20220924-r4) 12.2.1 20220924, 64-bit
+2026-11-09 09:28:37.653 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-09 09:28:37.655 UTC [44] LOG:  database system was shut down at 2026-11-09 09:28:37 UTC
+2026-11-09 09:28:37.657 UTC [41] LOG:  database system is ready to accept connections
+ done
+server started
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-11-09 09:28:37.757 UTC [41] LOG:  received fast shutdown request
+2026-11-09 09:28:37.758 UTC [41] LOG:  aborting any active transactions
+2026-11-09 09:28:37.759 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+2026-11-09 09:28:37.759 UTC [42] LOG:  shutting down
+2026-11-09 09:28:37.760 UTC [42] LOG:  checkpoint starting: shutdown immediate
+2026-11-09 09:28:37.762 UTC [42] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB
+2026-11-09 09:28:37.764 UTC [41] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-11-09 09:28:37.874 UTC [1] LOG:  starting PostgreSQL 15.2 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 12.2.1_git20220924-r4) 12.2.1 20220924, 64-bit
+2026-11-09 09:28:37.874 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-09 09:28:37.874 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-09 09:28:37.875 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-09 09:28:37.877 UTC [55] LOG:  database system was shut down at 2026-11-09 09:28:37 UTC
+2026-11-09 09:28:37.879 UTC [1] LOG:  database system is ready to accept connections
+2026-11-09 09:33:37.977 UTC [53] LOG:  checkpoint starting: time
+2026-11-09 09:33:42.055 UTC [53] LOG:  checkpoint complete: wrote 43 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.065 s, sync=0.002 s, total=4.079 s; sync files=11, longest=0.002 s, average=0.001 s; distance=252 kB, estimate=252 kB
+2026-11-09 09:44:25.078 UTC [99] ERROR:  relation "key_value_store" does not exist at character 105
+2026-11-09 09:44:25.078 UTC [99] STATEMENT:  SELECT key_value_store.key AS key_value_store_key, key_value_store.value AS key_value_store_value 
+	FROM key_value_store 
+	WHERE key_value_store.key = 'slack_bot_tokens_config_key' 
+	 LIMIT 1
+2026-11-09 09:46:55.428 UTC [1] LOG:  received fast shutdown request
+2026-11-09 09:46:55.428 UTC [1] LOG:  aborting any active transactions
+2026-11-09 09:46:55.429 UTC [198] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.429 UTC [161] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.429 UTC [197] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.429 UTC [162] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.434 UTC [154] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.434 UTC [153] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.434 UTC [152] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.434 UTC [159] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.434 UTC [151] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.434 UTC [148] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.434 UTC [158] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.435 UTC [140] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.435 UTC [157] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.435 UTC [156] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.435 UTC [149] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.436 UTC [145] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.436 UTC [147] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.436 UTC [137] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.436 UTC [155] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.436 UTC [143] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.438 UTC [150] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.438 UTC [133] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.438 UTC [139] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.438 UTC [141] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.439 UTC [146] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.439 UTC [144] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.439 UTC [134] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.439 UTC [142] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.439 UTC [138] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.440 UTC [132] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.441 UTC [118] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.441 UTC [125] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.443 UTC [129] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.443 UTC [120] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.444 UTC [117] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.444 UTC [136] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.444 UTC [128] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.444 UTC [110] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.445 UTC [115] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.445 UTC [127] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.445 UTC [135] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.446 UTC [114] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.446 UTC [126] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.448 UTC [123] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.449 UTC [113] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.450 UTC [119] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.451 UTC [131] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.452 UTC [130] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.455 UTC [124] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.456 UTC [122] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.457 UTC [121] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.457 UTC [116] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.458 UTC [109] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.458 UTC [1] LOG:  background worker "logical replication launcher" (PID 58) exited with exit code 1
+2026-11-09 09:46:55.458 UTC [112] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.459 UTC [111] FATAL:  terminating connection due to administrator command
+2026-11-09 09:46:55.460 UTC [53] LOG:  shutting down
+2026-11-09 09:46:55.460 UTC [53] LOG:  checkpoint starting: shutdown immediate
+2026-11-09 09:46:55.496 UTC [53] LOG:  checkpoint complete: wrote 960 buffers (5.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.020 s, sync=0.013 s, total=0.037 s; sync files=316, longest=0.005 s, average=0.001 s; distance=8263 kB, estimate=8263 kB
+2026-11-09 09:46:55.498 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-11-09 09:46:55.869 UTC [1] LOG:  starting PostgreSQL 15.2 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 12.2.1_git20220924-r4) 12.2.1 20220924, 64-bit
+2026-11-09 09:46:55.869 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-09 09:46:55.869 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-09 09:46:55.871 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-09 09:46:55.874 UTC [29] LOG:  database system was shut down at 2026-11-09 09:46:55 UTC
+2026-11-09 09:46:55.886 UTC [1] LOG:  database system is ready to accept connections

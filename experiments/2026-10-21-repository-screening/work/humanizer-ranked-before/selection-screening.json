@@ -1,0 +1,137 @@
+{
+  "date": "2026-10-21",
+  "scope": "十个系统统一排序，微服务、REST 和内部 AI 调用优先；本轮只复核源码",
+  "criteria": [
+    "业务服务可独立部署，并有实际跨进程调用与明确数据职责",
+    "重点业务链是否通过 REST 连接，区分 MCP、gRPC、消息和模型 API",
+    "系统内部怎样调用 AI，输出是否进入工具参数、业务写入或后续服务处理",
+    "能否对照输入、调用结果与最终业务状态；演示数据、回放与兜底分别记录"
+  ],
+  "ranking_file": "priority-ranking.json",
+  "candidates": [
+    {
+      "id": "petclinic",
+      "rank": 1,
+      "tier": "主选",
+      "remote": "https://github.com/spring-petclinic/spring-petclinic-microservices.git",
+      "commit": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+      "microservice_evidence": "Customers、Visits、Vets、GenAI 独立部署；业务模型分属各服务。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "heroes",
+      "rank": 2,
+      "tier": "主选",
+      "remote": "https://github.com/quarkusio/quarkus-super-heroes.git",
+      "commit": "0d5a6a32dbfc387f52be407a8f5a515881c9cf00",
+      "microservice_evidence": "Heroes、Villains、Fights、Narration 独立部署，角色和对战数据分开存储；另有 Locations 与 Statistics。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "travel",
+      "rank": 3,
+      "tier": "主选",
+      "remote": "https://github.com/dominikcebula/spring-ai-travel-agent.git",
+      "commit": "cd0e920d9cf7e842bf54cde6d8ed30bdc14fb3b8",
+      "microservice_evidence": "航班、酒店、租车是三个独立业务服务，分别由 MCP Server 对接；中央 Agent 决定工具调用。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "banking",
+      "rank": 4,
+      "tier": "扩展优先",
+      "remote": "https://github.com/briandenicola/online-banking-demo.git",
+      "commit": "3d2cae7175610c4f9ba0904597e2340ab52db091",
+      "microservice_evidence": "账户、交易、转账、聊天等分别部署；后端还包括独立事件处理与 AI 服务。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "shopping",
+      "rank": 5,
+      "tier": "扩展优先",
+      "remote": "https://github.com/dominikcebula/spring-ai-shopping-agent.git",
+      "commit": "ca4f94858a87529aa89daeb0c734ff275c636695",
+      "microservice_evidence": "Products、Orders 独立部署，各配 MCP Server；Agent 是单独进程。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "aks-store",
+      "rank": 6,
+      "tier": "专题对照",
+      "remote": "https://github.com/Azure-Samples/aks-store-demo.git",
+      "commit": "3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f",
+      "microservice_evidence": "Product、AI、Order、Makeline 独立部署；商品与订单处理职责分开。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "smartfix",
+      "rank": 7,
+      "tier": "专题对照",
+      "remote": "https://github.com/Karanveer-Tinna/SmartFix.git",
+      "commit": "155ce45c7882f6bb1a0e6242c6819011e8cbd2b9",
+      "microservice_evidence": "8 个独立 FastAPI 进程，HTTP 编排；共享代码仓库和通用镜像，设备等服务以预置数据为主。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "eshop",
+      "rank": 8,
+      "tier": "专题对照",
+      "remote": "https://github.com/dotnet/eShop.git",
+      "commit": "913acea66708a59595351174cee9b29f37179d29",
+      "microservice_evidence": "Catalog、Basket、Ordering 等业务服务与后台处理进程分开，数据库和事件边界明确。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "otel",
+      "rank": 9,
+      "tier": "专题对照",
+      "remote": "https://github.com/open-telemetry/opentelemetry-demo.git",
+      "commit": "85c2cb253ae3519ef2b3a02984c32614106de5ea",
+      "microservice_evidence": "多语言购物业务服务独立部署，配套链路追踪。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    },
+    {
+      "id": "boutique",
+      "rank": 10,
+      "tier": "专题对照",
+      "remote": "https://github.com/GoogleCloudPlatform/microservices-demo.git",
+      "commit": "38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+      "microservice_evidence": "商品、购物车、结算、支付、配送等独立部署；AI 助手是可选独立服务。",
+      "review_this_revision": "static-source-only",
+      "application_tests_this_revision": false
+    }
+  ],
+  "not_selected": [
+    {
+      "id": "relibank",
+      "remote": "https://github.com/newrelic/relibank",
+      "commit": "9dcaacc74aff1f7f3c90d0426f57e865c8a9a980",
+      "reason": "服务拆分符合方向，但所查文件树和 README 未找到 LICENSE、COPYING、NOTICE 或明确授权说明；许可尚未确认，暂不计入开源候选。",
+      "source": "https://github.com/newrelic/relibank/tree/9dcaacc74aff1f7f3c90d0426f57e865c8a9a980"
+    },
+    {
+      "id": "credit",
+      "remote": "https://github.com/rimiray/bank-app-demo",
+      "commit": "2244642016e0d5769f8543792f39ba107de41f78",
+      "reason": "有独立 Card、Credit 与 AI 估值服务，但所查估值到授信流程主要由前端串联，并共享 PostgreSQL 配置；本次优先选择后端跨服务编排更明确的银行示例。",
+      "source": "https://github.com/rimiray/bank-app-demo/tree/2244642016e0d5769f8543792f39ba107de41f78"
+    }
+  ],
+  "coverage_limits": [
+    "Shopping Agent 与 Travel Agent 出自同一作者、结构相近",
+    "Online Boutique 与 Astronomy Shop 均为购物微服务，不能作为两个独立业务领域",
+    "SmartFix 是预置业务数据较多的教学应用",
+    "Online Boutique 内部主要使用 gRPC，纯 REST 实验优先级较低"
+  ],
+  "new_business_tests": 0,
+  "historical_business_results": "20 个独立场景最后一次执行为 19 通过、1 失败；首轮 2 次失败/错误记录另行保留"
+}

@@ -1,0 +1,83 @@
+ Image research-aks-product-service Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 732B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 685B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/rust:1.96
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#4 ...
+
+#3 [internal] load metadata for docker.io/library/rust:1.96
+#3 DONE 33.2s
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#4 DONE 34.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 49B done
+#5 DONE 0.0s
+
+#6 [runner 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+#6 resolve docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3 done
+#6 DONE 0.0s
+
+#7 [chef 1/3] FROM docker.io/library/rust:1.96@sha256:1f0dbad1df66647807e6952d1db85d0b2bda7606cb2139d82517e4f009967376
+#7 resolve docker.io/library/rust:1.96@sha256:1f0dbad1df66647807e6952d1db85d0b2bda7606cb2139d82517e4f009967376 done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 1.49kB done
+#8 DONE 0.0s
+
+#9 [builder 4/4] RUN cargo build --release
+#9 CACHED
+
+#10 [chef 3/3] WORKDIR /app
+#10 CACHED
+
+#11 [chef 2/3] RUN cargo install cargo-chef --locked
+#11 CACHED
+
+#12 [builder 1/4] COPY --from=planner /app/recipe.json recipe.json
+#12 CACHED
+
+#13 [planner 1/2] COPY . .
+#13 CACHED
+
+#14 [planner 2/2] RUN cargo chef prepare --recipe-path recipe.json
+#14 CACHED
+
+#15 [runner 3/4] RUN apt-get update && apt-get install -y --no-install-recommends libssl3 ca-certificates     && rm -rf /var/lib/apt/lists/*
+#15 CACHED
+
+#16 [builder 2/4] RUN cargo chef cook --release --recipe-path recipe.json
+#16 CACHED
+
+#17 [builder 3/4] COPY . .
+#17 CACHED
+
+#18 [runner 2/4] WORKDIR /app
+#18 CACHED
+
+#19 [runner 4/4] COPY --from=builder /app/target/release/product-service /app/product-service
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:d0c23ce9cb9b264051912ee141cb0c2db8e894a9c4349bfbf54a9dccfb173074 done
+#20 exporting config sha256:28eaeeaae6318f1fb35b5bb1738e377b97b63154e02099db423de6f4822c346c done
+#20 exporting attestation manifest sha256:d6887e54850c2c84396f56b8fbae4fde4ad04c20a4d00cb5e3ecedafc6eac7b9 done
+#20 exporting manifest list sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05 done
+#20 naming to docker.io/library/research-aks-product-service:latest done
+#20 unpacking to docker.io/library/research-aks-product-service:latest done
+#20 DONE 0.0s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image research-aks-product-service Built 
