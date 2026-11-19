@@ -1,0 +1,1395 @@
+{
+  "collected_at_utc": "2026-11-09T08:51:41Z",
+  "selected": [
+    {
+      "system": "petclinic",
+      "name": "Spring Petclinic Microservices",
+      "original": true,
+      "identity": "官方示例/参考业务应用",
+      "architecture": "原项目 / 业务微服务 / 小规模对照",
+      "decision": "保留。Customers、Visits、Vets 分工明确，Gateway 聚合与 GenAI 工具访问涉及跨服务数据；Visits 有独立数据库状态。它规模较小，但不是空接口，适合检验小规模系统中的时间、工具参数与持久化差异。",
+      "services": "Customers、Visits、Vets；Gateway、GenAI；Config、Discovery 属支撑组件",
+      "database_middleware": "HSQLDB：Customers/Vets 本轮历史配置为内存，Visits 为文件；源码另含 MySQL schema。Eureka、Config 是可部署支撑组件，历史本地验收未全部启用。",
+      "state_and_limits": "owners、pets、visits、vets/specialties；历史日期写入/SQL 回读和 Gateway 聚合；Customers/Vets 重启保留尚不能宣称通过。",
+      "source": {
+        "repo": "spring-petclinic/spring-petclinic-microservices",
+        "version": "fixed research baseline + recorded local changes",
+        "commit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic",
+        "source_url": "https://github.com/spring-petclinic/spring-petclinic-microservices/tree/1d76b00d683e86b62867a6bf59530f8ab301244f"
+      },
+      "stars": {
+        "system": "petclinic",
+        "repo": "spring-petclinic/spring-petclinic-microservices",
+        "stars": 2241,
+        "collected_at_utc": "2026-11-09T08:35:00Z",
+        "api_url": "https://api.github.com/repos/spring-petclinic/spring-petclinic-microservices",
+        "archived": false,
+        "description": "Distributed version of Spring Petclinic built with Spring Cloud",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        }
+      },
+      "counts": {
+        "tools": 165,
+        "non_test_source": 3567,
+        "styles": 9133,
+        "test": 515
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 2516,
+        "client_or_web": 1051
+      },
+      "top_implementation_directories": [
+        [
+          "spring-petclinic-api-gateway/src",
+          1517
+        ],
+        [
+          "spring-petclinic-customers-service/src",
+          762
+        ],
+        [
+          "spring-petclinic-genai-service/src",
+          555
+        ],
+        [
+          "spring-petclinic-vets-service/src",
+          358
+        ],
+        [
+          "spring-petclinic-visits-service/src",
+          277
+        ],
+        [
+          "spring-petclinic-config-server/src",
+          41
+        ],
+        [
+          "spring-petclinic-discovery-server/src",
+          29
+        ],
+        [
+          "spring-petclinic-admin-server/src",
+          28
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 17,
+        "openapi_file_entries": 0,
+        "openapi_distinct_method_paths_across_files": 0,
+        "rpc_distinct_package_service_methods": 0,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 14,
+        "historical_model_unique_method_endpoints": 4
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "historical_partial_evidence",
+      "source_fact_files": [
+        {
+          "file": "spring-petclinic-visits-service/src/main/resources/db/mysql/schema.sql",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-visits-service/src/main/resources/db/mysql/schema.sql",
+          "sha256": "aa376fc9f6c99d0d1d6f84e71881ba618912db25b1f83bdb79ab06e0697217f3",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-visits-service/src/main/resources/db/mysql/schema.sql"
+        }
+      ]
+    },
+    {
+      "system": "quarkus",
+      "name": "Quarkus Super Heroes",
+      "original": true,
+      "identity": "官方示例/参考业务应用",
+      "architecture": "原项目 / 业务微服务",
+      "decision": "保留。独立角色服务、对战聚合、地点 gRPC、Kafka 事件与统计，以及 AI 旁白，提供同步和异步传播的交叉证据。Quarkus 是底层框架，选的是其 Super Heroes 业务应用。",
+      "services": "Heroes、Villains、Fights、Locations、Statistics、Narration、Fight Image",
+      "database_middleware": "Hero/Villain PostgreSQL 18；Locations MariaDB 11.5；Fight MongoDB；Kafka + Apicurio Avro；统计在内存。",
+      "state_and_limits": "SQL 角色 → MongoDB 对战 → Kafka offset → 统计读回；真实旁白有段数约束失败；图片生成提供方未通过。",
+      "source": {
+        "repo": "quarkusio/quarkus-super-heroes",
+        "version": "fixed research baseline + recorded local changes",
+        "commit": "0d5a6a32dbfc387f52be407a8f5a515881c9cf00",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes",
+        "source_url": "https://github.com/quarkusio/quarkus-super-heroes/tree/0d5a6a32dbfc387f52be407a8f5a515881c9cf00"
+      },
+      "stars": {
+        "system": "quarkus",
+        "repo": "quarkusio/quarkus-super-heroes",
+        "stars": 395,
+        "collected_at_utc": "2026-11-09T08:35:01Z",
+        "api_url": "https://api.github.com/repos/quarkusio/quarkus-super-heroes",
+        "archived": false,
+        "description": "Quarkus sample application - Super Heroes",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        }
+      },
+      "counts": {
+        "non_test_source": 4795,
+        "tools": 640,
+        "styles": 2706,
+        "test": 11663,
+        "generated": 90,
+        "excluded_third_party_styles": 81406
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 4795
+      },
+      "top_implementation_directories": [
+        [
+          "rest-fights/src",
+          1144
+        ],
+        [
+          "rest-villains/src",
+          835
+        ],
+        [
+          "rest-heroes/src",
+          749
+        ],
+        [
+          "ui-super-heroes/src",
+          517
+        ],
+        [
+          "event-statistics/src",
+          500
+        ],
+        [
+          "grpc-locations/src",
+          273
+        ],
+        [
+          "rest-heroes/deploy",
+          213
+        ],
+        [
+          "rest-villains/deploy",
+          213
+        ],
+        [
+          "rest-narration/src",
+          177
+        ],
+        [
+          "grpc-locations/deploy",
+          72
+        ],
+        [
+          ".github/calculateModules.java",
+          68
+        ],
+        [
+          "deploy/db-init",
+          9
+        ],
+        [
+          "rest-fights/deploy",
+          9
+        ],
+        [
+          "rest-fights/deploy-for-remote-dev.sh",
+          8
+        ],
+        [
+          "rest-narration/deploy-openai-key.sh",
+          8
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 8,
+        "openapi_file_entries": 35,
+        "openapi_distinct_method_paths_across_files": 35,
+        "rpc_distinct_package_service_methods": 6,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 23,
+        "historical_model_unique_method_endpoints": 17
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "historical_partial_evidence",
+      "source_fact_files": [
+        {
+          "file": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+          "sha256": "eddc953e669eb66eee0feb9885487cd85df908d8bfc46ca94a95a25c494d6197",
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java"
+        }
+      ]
+    },
+    {
+      "system": "banking",
+      "name": "Online Banking",
+      "original": true,
+      "identity": "官方示例/参考业务应用",
+      "architecture": "原项目 / 业务微服务",
+      "decision": "保留。账户、转账、流水、持久化与异步处理具有真实状态关联，可检验部分失败和恢复；AI 云依赖缺口必须保留。",
+      "services": "Gateway；客户、账户、交易等 .NET 服务；Redis Streams Go processor；Foundry worker/copilot 是待验组件",
+      "database_middleware": "Cosmos DB vNext 本地模拟器：12 个容器与分区键；Redis Streams；Foundry 为外部依赖。",
+      "state_and_limits": "历史转账 25：1000/100 → 975/125，两边流水和 Redis/Cosmos 读回；缺模型风控返回 503。Foundry 开户与 copilot 未验收。",
+      "source": {
+        "repo": "briandenicola/online-banking-demo",
+        "version": "fixed research baseline + recorded local changes",
+        "commit": "3d2cae7175610c4f9ba0904597e2340ab52db091",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking",
+        "source_url": "https://github.com/briandenicola/online-banking-demo/tree/3d2cae7175610c4f9ba0904597e2340ab52db091"
+      },
+      "stars": {
+        "system": "banking",
+        "repo": "briandenicola/online-banking-demo",
+        "stars": 1,
+        "collected_at_utc": "2026-11-09T08:34:59Z",
+        "api_url": "https://api.github.com/repos/briandenicola/online-banking-demo",
+        "archived": false,
+        "description": "Online banking demo with agentic capabilities",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      "counts": {
+        "non_test_source": 48548,
+        "tools": 6309,
+        "test": 52913,
+        "excluded_generated_or_minified": 52,
+        "test_fixture": 4977,
+        "styles": 12
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 48548
+      },
+      "top_implementation_directories": [
+        [
+          "src/ui-app",
+          17544
+        ],
+        [
+          "src/banker-copilot-service",
+          7212
+        ],
+        [
+          "src/authority-service",
+          6404
+        ],
+        [
+          "src/account-opening-service",
+          3431
+        ],
+        [
+          "src/ai-service",
+          3244
+        ],
+        [
+          "src/user-service",
+          2448
+        ],
+        [
+          "src/shared",
+          1347
+        ],
+        [
+          "src/prompt-eval-service",
+          1265
+        ],
+        [
+          "src/chatbot-service",
+          1254
+        ],
+        [
+          "src/transaction-service",
+          966
+        ],
+        [
+          "src/transfer-service",
+          660
+        ],
+        [
+          ".squad/templates",
+          639
+        ],
+        [
+          "src/budget-service",
+          604
+        ],
+        [
+          "src/account-service",
+          578
+        ],
+        [
+          "src/event-processor",
+          495
+        ],
+        [
+          ".copilot/skills",
+          184
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 117,
+        "openapi_file_entries": 105,
+        "openapi_distinct_method_paths_across_files": 53,
+        "rpc_distinct_package_service_methods": 0,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 13,
+        "historical_model_unique_method_endpoints": 10
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "historical_partial_evidence",
+      "source_fact_files": []
+    },
+    {
+      "system": "eshop",
+      "name": "eShop",
+      "original": true,
+      "identity": "官方示例/参考业务应用",
+      "architecture": "原项目 / 业务微服务",
+      "decision": "保留。Catalog、Basket、Ordering、Identity 与异步订单处理具有不同数据所有权；订单状态和购物车清理可由数据库与事件互证。",
+      "services": "Catalog、Basket gRPC、Ordering、Identity、Webhooks、PaymentProcessor；WebApp/BFF；Aspire 只作编排",
+      "database_middleware": "PostgreSQL+pgvector：catalogdb、identitydb、orderingdb、webhooksdb；Redis 购物车；RabbitMQ 事件。",
+      "state_and_limits": "Submitted → AwaitingValidation → StockConfirmed → Paid 与 SQL 一致；PaymentProcessor 是模拟支付。可选聊天未启用，不能计为真实 AI 通过。",
+      "source": {
+        "repo": "dotnet/eShop",
+        "version": "fixed research baseline + recorded local changes",
+        "commit": "913acea66708a59595351174cee9b29f37179d29",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop",
+        "source_url": "https://github.com/dotnet/eShop/tree/913acea66708a59595351174cee9b29f37179d29"
+      },
+      "stars": {
+        "system": "eshop",
+        "repo": "dotnet/eShop",
+        "stars": 11007,
+        "collected_at_utc": "2026-11-09T08:35:00Z",
+        "api_url": "https://api.github.com/repos/dotnet/eShop",
+        "archived": false,
+        "description": "A reference .NET application implementing an eCommerce site",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      "counts": {
+        "excluded_dependency_or_generated": 51,
+        "test": 3174,
+        "non_test_source": 20725,
+        "excluded_generated_or_minified": 3511,
+        "styles": 5554
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 20725
+      },
+      "top_implementation_directories": [
+        [
+          "src/ClientApp",
+          6905
+        ],
+        [
+          "src/Identity.API",
+          2970
+        ],
+        [
+          "src/WebApp",
+          2857
+        ],
+        [
+          "src/Ordering.API",
+          1715
+        ],
+        [
+          "src/Catalog.API",
+          1230
+        ],
+        [
+          "src/Ordering.Infrastructure",
+          805
+        ],
+        [
+          "src/HybridApp",
+          575
+        ],
+        [
+          "src/Ordering.Domain",
+          566
+        ],
+        [
+          "src/WebhookClient",
+          490
+        ],
+        [
+          "src/eShop.ServiceDefaults",
+          442
+        ],
+        [
+          "src/Webhooks.API",
+          411
+        ],
+        [
+          "src/WebAppComponents",
+          331
+        ],
+        [
+          "src/EventBusRabbitMQ",
+          322
+        ],
+        [
+          "src/Basket.API",
+          237
+        ],
+        [
+          "src/eShop.AppHost",
+          221
+        ],
+        [
+          "src/IntegrationEventLogEF",
+          165
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 46,
+        "openapi_file_entries": 0,
+        "openapi_distinct_method_paths_across_files": 0,
+        "rpc_distinct_package_service_methods": 3,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 47,
+        "historical_model_unique_method_endpoints": 9
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "historical_partial_evidence",
+      "source_fact_files": []
+    },
+    {
+      "system": "otel",
+      "name": "OpenTelemetry Astronomy Shop",
+      "original": true,
+      "identity": "官方示例/参考业务应用",
+      "architecture": "原项目 / 业务微服务 / 传播对照",
+      "decision": "保留。相比 Boutique，多了订单异步落库与较完整的跨服务 trace，可研究 HTTP/gRPC/Kafka 混合传播；AI Agent 和镜像源码对应仍须补验。",
+      "services": "商品、购物车、Checkout、Accounting 等业务服务；Collector/Jaeger/Prometheus/OpenSearch 属可观测支撑，不计业务服务",
+      "database_middleware": "Valkey 购物车；PostgreSQL 商品与 accounting orders/order_items；Kafka 订单；OpenSearch 日志、Prometheus 指标、Jaeger 内存追踪。",
+      "state_and_limits": "历史订单/SQL/Kafka/11 服务同 trace 已对应；支付和邮件是模拟。历史镜像 revision 与固定源码不完全一致，不能用源码直接解释该次运行的内部行为。Shopping Agent 默认 VCR 路径尚不能算真实模型通过。",
+      "source": {
+        "repo": "open-telemetry/opentelemetry-demo",
+        "version": "fixed research baseline + recorded local changes",
+        "commit": "85c2cb253ae3519ef2b3a02984c32614106de5ea",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel",
+        "source_url": "https://github.com/open-telemetry/opentelemetry-demo/tree/85c2cb253ae3519ef2b3a02984c32614106de5ea"
+      },
+      "stars": {
+        "system": "otel",
+        "repo": "open-telemetry/opentelemetry-demo",
+        "stars": 3442,
+        "collected_at_utc": "2026-11-09T08:35:00Z",
+        "api_url": "https://api.github.com/repos/open-telemetry/opentelemetry-demo",
+        "archived": false,
+        "description": "This repository contains the OpenTelemetry Astronomy Shop, a microservice-based distributed system intended to illustrate the implementation of OpenTelemetry in a near real-world environment.",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        }
+      },
+      "counts": {
+        "non_test_source": 13851,
+        "tools": 100,
+        "test_fixture": 748,
+        "test": 2331,
+        "excluded_generated_or_minified": 14912,
+        "excluded_dependency_or_generated": 33431,
+        "styles": 136
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 13851
+      },
+      "top_implementation_directories": [
+        [
+          "src/frontend",
+          3761
+        ],
+        [
+          "src/flagd-ui",
+          2357
+        ],
+        [
+          "src/react-native-app",
+          1529
+        ],
+        [
+          "src/checkout",
+          802
+        ],
+        [
+          "src/cart",
+          626
+        ],
+        [
+          "src/ad",
+          541
+        ],
+        [
+          "src/product-catalog",
+          540
+        ],
+        [
+          "src/shipping",
+          539
+        ],
+        [
+          "src/currency",
+          481
+        ],
+        [
+          "src/agent",
+          430
+        ],
+        [
+          "src/chatbot",
+          369
+        ],
+        [
+          "src/load-generator",
+          274
+        ],
+        [
+          "src/accounting",
+          263
+        ],
+        [
+          "src/quote",
+          225
+        ],
+        [
+          "src/recommendation",
+          217
+        ],
+        [
+          "src/fraud-detection",
+          213
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 7,
+        "openapi_file_entries": 0,
+        "openapi_distinct_method_paths_across_files": 0,
+        "rpc_distinct_package_service_methods": 21,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 8,
+        "historical_model_unique_method_endpoints": 6
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "historical_partial_evidence",
+      "source_fact_files": []
+    },
+    {
+      "system": "aks-store",
+      "name": "AKS Store",
+      "original": true,
+      "identity": "官方示例/参考业务应用",
+      "architecture": "原项目 / 业务微服务 / 异步状态对照",
+      "decision": "保留。商品、下单、制作处理独立，RabbitMQ 消费后写入 DocumentDB；状态 0/1/2 能逐次读回，AI 商品文案也有原链路证据。",
+      "services": "Product、Order、MakeLine、AI；Store Front/Admin 为前端",
+      "database_middleware": "Product 目录内存；RabbitMQ 订单队列；DocumentDB（PostgreSQL Mongo 兼容接口）orderdb.orders。",
+      "state_and_limits": "历史 order 0 → 1 → 2 与独立数据库记录一致；短随机 ID 冲突未测；图片服务缺可用提供方。",
+      "source": {
+        "repo": "Azure-Samples/aks-store-demo",
+        "version": "fixed research baseline + recorded local changes",
+        "commit": "3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store",
+        "source_url": "https://github.com/Azure-Samples/aks-store-demo/tree/3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f"
+      },
+      "stars": {
+        "system": "aks-store",
+        "repo": "Azure-Samples/aks-store-demo",
+        "stars": 316,
+        "collected_at_utc": "2026-11-09T08:34:59Z",
+        "api_url": "https://api.github.com/repos/Azure-Samples/aks-store-demo",
+        "archived": false,
+        "description": "Sample microservices app for AKS demos, tutorials, and experiments",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      "counts": {
+        "non_test_source": 5574,
+        "example_or_documentation_code": 6,
+        "test": 1929,
+        "styles": 303
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 5574
+      },
+      "top_implementation_directories": [
+        [
+          "src/store-admin",
+          1836
+        ],
+        [
+          "src/store-front",
+          997
+        ],
+        [
+          "src/makeline-service",
+          869
+        ],
+        [
+          "src/product-service",
+          756
+        ],
+        [
+          "src/ai-service",
+          298
+        ],
+        [
+          "src/order-service",
+          178
+        ],
+        [
+          "src/virtual-worker",
+          137
+        ],
+        [
+          "azd-hooks/predeploy.ps1",
+          121
+        ],
+        [
+          "azd-hooks/predeploy.sh",
+          120
+        ],
+        [
+          "src/virtual-customer",
+          97
+        ],
+        [
+          "azd-hooks/preprovision.ps1",
+          54
+        ],
+        [
+          "azd-hooks/preprovision.sh",
+          54
+        ],
+        [
+          "azd-hooks/postprovision.ps1",
+          19
+        ],
+        [
+          "azd-hooks/postprovision.sh",
+          17
+        ],
+        [
+          ".devcontainer/installMoreTools.sh",
+          11
+        ],
+        [
+          "azd-hooks/postdeploy.ps1",
+          5
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 23,
+        "openapi_file_entries": 0,
+        "openapi_distinct_method_paths_across_files": 0,
+        "rpc_distinct_package_service_methods": 0,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 10,
+        "historical_model_unique_method_endpoints": 7
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "historical_partial_evidence",
+      "source_fact_files": [
+        {
+          "file": "docker-compose.yml",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store/docker-compose.yml",
+          "sha256": "ced7348b256ab97829d5affe3a376fdfa4468ffeeb1f2374f193a208967ccad9",
+          "url": "https://github.com/Azure-Samples/aks-store-demo/blob/3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f/docker-compose.yml"
+        }
+      ]
+    },
+    {
+      "system": "onyx",
+      "name": "Onyx",
+      "original": false,
+      "identity": "独立业务产品应用",
+      "architecture": "新增产品 / 分布式 AI 应用",
+      "decision": "补入。持久化聊天、连接器索引、文件存储、检索与独立模型服务构成较长业务链。后台 worker 不算独立业务微服务。",
+      "services": "API、后台索引/Celery worker、推理/索引 model server、Web、MCP；可选 code interpreter",
+      "database_middleware": "固定 v5.1.0 Compose：PostgreSQL 15.2、OpenSearch 3.6.0、Redis 7.4、SeaweedFS 4.47；MinIO 为可选旧存储。",
+      "state_and_limits": "document、connector_credential_pair、chat_session、chat_message 等数据库实体；索引可见性、权限传播、模型失败与消息持久化需要实测。",
+      "source": {
+        "repo": "onyx-dot-app/onyx",
+        "version": "v5.1.0",
+        "commit": "5341a9f6592554e2ea882a48ab8d184752633cea",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx",
+        "source_url": "https://github.com/onyx-dot-app/onyx/tree/5341a9f6592554e2ea882a48ab8d184752633cea"
+      },
+      "stars": {
+        "stars": 33293,
+        "collected_at_utc": "2026-11-09T08:17:11Z",
+        "api_url": "https://api.github.com/repos/onyx-dot-app/onyx"
+      },
+      "counts": {
+        "non_test_source": 653238,
+        "tools": 68485,
+        "schema_migrations": 30936,
+        "excluded_generated_or_minified": 7525,
+        "excluded_dependency_or_generated": 37778,
+        "test": 609796,
+        "test_fixture": 3963,
+        "example_or_documentation_code": 2302,
+        "styles": 6970,
+        "localization": 157255
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 339854,
+        "enterprise_source": 44468,
+        "client_or_web": 268916
+      },
+      "top_implementation_directories": [
+        [
+          "backend/onyx",
+          301622
+        ],
+        [
+          "web/src",
+          215345
+        ],
+        [
+          "web/lib",
+          39365
+        ],
+        [
+          "backend/ee",
+          37776
+        ],
+        [
+          "mobile/src",
+          19857
+        ],
+        [
+          "cli/internal",
+          11279
+        ],
+        [
+          "terraform-provider-onyx/internal",
+          8025
+        ],
+        [
+          "extensions/chrome",
+          3103
+        ],
+        [
+          "desktop/src-tauri",
+          2399
+        ],
+        [
+          "widget/src",
+          2204
+        ],
+        [
+          "cli/cmd",
+          2078
+        ],
+        [
+          "deployment/helm",
+          1806
+        ],
+        [
+          "backend/model_server",
+          1469
+        ],
+        [
+          "deployment/docker_compose",
+          1452
+        ],
+        [
+          "desktop/src",
+          858
+        ],
+        [
+          ".agents/hooks",
+          691
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 464,
+        "openapi_file_entries": 0,
+        "openapi_distinct_method_paths_across_files": 0,
+        "rpc_distinct_package_service_methods": 0,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 0,
+        "historical_model_unique_method_endpoints": 0
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "not_executed_this_selection",
+      "source_fact_files": [
+        {
+          "file": "backend/onyx/db/models.py",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/backend/onyx/db/models.py",
+          "sha256": "645e4293f3f6c69888db27ee877fc1b8daee52b1e1f808cd8d04d543ff7cf89a",
+          "url": "https://github.com/onyx-dot-app/onyx/blob/5341a9f6592554e2ea882a48ab8d184752633cea/backend/onyx/db/models.py"
+        },
+        {
+          "file": "deployment/docker_compose/docker-compose.yml",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/deployment/docker_compose/docker-compose.yml",
+          "sha256": "5e482c3b6712a614c3fb3540cf4c9902d070e60af62db91102be8eaa13f1857f",
+          "url": "https://github.com/onyx-dot-app/onyx/blob/5341a9f6592554e2ea882a48ab8d184752633cea/deployment/docker_compose/docker-compose.yml"
+        },
+        {
+          "file": "backend/onyx/server/query_and_chat/chat_backend.py",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/backend/onyx/server/query_and_chat/chat_backend.py",
+          "sha256": "900666d7f24ac50a710d745c1de52594d896c5b506d8d1c18f1c61d7ebc8f56f",
+          "url": "https://github.com/onyx-dot-app/onyx/blob/5341a9f6592554e2ea882a48ab8d184752633cea/backend/onyx/server/query_and_chat/chat_backend.py"
+        }
+      ]
+    },
+    {
+      "system": "weknora",
+      "name": "WeKnora",
+      "original": false,
+      "identity": "独立业务产品应用",
+      "architecture": "新增产品 / 主应用加文档解析服务",
+      "decision": "补入。知识库、文件、分块、会话、Agent、权限和异步处理有完整业务实体。核心业务多在同一 Go 应用内，不能把目录模块算成微服务。",
+      "services": "Go API/业务与任务处理、独立 docreader（默认 gRPC）、前端、原生 Agent 工具；可选 sandbox/MCP",
+      "database_middleware": "固定 v0.9.0 默认 PostgreSQL（ParadeDB 0.25.11-pg17）、Redis 7、local files；docreader 50051。Qdrant/Milvus/MinIO/Neo4j 等是可选 profile，不能写成已全部启用。",
+      "state_and_limits": "knowledge_bases、knowledge/chunks、sessions/messages 的类型与路由；解析/索引/检索与租户权限是待测状态。",
+      "source": {
+        "repo": "Tencent/WeKnora",
+        "version": "v0.9.0",
+        "commit": "f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora",
+        "source_url": "https://github.com/Tencent/WeKnora/tree/f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7"
+      },
+      "stars": {
+        "stars": 36930,
+        "collected_at_utc": "2026-11-09T08:17:11Z",
+        "api_url": "https://api.github.com/repos/Tencent/WeKnora"
+      },
+      "counts": {
+        "non_test_source": 620617,
+        "test": 385787,
+        "test_fixture": 2001,
+        "excluded_dependency_or_generated": 195,
+        "tools": 29903,
+        "excluded_generated_or_minified": 44274,
+        "example_or_documentation_code": 3738,
+        "styles": 2078,
+        "localization": 60177,
+        "generated": 65,
+        "schema_migrations": 8306
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 419874,
+        "client_or_web": 200743
+      },
+      "top_implementation_directories": [
+        [
+          "frontend/src",
+          199789
+        ],
+        [
+          "internal/application",
+          141928
+        ],
+        [
+          "internal/handler",
+          46153
+        ],
+        [
+          "internal/types",
+          30567
+        ],
+        [
+          "internal/sandbox",
+          20548
+        ],
+        [
+          "internal/models",
+          20057
+        ],
+        [
+          "internal/datasource",
+          19868
+        ],
+        [
+          "internal/agent",
+          17608
+        ],
+        [
+          "internal/im",
+          14552
+        ],
+        [
+          "internal/infrastructure",
+          13536
+        ],
+        [
+          "cli/cmd",
+          13298
+        ],
+        [
+          "docreader/parser",
+          8849
+        ],
+        [
+          "internal/router",
+          5359
+        ],
+        [
+          "cli/internal",
+          5230
+        ],
+        [
+          "internal/localsandbox",
+          4997
+        ],
+        [
+          "internal/utils",
+          4654
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 428,
+        "openapi_file_entries": 864,
+        "openapi_distinct_method_paths_across_files": 432,
+        "rpc_distinct_package_service_methods": 4,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 0,
+        "historical_model_unique_method_endpoints": 0
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "not_executed_this_selection",
+      "source_fact_files": [
+        {
+          "file": "internal/router/routes_knowledge.go",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/internal/router/routes_knowledge.go",
+          "sha256": "b419b1dfe11e8f934f1763c84bceac049af0536bbd43032ff62177948dc9529c",
+          "url": "https://github.com/Tencent/WeKnora/blob/f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7/internal/router/routes_knowledge.go"
+        },
+        {
+          "file": "docker-compose.yml",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/docker-compose.yml",
+          "sha256": "715d5e3f0e9daca1b3d8ceec7fcd7c63f711a97773df33b9c9a35d681794c4e4",
+          "url": "https://github.com/Tencent/WeKnora/blob/f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7/docker-compose.yml"
+        },
+        {
+          "file": "internal/router/routes_chat.go",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/internal/router/routes_chat.go",
+          "sha256": "8fdea8e7a65694623a42ea367604178505ec4cc6354261da2b366dc4f5428cfb",
+          "url": "https://github.com/Tencent/WeKnora/blob/f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7/internal/router/routes_chat.go"
+        }
+      ]
+    },
+    {
+      "system": "wrenai",
+      "name": "WrenAI GenBI 应用",
+      "original": false,
+      "identity": "独立业务产品应用",
+      "architecture": "新增产品 / 多服务 AI 数据应用",
+      "decision": "补入固定应用版 0.29.2。UI/GraphQL、AI Service、Wren Engine/Ibis 与 Qdrant 分工明确，SQL 生成、校验、纠错和实际查询构成研究链。当前最新仓库产品方向不同，不能把新 CLI/SDK 版本混入本次应用源码。",
+      "services": "Wren UI、Wren AI Service、Wren Engine、Ibis server；bootstrap 是初始化任务",
+      "database_middleware": "应用版 .env：UI 0.32.3、AI 0.29.3、Engine/Ibis 0.22.0、Qdrant 1.15.0、SQLite 元数据；分析数据源另接。",
+      "state_and_limits": "UI 项目/线程元数据与 AI 临时任务结果必须区分；_ask_results 是 TTLCache，不是持久化任务表。allow_dry_plan_fallback 默认 true，需要单独验证其降级边界。SQL Engine 为外部仓库依赖，不计入本仓库代码量。",
+      "source": {
+        "repo": "Canner/WrenAI",
+        "version": "0.29.2",
+        "commit": "c900cd8180c9d9d36515300df9efc810c0a1e937",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai",
+        "source_url": "https://github.com/Canner/WrenAI/tree/c900cd8180c9d9d36515300df9efc810c0a1e937"
+      },
+      "stars": {
+        "stars": 18112,
+        "collected_at_utc": "2026-11-09T08:17:11Z",
+        "api_url": "https://api.github.com/repos/Canner/WrenAI"
+      },
+      "counts": {
+        "non_test_source": 69158,
+        "tools": 4859,
+        "test": 9423,
+        "schema_migrations": 1577
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 16290,
+        "client_or_web": 52868
+      },
+      "top_implementation_directories": [
+        [
+          "wren-ui/src",
+          51931
+        ],
+        [
+          "wren-ai-service/src",
+          12953
+        ],
+        [
+          "wren-launcher/commands",
+          2495
+        ],
+        [
+          "wren-ui/.yarn",
+          824
+        ],
+        [
+          "wren-launcher/utils",
+          656
+        ],
+        [
+          "wren-launcher/config",
+          65
+        ],
+        [
+          "wren-ai-service/entrypoint.sh",
+          48
+        ],
+        [
+          "wren-launcher/main.go",
+          47
+        ],
+        [
+          "wren-ui/playwright.config.ts",
+          44
+        ],
+        [
+          "wren-ui/next.config.js",
+          42
+        ],
+        [
+          "docker/bootstrap",
+          26
+        ],
+        [
+          "wren-ui/knexfile.js",
+          18
+        ],
+        [
+          "wren-ui/jest.config.js",
+          9
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 39,
+        "openapi_file_entries": 4,
+        "openapi_distinct_method_paths_across_files": 4,
+        "rpc_distinct_package_service_methods": 0,
+        "graphql_declaration_candidates": 91,
+        "historical_model_http_records": 0,
+        "historical_model_unique_method_endpoints": 0
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "not_executed_this_selection",
+      "source_fact_files": [
+        {
+          "file": "wren-ai-service/src/web/v1/services/ask.py",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ai-service/src/web/v1/services/ask.py",
+          "sha256": "e2fd5149a35d48fab0da090c5b77ebcf4748f02d897dab5162933df38191d4d5",
+          "url": "https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/wren-ai-service/src/web/v1/services/ask.py"
+        },
+        {
+          "file": "docker/docker-compose.yaml",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/docker/docker-compose.yaml",
+          "sha256": "8051265b7030515b16ca36bd5f3b7003bf46200960ecf8acf254610b1bb633be",
+          "url": "https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/docker/docker-compose.yaml"
+        },
+        {
+          "file": "docker/.env.example",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/docker/.env.example",
+          "sha256": "54e15e68bead52aa2789df5cea6249ff3a29501a0f82b5ccff672ef127bc3dd2",
+          "url": "https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/docker/.env.example"
+        },
+        {
+          "file": "wren-ui/src/apollo/server/schema.ts",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ui/src/apollo/server/schema.ts",
+          "sha256": "132a2c781e36d8f8db4e9a6f3280326ebad995835acabbd44359a2acb4039290",
+          "url": "https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/wren-ui/src/apollo/server/schema.ts"
+        },
+        {
+          "file": "wren-ai-service/src/pipelines/generation/utils/sql.py",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ai-service/src/pipelines/generation/utils/sql.py",
+          "sha256": "4aaf06dd106426602f5ac9d0cfe456a94feb67251317db8686a76a72d81da02d",
+          "url": "https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/wren-ai-service/src/pipelines/generation/utils/sql.py"
+        }
+      ]
+    },
+    {
+      "system": "immich",
+      "name": "Immich",
+      "original": false,
+      "identity": "独立业务产品应用",
+      "architecture": "新增产品 / 主应用、异步 worker 与 ML 服务",
+      "decision": "补入。资产、相册、文件、队列、图像嵌入与语义检索具有真实持久状态，补充非 LLM 的模型不确定性。它不是多 Agent 系统，主 API 与 worker 共享业务代码。",
+      "services": "Immich server/API 与异步任务；独立 machine-learning HTTP 服务；客户端",
+      "database_middleware": "固定 v3.3.6 部署镜像含 PostgreSQL 14 / VectorChord；本轮实际查询 PostgreSQL 14.19、vchord 0.4.3、vector 0.8.1；Valkey 9（镜像摘要已记录）；原始媒体卷和模型缓存卷。镜像名中的 pgvectors0.2.0 不等于本轮已加载该扩展。",
+      "state_and_limits": "asset、album、smart_search；真实 encodeImage/encodeText 和向量查询。模型维度变化与数据库维度校验、队列失败和重试值得实验。",
+      "source": {
+        "repo": "immich-app/immich",
+        "version": "v3.3.6",
+        "commit": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+        "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich",
+        "source_url": "https://github.com/immich-app/immich/tree/587f549f46f1cd1822a06e16dcccecef04ea4565"
+      },
+      "stars": {
+        "stars": 118593,
+        "collected_at_utc": "2026-11-09T08:17:16Z",
+        "api_url": "https://api.github.com/repos/immich-app/immich"
+      },
+      "counts": {
+        "non_test_source": 187998,
+        "excluded_generated_or_minified": 517,
+        "example_or_documentation_code": 340,
+        "styles": 260,
+        "test": 86314,
+        "test_fixture": 1413,
+        "localization": 131702,
+        "tools": 757,
+        "excluded_dependency_or_generated": 719,
+        "generated_or_sdk_separate": 8749,
+        "schema_migrations": 4583
+      },
+      "implementation_split": {
+        "server_or_other_implementation": 64863,
+        "client_or_web": 123135
+      },
+      "top_implementation_directories": [
+        [
+          "server/src",
+          59295
+        ],
+        [
+          "mobile/lib",
+          59142
+        ],
+        [
+          "web/src",
+          53612
+        ],
+        [
+          "mobile/android",
+          4334
+        ],
+        [
+          "mobile/ios",
+          3344
+        ],
+        [
+          "machine-learning/immich_ml",
+          2706
+        ],
+        [
+          "mobile/packages",
+          2058
+        ],
+        [
+          "packages/cli",
+          1095
+        ],
+        [
+          "machine-learning/ann",
+          401
+        ],
+        [
+          "packages/plugin-sdk",
+          372
+        ],
+        [
+          "mobile/pigeon",
+          340
+        ],
+        [
+          "packages/plugin-core",
+          230
+        ],
+        [
+          "packages/e2e-auth-server",
+          224
+        ],
+        [
+          "web/eslint.config.js",
+          190
+        ],
+        [
+          "machine-learning/conftest.py",
+          180
+        ],
+        [
+          "server/eslint.config.mjs",
+          110
+        ]
+      ],
+      "interfaces": {
+        "source_declaration_candidates": 316,
+        "openapi_file_entries": 279,
+        "openapi_distinct_method_paths_across_files": 279,
+        "rpc_distinct_package_service_methods": 0,
+        "graphql_declaration_candidates": 0,
+        "historical_model_http_records": 0,
+        "historical_model_unique_method_endpoints": 0
+      },
+      "full_dependency_acceptance": false,
+      "runtime_status": "current_business_and_ml_partial_scope_pass",
+      "source_fact_files": [
+        {
+          "file": "server/src/services/smart-info.service.ts",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/services/smart-info.service.ts",
+          "sha256": "e95aa5c081644ff9b995f2e841c108ffe1b91714e0c9f29a803e37bb3e91c454",
+          "url": "https://github.com/immich-app/immich/blob/587f549f46f1cd1822a06e16dcccecef04ea4565/server/src/services/smart-info.service.ts"
+        },
+        {
+          "file": "docker/docker-compose.yml",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/docker/docker-compose.yml",
+          "sha256": "2601c893aa3217d3c0c7284c23aaa1699aac75b533c84c0315fd16b7889fd552",
+          "url": "https://github.com/immich-app/immich/blob/587f549f46f1cd1822a06e16dcccecef04ea4565/docker/docker-compose.yml"
+        },
+        {
+          "file": "server/src/services/search.service.ts",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/services/search.service.ts",
+          "sha256": "73979e4b40570b6e74a1705bec9d738b4de94f460f7e40f3ffbd79dd6406dc87",
+          "url": "https://github.com/immich-app/immich/blob/587f549f46f1cd1822a06e16dcccecef04ea4565/server/src/services/search.service.ts"
+        },
+        {
+          "file": "server/src/schema/tables/smart-search.table.ts",
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/schema/tables/smart-search.table.ts",
+          "sha256": "b8d3704bd2479f880b0b477aeac21f65a6ad7965a5acdb505fa937df4b210381",
+          "url": "https://github.com/immich-app/immich/blob/587f549f46f1cd1822a06e16dcccecef04ea4565/server/src/schema/tables/smart-search.table.ts"
+        }
+      ],
+      "runtime_cases": [
+        "upload_asset_sql_readback",
+        "duplicate_upload_no_extra_row",
+        "album_membership_sql_readback",
+        "original_file_integrity",
+        "real_ml_vector_and_semantic_search",
+        "database_failure_no_phantom_album_and_recovery",
+        "restart_preserves_asset_album"
+      ]
+    }
+  ],
+  "excluded_originals": [
+    {
+      "system": "shopping",
+      "decision": "正式样本淘汰：实现约 1.3 千行，产品/订单为内存；与 Travel 结构重复。保留自然语言工具参数失败证据作为补充。",
+      "source_nonblank_lines": 1254,
+      "stars": {
+        "system": "shopping",
+        "repo": "dominikcebula/spring-ai-shopping-agent",
+        "stars": 3,
+        "collected_at_utc": "2026-11-09T08:35:01Z",
+        "api_url": "https://api.github.com/repos/dominikcebula/spring-ai-shopping-agent",
+        "archived": false,
+        "description": "AI-powered shopping assistant built with Spring AI and the Model Context Protocol (MCP).",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      "source_url": "https://github.com/dominikcebula/spring-ai-shopping-agent/tree/ca4f94858a87529aa89daeb0c734ff275c636695",
+      "evidence_retained": true
+    },
+    {
+      "system": "travel",
+      "decision": "正式样本淘汰：约 2.5 千行，航班/酒店/车辆订单均为 ConcurrentHashMap；MongoDB 保存对话/向量，不保存预订。中央 Agent 已有真实证据，但业务状态不足以支撑完整数据库与恢复实验。",
+      "source_nonblank_lines": 2545,
+      "stars": {
+        "system": "travel",
+        "repo": "dominikcebula/spring-ai-travel-agent",
+        "stars": 5,
+        "collected_at_utc": "2026-11-09T08:35:02Z",
+        "api_url": "https://api.github.com/repos/dominikcebula/spring-ai-travel-agent",
+        "archived": false,
+        "description": "AI-powered travel booking assistant built with Spring AI and the Model Context Protocol (MCP).",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      "source_url": "https://github.com/dominikcebula/spring-ai-travel-agent/tree/cd0e920d9cf7e842bf54cde6d8ed30bdc14fb3b8",
+      "evidence_retained": true
+    },
+    {
+      "system": "smartfix",
+      "decision": "正式样本淘汰：设备/历史/备件多数为静态字典，工单为内存。虽然真实 RAG/SQLite/Chroma 已测试，多进程数量仍不能证明业务微服务复杂度。保留模型缺失和向量维度回归。",
+      "source_nonblank_lines": 8033,
+      "stars": {
+        "system": "smartfix",
+        "repo": "Karanveer-Tinna/SmartFix",
+        "stars": 0,
+        "collected_at_utc": "2026-11-09T08:35:01Z",
+        "api_url": "https://api.github.com/repos/Karanveer-Tinna/SmartFix",
+        "archived": false,
+        "description": null,
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit",
+          "node_id": "MDc6TGljZW5zZTEz"
+        }
+      },
+      "source_url": "https://github.com/Karanveer-Tinna/SmartFix/tree/155ce45c7882f6bb1a0e6242c6819011e8cbd2b9",
+      "evidence_retained": true
+    },
+    {
+      "system": "boutique",
+      "decision": "正式样本淘汰：主要内部协议为 gRPC，持久状态主要是 Redis 购物车；支付随机返回交易号，邮件模拟；与状态证据更丰富的 OTel 电商样本重复。",
+      "source_nonblank_lines": 5474,
+      "stars": {
+        "system": "boutique",
+        "repo": "GoogleCloudPlatform/microservices-demo",
+        "stars": 21165,
+        "collected_at_utc": "2026-11-09T08:34:59Z",
+        "api_url": "https://api.github.com/repos/GoogleCloudPlatform/microservices-demo",
+        "archived": false,
+        "description": "Sample cloud-first application with 10 microservices showcasing Kubernetes, Istio, and gRPC.",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0",
+          "node_id": "MDc6TGljZW5zZTI="
+        }
+      },
+      "source_url": "https://github.com/GoogleCloudPlatform/microservices-demo/tree/38e7348eb289eb5b87c0c6e8cb19ced0449dc389",
+      "evidence_retained": true
+    }
+  ],
+  "policy": "原十套优先，微服务优先；排除业务状态太薄或重复的系统，不设单独 star/行数门槛；例项目身份允许且明示。",
+  "acceptance": "十套是选定的研究样本，不等于十套完整依赖全部跑通。旧证据与本轮实测分别报告。",
+  "other_candidates": {
+    "openhands": "当前 v1.37.0 仓库为 Canvas，关键 server 在 companion 仓库；不把 SDK/前端当完整业务系统。",
+    "librechat": "产品可用作备选，但当前采集 v0.8.8 为 prerelease；与 Onyx/WeKnora 的聊天检索重复，业务拆分较弱。",
+    "anythingllm": "产品备选；与 Onyx/WeKnora 同属知识库聊天，单主服务结构优先级低。",
+    "maxun": "提取产品备选；完整自主 Agent 为云端边界，本地 OSS 不能据宣传视为全部 Agent 功能。",
+    "twenty": "代码量大但不自动胜出；CRM 主应用/worker 结构不能直接替代业务微服务，AI 授权与版本范围还需核实。",
+    "paperless": "有原生 AI 能力，不能写成无 AI；前轮实际验证的是文档入库和队列，保留为补充。"
+  }
+}

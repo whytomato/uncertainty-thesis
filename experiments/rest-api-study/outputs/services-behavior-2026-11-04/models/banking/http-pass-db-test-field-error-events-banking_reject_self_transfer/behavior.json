@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "banking_reject_self_transfer",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/banking/http-pass-db-test-field-error-events.json",
+  "evidence_sha256": "4eb05d0cd83d246c56cc5dcf9662861d735170ab620537abf8fe2d725e88f10a",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45600/api/transfers",
+      "status": 400,
+      "evidence_pointer": "/11",
+      "request_sha256": "2bb6b522302f3d3acbeeca45408858d4cf8b85c5ec50adc461b039897bc46173",
+      "response_sha256": "45b003edd5d78e3637c01bc8b5c018aa1099661a4b2ea72cca7460300488e474",
+      "start": 1793788283.727438,
+      "end": 1793788283.740146
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

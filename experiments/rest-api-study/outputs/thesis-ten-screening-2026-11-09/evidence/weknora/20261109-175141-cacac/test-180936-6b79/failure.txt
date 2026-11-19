@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_weknora_restart_sql_live.py", line 11, in <module>
+    email=e.sql("SELECT email FROM users WHERE email LIKE 'research-%@example.com' ORDER BY created_at LIMIT 1",db='weknora')[0]['email'];s,r=e.http('POST',base+'/auth/login',{'email':email,'password':'ResearchPassword2026!'},sensitive=True);assert s==200;e.session.headers['Authorization']='Bearer '+r['data']['token'];before=snapshot('before restart');assert before['knowledge'] and before['vectors'] and before['messages']
+                                                                                                                                                                                                                                                                                                             ~^^^^^^^^
+KeyError: 'data'

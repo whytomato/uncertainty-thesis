@@ -1,0 +1,122 @@
+{
+  "status": "full_original_business_stack_running_with_recorded_limits",
+  "repository": "quarkusio/quarkus-super-heroes",
+  "sha": "0d5a6a32dbfc387f52be407a8f5a515881c9cf00",
+  "business_source_modified": false,
+  "scope": [
+    "rest-heroes",
+    "rest-villains",
+    "grpc-locations",
+    "rest-fights",
+    "rest-narration",
+    "event-statistics",
+    "ui-super-heroes"
+  ],
+  "already_built": [
+    "rest-heroes",
+    "rest-villains",
+    "grpc-locations",
+    "rest-fights",
+    "rest-narration",
+    "event-statistics",
+    "ui-super-heroes"
+  ],
+  "processes_file": "processes.json",
+  "workflow_deviation": "Quarkus Dev MCP absent (0 tools); user authorized existing Maven fallback. Subagent test delegation fulfills AGENTS Testing instruction. No extension/features added.",
+  "environment_fixes": [
+    "Task-scoped Maven official alternate repo1.maven.org with same central ID reuses cache",
+    "Intermittent DNS resolved for build only using verified official IPs in -Djdk.net.hosts.file, HTTPS validation retained",
+    "Prior Mongo Ubuntu kernel guard incompatibility bypassed by using proven official8.0.14 real mongod separate container, not changing kernel or service source",
+    "Statistics must preserve OpenTelemetry Tracer CDI bean at build; enabled=true, runtime SDK disabled instead of extension disabled",
+    "Original npm install ETIMEDOUT; exact lock npm ci succeeded using cache and longer read timeout"
+  ],
+  "model": "http://127.0.0.1:11435/v1 qwen3-vl:8b-instruct",
+  "remaining": [
+    "Browser business clicks require unlocked Mac; API/SQL/Mongo/Kafka/Stats/model core completed"
+  ],
+  "real_negative_cases": {
+    "business_dependencies_unavailable": "downstream-unavailable-negative.json",
+    "unsupported_image_generation": "image-generation-negative.json"
+  },
+  "fallback_inventory": "fallback-source-inventory.json",
+  "urls": {
+    "ui": "http://127.0.0.1:42000",
+    "statistics": "http://127.0.0.1:42005",
+    "fights": "http://127.0.0.1:42002",
+    "heroes": "http://127.0.0.1:42003",
+    "villains": "http://127.0.0.1:42004",
+    "narration": "http://127.0.0.1:42007",
+    "locations_grpc": "127.0.0.1:42009"
+  },
+  "business_result": {
+    "core_data_event_chain": "passed",
+    "hero_villain_crud": "both passed, temporary fixtures deleted",
+    "locations_grpc_count": 31,
+    "sql_seed_counts": {
+      "heroes": 100,
+      "villains": 100,
+      "locations": 31
+    },
+    "fight_id": "6aeaf67cfa02f449047ce4ff",
+    "winner": "Galactus (World Butcher)",
+    "loser": "Stupendous Man",
+    "location": "K'un-Zi",
+    "mongo_database": "fights_fullstack_20261104",
+    "mongo_collection": "Fights",
+    "mongo_count_after": 4,
+    "mongo_existing_seed_count": 3,
+    "kafka": {
+      "topic": "fights",
+      "offset": 0,
+      "apicurio_content_id": 1,
+      "avro_decoded_and_matched": true
+    },
+    "statistics": {
+      "heroWins": 0,
+      "villainWins": 1,
+      "numberOfFights": 1
+    },
+    "real_model_http": 200,
+    "real_model_seconds": 31.262,
+    "narration_four_paragraph_rule": "FAILED: actual5, maximum4",
+    "overall_all_features_acceptance": false
+  },
+  "restart_validation": {
+    "module": "rest-heroes",
+    "live_test_passed": true,
+    "fixture_preserved_after_jvm_restart": true,
+    "fixture_cleaned": true,
+    "evidence": "hero-restart-results.json",
+    "scope": "Only Hero JVM restart tested; no VM/container rebuild/crash durability claim"
+  },
+  "browser": {
+    "statistics_rendered": true,
+    "statistics_before_screenshot": "statistics-before.png",
+    "full_ui_business_clicks": "not_completed",
+    "blocker": "macOS locked; CUA cannot auto-unlock. No bypass attempted."
+  },
+  "limitations": [
+    "Original prompt maximum4paragraph rule failed (5 paragraphs); response unmodified and failing contract test preserved",
+    "Image-generation API unsupported by Ollama: provider404 and original Fight HTTP500; no fallback image claimed",
+    "Original UI Promise chains have no catch/error presentation; API failure transparency does not imply visible UI error",
+    "Inline null-to-default fighter/location fallback remains in original source; actual positive selected records validated against SQL",
+    "Statistics aggregation is in-memory, Kafka group commits; restarting Stats may not replay already committed events to rebuild prior totals",
+    "Kafka and Registry retain current container state; recreating them is not proven durable; SQL/Mongo named volumes used",
+    "Narration text is not persisted in original Fight database; retained in evidence/browser state",
+    "No new original unit tests rerun; existing prior103pass remains prior evidence, not current count"
+  ],
+  "evidence": {
+    "steps": "events.json",
+    "business": "business-results.json",
+    "runtime": "runtime-snapshot.json",
+    "status": "service-status.json",
+    "model_contract": "narration-contract.json",
+    "model_contract_failure_log": "narration-contract-test.log",
+    "image_negative": "image-generation-negative.json",
+    "dependency_negative": "downstream-unavailable-negative.json",
+    "fallback_source": "fallback-source-inventory.json",
+    "environment": "environment-failures.json",
+    "restart": "hero-restart-results.json"
+  },
+  "source_changes": "None; build outputs and isolated runtime/test scripts only. Source git status clean."
+}

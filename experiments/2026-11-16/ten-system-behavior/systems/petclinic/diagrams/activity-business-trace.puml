@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title petclinic｜一次验证的操作记录
+start
+:创建并选中主人\n名下宠物数 = 0\n主人存在 = 是\n当前宠物名字 = 无\n当前宠物存在 = 否\n当前宠物就诊数 = 0;
+:添加并选中宠物\n名下宠物数 = 1\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:聚合查询\n名下宠物数 = 1\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:登记就诊\n名下宠物数 = 1\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:添加并选中宠物\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:无效主人输入\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:聚合查询\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:无效宠物输入\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:聚合查询\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:无效宠物输入\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = ModelPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:改名\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 0;
+:登记就诊\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:改名\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:读取就诊\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:无效宠物输入\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:无效宠物输入\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:聚合查询\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:聚合查询\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:改名\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+:读取就诊\n名下宠物数 = 2+\n主人存在 = 是\n当前宠物名字 = EditedPet\n当前宠物存在 = 是\n当前宠物就诊数 = 1;
+stop
+note right
+按顺序记录一次测试，重复动作来自测试输入。
+此图不是业务规定的流程；操作条件与结果见各操作活动图。
+end note
+@enduml

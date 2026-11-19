@@ -1,0 +1,18 @@
+test_01_agent_creates_and_cancels_flight (test_travel_agent_live.TravelAgentLive.test_01_agent_creates_and_cancels_flight) ... ok
+test_02_chat_memory_survives_agent_restart (test_travel_agent_live.TravelAgentLive.test_02_chat_memory_survives_agent_restart) ... ok
+test_03_vector_memory_reaches_model (test_travel_agent_live.TravelAgentLive.test_03_vector_memory_reaches_model) ... FAIL
+test_04_real_model_and_embeddings_receipts (test_travel_agent_live.TravelAgentLive.test_04_real_model_and_embeddings_receipts) ... ok
+
+======================================================================
+FAIL: test_03_vector_memory_reaches_model (test_travel_agent_live.TravelAgentLive.test_03_vector_memory_reaches_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_travel_agent_live.py", line 91, in test_03_vector_memory_reaches_model
+    self.assertTrue(any('----- MEMORY -----' in m and query in m for m in systems),'Vector search succeeds but retrieved memory is absent from actual model prompt')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Vector search succeeds but retrieved memory is absent from actual model prompt
+
+----------------------------------------------------------------------
+Ran 4 tests in 63.295s
+
+FAILED (failures=1)

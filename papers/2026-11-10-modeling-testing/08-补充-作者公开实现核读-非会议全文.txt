@@ -1,0 +1,197 @@
+第 8 篇补充：作者公开实现核读（不是 2023 会议全文）
+核查日期：2026-11-10
+仓库：https://github.com/man-zhang/uncerplore
+固定提交：14dcbb599785900cc1ec715122d99223910840cd
+来源：作者公开仓库，无需登录。
+范围：阅读 README 与下列 Java 方法；未编译运行，未复现论文实验。仓库代码不能证明 2023 论文全文中的具体写法。
+
+核读结论
+1. README 的题名与第 8 篇相符，并明确说其思想源于 EU H2020 U-Test 项目，前一版本位于 Uncertainty Testing Framework V.3。README 写 Section 2.4.1.2；已下载 D3.3 PDF 实际节号为 2.2.1.2。这是项目版本/内部引用差异，保留原文而不擅自统一。
+2. getFitness 返回 0.2*(1-C_s)+0.8*(1-D)，其中 C_s 是预定义状态的访问覆盖率，D=(2/pi)*atan(N_new_states+N_new_uncertainties)。
+3. BModel 的 getDiscoverdTr 与 getDiscoverdRate 均用 isPreDef=false 计数 uns（BUncertainty 对象）；当前计数项是新增状态加新增不确定转移，而非早期报告表中的“已指定关联数”。
+4. UncertainWorld 虽计算 coverOfUn 并作为第二个参数传入 weight，但 weight 的返回式没有使用参数 b。实际参与该式的是状态覆盖和发现项。
+5. 因而可确认当前公开代码与 2017 报告印出的公式不同；不能据此认定原报告只是排版笔误，也不能认定这就是 2023 实验使用的版本。需要会议全文或明确版本对应关系才能作进一步判断。
+6. 直观理解：搜索策略要覆盖已知状态，同时寻找原模型未表示的状态和转移；发现数并不等于缺陷数。README 仍要求可运行的 SUT、指定可探索对象和参数、实现系统控制接口，不能据此声称可从任意系统自动恢复完整行为。
+
+--- README 原文，固定提交来源 ---
+https://github.com/man-zhang/uncerplore/blob/14dcbb599785900cc1ec715122d99223910840cd/README.md
+
+# UncerPlore: Uncertainty-wise Model Evolution with Genetic Programming
+
+| ![overview](img/overview.png) | 
+|:-----------------------------:| 
+|   *Overview of UncerPlore*    |
+
+- [uncerplore](uncerplore): source code of our tool.
+- [project deliverable](https://cordis.europa.eu/project/id/645463/results): The idea is orignated from an EU H2020 U-Test project. The previous version can be found in Section 2.4.1.2 (Uncertainty Testing Framework V.3).
+
+
+### Build the tool
+
+#### Dependency ####
+
+* [MOEA Framework](http://moeaframework.org/)
+* [Eclipse Modeling Tools](https://www.eclipse.org/downloads/packages/release/2022-03/r/eclipse-modeling-tools)
+* [How to process OCL Abstract Syntax Trees](https://www.eclipse.org/articles/Article-HowToProcessOCLAbstractSyntaxTrees/index.html)
+* [gson](https://github.com/google/gson) and [jdom](http://www.jdom.org/)
+
+#### Libraries ####
+If you want to build the tool with source code, you need to add libraries that are not available in Maven Central Repository as follows
+
+- org.eclipse.emf.common_2.28.0.v20230223-0922.jar
+- org.eclipse.emf.ecore.xmi_2.18.0.v20230211-1150.jar
+- org.eclipse.emf.ecore_2.33.0.v20230226-0921.jar
+- org.eclipse.emf.mapping.ecore2xml_2.12.0.v20230211-1150.jar
+- org.eclipse.ocl.common_1.18.0.v20221201-0557.jar
+- org.eclipse.ocl.ecore_3.18.0.v20221201-0557.jar
+- org.eclipse.ocl.uml_5.18.0.v20221201-0557.jar
+- org.eclipse.ocl_3.18.0.v20221201-0557.jar
+- org.eclipse.uml2.common_2.5.0.v20221116-1811.jar
+- org.eclipse.uml2.types_2.5.0.v20221116-1811.jar
+- org.eclipse.uml2.uml.resources_5.5.0.v20221116-1811.jar
+- org.eclipse.uml2.uml_5.5.0.v20221116-1811.jar
+- org.eclipse.uml2_5.5.3.v20221116-1811.jar
+- jdom.jar
+- OCLASTView.jar
+
+### Executable Belief State Machine
+
+
+|                ![ExBSM](img/exbsm.png)                 | 
+|:------------------------------------------------------:| 
+| *Metamodel of Executable Belief State Machine (ExBSM)* |
+
+
+#### Definitions ####
+|Concept Name   | Definitions                                                                                                                                                                                                                            |
+|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|ExBSM          | This concept maps with belief state machine («BeliefElement» state machine) defined in the belief model. **is** indicates the initial state. **fs** indicates the set of final states.                                                 |
+|ExState        | This concept maps with the state defined in the belief state machine. Also, the state invariant for each state is converted to ExConstraint.                                                                                           |
+|ExTransition   | This concept maps with the transition defined in the belief state machine. Also, we map the trigger in the transition to the specific Test API.                                                                                        |
+|ExUncertainty  | This concept maps with the uncertainty defined in the state stereotyped «BeliefElement».                                                                                                                                               |
+|URI            | URI (**U**ncertainty **R**elated to **I**ndeterminacy Specification) is the occurrence association between uncertainty and indeterminacy specification defined in the `relatedIndSp:Uncertainty`.                                      |
+|IndS           | IndS is the **Ind**eterminacy **S**ource which maps to the element stereotyped as «indeterminacySource» in belief state machine.                                                                                                       |
+|IndSp          | IndSp is the **Ind**eterminacy **S**pecification that is constraint defined in the belief model stereotyped «IndeterminacySpecification». The constraint is converted into ExConstraint associated with this IndSp.                    |
+|ExConstraint   | This concept maps with the state invariant defined on the state and indeterminacy defined in the indeterminacy source.                                                                                                                 |
+|ExVariable     | This concept maps with the PropertyCallExp defined in the constraint. Also, we convert each constraint into abstract syntax tree.                                                                                                      |
+|ExecutedLogItem| It records the process of execution. **un** indicates the occurrence of uncertainty. time indicates the time point when un is executed. indSp indicates a set of occurrence of indeterminacy specification at that specific time point. |
+|ExElement      | It is used to describe the execution situation. **isDef** indicates if the element is defined in the belief state machine. executedTimes is used to define the times that element is executed.                                         |
+
+
+### Get Started
+
+In order to apply UncerPlore, you have to  
+- have a runnable program of the SUT
+- extend `no.simula.se.uncertainty.evolution.domain.UncertainWorld` to specify what parameters and objects of the models can be explored.
+- implement `no.simula.se.uncertainty.evolution.cs.SutController` to handle SUT, such as reset, and stop.
+
+##### Covert Belief Model to Executable Belief Model
+With `no.simula.se.uncertainty.evolution.UncerPloreRunner`, we provide a method `covertBM2ExBM` to facilitating a model transformation from the belief model to executable belief model.
+
+##### Run
+
+With `no.simula.se.uncertainty.evolution.UncerPloreRunner`, we provide a method `run` to start the model evolution and uncertainty exploration with UncerPlore.
+
+
+
+--- UncertainWorld.java 相关方法 ---
+https://github.com/man-zhang/uncerplore/blob/14dcbb599785900cc1ec715122d99223910840cd/uncerplore/src/main/java/no/simula/se/uncertainty/evolution/domain/UncertainWorld.java
+
+public double getFitness(){
+		double coverOfSt = 1.0 - this.getCurrent().getCoverageOfSt();
+		double coverOfUn = 1.0 - this.getCurrent().getCoverageOfUn();
+		double discoverF = 1.0 - this.current.getDiscoverdRate();
+
+		return weight(coverOfSt, coverOfUn, discoverF);
+	}
+
+	public double weight(double a, double b, double c){
+		return (a * 0.2 + c * 0.8);
+	}
+
+	
+
+--- BModel.java 相关方法 ---
+https://github.com/man-zhang/uncerplore/blob/14dcbb599785900cc1ec715122d99223910840cd/uncerplore/src/main/java/no/simula/se/uncertainty/evolution/domain/BModel.java
+
+public double calculateCoverageOfSt(){
+		int total = 0;
+		int uncover = 0;
+		for(BState st : this.sts.values()){
+			if(st.isPreDef() && st.getvTimes() == 0) uncover++;
+			if(st.isPreDef()) total++;
+		}
+		return 1.0 - (uncover * 1.0 )/total;
+	}
+
+	public double calculateCoverageOfTr(){
+		int total = 0;
+		int uncover = 0;
+		for(BUncertainty un : this.uns.values()){
+			if(un.isPreDef() && un.getvTimes() == 0) uncover++;
+			if(un.isPreDef()) total++;
+		}
+		return 1.0 - (uncover * 1.0 )/total;
+	}
+
+	
+public int getDiscoverdSt(){
+		int i = 0;
+		for(BState st: this.sts.values()){
+			if(!st.isPreDef()) i++;
+		}
+		return i;
+	}
+
+	public int getDiscoverdTr(){
+		int i = 0;
+
+		for(BUncertainty bu : this.uns.values()){
+			if(!bu.isPreDef()) i++;
+		}
+		return i;
+	}
+
+	public double getDiscoverdRate(){
+		int i = 0;
+		for(BState st: this.sts.values()){
+			if(!st.isPreDef()) i++;
+		}
+		this.setNumOfnewSts(i);
+		for(BUncertainty bu : this.uns.values()){
+			if(!bu.isPreDef()) i++;
+		}
+		this.setNumOfnewUns(i - this.getNumOfnewSts());
+		return Math.atan(i * 1.0) * 2 / Math.PI;
+	}
+
+	
+
+--- ExploreUncertainWorldProblem.java 中目标值提交 ---
+https://github.com/man-zhang/uncerplore/blob/14dcbb599785900cc1ec715122d99223910840cd/uncerplore/src/main/java/no/simula/se/uncertainty/evolution/rules/ExploreUncertainWorldProblem.java
+
+public synchronized void evaluate(Solution solution) {
+
+		Program program = (Program)solution.getVariable(0);
+
+		world.reset();
+
+		while (world.getRemainingSteps() > 0 && !world.isTerminate()) {
+			Environment environment = new Environment();
+			environment.set("world", world);
+			program.evaluate(environment);
+		}
+		double fit = world.getFitness();
+		world.getCurrent().setFitness(fit);
+		world.getCurrent().setSolution(program.toString());
+		world.cs.stopSUT();
+		world.getCurrent().setExpName(world.cs.getCsName());
+		displayLastEvaluation();
+		BModelHandler.saveBModelDate("log", world.getCurrent(), first);
+		first = false;
+		solution.setObjective(0, fit);
+
+	}
+
+	
+

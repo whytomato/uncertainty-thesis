@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "ai_outage_visible_recovery_orders_unchanged",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json",
+  "evidence_sha256": "a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45381/api/ai/generate/description",
+      "status": 500,
+      "evidence_pointer": "/28",
+      "request_sha256": "e0c7c38db15b1c843187d0287e95adc379e73577d9c4ef7ef03307ace6cf0b31",
+      "response_sha256": "f9a6d648c671f4e0610a2fc02a3d268e4990ae05ce0bf7c7b3c5c3327f54ec2d",
+      "start": 1794221433.811449,
+      "end": 1794221433.813761
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45381/api/ai/generate/description",
+      "status": 200,
+      "evidence_pointer": "/30",
+      "request_sha256": "e0c7c38db15b1c843187d0287e95adc379e73577d9c4ef7ef03307ace6cf0b31",
+      "response_sha256": "80e6817ac0377d4e692c508cd729ed0cba57ed8fe650435bc0b1dbcfec3d28ce",
+      "start": 1794221438.905628,
+      "end": 1794221442.4427562
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

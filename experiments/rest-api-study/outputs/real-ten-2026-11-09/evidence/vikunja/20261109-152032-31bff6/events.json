@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794208832.710721,
+    "commit": "6e788bf87cebe50e2b8d034b213fcf94ae5449ee",
+    "release": "v2.8.0",
+    "source_nonblank_lines": 204084,
+    "domain": "任务与项目管理",
+    "entities": "project / task / subtask relation / label / team"
+  },
+  {
+    "kind": "image",
+    "time": 1794208852.10896,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794208852.210886,
+    "role": "storage-init",
+    "name": "rt-vikunja-20261109-152032-31bff6-storage-init",
+    "id": "05ed730853631af2330a21bcfdec36090b34bc260b2192a64b54db1b9a687ff0",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-vikunja-20261109-152032-31bff6-db": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794208886.962573,
+    "reference": "vikunja/vikunja:2.8.0",
+    "id": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3",
+    "repo_digests": [
+      "vikunja/vikunja@sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.authors": "maintainers@vikunja.io",
+      "org.opencontainers.image.created": "2026-11-05T15:40:19.571Z",
+      "org.opencontainers.image.description": "The task manager you actually own.",
+      "org.opencontainers.image.documentation": "https://vikunja.io/docs",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "6e788bf87cebe50e2b8d034b213fcf94ae5449ee",
+      "org.opencontainers.image.source": "https://github.com/go-vikunja/vikunja",
+      "org.opencontainers.image.title": "vikunja",
+      "org.opencontainers.image.url": "https://github.com/go-vikunja/vikunja",
+      "org.opencontainers.image.version": "2.8.0"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794208887.086509,
+    "role": "app",
+    "name": "rt-vikunja-20261109-152032-31bff6-app",
+    "id": "eab69a84e44c92027d2765aa30c2b5d8120063edc76fbfbd302cf0aed159687e",
+    "image_id": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3",
+    "port": 3456,
+    "environment": {
+      "VIKUNJA_DATABASE_TYPE": "sqlite",
+      "VIKUNJA_DATABASE_PATH": "/db/vikunja.db",
+      "VIKUNJA_SERVICE_PUBLICURL": "http://127.0.0.1:46901",
+      "VIKUNJA_SERVICE_JWTSECRET": "[REDACTED]",
+      "VIKUNJA_MAILER_ENABLED": "false"
+    },
+    "volumes": {
+      "rt-vikunja-20261109-152032-31bff6-db": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "run": "uml-aks-store-20261117-171937-d275b",
+  "system": "aks-store",
+  "roles": {
+    "documentdb": "b15fa8e087e2a82544f2d52213cbaa4b673ad037baffc429a910c391be539b48",
+    "rabbitmq": "465f7fa7744afb17f92bfb71b549e1eb7a2cf31251ac2447a9685ec256cee2ac",
+    "order-service": "22f6e4ecc70c00281df59039afc8c9ada2693f0a726f5794ef29f9fff5cbf193",
+    "makeline-service": "bca84a782e7ca8eba021cab305f2aeca184785360916889993e8f1a97acfe481",
+    "product-service": "0de5617aaac761af5bde5ebd4ad3453021179d04cd62cecb1133b59ebe33b677",
+    "store-front": "6a5155bcd97e2112f2f2c5f75cb482c84742aa2f8e4d1bed107eeae791e54433"
+  },
+  "volumes": [
+    "uml-aks-store-20261117-171937-d275b-documentdb-0",
+    "uml-aks-store-20261117-171937-d275b-rabbitmq-0"
+  ],
+  "ports": [
+    48300,
+    48303,
+    48306,
+    48309,
+    48312,
+    48380
+  ],
+  "network": "f15ed96b56e214acaed556af2beca3c3105490839d110bd870c117bb9c525721",
+  "events": [
+    {
+      "role": "documentdb",
+      "image": "ghcr.io/documentdb/documentdb/documentdb-local:pg17-0.112.0",
+      "image_id": "sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8",
+      "ports": [
+        48300,
+        10260
+      ]
+    },
+    {
+      "role": "rabbitmq",
+      "image": "rabbitmq:4.3.2-management-alpine",
+      "image_id": "sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33",
+      "ports": [
+        48303,
+        15672
+      ]
+    },
+    {
+      "role": "order-service",
+      "image": "research-aks-order-service",
+      "image_id": "sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639",
+      "ports": [
+        48306,
+        3000
+      ]
+    },
+    {
+      "role": "makeline-service",
+      "image": "research-aks-makeline-service",
+      "image_id": "sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7",
+      "ports": [
+        48309,
+        3001
+      ]
+    },
+    {
+      "role": "product-service",
+      "image": "research-aks-product-service",
+      "image_id": "sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05",
+      "ports": [
+        48312,
+        3002
+      ]
+    },
+    {
+      "role": "store-front",
+      "image": "research-aks-store-front",
+      "image_id": "sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7",
+      "ports": [
+        48380,
+        8080
+      ]
+    }
+  ]
+}

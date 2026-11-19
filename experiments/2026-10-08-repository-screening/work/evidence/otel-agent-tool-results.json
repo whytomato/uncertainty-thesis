@@ -1,0 +1,74 @@
+{
+  "repository_sha": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+  "source_file": "src/shared/tools.py",
+  "source_sha256": "16951d255fed78f751c0b318b650993da6460d0c5855b9ce1d9e753d1bcf8d8a",
+  "httpx_version": "0.28.1",
+  "scope": "Original tool functions, real loopback HTTP, synthetic backend behavior. No actual checkout business service, model, LangChain or MCP transport.",
+  "observations": {
+    "checkout_500": {
+      "tool": "checkout",
+      "mode": "checkout_500",
+      "result": "Checkout failed with HTTP 500 for user synthetic-user: {\"reason\": \"synthetic-shipping-timeout-after-payment\"}. Note: the user's cart must contain at least one item before calling checkout; call add_to_cart first.",
+      "result_type": "str",
+      "server_requests": 1,
+      "synthetic_commits": 0
+    },
+    "checkout_success": {
+      "tool": "checkout",
+      "mode": "checkout_success",
+      "result": {
+        "order": {
+          "orderId": "synthetic-order-1"
+        }
+      },
+      "result_type": "dict",
+      "server_requests": 1,
+      "synthetic_commits": 0
+    },
+    "delete_204": {
+      "tool": "empty_cart",
+      "mode": "delete_204",
+      "result": {
+        "status": "success",
+        "message": "Cart emptied for user synthetic-user"
+      },
+      "result_type": "dict",
+      "server_requests": 1,
+      "synthetic_commits": 0
+    },
+    "empty_cart": {
+      "tool": "get_cart",
+      "mode": "empty_cart",
+      "result": {
+        "items": []
+      },
+      "result_type": "dict",
+      "server_requests": 1,
+      "synthetic_commits": 0
+    },
+    "cart_unavailable": {
+      "tool": "get_cart",
+      "mode": "cart_unavailable",
+      "result": "Error while fetching cart: Server error '503 Service Unavailable' for url 'http://127.0.0.1:55105/api/cart?user_id=synthetic-user'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+      "result_type": "str",
+      "server_requests": 1,
+      "synthetic_commits": 0
+    },
+    "drop_before_accept": {
+      "tool": "checkout",
+      "mode": "drop_before_accept",
+      "result": "Error while performing checkout: Server disconnected without sending a response.",
+      "result_type": "str",
+      "server_requests": 1,
+      "synthetic_commits": 0
+    },
+    "drop_after_accept": {
+      "tool": "checkout",
+      "mode": "drop_after_accept",
+      "result": "Error while performing checkout: Server disconnected without sending a response.",
+      "result_type": "str",
+      "server_requests": 1,
+      "synthetic_commits": 1
+    }
+  }
+}

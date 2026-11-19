@@ -1,0 +1,212 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794219643.4694881,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM project",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "projects before"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219643.505729,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id,type FROM project",
+    "rows": [
+      {
+        "id": 1,
+        "type": "POSTGRES"
+      }
+    ],
+    "label": "project after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219643.505905,
+    "case": "datasource_persisted_in_sqlite",
+    "facts": {
+      "before": [
+        {
+          "id": 1
+        }
+      ],
+      "after": [
+        {
+          "id": 1,
+          "type": "POSTGRES"
+        }
+      ],
+      "created_this_attempt": false
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219643.5372841,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM model",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "models before"
+  },
+  {
+    "kind": "http",
+    "time": 1794219644.5786188,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219643.537504,
+    "end": 1794219644.578603,
+    "seconds": 1.0410990715026855,
+    "status": 200,
+    "request": {
+      "query": "mutation{deploy(force:true)}",
+      "variables": {}
+    },
+    "response": {
+      "data": {
+        "deploy": {
+          "status": "SUCCESS"
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219644.623426,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM model",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "models after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219644.623641,
+    "case": "semantic_model_persisted",
+    "facts": {
+      "before": [
+        {
+          "id": 1
+        }
+      ],
+      "after": [
+        {
+          "id": 1
+        }
+      ],
+      "created_this_attempt": false
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219644.6288362,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219644.6237419,
+    "end": 1794219644.628829,
+    "seconds": 0.005087137222290039,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:AskingTaskInput!){createAskingTask(data:$d){id}}",
+      "variables": {
+        "d": {
+          "question": "What is the total amount of paid orders? Exclude cancelled orders."
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "createAskingTask": {
+          "id": "0be1c641-15c5-43aa-b81d-204e3279909f"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219644.631336,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219644.629017,
+    "end": 1794219644.631329,
+    "seconds": 0.0023119449615478516,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "0be1c641-15c5-43aa-b81d-204e3279909f"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": null
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219647.645824,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219647.6366599,
+    "end": 1794219647.645798,
+    "seconds": 0.009138107299804688,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "0be1c641-15c5-43aa-b81d-204e3279909f"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "UNDERSTANDING",
+          "candidates": [],
+          "error": null,
+          "retrievedTables": null,
+          "queryId": "0be1c641-15c5-43aa-b81d-204e3279909f"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219650.6611772,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219650.65172,
+    "end": 1794219650.6611578,
+    "seconds": 0.009437799453735352,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "0be1c641-15c5-43aa-b81d-204e3279909f"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "FAILED",
+          "candidates": [],
+          "error": {
+            "code": "OTHERS",
+            "message": "litellm.BadRequestError: OpenAIException - This response_format type is unavailable now (request_id: 227d125e-cdbf-4e3b-ae99-90baf296eb2c)"
+          },
+          "retrievedTables": null,
+          "queryId": "0be1c641-15c5-43aa-b81d-204e3279909f"
+        }
+      }
+    }
+  }
+]

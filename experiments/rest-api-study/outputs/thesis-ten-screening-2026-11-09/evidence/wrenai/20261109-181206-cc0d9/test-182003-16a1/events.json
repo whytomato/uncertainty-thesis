@@ -1,0 +1,278 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794219603.825025,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM project",
+    "rows": [],
+    "label": "projects before"
+  },
+  {
+    "kind": "http",
+    "time": 1794219604.001388,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219603.8253188,
+    "end": 1794219604.001379,
+    "seconds": 0.17606019973754883,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:DataSourceInput!){saveDataSource(data:$d){type}}",
+      "variables": {
+        "d": {
+          "type": "POSTGRES",
+          "properties": {
+            "displayName": "Research orders",
+            "host": "business-db",
+            "port": 5432,
+            "database": "research",
+            "user": "postgres",
+            "password": "[REDACTED]",
+            "ssl": false
+          }
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "saveDataSource": {
+          "type": "POSTGRES"
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219604.052516,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id,type FROM project",
+    "rows": [
+      {
+        "id": 1,
+        "type": "POSTGRES"
+      }
+    ],
+    "label": "project after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219604.052706,
+    "case": "datasource_persisted_in_sqlite",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": 1,
+          "type": "POSTGRES"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219604.086711,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM model",
+    "rows": [],
+    "label": "models before"
+  },
+  {
+    "kind": "http",
+    "time": 1794219604.1322381,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219604.0869188,
+    "end": 1794219604.1322198,
+    "seconds": 0.045300960540771484,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:SaveTablesInput!){saveTables(data:$d)}",
+      "variables": {
+        "d": {
+          "tables": [
+            "public.orders"
+          ]
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "saveTables": {
+          "models": [
+            {
+              "id": 1,
+              "projectId": 1,
+              "displayName": "public.orders",
+              "sourceTableName": "public.orders",
+              "referenceName": "public_orders",
+              "refSql": null,
+              "cached": 0,
+              "refreshTime": null,
+              "properties": "{\"schema\":\"public\",\"catalog\":\"research\",\"table\":\"orders\",\"path\":null}",
+              "createdAt": "2026-11-09 10:20:04",
+              "updatedAt": "2026-11-09 10:20:04"
+            }
+          ],
+          "columns": [
+            {
+              "id": 1,
+              "modelId": 1,
+              "isCalculated": 0,
+              "displayName": "id",
+              "sourceColumnName": "id",
+              "referenceName": "id",
+              "aggregation": null,
+              "lineage": null,
+              "type": "INTEGER",
+              "notNull": 1,
+              "isPk": 0,
+              "properties": "{}",
+              "createdAt": "2026-11-09 10:20:04",
+              "updatedAt": "2026-11-09 10:20:04"
+            },
+            {
+              "id": 2,
+              "modelId": 1,
+              "isCalculated": 0,
+              "displayName": "customer",
+              "sourceColumnName": "customer",
+              "referenceName": "customer",
+              "aggregation": null,
+              "lineage": null,
+              "type": "TEXT",
+              "notNull": 1,
+              "isPk": 0,
+              "properties": "{}",
+              "createdAt": "2026-11-09 10:20:04",
+              "updatedAt": "2026-11-09 10:20:04"
+            },
+            {
+              "id": 3,
+              "modelId": 1,
+              "isCalculated": 0,
+              "displayName": "amount",
+              "sourceColumnName": "amount",
+              "referenceName": "amount",
+              "aggregation": null,
+              "lineage": null,
+              "type": "DECIMAL",
+              "notNull": 1,
+              "isPk": 0,
+              "properties": "{}",
+              "createdAt": "2026-11-09 10:20:04",
+              "updatedAt": "2026-11-09 10:20:04"
+            },
+            {
+              "id": 4,
+              "modelId": 1,
+              "isCalculated": 0,
+              "displayName": "status",
+              "sourceColumnName": "status",
+              "referenceName": "status",
+              "aggregation": null,
+              "lineage": null,
+              "type": "TEXT",
+              "notNull": 1,
+              "isPk": 0,
+              "properties": "{}",
+              "createdAt": "2026-11-09 10:20:04",
+              "updatedAt": "2026-11-09 10:20:04"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219605.4404008,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219604.132509,
+    "end": 1794219605.440393,
+    "seconds": 1.3078839778900146,
+    "status": 200,
+    "request": {
+      "query": "mutation{deploy(force:true)}",
+      "variables": {}
+    },
+    "response": {
+      "data": {
+        "deploy": {
+          "status": "SUCCESS"
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219605.4835489,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM model",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "models after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219605.483791,
+    "case": "semantic_model_persisted",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219605.489843,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219605.483893,
+    "end": 1794219605.489835,
+    "seconds": 0.005942106246948242,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:AskingTaskInput!){createAskingTask(data:$d){id}}",
+      "variables": {
+        "d": {
+          "question": "What is the total amount of paid orders? Exclude cancelled orders."
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "createAskingTask": {
+          "id": "dd0a27e0-ecb6-4d25-8d7a-0948b1396e0f"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219605.493151,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219605.490091,
+    "end": 1794219605.493145,
+    "seconds": 0.003053903579711914,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "dd0a27e0-ecb6-4d25-8d7a-0948b1396e0f"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": null
+      }
+    }
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "kind": "setup",
+    "time": 1794206419.529276,
+    "data": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144019-d76105",
+    "purpose": "new synthetic database; existing November data preserved",
+    "environment": {
+      "SMARTFIX_DATA_DIR": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144019-d76105",
+      "OLLAMA_URL": "http://127.0.0.1:11435",
+      "OLLAMA_TIMEOUT_SECONDS": "60",
+      "OLLAMA_GUARD_TIMEOUT": "120",
+      "OLLAMA_NUM_PREDICT": "768"
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794206422.94308,
+    "dependency": "safety model",
+    "configured_model": "coverage-deliberately-missing:1b"
+  },
+  {
+    "kind": "http",
+    "start": 1794206422.943739,
+    "end": 1794206422.993212,
+    "time": 1794206422.993212,
+    "seconds": 0.04947304725646973,
+    "method": "POST",
+    "url": "http://127.0.0.1:45707/llm/generate",
+    "status": 503,
+    "request": {
+      "question": "Which manual should I consult before a scheduled inspection?",
+      "model": "codellama:7b"
+    },
+    "response": {
+      "detail": "Requested model unavailable; no diagnosis generated."
+    }
+  },
+  {
+    "kind": "verified",
+    "case": "missing_diagnostic_model",
+    "time": 1794206422.993417,
+    "facts": {
+      "original_source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/smartfix/fixed-failure-events.json",
+      "original_pointer": "/0"
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1794206422.993547,
+    "end": 1794206423.013721,
+    "time": 1794206423.013721,
+    "seconds": 0.020174026489257812,
+    "method": "POST",
+    "url": "http://127.0.0.1:45703/safety/evaluate",
+    "status": 503,
+    "request": {
+      "equipment_id": "EQ-1023",
+      "question": "Which manual should I consult before a scheduled inspection?"
+    },
+    "response": {
+      "detail": "Safety model unavailable; evaluation not performed."
+    }
+  },
+  {
+    "kind": "verified",
+    "case": "missing_safety_model",
+    "time": 1794206423.013911,
+    "facts": {
+      "original_source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/smartfix/fixed-failure-events.json",
+      "original_pointer": "/2"
+    }
+  }
+]

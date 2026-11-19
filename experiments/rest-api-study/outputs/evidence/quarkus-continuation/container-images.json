@@ -1,0 +1,296 @@
+[
+  {
+    "name": "research-q-mongo",
+    "image_ref": "mongodb/mongodb-atlas-local@sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+    "image": {
+      "Id": "sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+      "RepoTags": [
+        "mongodb/mongodb-atlas-local:8.0.14"
+      ],
+      "RepoDigests": [
+        "mongodb/mongodb-atlas-local@sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd"
+      ],
+      "Comment": "buildkit.dockerfile.v0",
+      "Created": "2026-10-27T18:23:17.861749632Z",
+      "Config": {
+        "User": "mongod",
+        "ExposedPorts": {
+          "27017/tcp": {}
+        },
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/mongot",
+          "container=oci",
+          "TOOL=CONTAINER"
+        ],
+        "Cmd": [
+          "/usr/local/bin/runner",
+          "server"
+        ],
+        "Volumes": {
+          "/data/configdb": {},
+          "/data/db": {}
+        },
+        "WorkingDir": "/",
+        "Labels": {
+          "architecture": "aarch64",
+          "build-date": "2026-10-26T21:35:14Z",
+          "com.redhat.component": "ubi9-minimal-container",
+          "com.redhat.license_terms": "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI",
+          "cpe": "cpe:/a:redhat:enterprise_linux:9::appstream",
+          "description": "Container configured with a single node replicaset instance of MongoDB and Atlas Search",
+          "distribution-scope": "public",
+          "io.buildah.version": "1.45.0",
+          "io.k8s.description": "The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.",
+          "io.k8s.display-name": "Red Hat Universal Base Image 9 Minimal",
+          "io.openshift.expose-services": "",
+          "io.openshift.tags": "minimal rhel9",
+          "maintainer": "support@mongodb.com",
+          "mongodb-atlas-local": "container",
+          "mongodb-type": "community",
+          "mongot-edition": "localDev",
+          "mongot-version": "1.78.0",
+          "name": "MongoDB Atlas Local",
+          "org.opencontainers.image.created": "2026-10-26T21:35:14Z",
+          "org.opencontainers.image.revision": "8b3700629f01b12b6b7b939daabd7c1a5c7026bb",
+          "release": "1793050346",
+          "summary": "MongoDB Atlas Local Container",
+          "url": "https://catalog.redhat.com/en/search?searchType=containers",
+          "vcs-ref": "8b3700629f01b12b6b7b939daabd7c1a5c7026bb",
+          "vcs-type": "git",
+          "vendor": "MongoDB",
+          "version": "8.0.14"
+        },
+        "ArgsEscaped": true,
+        "Healthcheck": {
+          "Test": [
+            "CMD",
+            "/usr/local/bin/runner",
+            "healthcheck"
+          ],
+          "Interval": 30000000000,
+          "Timeout": 60000000000,
+          "StartPeriod": 60000000000,
+          "Retries": 3
+        }
+      },
+      "Architecture": "arm64",
+      "Os": "linux",
+      "Size": 2001359226,
+      "RootFS": {
+        "Type": "layers",
+        "Layers": [
+          "sha256:d17c16f23cf6d09c16650df4929bdcfcfaf872639cf2dd05ce15bf62bf85d89e",
+          "sha256:45a71aabe7294cee250b6e63e2f183a50301b5f2640a174439b054e23080cd51",
+          "sha256:dbab3f8d402444a70ea8a857a51cc84f23611f5048b6c7a606fac3bb1bd2ca2d",
+          "sha256:65170b1dab55a14a449cb114566328cc51569beb40300f53353b5831eee9dc25",
+          "sha256:19c7b4d6c236be7c991412596dbb4d3c88af40411ab3fad84082b2830d9a7859",
+          "sha256:b5e0c6500b681cbdbaced0f0fbbfc880e8245bd304649bfccb8d08d6a219589e",
+          "sha256:1eb69e5cfc48c85a600b2ed30954267b446a99962a55cafcf7d2dc070ac61ec6",
+          "sha256:1c714f443babb1f66f7ffbfd346b6796d68dcde3e945e855e0e474fecc17301b",
+          "sha256:76a3e32cf21bb3d012fdb756ebddc44e812a3734f473de1be49cd82203ff89bd"
+        ]
+      },
+      "Metadata": {
+        "LastTagTime": "2026-10-28T08:01:13.314242799Z"
+      },
+      "Descriptor": {
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "digest": "sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+        "size": 1611
+      },
+      "Identity": {
+        "Pull": [
+          {
+            "Repository": "docker.io/mongodb/mongodb-atlas-local"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "research-q-registry",
+    "image_ref": "quay.io/apicurio/apicurio-registry@sha256:3ff121c9f744d535ef770b80ff95693bc95063295316a5864b56312b6edfb4e2",
+    "image": {
+      "Id": "sha256:3ff121c9f744d535ef770b80ff95693bc95063295316a5864b56312b6edfb4e2",
+      "RepoTags": [
+        "quay.io/apicurio/apicurio-registry:3.1.7"
+      ],
+      "RepoDigests": [
+        "quay.io/apicurio/apicurio-registry@sha256:3ff121c9f744d535ef770b80ff95693bc95063295316a5864b56312b6edfb4e2"
+      ],
+      "Comment": "buildkit.dockerfile.v0",
+      "Created": "2026-01-28T13:33:43.9040563Z",
+      "Config": {
+        "User": "1001",
+        "ExposedPorts": {
+          "8080/tcp": {},
+          "8443/tcp": {},
+          "8778/tcp": {},
+          "9779/tcp": {}
+        },
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "container=oci",
+          "GECOS=Default user",
+          "HOME=/home/default",
+          "UID=185",
+          "USER=default",
+          "JAVA_HOME=/usr/lib/jvm/jre",
+          "JAVA_VENDOR=openjdk",
+          "JAVA_VERSION=17",
+          "JBOSS_CONTAINER_OPENJDK_JRE_MODULE=/opt/jboss/container/openjdk/jre",
+          "JBOSS_CONTAINER_JAVA_PROXY_MODULE=/opt/jboss/container/java/proxy",
+          "JBOSS_CONTAINER_JAVA_JVM_MODULE=/opt/jboss/container/java/jvm",
+          "JBOSS_CONTAINER_UTIL_LOGGING_MODULE=/opt/jboss/container/util/logging/",
+          "JAVA_DATA_DIR=/deployments/data",
+          "JBOSS_CONTAINER_JAVA_RUN_MODULE=/opt/jboss/container/java/run",
+          "JBOSS_IMAGE_NAME=ubi9/openjdk-17-runtime",
+          "JBOSS_IMAGE_VERSION=1.24",
+          "LANG=C.utf8",
+          "JAVA_APP_DIR=/deployments",
+          "APP_URL=app-files/apicurio-registry-app-3.1.7-all.tar.gz",
+          "JAVA_OPTIONS=-Dquarkus.http.host=0.0.0.0 -Djava.util.logging.manager=org.jboss.logmanager.LogManager",
+          "AB_ENABLED=jmx_exporter"
+        ],
+        "Cmd": [
+          "java",
+          "-jar",
+          "quarkus-run.jar"
+        ],
+        "WorkingDir": "/deployments/quarkus-app",
+        "Labels": {
+          "architecture": "aarch64",
+          "build-date": "2026-01-22T09:27:59",
+          "com.redhat.component": "openjdk-17-runtime-ubi9-container",
+          "com.redhat.license_terms": "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI",
+          "cpe": "cpe:/a:redhat:enterprise_linux:9::appstream",
+          "description": "Image for Red Hat OpenShift providing OpenJDK 17 runtime",
+          "distribution-scope": "public",
+          "io.buildah.version": "1.33.13",
+          "io.cekit.version": "4.13.0.dev0",
+          "io.k8s.description": "Platform for running plain Java applications (fat-jar and flat classpath)",
+          "io.k8s.display-name": "Java Applications",
+          "io.openshift.expose-services": "",
+          "io.openshift.tags": "java",
+          "maintainer": "Red Hat OpenJDK <openjdk@redhat.com>",
+          "name": "ubi9/openjdk-17-runtime",
+          "org.jboss.product": "openjdk",
+          "org.jboss.product.openjdk.version": "17",
+          "org.jboss.product.version": "17",
+          "org.opencontainers.image.created": "2026-01-19T00:56:19Z",
+          "org.opencontainers.image.documentation": "https://rh-openjdk.github.io/redhat-openjdk-containers/",
+          "org.opencontainers.image.revision": "ubi9",
+          "org.opencontainers.image.source": "https://github.com/rh-openjdk/redhat-openjdk-containers",
+          "release": "2.1769074030",
+          "summary": "Image for Red Hat OpenShift providing OpenJDK 17 runtime",
+          "url": "https://access.redhat.com/containers/#/registry.access.redhat.com/ubi9/openjdk-17-runtime/images/1.24-2.1769074030",
+          "usage": "https://rh-openjdk.github.io/redhat-openjdk-containers/",
+          "vcs-ref": "866e6a496e595a28201f36d0561340ad8825d3de",
+          "vcs-type": "git",
+          "vendor": "Red Hat, Inc.",
+          "version": "1.24"
+        },
+        "ArgsEscaped": true
+      },
+      "Architecture": "arm64",
+      "Os": "linux",
+      "Size": 1128738601,
+      "RootFS": {
+        "Type": "layers",
+        "Layers": [
+          "sha256:af81fc73f827b5406a56eb472f1aca0e2f182cad3df0724ef5efa5e5a3c6fa03",
+          "sha256:883548fdd72b4287f47cadaa2783473151f7ba61c4a595aee857ad6a2bc1ca98",
+          "sha256:9d57eeb3856992033de5cfe3e0b65d98d78ce5968d432e22466833676572d15e",
+          "sha256:7c6fa4d9c5e7253fae3a4f1d45534ebab725107abda7a27b0e54eeeb2e94240e",
+          "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+        ]
+      },
+      "Metadata": {
+        "LastTagTime": "2026-10-28T08:05:44.598531848Z"
+      },
+      "Descriptor": {
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "digest": "sha256:3ff121c9f744d535ef770b80ff95693bc95063295316a5864b56312b6edfb4e2",
+        "size": 3117
+      },
+      "Identity": {
+        "Pull": [
+          {
+            "Repository": "quay.io/apicurio/apicurio-registry"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "research-q-kafka",
+    "image_ref": "apache/kafka-native@sha256:777f2dddec6970003f1f27922a8c317d87140567b0537e801d35669ad9a81faf",
+    "image": {
+      "Id": "sha256:777f2dddec6970003f1f27922a8c317d87140567b0537e801d35669ad9a81faf",
+      "RepoTags": [
+        "apache/kafka-native:4.2.0"
+      ],
+      "RepoDigests": [
+        "apache/kafka-native@sha256:777f2dddec6970003f1f27922a8c317d87140567b0537e801d35669ad9a81faf"
+      ],
+      "Comment": "buildkit.dockerfile.v0",
+      "Created": "2026-02-10T12:31:27.266841085Z",
+      "Config": {
+        "User": "appuser",
+        "ExposedPorts": {
+          "9092/tcp": {}
+        },
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        ],
+        "Cmd": [
+          "/etc/kafka/docker/run"
+        ],
+        "Volumes": {
+          "/etc/kafka/secrets": {},
+          "/mnt/shared/config": {}
+        },
+        "WorkingDir": "/",
+        "Labels": {
+          "org.label-schema.build-date": "2026-02-10",
+          "org.label-schema.description": "Apache Kafka",
+          "org.label-schema.name": "kafka",
+          "org.label-schema.vcs-url": "https://github.com/apache/kafka",
+          "org.opencontainers.image.authors": "Apache Kafka"
+        },
+        "ArgsEscaped": true
+      },
+      "Architecture": "arm64",
+      "Os": "linux",
+      "Size": 204516007,
+      "RootFS": {
+        "Type": "layers",
+        "Layers": [
+          "sha256:45f3ea5848e8a25ca27718b640a21ffd8c8745d342a24e1d4ddfc8c449b0a724",
+          "sha256:b6f851e688ca4fff8f1e4a66c33e801d89e62bda90ede91464d2e276ba4f666b",
+          "sha256:3e7842b7f4154770bf6bf680babf94e78b36383e25c06d53f327d06cdda9e405",
+          "sha256:ec8647304996d9acdbe7376295d58e68edb9db8737a2945f4b62e445bff71ca0",
+          "sha256:70c8f0f5ecbfce862a77d0adde639cec77fd1f02fc422c4cffa246af6b785285",
+          "sha256:b335301ab74d3bf0c9184355ce2acfd928816d267bd741c5e9eb3d430383f2d4",
+          "sha256:7fd288b36f26193c329ef27c7ba2d65216880fdba87c8f95a096fedb39f57ff5",
+          "sha256:b47b88b6a905c1dd90edacc14d4e7b3301ebec0a4fad1656bd5b7d65cc3c56d6"
+        ]
+      },
+      "Metadata": {
+        "LastTagTime": "2026-10-28T08:06:10.75662748Z"
+      },
+      "Descriptor": {
+        "mediaType": "application/vnd.oci.image.index.v1+json",
+        "digest": "sha256:777f2dddec6970003f1f27922a8c317d87140567b0537e801d35669ad9a81faf",
+        "size": 1609
+      },
+      "Identity": {
+        "Pull": [
+          {
+            "Repository": "docker.io/apache/kafka-native"
+          }
+        ]
+      }
+    }
+  }
+]

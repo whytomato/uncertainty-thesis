@@ -1,0 +1,537 @@
+{
+  "method": "AALpy 2.0.0 L*",
+  "scope": "original Order aggregate, fixed item and payload; no services or event consumers",
+  "initial": "s0",
+  "alphabet": [
+    "SetAwaitingValidationStatus",
+    "SetCancelledStatus",
+    "SetCancelledStatusWhenStockIsRejected",
+    "SetPaidStatus",
+    "SetShippedStatus",
+    "SetStockConfirmedStatus",
+    "Read"
+  ],
+  "learning_info": {
+    "learning_rounds": 1,
+    "automaton_size": 6,
+    "queries_learning": 294,
+    "steps_learning": 1127,
+    "queries_eq_oracle": 120,
+    "steps_eq_oracle": 2020,
+    "learning_time": 0.04,
+    "eq_oracle_time": 0.04,
+    "total_time": 0.08,
+    "characterization_set": [
+      [
+        "SetAwaitingValidationStatus"
+      ],
+      [
+        "SetCancelledStatus"
+      ],
+      [
+        "SetCancelledStatusWhenStockIsRejected"
+      ],
+      [
+        "SetPaidStatus"
+      ],
+      [
+        "SetShippedStatus"
+      ],
+      [
+        "SetStockConfirmedStatus"
+      ],
+      [
+        "Read"
+      ]
+    ],
+    "cache_saved": 7
+  },
+  "states": [
+    {
+      "id": "s0",
+      "access": [],
+      "status": "Submitted"
+    },
+    {
+      "id": "s1",
+      "access": [
+        "SetAwaitingValidationStatus"
+      ],
+      "status": "AwaitingValidation"
+    },
+    {
+      "id": "s2",
+      "access": [
+        "SetCancelledStatus"
+      ],
+      "status": "Cancelled"
+    },
+    {
+      "id": "s3",
+      "access": [
+        "SetAwaitingValidationStatus",
+        "SetStockConfirmedStatus"
+      ],
+      "status": "StockConfirmed"
+    },
+    {
+      "id": "s4",
+      "access": [
+        "SetAwaitingValidationStatus",
+        "SetStockConfirmedStatus",
+        "SetPaidStatus"
+      ],
+      "status": "Paid"
+    },
+    {
+      "id": "s5",
+      "access": [
+        "SetAwaitingValidationStatus",
+        "SetStockConfirmedStatus",
+        "SetPaidStatus",
+        "SetShippedStatus"
+      ],
+      "status": "Shipped"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "SetAwaitingValidationStatus",
+      "to": "s1",
+      "output": {
+        "events": [
+          "OrderStatusChangedToAwaitingValidationDomainEvent"
+        ],
+        "exception": null,
+        "status": "AwaitingValidation"
+      }
+    },
+    {
+      "from": "s0",
+      "input": "SetCancelledStatus",
+      "to": "s2",
+      "output": {
+        "events": [
+          "OrderCancelledDomainEvent"
+        ],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s0",
+      "input": "SetCancelledStatusWhenStockIsRejected",
+      "to": "s0",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Submitted"
+      }
+    },
+    {
+      "from": "s0",
+      "input": "SetPaidStatus",
+      "to": "s0",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Submitted"
+      }
+    },
+    {
+      "from": "s0",
+      "input": "SetShippedStatus",
+      "to": "s0",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Submitted"
+      }
+    },
+    {
+      "from": "s0",
+      "input": "SetStockConfirmedStatus",
+      "to": "s0",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Submitted"
+      }
+    },
+    {
+      "from": "s0",
+      "input": "Read",
+      "to": "s0",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Submitted"
+      }
+    },
+    {
+      "from": "s1",
+      "input": "SetAwaitingValidationStatus",
+      "to": "s1",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "AwaitingValidation"
+      }
+    },
+    {
+      "from": "s1",
+      "input": "SetCancelledStatus",
+      "to": "s2",
+      "output": {
+        "events": [
+          "OrderCancelledDomainEvent"
+        ],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s1",
+      "input": "SetCancelledStatusWhenStockIsRejected",
+      "to": "s2",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s1",
+      "input": "SetPaidStatus",
+      "to": "s1",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "AwaitingValidation"
+      }
+    },
+    {
+      "from": "s1",
+      "input": "SetShippedStatus",
+      "to": "s1",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "AwaitingValidation"
+      }
+    },
+    {
+      "from": "s1",
+      "input": "SetStockConfirmedStatus",
+      "to": "s3",
+      "output": {
+        "events": [
+          "OrderStatusChangedToStockConfirmedDomainEvent"
+        ],
+        "exception": null,
+        "status": "StockConfirmed"
+      }
+    },
+    {
+      "from": "s1",
+      "input": "Read",
+      "to": "s1",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "AwaitingValidation"
+      }
+    },
+    {
+      "from": "s2",
+      "input": "SetAwaitingValidationStatus",
+      "to": "s2",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s2",
+      "input": "SetCancelledStatus",
+      "to": "s2",
+      "output": {
+        "events": [
+          "OrderCancelledDomainEvent"
+        ],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s2",
+      "input": "SetCancelledStatusWhenStockIsRejected",
+      "to": "s2",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s2",
+      "input": "SetPaidStatus",
+      "to": "s2",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s2",
+      "input": "SetShippedStatus",
+      "to": "s2",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s2",
+      "input": "SetStockConfirmedStatus",
+      "to": "s2",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s2",
+      "input": "Read",
+      "to": "s2",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s3",
+      "input": "SetAwaitingValidationStatus",
+      "to": "s3",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "StockConfirmed"
+      }
+    },
+    {
+      "from": "s3",
+      "input": "SetCancelledStatus",
+      "to": "s2",
+      "output": {
+        "events": [
+          "OrderCancelledDomainEvent"
+        ],
+        "exception": null,
+        "status": "Cancelled"
+      }
+    },
+    {
+      "from": "s3",
+      "input": "SetCancelledStatusWhenStockIsRejected",
+      "to": "s3",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "StockConfirmed"
+      }
+    },
+    {
+      "from": "s3",
+      "input": "SetPaidStatus",
+      "to": "s4",
+      "output": {
+        "events": [
+          "OrderStatusChangedToPaidDomainEvent"
+        ],
+        "exception": null,
+        "status": "Paid"
+      }
+    },
+    {
+      "from": "s3",
+      "input": "SetShippedStatus",
+      "to": "s3",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "StockConfirmed"
+      }
+    },
+    {
+      "from": "s3",
+      "input": "SetStockConfirmedStatus",
+      "to": "s3",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "StockConfirmed"
+      }
+    },
+    {
+      "from": "s3",
+      "input": "Read",
+      "to": "s3",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "StockConfirmed"
+      }
+    },
+    {
+      "from": "s4",
+      "input": "SetAwaitingValidationStatus",
+      "to": "s4",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      }
+    },
+    {
+      "from": "s4",
+      "input": "SetCancelledStatus",
+      "to": "s4",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Paid"
+      }
+    },
+    {
+      "from": "s4",
+      "input": "SetCancelledStatusWhenStockIsRejected",
+      "to": "s4",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      }
+    },
+    {
+      "from": "s4",
+      "input": "SetPaidStatus",
+      "to": "s4",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      }
+    },
+    {
+      "from": "s4",
+      "input": "SetShippedStatus",
+      "to": "s5",
+      "output": {
+        "events": [
+          "OrderShippedDomainEvent"
+        ],
+        "exception": null,
+        "status": "Shipped"
+      }
+    },
+    {
+      "from": "s4",
+      "input": "SetStockConfirmedStatus",
+      "to": "s4",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      }
+    },
+    {
+      "from": "s4",
+      "input": "Read",
+      "to": "s4",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      }
+    },
+    {
+      "from": "s5",
+      "input": "SetAwaitingValidationStatus",
+      "to": "s5",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      }
+    },
+    {
+      "from": "s5",
+      "input": "SetCancelledStatus",
+      "to": "s5",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Shipped"
+      }
+    },
+    {
+      "from": "s5",
+      "input": "SetCancelledStatusWhenStockIsRejected",
+      "to": "s5",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      }
+    },
+    {
+      "from": "s5",
+      "input": "SetPaidStatus",
+      "to": "s5",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      }
+    },
+    {
+      "from": "s5",
+      "input": "SetShippedStatus",
+      "to": "s5",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Shipped"
+      }
+    },
+    {
+      "from": "s5",
+      "input": "SetStockConfirmedStatus",
+      "to": "s5",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      }
+    },
+    {
+      "from": "s5",
+      "input": "Read",
+      "to": "s5",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      }
+    }
+  ],
+  "source_manifest_sha256": "fb03ae5e723edd770a02bc24a06e38e15ec1189dcb1c113826252c6c8e061a9b",
+  "harness_sha256": "fff110199e2537615efe0d61bc660e2318ae8c8cea15d8612ecaaf69120f98b5"
+}

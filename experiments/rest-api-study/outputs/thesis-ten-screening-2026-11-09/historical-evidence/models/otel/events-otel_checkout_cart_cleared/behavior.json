@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "otel_checkout_cart_cleared",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/otel/events.json",
+  "evidence_sha256": "1271c2adadfb4f7ae806f29b0f33ac082221474fa1f57bc593a88a8741ebed14",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45200/api/checkout?currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "d5c7432ea524b6c319aa8d6b06ef06f9632dee64490828eff5289e45ede4e3e9",
+      "response_sha256": "5ac1a650c492031a379963895a9f42e57f15315988aaa6cc99d3367c6c2347a1",
+      "start": 1793788956.055563,
+      "end": 1793788956.5367959
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200/api/cart?sessionId=research-b76cac2a71f145a594e66f74718c8979&currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/6",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "ba123564701c1baa29b7109b7880d33c6b760b73da6ae7ee909211cc75b5d70d",
+      "start": 1793788956.5370739,
+      "end": 1793788956.5432372
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "run": "uml-weknora-20261117-180804-d300d",
+  "system": "weknora",
+  "roles": {
+    "db": "6b7e438cf487b933b4426011ddfcb68426bf539835f972504dd9e3b4fed7b594",
+    "cache": "5fa99bce6f351f66dd0465ad55bba545b760d73717ef13fcc75b12b9ef52b301",
+    "docreader": "e346db84db4fb5089611b2466fdadf5983075304398941ee3eb63a55231c56aa",
+    "api": "28d0cdd1e2473645906c733259c258dfc301a9153812a948e08e7ef3a399c841"
+  },
+  "volumes": [
+    "uml-weknora-20261117-180804-d300d-db-0",
+    "uml-weknora-20261117-180804-d300d-cache-0",
+    "uml-weknora-20261117-180804-d300d-docreader-0",
+    "uml-weknora-20261117-180804-d300d-api-0",
+    "uml-weknora-20261117-180804-d300d-api-1"
+  ],
+  "ports": [
+    48201
+  ],
+  "network": "a648c5076b5b6fbd19d3474d4f16c55f8030c8b2e58a1b363c3ad19bbcae3112",
+  "events": [
+    {
+      "role": "db",
+      "image": "paradedb/paradedb:v0.25.11-pg17",
+      "image_id": "sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95",
+      "ports": null
+    },
+    {
+      "role": "cache",
+      "image": "redis:7.0-alpine",
+      "image_id": "sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2",
+      "ports": null
+    },
+    {
+      "role": "docreader",
+      "image": "wechatopenai/weknora-docreader:v0.9.0",
+      "image_id": "sha256:8c71ec3cc2e291829c3938d2c7dc5f921c1d10551c8774bf844c83bc4aa3cb84",
+      "ports": null
+    },
+    {
+      "role": "api",
+      "image": "wechatopenai/weknora-app:v0.9.0",
+      "image_id": "sha256:25b20959b7456f7842ef55ed4feff3694dbd0c6f8af4117c1fb3c5dec6bdf14d",
+      "ports": [
+        48201,
+        8080
+      ]
+    }
+  ]
+}

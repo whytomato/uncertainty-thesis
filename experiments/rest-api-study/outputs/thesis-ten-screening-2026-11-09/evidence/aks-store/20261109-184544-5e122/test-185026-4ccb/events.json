@@ -1,0 +1,998 @@
+[
+  {
+    "kind": "state_snapshot",
+    "time": 1794221426.937601,
+    "source": "evidence/aks-store/20261109-184544-5e122/test-184548-8a27/events.json",
+    "pointer": "/29",
+    "description": "actual before-state from prior failed restart attempt",
+    "rows": [
+      {
+        "orderid": "57309",
+        "customerid": "ai-order-3d685007186445878d3e193cbd009a69",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ]
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221426.948697,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-3d685007186445878d3e193cbd009a69"
+    },
+    "rows": [
+      {
+        "orderid": "57309",
+        "customerid": "ai-order-3d685007186445878d3e193cbd009a69",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ],
+    "label": "recovered same-volume order from failed restart"
+  },
+  {
+    "kind": "http",
+    "time": 1794221426.951482,
+    "method": "GET",
+    "url": "http://127.0.0.1:45309/order/57309",
+    "start": 1794221426.9488971,
+    "end": 1794221426.951473,
+    "seconds": 0.0025758743286132812,
+    "status": 200,
+    "request": null,
+    "response": {
+      "orderId": "57309",
+      "customerId": "ai-order-3d685007186445878d3e193cbd009a69",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ],
+      "status": 2
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794221426.951631,
+    "case": "previous_failed_restart_data_recovered",
+    "facts": {
+      "before_source": "evidence/aks-store/20261109-184544-5e122/test-184548-8a27/events.json",
+      "before": [
+        {
+          "orderid": "57309",
+          "customerid": "ai-order-3d685007186445878d3e193cbd009a69",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 2
+        }
+      ],
+      "after": [
+        {
+          "orderid": "57309",
+          "customerid": "ai-order-3d685007186445878d3e193cbd009a69",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 2
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_runtime",
+    "time": 1794221426.9576561,
+    "build_info": {
+      "version": "7.0.0",
+      "versionArray": [
+        7,
+        0,
+        0,
+        0
+      ],
+      "bits": 64,
+      "maxBsonObjectSize": 16777216,
+      "ok": 1.0
+    },
+    "stats": {
+      "db": "orderdb",
+      "collections": 1,
+      "views": 0,
+      "objects": 0,
+      "avgObjSize": 0.0,
+      "dataSize": 16384.0,
+      "storageSize": 16384.0,
+      "indexes": 1,
+      "indexSize": 16384.0,
+      "totalSize": 32768.0,
+      "scaleFactor": 1,
+      "ok": 1
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794221426.96018,
+    "method": "GET",
+    "url": "http://127.0.0.1:45380/api/products",
+    "start": 1794221426.957889,
+    "end": 1794221426.960164,
+    "seconds": 0.0022749900817871094,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "name": "Contoso Catnip's Friend",
+        "price": 9.99,
+        "description": "Watch your feline friend embark on a fishing adventure with Contoso Catnip's Friend toy. Packed with irresistible catnip and dangling fish lure.",
+        "image": "/catnip.jpg"
+      },
+      {
+        "id": 2,
+        "name": "Salty Sailor's Squeaky Squid",
+        "price": 6.99,
+        "description": "Let your dog set sail with the Salty Sailor's Squeaky Squid. This interactive toy provides hours of fun, featuring multiple squeakers and crinkle tentacles.",
+        "image": "/squid.jpg"
+      },
+      {
+        "id": 3,
+        "name": "Mermaid's Mice Trio",
+        "price": 12.99,
+        "description": "Entertain your kitty with the Mermaid's Mice Trio. These adorable plush mice are dressed as mermaids and filled with catnip to captivate their curiosity.",
+        "image": "/mermaid.jpg"
+      },
+      {
+        "id": 4,
+        "name": "Ocean Explorer's Puzzle Ball",
+        "price": 11.99,
+        "description": "Challenge your pet's problem-solving skills with the Ocean Explorer's Puzzle Ball. This interactive toy features hidden compartments and treats, providing mental stimulation and entertainment.",
+        "image": "/ocean.jpg"
+      },
+      {
+        "id": 5,
+        "name": "Pirate Parrot Teaser Wand",
+        "price": 8.99,
+        "description": "Engage your cat in a playful pursuit with the Pirate Parrot Teaser Wand. The colorful feathers and jingling bells mimic the mischievous charm of a pirate's parrot.",
+        "image": "/pirate.jpg"
+      },
+      {
+        "id": 6,
+        "name": "Seafarer's Tug Rope",
+        "price": 14.99,
+        "description": "Tug-of-war meets nautical adventure with the Seafarer's Tug Rope. Made from marine-grade rope, it's perfect for interactive play and promoting dental health in dogs.",
+        "image": "/tug.jpg"
+      },
+      {
+        "id": 7,
+        "name": "Seashell Snuggle Bed",
+        "price": 19.99,
+        "description": "Give your furry friend a cozy spot to curl up with the Seashell Snuggle Bed. Shaped like a seashell, this plush bed provides comfort and relaxation for cats and small dogs.",
+        "image": "/bed.jpg"
+      },
+      {
+        "id": 8,
+        "name": "Nautical Knot Ball",
+        "price": 7.99,
+        "description": "Unleash your dog's inner sailor with the Nautical Knot Ball. Made from sturdy ropes, it's perfect for fetching, tugging, and satisfying their chewing needs.",
+        "image": "/knot.jpg"
+      },
+      {
+        "id": 9,
+        "name": "Contoso Claw's Crabby Cat Toy",
+        "price": 3.99,
+        "description": "Watch your cat go crazy for Contoso Claw's Crabby Cat Toy. This crinkly and catnip-filled toy will awaken their hunting instincts and provide endless entertainment.",
+        "image": "/crabby.jpg"
+      },
+      {
+        "id": 10,
+        "name": "Ahoy Doggy Life Jacket",
+        "price": 5.99,
+        "description": "Ensure your furry friend stays safe during water adventures with the Ahoy Doggy Life Jacket. Designed for dogs, this flotation device offers buoyancy and visibility in style.",
+        "image": "/lifejacket.jpg"
+      }
+    ]
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221426.961086,
+    "database": "DocumentDB orderdb.orders",
+    "query": {},
+    "rows": [
+      {
+        "orderid": "57309",
+        "customerid": "ai-order-3d685007186445878d3e193cbd009a69",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ],
+    "label": "before AI description"
+  },
+  {
+    "kind": "http",
+    "time": 1794221431.347119,
+    "method": "POST",
+    "url": "http://127.0.0.1:45381/api/ai/generate/description",
+    "start": 1794221426.9612532,
+    "end": 1794221431.347105,
+    "seconds": 4.385851860046387,
+    "status": 200,
+    "request": {
+      "name": "Research Pet Brush a88ad2",
+      "tags": [
+        "pet",
+        "brush"
+      ]
+    },
+    "response": {
+      "description": "Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins."
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794221431.350594,
+    "method": "POST",
+    "url": "http://127.0.0.1:45312/",
+    "start": 1794221431.3475718,
+    "end": 1794221431.350581,
+    "seconds": 0.0030090808868408203,
+    "status": 200,
+    "request": {
+      "id": 0,
+      "name": "Research Pet Brush a88ad2",
+      "price": 12.5,
+      "description": "Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.",
+      "image": "/placeholder.png"
+    },
+    "response": {
+      "id": 11,
+      "name": "Research Pet Brush a88ad2",
+      "price": 12.5,
+      "description": "Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.",
+      "image": "/placeholder.png"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794221431.352457,
+    "method": "GET",
+    "url": "http://127.0.0.1:45380/api/products",
+    "start": 1794221431.350956,
+    "end": 1794221431.352428,
+    "seconds": 0.0014719963073730469,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "name": "Contoso Catnip's Friend",
+        "price": 9.99,
+        "description": "Watch your feline friend embark on a fishing adventure with Contoso Catnip's Friend toy. Packed with irresistible catnip and dangling fish lure.",
+        "image": "/catnip.jpg"
+      },
+      {
+        "id": 2,
+        "name": "Salty Sailor's Squeaky Squid",
+        "price": 6.99,
+        "description": "Let your dog set sail with the Salty Sailor's Squeaky Squid. This interactive toy provides hours of fun, featuring multiple squeakers and crinkle tentacles.",
+        "image": "/squid.jpg"
+      },
+      {
+        "id": 3,
+        "name": "Mermaid's Mice Trio",
+        "price": 12.99,
+        "description": "Entertain your kitty with the Mermaid's Mice Trio. These adorable plush mice are dressed as mermaids and filled with catnip to captivate their curiosity.",
+        "image": "/mermaid.jpg"
+      },
+      {
+        "id": 4,
+        "name": "Ocean Explorer's Puzzle Ball",
+        "price": 11.99,
+        "description": "Challenge your pet's problem-solving skills with the Ocean Explorer's Puzzle Ball. This interactive toy features hidden compartments and treats, providing mental stimulation and entertainment.",
+        "image": "/ocean.jpg"
+      },
+      {
+        "id": 5,
+        "name": "Pirate Parrot Teaser Wand",
+        "price": 8.99,
+        "description": "Engage your cat in a playful pursuit with the Pirate Parrot Teaser Wand. The colorful feathers and jingling bells mimic the mischievous charm of a pirate's parrot.",
+        "image": "/pirate.jpg"
+      },
+      {
+        "id": 6,
+        "name": "Seafarer's Tug Rope",
+        "price": 14.99,
+        "description": "Tug-of-war meets nautical adventure with the Seafarer's Tug Rope. Made from marine-grade rope, it's perfect for interactive play and promoting dental health in dogs.",
+        "image": "/tug.jpg"
+      },
+      {
+        "id": 7,
+        "name": "Seashell Snuggle Bed",
+        "price": 19.99,
+        "description": "Give your furry friend a cozy spot to curl up with the Seashell Snuggle Bed. Shaped like a seashell, this plush bed provides comfort and relaxation for cats and small dogs.",
+        "image": "/bed.jpg"
+      },
+      {
+        "id": 8,
+        "name": "Nautical Knot Ball",
+        "price": 7.99,
+        "description": "Unleash your dog's inner sailor with the Nautical Knot Ball. Made from sturdy ropes, it's perfect for fetching, tugging, and satisfying their chewing needs.",
+        "image": "/knot.jpg"
+      },
+      {
+        "id": 9,
+        "name": "Contoso Claw's Crabby Cat Toy",
+        "price": 3.99,
+        "description": "Watch your cat go crazy for Contoso Claw's Crabby Cat Toy. This crinkly and catnip-filled toy will awaken their hunting instincts and provide endless entertainment.",
+        "image": "/crabby.jpg"
+      },
+      {
+        "id": 10,
+        "name": "Ahoy Doggy Life Jacket",
+        "price": 5.99,
+        "description": "Ensure your furry friend stays safe during water adventures with the Ahoy Doggy Life Jacket. Designed for dogs, this flotation device offers buoyancy and visibility in style.",
+        "image": "/lifejacket.jpg"
+      },
+      {
+        "id": 11,
+        "name": "Research Pet Brush a88ad2",
+        "price": 12.5,
+        "description": "Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.",
+        "image": "/placeholder.png"
+      }
+    ]
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221431.354031,
+    "database": "DocumentDB orderdb.orders",
+    "query": {},
+    "rows": [
+      {
+        "orderid": "57309",
+        "customerid": "ai-order-3d685007186445878d3e193cbd009a69",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ],
+    "label": "after AI description"
+  },
+  {
+    "kind": "verified",
+    "time": 1794221431.354385,
+    "case": "deepseek_description_and_product_readback",
+    "facts": {
+      "description": "Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.",
+      "product": {
+        "id": 11,
+        "name": "Research Pet Brush a88ad2",
+        "price": 12.5,
+        "description": "Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.",
+        "image": "/placeholder.png"
+      },
+      "orders_unchanged": true,
+      "storage_scope": "product catalog is native in-memory; order database unchanged"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221431.35566,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [],
+    "label": "before order"
+  },
+  {
+    "kind": "http",
+    "time": 1794221431.36538,
+    "method": "POST",
+    "url": "http://127.0.0.1:45380/api/orders",
+    "start": 1794221431.3558989,
+    "end": 1794221431.365344,
+    "seconds": 0.0094451904296875,
+    "status": 201,
+    "request": {
+      "customerId": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ]
+    },
+    "response": ""
+  },
+  {
+    "kind": "http",
+    "time": 1794221431.367305,
+    "method": "GET",
+    "url": "http://127.0.0.1:45309/order/fetch",
+    "start": 1794221431.3656561,
+    "end": 1794221431.3673,
+    "seconds": 0.0016438961029052734,
+    "status": 200,
+    "request": null,
+    "response": null
+  },
+  {
+    "kind": "http",
+    "time": 1794221433.3779252,
+    "method": "GET",
+    "url": "http://127.0.0.1:45309/order/fetch",
+    "start": 1794221433.372628,
+    "end": 1794221433.377902,
+    "seconds": 0.005274057388305664,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "orderId": "57517",
+        "customerId": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "productId": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 0
+      }
+    ]
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221433.380676,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 0
+      }
+    ],
+    "label": "order persisted"
+  },
+  {
+    "kind": "verified",
+    "time": 1794221433.381279,
+    "case": "queue_consumption_real_documentdb",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 0
+        }
+      ],
+      "order": {
+        "orderId": "57517",
+        "customerId": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "productId": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 0
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221433.38379,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 0
+      }
+    ],
+    "label": "before status 1"
+  },
+  {
+    "kind": "http",
+    "time": 1794221433.396658,
+    "method": "PUT",
+    "url": "http://127.0.0.1:45309/order",
+    "start": 1794221433.384334,
+    "end": 1794221433.396621,
+    "seconds": 0.012286901473999023,
+    "status": 200,
+    "request": {
+      "orderId": "57517",
+      "customerId": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ],
+      "status": 1
+    },
+    "response": ""
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221433.398837,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 1
+      }
+    ],
+    "label": "after status 1"
+  },
+  {
+    "kind": "verified",
+    "time": 1794221433.399241,
+    "case": "order_status_1",
+    "facts": {
+      "before": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 0
+        }
+      ],
+      "after": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221433.401186,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 1
+      }
+    ],
+    "label": "before status 2"
+  },
+  {
+    "kind": "http",
+    "time": 1794221433.405057,
+    "method": "PUT",
+    "url": "http://127.0.0.1:45309/order",
+    "start": 1794221433.401637,
+    "end": 1794221433.405031,
+    "seconds": 0.003393888473510742,
+    "status": 200,
+    "request": {
+      "orderId": "57517",
+      "customerId": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ],
+      "status": 2
+    },
+    "response": ""
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221433.4068758,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ],
+    "label": "after status 2"
+  },
+  {
+    "kind": "verified",
+    "time": 1794221433.407228,
+    "case": "order_status_2",
+    "facts": {
+      "before": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 1
+        }
+      ],
+      "after": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 2
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221433.408625,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ],
+    "label": "before AI outage"
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794221433.8111591,
+    "service": "ai-service",
+    "action": "stop"
+  },
+  {
+    "kind": "http",
+    "time": 1794221433.813767,
+    "method": "POST",
+    "url": "http://127.0.0.1:45381/api/ai/generate/description",
+    "start": 1794221433.811449,
+    "end": 1794221433.813761,
+    "seconds": 0.0023119449615478516,
+    "status": 500,
+    "request": {
+      "name": "Research Pet Brush a88ad2",
+      "tags": [
+        "brush"
+      ]
+    },
+    "response": "error sending request for url (http://ai-service:5001/generate/description)"
+  },
+  {
+    "kind": "recovery",
+    "time": 1794221438.904707,
+    "service": "ai-service",
+    "action": "start"
+  },
+  {
+    "kind": "http",
+    "time": 1794221442.442778,
+    "method": "POST",
+    "url": "http://127.0.0.1:45381/api/ai/generate/description",
+    "start": 1794221438.905628,
+    "end": 1794221442.4427562,
+    "seconds": 3.537128210067749,
+    "status": 200,
+    "request": {
+      "name": "Research Pet Brush a88ad2",
+      "tags": [
+        "brush"
+      ]
+    },
+    "response": {
+      "description": "Turn shedding season from a household crisis into a cozy ritual. This palm-friendly grooming tool glides through coats, lifts loose fur before it decorates your sofa, and leaves pets looking polished and feeling pampered. Durable, easy to clean, and gentle enough for regular use—because your furniture deserves a break, and your furry friend deserves the spa treatment."
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221442.445859,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ],
+    "label": "after AI outage recovery"
+  },
+  {
+    "kind": "verified",
+    "time": 1794221442.446411,
+    "case": "ai_outage_visible_recovery_orders_unchanged",
+    "facts": {
+      "before": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 2
+        }
+      ],
+      "after": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 2
+        }
+      ],
+      "failed_response": "error sending request for url (http://ai-service:5001/generate/description)",
+      "recovered": {
+        "description": "Turn shedding season from a household crisis into a cozy ritual. This palm-friendly grooming tool glides through coats, lifts loose fur before it decorates your sofa, and leaves pets looking polished and feeling pampered. Durable, easy to clean, and gentle enough for regular use—because your furniture deserves a break, and your furry friend deserves the spa treatment."
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221442.449075,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ],
+    "label": "before database restart"
+  },
+  {
+    "kind": "restart",
+    "time": 1794221442.654355,
+    "service": "documentdb"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221446.1155488,
+    "database": "DocumentDB orderdb.orders",
+    "query": {
+      "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4"
+    },
+    "rows": [
+      {
+        "orderid": "57517",
+        "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "product": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ],
+    "label": "after database restart"
+  },
+  {
+    "kind": "http",
+    "time": 1794221446.1300359,
+    "method": "GET",
+    "url": "http://127.0.0.1:45309/order/57517",
+    "start": 1794221446.116569,
+    "end": 1794221446.130025,
+    "seconds": 0.013455867767333984,
+    "status": 200,
+    "request": null,
+    "response": {
+      "orderId": "57517",
+      "customerId": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ],
+      "status": 2
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794221446.1305118,
+    "case": "documentdb_restart_persistence",
+    "facts": {
+      "before": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 2
+        }
+      ],
+      "after": [
+        {
+          "orderid": "57517",
+          "customerid": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+          "items": [
+            {
+              "product": 11,
+              "quantity": 2,
+              "price": 12.5
+            }
+          ],
+          "status": 2
+        }
+      ],
+      "api_readback": {
+        "orderId": "57517",
+        "customerId": "ai-order-02b00c3cca2f44bdaa95c3829ffad5c4",
+        "items": [
+          {
+            "productId": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    }
+  }
+]

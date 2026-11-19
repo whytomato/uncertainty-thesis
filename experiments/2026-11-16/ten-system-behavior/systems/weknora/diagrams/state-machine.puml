@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title weknora｜业务状态机
+hide empty description
+state "知识库文档数 = 0\n解析状态 = 无\n当前文档存在 = 否\n(s0)" as s0
+state "知识库文档数 = 1\n解析状态 = completed\n当前文档存在 = 是\n上次操作输出：\n事实保存在文档分块 = 是\n(s1)" as s1
+state "知识库文档数 = 1\n解析状态 = completed\n当前文档存在 = 是\n(s2)" as s2
+state "知识库文档数 = 1\n解析状态 = completed\n当前文档存在 = 是\n上次操作输出：\n检索命中当前事实 = 是\n(s3)" as s3
+state "知识库文档数 = 1\n解析状态 = completed\n当前文档存在 = 是\n上次操作输出：\n回答含当前事实 = 是\n助手消息已保存 = 是\n(s4)" as s4
+[*] --> s0
+s0 --> s1 : 上传并等待处理完成
+s1 --> s2 : 独立状态回读
+s2 --> s3 : 向量检索
+s2 --> s4 : 问答并核验消息保存
+s2 --> s0 : 删除当前文档
+s3 --> s2 : 独立状态回读
+s4 --> s2 : 独立状态回读
+legend bottom
+图中显示 7 条改变状态的转移；全部 8 条转移见表。
+状态与转移来自冻结模型。Moore 节点含上次输出，不等同于内部实体状态。
+缺少边表示未知；没有补边或默认成功。
+endlegend
+@enduml

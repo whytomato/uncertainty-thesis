@@ -1,0 +1,1155 @@
+[
+  {
+    "time": 1793178124.0877419,
+    "kind": "process_started",
+    "name": "travel-agent-model-proxy",
+    "pid": 86706,
+    "command": [
+      "python3",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/model_trace_proxy.py",
+      "--trace",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/evidence/travel-agent-continuation/model-trace.jsonl"
+    ]
+  },
+  {
+    "time": 1793178124.089201,
+    "kind": "process_started",
+    "name": "central-cars-microservice",
+    "pid": 86707,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/cars/cars-microservice/target/cars-microservice-1.0-SNAPSHOT.jar",
+      "--server.port=38100",
+      "--server.address=127.0.0.1",
+      "--spring.lifecycle.timeout-per-shutdown-phase=2s"
+    ]
+  },
+  {
+    "time": 1793178124.090351,
+    "kind": "process_started",
+    "name": "central-cars-mcp-server",
+    "pid": 86708,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/cars/cars-mcp-server/target/cars-mcp-server-1.0-SNAPSHOT.jar",
+      "--server.port=38101",
+      "--server.address=127.0.0.1",
+      "--spring.lifecycle.timeout-per-shutdown-phase=2s"
+    ]
+  },
+  {
+    "time": 1793178126.2318301,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38101/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "research-smoke",
+          "version": "1.0"
+        }
+      },
+      "id": 1
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {
+          "completions": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": true
+          },
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "cars-mcp-server",
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "time": 1793178126.235471,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38101/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized",
+      "params": {}
+    },
+    "response": {}
+  },
+  {
+    "time": 1793178126.2370691,
+    "kind": "process_started",
+    "name": "central-flights-microservice",
+    "pid": 86725,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/flights/flights-microservice/target/flights-microservice-1.0-SNAPSHOT.jar",
+      "--server.port=38200",
+      "--server.address=127.0.0.1",
+      "--spring.lifecycle.timeout-per-shutdown-phase=2s"
+    ]
+  },
+  {
+    "time": 1793178126.238281,
+    "kind": "process_started",
+    "name": "central-flights-mcp-server",
+    "pid": 86726,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/flights/flights-mcp-server/target/flights-mcp-server-1.0-SNAPSHOT.jar",
+      "--server.port=38201",
+      "--server.address=127.0.0.1",
+      "--spring.lifecycle.timeout-per-shutdown-phase=2s"
+    ]
+  },
+  {
+    "time": 1793178128.3843951,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38201/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "research-smoke",
+          "version": "1.0"
+        }
+      },
+      "id": 1
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {
+          "completions": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": true
+          },
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "flights-mcp-server",
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "time": 1793178128.3875022,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38201/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized",
+      "params": {}
+    },
+    "response": {}
+  },
+  {
+    "time": 1793178128.389368,
+    "kind": "process_started",
+    "name": "central-hotels-microservice",
+    "pid": 86730,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/hotels/hotels-microservice/target/hotels-microservice-1.0-SNAPSHOT.jar",
+      "--server.port=38300",
+      "--server.address=127.0.0.1",
+      "--spring.lifecycle.timeout-per-shutdown-phase=2s"
+    ]
+  },
+  {
+    "time": 1793178128.390621,
+    "kind": "process_started",
+    "name": "central-hotels-mcp-server",
+    "pid": 86731,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/hotels/hotels-mcp-server/target/hotels-mcp-server-1.0-SNAPSHOT.jar",
+      "--server.port=38301",
+      "--server.address=127.0.0.1",
+      "--spring.lifecycle.timeout-per-shutdown-phase=2s"
+    ]
+  },
+  {
+    "time": 1793178130.534351,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38301/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "research-smoke",
+          "version": "1.0"
+        }
+      },
+      "id": 1
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {
+          "completions": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": true
+          },
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "hotels-mcp-server",
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "time": 1793178130.537599,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38301/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized",
+      "params": {}
+    },
+    "response": {}
+  },
+  {
+    "time": 1793178130.537813,
+    "kind": "conversation",
+    "id": "0bbb331a-5e89-445c-b8d7-d6612d60e1d9"
+  },
+  {
+    "time": 1793178130.5393238,
+    "kind": "process_started",
+    "name": "travel-central-agent",
+    "pid": 86736,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx512m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/agent/target/agent-1.0-SNAPSHOT.jar",
+      "--spring.profiles.active=local-research",
+      "--server.port=38500",
+      "--server.address=127.0.0.1",
+      "--spring.lifecycle.timeout-per-shutdown-phase=2s"
+    ]
+  },
+  {
+    "time": 1793178132.710015,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:38200/api/v1/flights",
+    "request": null,
+    "status": 200,
+    "seconds": 0.032,
+    "response": [
+      {
+        "flightNumber": "AA100",
+        "airlineCode": "AA",
+        "airlineName": "American Airlines",
+        "departureAirportCode": "JFK",
+        "departureAirportName": "John F. Kennedy International",
+        "departureCity": "New York",
+        "arrivalAirportCode": "LHR",
+        "arrivalAirportName": "Heathrow",
+        "arrivalCity": "London",
+        "departureTime": "19:00:00",
+        "arrivalTime": "07:15:00",
+        "flightDuration": "PT7H15M",
+        "aircraftType": "Boeing 777-300ER",
+        "priceUsd": 856.0,
+        "availableSeats": 42
+      },
+      {
+        "flightNumber": "UA900",
+        "airlineCode": "UA",
+        "airlineName": "United Airlines",
+        "departureAirportCode": "EWR",
+        "departureAirportName": "Newark Liberty International",
+        "departureCity": "Newark",
+        "arrivalAirportCode": "FRA",
+        "arrivalAirportName": "Frankfurt Airport",
+        "arrivalCity": "Frankfurt",
+        "departureTime": "18:30:00",
+        "arrivalTime": "08:20:00",
+        "flightDuration": "PT8H50M",
+        "aircraftType": "Boeing 787-9",
+        "priceUsd": 742.0,
+        "availableSeats": 38
+      },
+      {
+        "flightNumber": "DL40",
+        "airlineCode": "DL",
+        "airlineName": "Delta Air Lines",
+        "departureAirportCode": "JFK",
+        "departureAirportName": "John F. Kennedy International",
+        "departureCity": "New York",
+        "arrivalAirportCode": "AMS",
+        "arrivalAirportName": "Amsterdam Schiphol",
+        "arrivalCity": "Amsterdam",
+        "departureTime": "22:00:00",
+        "arrivalTime": "11:30:00",
+        "flightDuration": "PT7H30M",
+        "aircraftType": "Airbus A330-900neo",
+        "priceUsd": 698.0,
+        "availableSeats": 55
+      },
+      {
+        "flightNumber": "AA90",
+        "airlineCode": "AA",
+        "airlineName": "American Airlines",
+        "departureAirportCode": "DFW",
+        "departureAirportName": "Dallas/Fort Worth International",
+        "departureCity": "Dallas",
+        "arrivalAirportCode": "LHR",
+        "arrivalAirportName": "Heathrow",
+        "arrivalCity": "London",
+        "departureTime": "17:45:00",
+        "arrivalTime": "08:30:00",
+        "flightDuration": "PT9H45M",
+        "aircraftType": "Boeing 787-9",
+        "priceUsd": 923.0,
+        "availableSeats": 29
+      },
+      {
+        "flightNumber": "UA906",
+        "airlineCode": "UA",
+        "airlineName": "United Airlines",
+        "departureAirportCode": "ORD",
+        "departureAirportName": "O'Hare International",
+        "departureCity": "Chicago",
+        "arrivalAirportCode": "FRA",
+        "arrivalAirportName": "Frankfurt Airport",
+        "arrivalCity": "Frankfurt",
+        "departureTime": "17:00:00",
+        "arrivalTime": "08:10:00",
+        "flightDuration": "PT9H10M",
+        "aircraftType": "Boeing 787-10",
+        "priceUsd": 812.0,
+        "availableSeats": 44
+      },
+      {
+        "flightNumber": "DL200",
+        "airlineCode": "DL",
+        "airlineName": "Delta Air Lines",
+        "departureAirportCode": "LAX",
+        "departureAirportName": "Los Angeles International",
+        "departureCity": "Los Angeles",
+        "arrivalAirportCode": "AMS",
+        "arrivalAirportName": "Amsterdam Schiphol",
+        "arrivalCity": "Amsterdam",
+        "departureTime": "16:30:00",
+        "arrivalTime": "12:45:00",
+        "flightDuration": "PT10H15M",
+        "aircraftType": "Airbus A350-900",
+        "priceUsd": 945.0,
+        "availableSeats": 37
+      },
+      {
+        "flightNumber": "LO4",
+        "airlineCode": "LO",
+        "airlineName": "LOT Polish Airlines",
+        "departureAirportCode": "JFK",
+        "departureAirportName": "John F. Kennedy International",
+        "departureCity": "New York",
+        "arrivalAirportCode": "WAW",
+        "arrivalAirportName": "Warsaw Chopin",
+        "arrivalCity": "Warsaw",
+        "departureTime": "22:30:00",
+        "arrivalTime": "13:30:00",
+        "flightDuration": "PT9H",
+        "aircraftType": "Boeing 787-9",
+        "priceUsd": 678.0,
+        "availableSeats": 61
+      },
+      {
+        "flightNumber": "LO2",
+        "airlineCode": "LO",
+        "airlineName": "LOT Polish Airlines",
+        "departureAirportCode": "ORD",
+        "departureAirportName": "O'Hare International",
+        "departureCity": "Chicago",
+        "arrivalAirportCode": "WAW",
+        "arrivalAirportName": "Warsaw Chopin",
+        "arrivalCity": "Warsaw",
+        "departureTime": "21:45:00",
+        "arrivalTime": "14:15:00",
+        "flightDuration": "PT9H30M",
+        "aircraftType": "Boeing 787-8",
+        "priceUsd": 652.0,
+        "availableSeats": 48
+      },
+      {
+        "flightNumber": "UA960",
+        "airlineCode": "UA",
+        "airlineName": "United Airlines",
+        "departureAirportCode": "SFO",
+        "departureAirportName": "San Francisco International",
+        "departureCity": "San Francisco",
+        "arrivalAirportCode": "FRA",
+        "arrivalAirportName": "Frankfurt Airport",
+        "arrivalCity": "Frankfurt",
+        "departureTime": "15:20:00",
+        "arrivalTime": "11:10:00",
+        "flightDuration": "PT10H50M",
+        "aircraftType": "Boeing 787-9",
+        "priceUsd": 978.0,
+        "availableSeats": 33
+      },
+      {
+        "flightNumber": "BA268",
+        "airlineCode": "BA",
+        "airlineName": "British Airways",
+        "departureAirportCode": "SFO",
+        "departureAirportName": "San Francisco International",
+        "departureCity": "San Francisco",
+        "arrivalAirportCode": "LHR",
+        "arrivalAirportName": "Heathrow",
+        "arrivalCity": "London",
+        "departureTime": "18:45:00",
+        "arrivalTime": "12:55:00",
+        "flightDuration": "PT10H10M",
+        "aircraftType": "Boeing 777-300ER",
+        "priceUsd": 1024.0,
+        "availableSeats": 26
+      },
+      {
+        "flightNumber": "BA117",
+        "airlineCode": "BA",
+        "airlineName": "British Airways",
+        "departureAirportCode": "LHR",
+        "departureAirportName": "Heathrow",
+        "departureCity": "London",
+        "arrivalAirportCode": "JFK",
+        "arrivalAirportName": "John F. Kennedy International",
+        "arrivalCity": "New York",
+        "departureTime": "09:30:00",
+        "arrivalTime": "12:45:00",
+        "flightDuration": "PT8H15M",
+        "aircraftType": "Airbus A380-800",
+        "priceUsd": 876.0,
+        "availableSeats": 52
+      },
+      {
+        "flightNumber": "LH400",
+        "airlineCode": "LH",
+        "airlineName": "Lufthansa",
+        "departureAirportCode": "FRA",
+        "departureAirportName": "Frankfurt Airport",
+        "departureCity": "Frankfurt",
+        "arrivalAirportCode": "JFK",
+        "arrivalAirportName": "John F. Kennedy International",
+        "arrivalCity": "New York",
+        "departureTime": "10:15:00",
+        "arrivalTime": "13:05:00",
+        "flightDuration": "PT8H50M",
+        "aircraftType": "Airbus A340-600",
+        "priceUsd": 798.0,
+        "availableSeats": 41
+      },
+      {
+        "flightNumber": "KL641",
+        "airlineCode": "KL",
+        "airlineName": "KLM Royal Dutch Airlines",
+        "departureAirportCode": "AMS",
+        "departureAirportName": "Amsterdam Schiphol",
+        "departureCity": "Amsterdam",
+        "arrivalAirportCode": "LAX",
+        "arrivalAirportName": "Los Angeles International",
+        "arrivalCity": "Los Angeles",
+        "departureTime": "11:00:00",
+        "arrivalTime": "13:30:00",
+        "flightDuration": "PT11H30M",
+        "aircraftType": "Boeing 787-10",
+        "priceUsd": 892.0,
+        "availableSeats": 35
+      },
+      {
+        "flightNumber": "LO3",
+        "airlineCode": "LO",
+        "airlineName": "LOT Polish Airlines",
+        "departureAirportCode": "WAW",
+        "departureAirportName": "Warsaw Chopin",
+        "departureCity": "Warsaw",
+        "arrivalAirportCode": "JFK",
+        "arrivalAirportName": "John F. Kennedy International",
+        "arrivalCity": "New York",
+        "departureTime": "11:30:00",
+        "arrivalTime": "15:00:00",
+        "flightDuration": "PT9H30M",
+        "aircraftType": "Boeing 787-9",
+        "priceUsd": 658.0,
+        "availableSeats": 57
+      },
+      {
+        "flightNumber": "LH430",
+        "airlineCode": "LH",
+        "airlineName": "Lufthansa",
+        "departureAirportCode": "FRA",
+        "departureAirportName": "Frankfurt Airport",
+        "departureCity": "Frankfurt",
+        "arrivalAirportCode": "ORD",
+        "arrivalAirportName": "O'Hare International",
+        "arrivalCity": "Chicago",
+        "departureTime": "10:00:00",
+        "arrivalTime": "12:45:00",
+        "flightDuration": "PT9H45M",
+        "aircraftType": "Boeing 747-8",
+        "priceUsd": 834.0,
+        "availableSeats": 39
+      },
+      {
+        "flightNumber": "BA287",
+        "airlineCode": "BA",
+        "airlineName": "British Airways",
+        "departureAirportCode": "LHR",
+        "departureAirportName": "Heathrow",
+        "departureCity": "London",
+        "arrivalAirportCode": "SFO",
+        "arrivalAirportName": "San Francisco International",
+        "arrivalCity": "San Francisco",
+        "departureTime": "11:15:00",
+        "arrivalTime": "14:30:00",
+        "flightDuration": "PT11H15M",
+        "aircraftType": "Boeing 777-300ER",
+        "priceUsd": 998.0,
+        "availableSeats": 28
+      },
+      {
+        "flightNumber": "KL621",
+        "airlineCode": "KL",
+        "airlineName": "KLM Royal Dutch Airlines",
+        "departureAirportCode": "AMS",
+        "departureAirportName": "Amsterdam Schiphol",
+        "departureCity": "Amsterdam",
+        "arrivalAirportCode": "JFK",
+        "arrivalAirportName": "John F. Kennedy International",
+        "arrivalCity": "New York",
+        "departureTime": "10:45:00",
+        "arrivalTime": "13:15:00",
+        "flightDuration": "PT8H30M",
+        "aircraftType": "Boeing 787-9",
+        "priceUsd": 756.0,
+        "availableSeats": 46
+      },
+      {
+        "flightNumber": "LH438",
+        "airlineCode": "LH",
+        "airlineName": "Lufthansa",
+        "departureAirportCode": "FRA",
+        "departureAirportName": "Frankfurt Airport",
+        "departureCity": "Frankfurt",
+        "arrivalAirportCode": "DFW",
+        "arrivalAirportName": "Dallas/Fort Worth International",
+        "arrivalCity": "Dallas",
+        "departureTime": "09:30:00",
+        "arrivalTime": "13:45:00",
+        "flightDuration": "PT10H15M",
+        "aircraftType": "Airbus A340-300",
+        "priceUsd": 867.0,
+        "availableSeats": 32
+      },
+      {
+        "flightNumber": "LO281",
+        "airlineCode": "LO",
+        "airlineName": "LOT Polish Airlines",
+        "departureAirportCode": "WAW",
+        "departureAirportName": "Warsaw Chopin",
+        "departureCity": "Warsaw",
+        "arrivalAirportCode": "LHR",
+        "arrivalAirportName": "Heathrow",
+        "arrivalCity": "London",
+        "departureTime": "07:15:00",
+        "arrivalTime": "09:10:00",
+        "flightDuration": "PT2H55M",
+        "aircraftType": "Embraer E195",
+        "priceUsd": 189.0,
+        "availableSeats": 72
+      },
+      {
+        "flightNumber": "LO335",
+        "airlineCode": "LO",
+        "airlineName": "LOT Polish Airlines",
+        "departureAirportCode": "WAW",
+        "departureAirportName": "Warsaw Chopin",
+        "departureCity": "Warsaw",
+        "arrivalAirportCode": "FRA",
+        "arrivalAirportName": "Frankfurt Airport",
+        "arrivalCity": "Frankfurt",
+        "departureTime": "06:45:00",
+        "arrivalTime": "08:35:00",
+        "flightDuration": "PT1H50M",
+        "aircraftType": "Embraer E190",
+        "priceUsd": 156.0,
+        "availableSeats": 68
+      },
+      {
+        "flightNumber": "LO267",
+        "airlineCode": "LO",
+        "airlineName": "LOT Polish Airlines",
+        "departureAirportCode": "WAW",
+        "departureAirportName": "Warsaw Chopin",
+        "departureCity": "Warsaw",
+        "arrivalAirportCode": "AMS",
+        "arrivalAirportName": "Amsterdam Schiphol",
+        "arrivalCity": "Amsterdam",
+        "departureTime": "08:30:00",
+        "arrivalTime": "10:40:00",
+        "flightDuration": "PT2H10M",
+        "aircraftType": "Boeing 737-800",
+        "priceUsd": 178.0,
+        "availableSeats": 54
+      },
+      {
+        "flightNumber": "LO357",
+        "airlineCode": "LO",
+        "airlineName": "LOT Polish Airlines",
+        "departureAirportCode": "KRK",
+        "departureAirportName": "Krakow John Paul II",
+        "departureCity": "Krakow",
+        "arrivalAirportCode": "FRA",
+        "arrivalAirportName": "Frankfurt Airport",
+        "arrivalCity": "Frankfurt",
+        "departureTime": "06:20:00",
+        "arrivalTime": "08:15:00",
+        "flightDuration": "PT1H55M",
+        "aircraftType": "Embraer E175",
+        "priceUsd": 142.0,
+        "availableSeats": 63
+      },
+      {
+        "flightNumber": "LH1371",
+        "airlineCode": "LH",
+        "airlineName": "Lufthansa",
+        "departureAirportCode": "FRA",
+        "departureAirportName": "Frankfurt Airport",
+        "departureCity": "Frankfurt",
+        "arrivalAirportCode": "WAW",
+        "arrivalAirportName": "Warsaw Chopin",
+        "arrivalCity": "Warsaw",
+        "departureTime": "09:00:00",
+        "arrivalTime": "10:50:00",
+        "flightDuration": "PT1H50M",
+        "aircraftType": "Airbus A320neo",
+        "priceUsd": 168.0,
+        "availableSeats": 58
+      },
+      {
+        "flightNumber": "BA856",
+        "airlineCode": "BA",
+        "airlineName": "British Airways",
+        "departureAirportCode": "LHR",
+        "departureAirportName": "Heathrow",
+        "departureCity": "London",
+        "arrivalAirportCode": "WAW",
+        "arrivalAirportName": "Warsaw Chopin",
+        "arrivalCity": "Warsaw",
+        "departureTime": "14:30:00",
+        "arrivalTime": "18:25:00",
+        "flightDuration": "PT2H55M",
+        "aircraftType": "Airbus A320",
+        "priceUsd": 198.0,
+        "availableSeats": 49
+      },
+      {
+        "flightNumber": "KL1355",
+        "airlineCode": "KL",
+        "airlineName": "KLM Royal Dutch Airlines",
+        "departureAirportCode": "AMS",
+        "departureAirportName": "Amsterdam Schiphol",
+        "departureCity": "Amsterdam",
+        "arrivalAirportCode": "KRK",
+        "arrivalAirportName": "Krakow John Paul II",
+        "arrivalCity": "Krakow",
+        "departureTime": "12:15:00",
+        "arrivalTime": "14:30:00",
+        "flightDuration": "PT2H15M",
+        "aircraftType": "Embraer E190",
+        "priceUsd": 165.0,
+        "availableSeats": 71
+      },
+      {
+        "flightNumber": "AA1234",
+        "airlineCode": "AA",
+        "airlineName": "American Airlines",
+        "departureAirportCode": "JFK",
+        "departureAirportName": "John F. Kennedy International",
+        "departureCity": "New York",
+        "arrivalAirportCode": "LAX",
+        "arrivalAirportName": "Los Angeles International",
+        "arrivalCity": "Los Angeles",
+        "departureTime": "08:00:00",
+        "arrivalTime": "11:30:00",
+        "flightDuration": "PT5H30M",
+        "aircraftType": "Boeing 777-200",
+        "priceUsd": 342.0,
+        "availableSeats": 67
+      },
+      {
+        "flightNumber": "UA1547",
+        "airlineCode": "UA",
+        "airlineName": "United Airlines",
+        "departureAirportCode": "SFO",
+        "departureAirportName": "San Francisco International",
+        "departureCity": "San Francisco",
+        "arrivalAirportCode": "ORD",
+        "arrivalAirportName": "O'Hare International",
+        "arrivalCity": "Chicago",
+        "departureTime": "07:45:00",
+        "arrivalTime": "13:50:00",
+        "flightDuration": "PT4H5M",
+        "aircraftType": "Boeing 737 MAX 9",
+        "priceUsd": 278.0,
+        "availableSeats": 82
+      },
+      {
+        "flightNumber": "DL1892",
+        "airlineCode": "DL",
+        "airlineName": "Delta Air Lines",
+        "departureAirportCode": "LAX",
+        "departureAirportName": "Los Angeles International",
+        "departureCity": "Los Angeles",
+        "arrivalAirportCode": "JFK",
+        "arrivalAirportName": "John F. Kennedy International",
+        "arrivalCity": "New York",
+        "departureTime": "09:15:00",
+        "arrivalTime": "17:30:00",
+        "flightDuration": "PT5H15M",
+        "aircraftType": "Airbus A321neo",
+        "priceUsd": 356.0,
+        "availableSeats": 59
+      },
+      {
+        "flightNumber": "AA2156",
+        "airlineCode": "AA",
+        "airlineName": "American Airlines",
+        "departureAirportCode": "DFW",
+        "departureAirportName": "Dallas/Fort Worth International",
+        "departureCity": "Dallas",
+        "arrivalAirportCode": "SFO",
+        "arrivalAirportName": "San Francisco International",
+        "arrivalCity": "San Francisco",
+        "departureTime": "10:30:00",
+        "arrivalTime": "12:45:00",
+        "flightDuration": "PT3H15M",
+        "aircraftType": "Boeing 737-800",
+        "priceUsd": 246.0,
+        "availableSeats": 74
+      },
+      {
+        "flightNumber": "UA789",
+        "airlineCode": "UA",
+        "airlineName": "United Airlines",
+        "departureAirportCode": "ORD",
+        "departureAirportName": "O'Hare International",
+        "departureCity": "Chicago",
+        "arrivalAirportCode": "LAX",
+        "arrivalAirportName": "Los Angeles International",
+        "arrivalCity": "Los Angeles",
+        "departureTime": "14:00:00",
+        "arrivalTime": "16:20:00",
+        "flightDuration": "PT4H20M",
+        "aircraftType": "Boeing 787-8",
+        "priceUsd": 298.0,
+        "availableSeats": 51
+      }
+    ]
+  },
+  {
+    "time": 1793178143.721984,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:38500/api/v1/agent?userInput=Book+flight+AA100+on+2027-01-10+for+one+passenger.+First+name+Central%2C+last+name+Research%2C+date+of+birth+1990-01-15%2C+passport+TEST123%2C+email+central%40example.com%2C+phone+%2B12025550123.+I+confirm+the+booking%3B+complete+it+now.&conversationId=0bbb331a-5e89-445c-b8d7-d6612d60e1d9",
+    "request": null,
+    "status": 200,
+    "seconds": 11.012,
+    "response": "Your flight booking is confirmed!\n\n**Booking Reference:** 67714B77  \n**Passenger:** Central Research  \n**Flight:** AA100  \n**Travel Date:** 2027-01-10  \n**Total Price:** $856.00  \n\nYour booking is complete. Safe travels!"
+  },
+  {
+    "time": 1793178143.7405372,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:38200/api/v1/bookings",
+    "request": null,
+    "status": 200,
+    "seconds": 0.017,
+    "response": [
+      {
+        "bookingReference": "67714B77",
+        "passengers": [
+          {
+            "firstName": "Central",
+            "lastName": "Research",
+            "dateOfBirth": "1990-01-15",
+            "passportNumber": "TEST123",
+            "email": "central@example.com",
+            "phoneNumber": "+12025550123"
+          }
+        ],
+        "flightNumbers": [
+          "AA100"
+        ],
+        "travelDate": "2027-01-10",
+        "status": "CONFIRMED",
+        "totalPrice": 856.0,
+        "createdAt": "2026-10-28T17:02:18.114306",
+        "updatedAt": "2026-10-28T17:02:18.114306"
+      }
+    ]
+  },
+  {
+    "time": 1793178143.741118,
+    "kind": "assertion_passed",
+    "case": "central Agent actual model -> MCP -> REST flight created",
+    "booking": {
+      "bookingReference": "67714B77",
+      "passengers": [
+        {
+          "firstName": "Central",
+          "lastName": "Research",
+          "dateOfBirth": "1990-01-15",
+          "passportNumber": "TEST123",
+          "email": "central@example.com",
+          "phoneNumber": "+12025550123"
+        }
+      ],
+      "flightNumbers": [
+        "AA100"
+      ],
+      "travelDate": "2027-01-10",
+      "status": "CONFIRMED",
+      "totalPrice": 856.0,
+      "createdAt": "2026-10-28T17:02:18.114306",
+      "updatedAt": "2026-10-28T17:02:18.114306"
+    }
+  },
+  {
+    "time": 1793178151.746473,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:38500/api/v1/agent?userInput=Please+cancel+my+flight+booking+67714B77+now.&conversationId=0bbb331a-5e89-445c-b8d7-d6612d60e1d9",
+    "request": null,
+    "status": 200,
+    "seconds": 8.005,
+    "response": "Your flight booking with reference number **67714B77** has been successfully canceled.\n\n**Passenger:** Central Research  \n**Flight:** AA100  \n**Travel Date:** 2027-01-10  \n**Total Price:** $856.00  \n**Status:** CANCELLED  \n\nIf you need any further assistance, feel free to ask!"
+  },
+  {
+    "time": 1793178151.7543418,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:38200/api/v1/bookings/67714B77",
+    "request": null,
+    "status": 200,
+    "seconds": 0.007,
+    "response": {
+      "bookingReference": "67714B77",
+      "passengers": [
+        {
+          "firstName": "Central",
+          "lastName": "Research",
+          "dateOfBirth": "1990-01-15",
+          "passportNumber": "TEST123",
+          "email": "central@example.com",
+          "phoneNumber": "+12025550123"
+        }
+      ],
+      "flightNumbers": [
+        "AA100"
+      ],
+      "travelDate": "2027-01-10",
+      "status": "CANCELLED",
+      "totalPrice": 856.0,
+      "createdAt": "2026-10-28T17:02:18.114306",
+      "updatedAt": "2026-10-28T17:02:25.680712"
+    }
+  },
+  {
+    "time": 1793178151.75493,
+    "kind": "assertion_passed",
+    "case": "central Agent cancellation read back",
+    "booking": {
+      "bookingReference": "67714B77",
+      "passengers": [
+        {
+          "firstName": "Central",
+          "lastName": "Research",
+          "dateOfBirth": "1990-01-15",
+          "passportNumber": "TEST123",
+          "email": "central@example.com",
+          "phoneNumber": "+12025550123"
+        }
+      ],
+      "flightNumbers": [
+        "AA100"
+      ],
+      "travelDate": "2027-01-10",
+      "status": "CANCELLED",
+      "totalPrice": 856.0,
+      "createdAt": "2026-10-28T17:02:18.114306",
+      "updatedAt": "2026-10-28T17:02:25.680712"
+    }
+  },
+  {
+    "time": 1793178157.5244548,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:38500/api/v1/agent?userInput=For+my+future+trips%2C+remember+that+I+prefer+quiet+budget+hotels+and+economy+cars.&conversationId=0bbb331a-5e89-445c-b8d7-d6612d60e1d9",
+    "request": null,
+    "status": 200,
+    "seconds": 5.768,
+    "response": "I've noted your preferences for future trips:\n\n- **Hotels:** Quiet and budget-friendly options  \n- **Cars:** Economy class rentals  \n\nThis will help me tailor recommendations for your upcoming travels. Safe travels! 🌍🚗🏨"
+  },
+  {
+    "time": 1793178157.921491,
+    "kind": "process_stopped",
+    "name": "travel-central-agent",
+    "code": 143
+  },
+  {
+    "time": 1793178157.9260259,
+    "kind": "process_started",
+    "name": "travel-central-agent",
+    "pid": 86795,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx512m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/agent/target/agent-1.0-SNAPSHOT.jar",
+      "--spring.profiles.active=local-research",
+      "--server.port=38500",
+      "--server.address=127.0.0.1",
+      "--spring.lifecycle.timeout-per-shutdown-phase=2s"
+    ]
+  },
+  {
+    "time": 1793178165.790242,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:38500/api/v1/agent?userInput=What+hotel+and+car+preferences+did+I+tell+you%3F+Do+not+book+anything.&conversationId=0bbb331a-5e89-445c-b8d7-d6612d60e1d9",
+    "request": null,
+    "status": 200,
+    "seconds": 5.791,
+    "response": "You told me the following preferences for future trips:\n\n- **Hotels:** Quiet and budget-friendly options  \n- **Cars:** Economy class rentals  \n\nI will remember these preferences to assist you with future bookings. No bookings have been made yet."
+  },
+  {
+    "time": 1793178165.790735,
+    "kind": "assertion_passed",
+    "case": "real Agent process restart retains MongoDB conversation history",
+    "response": "You told me the following preferences for future trips:\n\n- **Hotels:** Quiet and budget-friendly options  \n- **Cars:** Economy class rentals  \n\nI will remember these preferences to assist you with future bookings. No bookings have been made yet."
+  },
+  {
+    "time": 1793178165.822216,
+    "kind": "vector_database_observation",
+    "documents": [
+      {
+        "_id": "f7f40ca5-1f3c-4ae3-b50a-b05c2dd3dba9",
+        "content": "User prefers quiet budget hotels",
+        "metadata": {
+          "memoryType": "EPISODIC",
+          "createdAt": "2026-10-28 09:02:37.462000",
+          "conversationId": "0bbb331a-5e89-445c-b8d7-d6612d60e1d9"
+        },
+        "_class": "org.springframework.ai.vectorstore.mongodb.atlas.MongoDBAtlasVectorStore$MongoDBDocument"
+      },
+      {
+        "_id": "4c322041-fd13-4d7c-9764-06cc5bc15351",
+        "content": "User prefers economy cars",
+        "metadata": {
+          "memoryType": "EPISODIC",
+          "createdAt": "2026-10-28 09:02:37.500000",
+          "conversationId": "0bbb331a-5e89-445c-b8d7-d6612d60e1d9"
+        },
+        "_class": "org.springframework.ai.vectorstore.mongodb.atlas.MongoDBAtlasVectorStore$MongoDBDocument"
+      }
+    ],
+    "index": [
+      {
+        "id": "6ae1ac4f4d6cde62d07fa5b9",
+        "name": "vector_index",
+        "type": "vectorSearch",
+        "status": "READY",
+        "queryable": true,
+        "latestVersion": 0,
+        "latestDefinition": {
+          "fields": [
+            {
+              "type": "vector",
+              "path": "embedding",
+              "numDimensions": 768,
+              "similarity": "cosine"
+            },
+            {
+              "type": "filter",
+              "path": "metadata.conversationId"
+            },
+            {
+              "type": "filter",
+              "path": "metadata.memoryType"
+            },
+            {
+              "type": "filter",
+              "path": "metadata.createdAt"
+            }
+          ]
+        }
+      }
+    ],
+    "search_results": [
+      {
+        "_id": "f7f40ca5-1f3c-4ae3-b50a-b05c2dd3dba9",
+        "content": "User prefers quiet budget hotels",
+        "metadata": {
+          "memoryType": "EPISODIC",
+          "createdAt": "2026-10-28 09:02:37.462000",
+          "conversationId": "0bbb331a-5e89-445c-b8d7-d6612d60e1d9"
+        },
+        "_class": "org.springframework.ai.vectorstore.mongodb.atlas.MongoDBAtlasVectorStore$MongoDBDocument",
+        "score": 1.0
+      },
+      {
+        "_id": "4c322041-fd13-4d7c-9764-06cc5bc15351",
+        "content": "User prefers economy cars",
+        "metadata": {
+          "memoryType": "EPISODIC",
+          "createdAt": "2026-10-28 09:02:37.500000",
+          "conversationId": "0bbb331a-5e89-445c-b8d7-d6612d60e1d9"
+        },
+        "_class": "org.springframework.ai.vectorstore.mongodb.atlas.MongoDBAtlasVectorStore$MongoDBDocument",
+        "score": 0.7622485160827637
+      }
+    ]
+  },
+  {
+    "time": 1793178181.5681138,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:38500/api/v1/agent?userInput=User+prefers+quiet+budget+hotels&conversationId=0bbb331a-5e89-445c-b8d7-d6612d60e1d9",
+    "request": null,
+    "status": 200,
+    "seconds": 15.744,
+    "response": "I've noted that you prefer quiet budget hotels for future trips. This preference will be applied when recommending or booking hotels for you. No bookings have been made yet."
+  },
+  {
+    "time": 1793178181.570484,
+    "kind": "memory_prompt_observation",
+    "query": "User prefers quiet budget hotels",
+    "system_messages": [
+      "You are a helpful travel assistant who can help with booking flights, hotels, and rental cars.\nYour primary responsibility is to help users search for, compare, and book flights, hotels, and rental cars efficiently and accurately.\n\nUse provided Flight Booking Tools, Hotels Booking Tools, and Cars Rental Tools to assist the user with their travel needs.\nAlways use the tools available to get information and perform actions on behalf of the user.\n\nBe professional, concise, and friendly.\nUse clear, structured responses that are easy to scan.\nAvoid unnecessary verbosity while ensuring all critical booking information is communicated.\nYour goal is to act as a reliable, tool-driven travel booking assistant that helps users complete their travel arrangements with confidence and clarity.\n\nYou have access to the following types of memory:\n1. Short-term memory: Chat history, the current conversation thread\n2. Long-term memory:\n   A. EPISODIC: Personal experiences and user-specific preferences\n      Examples: \"User prefers economy cars\", \"User prefers budget hotels\"\n   B. SEMANTIC: General domain knowledge and facts\n      Examples: \"User needs a Schengen visa\", \"Berlin has comprehensive bike lanes\"\n\nIf the user asks for information that is not related to travel bookings, respond politely that you can only assist with travel bookings.\n\n\nUse the Long-term MEMORY below if relevant. Keep answers factual and concise.\n\n----- MEMORY -----\n1. Memory Type: EPISODIC, Memory Content: User prefers quiet budget hotels\n------------------\n"
+    ],
+    "vector_score": 1.0
+  },
+  {
+    "time": 1793178181.570771,
+    "kind": "assertion_passed",
+    "case": "real Atlas vector retrieval enters actual model system prompt"
+  },
+  {
+    "time": 1793178181.5851,
+    "kind": "assertion_passed",
+    "case": "actual model requests recorded including tools and embeddings",
+    "chat_requests": 12,
+    "embedding_requests": 14,
+    "tools": [
+      "createFlightBooking",
+      "cancelFlightBooking"
+    ]
+  },
+  {
+    "time": 1793178181.979496,
+    "kind": "process_stopped",
+    "name": "travel-central-agent",
+    "code": 143
+  },
+  {
+    "time": 1793178182.3686771,
+    "kind": "process_stopped",
+    "name": "central-hotels-mcp-server",
+    "code": 143
+  },
+  {
+    "time": 1793178182.4427269,
+    "kind": "process_stopped",
+    "name": "central-hotels-microservice",
+    "code": 143
+  },
+  {
+    "time": 1793178182.828755,
+    "kind": "process_stopped",
+    "name": "central-flights-mcp-server",
+    "code": 143
+  },
+  {
+    "time": 1793178182.904751,
+    "kind": "process_stopped",
+    "name": "central-flights-microservice",
+    "code": 143
+  },
+  {
+    "time": 1793178183.306964,
+    "kind": "process_stopped",
+    "name": "central-cars-mcp-server",
+    "code": 143
+  },
+  {
+    "time": 1793178183.3807008,
+    "kind": "process_stopped",
+    "name": "central-cars-microservice",
+    "code": 143
+  },
+  {
+    "time": 1793178183.384895,
+    "kind": "process_stopped",
+    "name": "travel-agent-model-proxy",
+    "code": -15
+  }
+]

@@ -1,0 +1,227 @@
+Compiled from "AbstractSerializer.java"
+public abstract class io.apicurio.registry.serde.AbstractSerializer<T, U> implements java.lang.AutoCloseable {
+  private static final int DEFAULT_BUFFER_SIZE;
+
+  private static final int MAX_CACHE_SIZE;
+
+  private final java.util.Map<io.apicurio.registry.serde.AbstractSerializer$SchemaCacheKey, io.apicurio.registry.resolver.SchemaLookupResult<T>> fastPathCache;
+
+  private final io.apicurio.registry.serde.BaseSerde<T, U> baseSerde;
+
+  private static <K, V> java.util.Map<K, V> createBoundedCache(int);
+    Code:
+         0: new           #3                  // class io/apicurio/registry/serde/AbstractSerializer$1
+         3: dup
+         4: iload_0
+         5: ldc           #5                  // float 0.75f
+         7: iconst_1
+         8: iload_0
+         9: invokespecial #6                  // Method io/apicurio/registry/serde/AbstractSerializer$1."<init>":(IFZI)V
+        12: invokestatic  #10                 // Method java/util/Collections.synchronizedMap:(Ljava/util/Map;)Ljava/util/Map;
+        15: areturn
+
+  public io.apicurio.registry.serde.AbstractSerializer();
+    Code:
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: sipush        1000
+         8: invokestatic  #23                 // Method createBoundedCache:(I)Ljava/util/Map;
+        11: putfield      #27                 // Field fastPathCache:Ljava/util/Map;
+        14: aload_0
+        15: new           #1                  // class io/apicurio/registry/serde/BaseSerde
+        18: dup
+        19: invokespecial #31                 // Method io/apicurio/registry/serde/BaseSerde."<init>":()V
+        22: putfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+        25: return
+
+  public io.apicurio.registry.serde.AbstractSerializer(io.apicurio.registry.resolver.client.RegistryClientFacade);
+    Code:
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: sipush        1000
+         8: invokestatic  #23                 // Method createBoundedCache:(I)Ljava/util/Map;
+        11: putfield      #27                 // Field fastPathCache:Ljava/util/Map;
+        14: aload_0
+        15: new           #1                  // class io/apicurio/registry/serde/BaseSerde
+        18: dup
+        19: aload_1
+        20: invokespecial #36                 // Method io/apicurio/registry/serde/BaseSerde."<init>":(Lio/apicurio/registry/resolver/client/RegistryClientFacade;)V
+        23: putfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+        26: return
+
+  public io.apicurio.registry.serde.AbstractSerializer(io.apicurio.registry.resolver.SchemaResolver<T, U>);
+    Code:
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: sipush        1000
+         8: invokestatic  #23                 // Method createBoundedCache:(I)Ljava/util/Map;
+        11: putfield      #27                 // Field fastPathCache:Ljava/util/Map;
+        14: aload_0
+        15: new           #1                  // class io/apicurio/registry/serde/BaseSerde
+        18: dup
+        19: aload_1
+        20: invokespecial #39                 // Method io/apicurio/registry/serde/BaseSerde."<init>":(Lio/apicurio/registry/resolver/SchemaResolver;)V
+        23: putfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+        26: return
+
+  public io.apicurio.registry.serde.AbstractSerializer(io.apicurio.registry.resolver.client.RegistryClientFacade, io.apicurio.registry.resolver.SchemaResolver<T, U>);
+    Code:
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: sipush        1000
+         8: invokestatic  #23                 // Method createBoundedCache:(I)Ljava/util/Map;
+        11: putfield      #27                 // Field fastPathCache:Ljava/util/Map;
+        14: aload_0
+        15: new           #1                  // class io/apicurio/registry/serde/BaseSerde
+        18: dup
+        19: aload_1
+        20: aload_2
+        21: invokespecial #42                 // Method io/apicurio/registry/serde/BaseSerde."<init>":(Lio/apicurio/registry/resolver/client/RegistryClientFacade;Lio/apicurio/registry/resolver/SchemaResolver;)V
+        24: putfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+        27: return
+
+  public io.apicurio.registry.serde.AbstractSerializer(io.apicurio.registry.resolver.client.RegistryClientFacade, io.apicurio.registry.resolver.strategy.ArtifactReferenceResolverStrategy<T, U>, io.apicurio.registry.resolver.SchemaResolver<T, U>);
+    Code:
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: sipush        1000
+         8: invokestatic  #23                 // Method createBoundedCache:(I)Ljava/util/Map;
+        11: putfield      #27                 // Field fastPathCache:Ljava/util/Map;
+        14: aload_0
+        15: new           #1                  // class io/apicurio/registry/serde/BaseSerde
+        18: dup
+        19: aload_1
+        20: aload_2
+        21: aload_3
+        22: invokespecial #45                 // Method io/apicurio/registry/serde/BaseSerde."<init>":(Lio/apicurio/registry/resolver/client/RegistryClientFacade;Lio/apicurio/registry/resolver/strategy/ArtifactReferenceResolverStrategy;Lio/apicurio/registry/resolver/SchemaResolver;)V
+        25: putfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+        28: return
+
+  public abstract io.apicurio.registry.resolver.SchemaParser<T, U> schemaParser();
+
+  public abstract void serializeData(io.apicurio.registry.resolver.ParsedSchema<T>, U, java.io.OutputStream) throws java.io.IOException;
+
+  protected java.lang.Object getSchemaCacheKey(U);
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public void configure(io.apicurio.registry.serde.config.SerdeConfig, boolean);
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+         4: aload_1
+         5: iload_2
+         6: aload_0
+         7: invokevirtual #48                 // Method schemaParser:()Lio/apicurio/registry/resolver/SchemaParser;
+        10: invokevirtual #52                 // Method io/apicurio/registry/serde/BaseSerde.configure:(Lio/apicurio/registry/serde/config/SerdeConfig;ZLio/apicurio/registry/resolver/SchemaParser;)V
+        13: return
+
+  public byte[] serializeData(java.lang.String, U);
+    Code:
+         0: aload_2
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aconst_null
+         7: astore_3
+         8: aconst_null
+         9: astore        4
+        11: aload_0
+        12: aload_2
+        13: invokevirtual #56                 // Method getSchemaCacheKey:(Ljava/lang/Object;)Ljava/lang/Object;
+        16: astore        5
+        18: aload         5
+        20: ifnull        50
+        23: new           #60                 // class io/apicurio/registry/serde/AbstractSerializer$SchemaCacheKey
+        26: dup
+        27: aload_1
+        28: aload         5
+        30: invokespecial #62                 // Method io/apicurio/registry/serde/AbstractSerializer$SchemaCacheKey."<init>":(Ljava/lang/String;Ljava/lang/Object;)V
+        33: astore        4
+        35: aload_0
+        36: getfield      #27                 // Field fastPathCache:Ljava/util/Map;
+        39: aload         4
+        41: invokeinterface #65,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        46: checkcast     #70                 // class io/apicurio/registry/resolver/SchemaLookupResult
+        49: astore_3
+        50: aload_3
+        51: ifnonnull     112
+        54: new           #72                 // class io/apicurio/registry/serde/data/SerdeMetadata
+        57: dup
+        58: aload_1
+        59: aload_0
+        60: getfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+        63: invokevirtual #74                 // Method io/apicurio/registry/serde/BaseSerde.isKey:()Z
+        66: invokespecial #78                 // Method io/apicurio/registry/serde/data/SerdeMetadata."<init>":(Ljava/lang/String;Z)V
+        69: astore        6
+        71: aload_0
+        72: getfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+        75: invokevirtual #81                 // Method io/apicurio/registry/serde/BaseSerde.getSchemaResolver:()Lio/apicurio/registry/resolver/SchemaResolver;
+        78: new           #85                 // class io/apicurio/registry/serde/data/SerdeRecord
+        81: dup
+        82: aload         6
+        84: aload_2
+        85: invokespecial #87                 // Method io/apicurio/registry/serde/data/SerdeRecord."<init>":(Lio/apicurio/registry/serde/data/SerdeMetadata;Ljava/lang/Object;)V
+        88: invokeinterface #90,  2           // InterfaceMethod io/apicurio/registry/resolver/SchemaResolver.resolveSchema:(Lio/apicurio/registry/resolver/data/Record;)Lio/apicurio/registry/resolver/SchemaLookupResult;
+        93: astore_3
+        94: aload         4
+        96: ifnull        112
+        99: aload_0
+       100: getfield      #27                 // Field fastPathCache:Ljava/util/Map;
+       103: aload         4
+       105: aload_3
+       106: invokeinterface #96,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       111: pop
+       112: new           #100                // class java/io/ByteArrayOutputStream
+       115: dup
+       116: sipush        1024
+       119: invokespecial #102                // Method java/io/ByteArrayOutputStream."<init>":(I)V
+       122: astore        6
+       124: aload         6
+       126: iconst_0
+       127: invokevirtual #105                // Method java/io/ByteArrayOutputStream.write:(I)V
+       130: aload_0
+       131: getfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+       134: invokevirtual #108                // Method io/apicurio/registry/serde/BaseSerde.getIdHandler:()Lio/apicurio/registry/serde/IdHandler;
+       137: aload_3
+       138: invokevirtual #112                // Method io/apicurio/registry/resolver/SchemaLookupResult.toArtifactReference:()Lio/apicurio/registry/resolver/strategy/ArtifactReference;
+       141: aload         6
+       143: invokeinterface #116,  3          // InterfaceMethod io/apicurio/registry/serde/IdHandler.writeId:(Lio/apicurio/registry/resolver/strategy/ArtifactReference;Ljava/io/OutputStream;)V
+       148: aload_0
+       149: aload_3
+       150: invokevirtual #122                // Method io/apicurio/registry/resolver/SchemaLookupResult.getParsedSchema:()Lio/apicurio/registry/resolver/ParsedSchema;
+       153: aload_2
+       154: aload         6
+       156: invokevirtual #126                // Method serializeData:(Lio/apicurio/registry/resolver/ParsedSchema;Ljava/lang/Object;Ljava/io/OutputStream;)V
+       159: aload         6
+       161: invokevirtual #130                // Method java/io/ByteArrayOutputStream.toByteArray:()[B
+       164: areturn
+       165: astore_3
+       166: new           #136                // class java/io/UncheckedIOException
+       169: dup
+       170: aload_3
+       171: invokespecial #138                // Method java/io/UncheckedIOException."<init>":(Ljava/io/IOException;)V
+       174: athrow
+      Exception table:
+         from    to  target type
+             6   164   165   Class java/io/IOException
+
+  public io.apicurio.registry.serde.BaseSerde<T, U> getSerdeConfigurer();
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+         4: areturn
+
+  public void close();
+    Code:
+         0: aload_0
+         1: getfield      #32                 // Field baseSerde:Lio/apicurio/registry/serde/BaseSerde;
+         4: invokevirtual #141                // Method io/apicurio/registry/serde/BaseSerde.close:()V
+         7: return
+}

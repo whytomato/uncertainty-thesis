@@ -1,0 +1,17 @@
+test_01_shared_contract_runtime_inventory (__main__.TravelExtension.test_01_shared_contract_runtime_inventory) ... ok
+test_02_exclusive_resource_concurrent_booking (__main__.TravelExtension.test_02_exclusive_resource_concurrent_booking) ... ok
+test_03_mcp_restart_separates_protocol_from_business_state (__main__.TravelExtension.test_03_mcp_restart_separates_protocol_from_business_state) ... ERROR
+
+======================================================================
+ERROR: test_03_mcp_restart_separates_protocol_from_business_state (__main__.TravelExtension.test_03_mcp_restart_separates_protocol_from_business_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/weekly-2026-11-03/tests/test_travel_extension_live.py", line 80, in test_03_mcp_restart_separates_protocol_from_business_state
+    failed=c.call('getFlightBooking',{'bookingReference':ref});self.assertTrue(failed['result'].get('isError',False),failed)
+                                                                               ~~~~~~^^^^^^^^^^
+KeyError: 'result'
+
+----------------------------------------------------------------------
+Ran 3 tests in 12.448s
+
+FAILED (errors=1)

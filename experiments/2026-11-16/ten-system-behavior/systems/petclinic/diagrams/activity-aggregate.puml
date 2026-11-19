@@ -1,0 +1,381 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title petclinic｜聚合查询（单次操作）
+start
+note right
+适用范围：仅包含下列已验证的模型状态。
+未列出的状态与操作组合不在本图范围内。
+条件表示操作前的观测，不代表源码内部判断。
+end note
+switch (操作前的状态)
+case (s0)
+:聚合查询;
+note right
+前置观测（模型状态 s0）：
+名下宠物数 = 0
+主人存在 = 否
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 0
+操作结果：
+名下宠物数 = 0
+主人存在 = 否
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 0
+响应类型 = empty
+处理状态值 = 200
+后继模型状态：s0
+end note
+case (s1)
+:聚合查询;
+note right
+前置观测（模型状态 s1）：
+名下宠物数 = 0
+主人存在 = 是
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 0
+操作结果：
+名下宠物数 = 0
+主人存在 = 是
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 0
+aggregate = {'pet_count': '0', 'selected_pet_name': None, 'selected_pet_visits': None}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s1
+end note
+case (s2)
+:聚合查询;
+note right
+前置观测（模型状态 s2）：
+名下宠物数 = 0
+主人存在 = 否
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 1
+操作结果：
+名下宠物数 = 0
+主人存在 = 否
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 1
+响应类型 = empty
+处理状态值 = 200
+后继模型状态：s2
+end note
+case (s3)
+:聚合查询;
+note right
+前置观测（模型状态 s3）：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 0
+操作结果：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 0
+aggregate = {'pet_count': '1', 'selected_pet_name': 'ModelPet', 'selected_pet_visits': '0'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s3
+end note
+case (s4)
+:聚合查询;
+note right
+前置观测（模型状态 s4）：
+名下宠物数 = 0
+主人存在 = 是
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 1
+操作结果：
+名下宠物数 = 0
+主人存在 = 是
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 1
+aggregate = {'pet_count': '0', 'selected_pet_name': None, 'selected_pet_visits': None}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s4
+end note
+case (s5)
+:聚合查询;
+note right
+前置观测（模型状态 s5）：
+名下宠物数 = 0
+主人存在 = 否
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 2+
+操作结果：
+名下宠物数 = 0
+主人存在 = 否
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 2+
+响应类型 = empty
+处理状态值 = 200
+后继模型状态：s5
+end note
+case (s6)
+:聚合查询;
+note right
+前置观测（模型状态 s6）：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 0
+操作结果：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 0
+aggregate = {'pet_count': '2+', 'selected_pet_name': 'ModelPet', 'selected_pet_visits': '0'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s6
+end note
+case (s7)
+:聚合查询;
+note right
+前置观测（模型状态 s7）：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 1
+操作结果：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 1
+aggregate = {'pet_count': '1', 'selected_pet_name': 'ModelPet', 'selected_pet_visits': '1'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s7
+end note
+case (s8)
+:聚合查询;
+note right
+前置观测（模型状态 s8）：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 0
+操作结果：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 0
+aggregate = {'pet_count': '1', 'selected_pet_name': 'EditedPet', 'selected_pet_visits': '0'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s8
+end note
+case (s9)
+:聚合查询;
+note right
+前置观测（模型状态 s9）：
+名下宠物数 = 0
+主人存在 = 是
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 2+
+操作结果：
+名下宠物数 = 0
+主人存在 = 是
+当前宠物名字 = 无
+当前宠物存在 = 否
+当前宠物就诊数 = 2+
+aggregate = {'pet_count': '0', 'selected_pet_name': None, 'selected_pet_visits': None}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s9
+end note
+case (s10)
+:聚合查询;
+note right
+前置观测（模型状态 s10）：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 1
+操作结果：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 1
+aggregate = {'pet_count': '2+', 'selected_pet_name': 'ModelPet', 'selected_pet_visits': '1'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s10
+end note
+case (s11)
+:聚合查询;
+note right
+前置观测（模型状态 s11）：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 0
+操作结果：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 0
+aggregate = {'pet_count': '2+', 'selected_pet_name': 'EditedPet', 'selected_pet_visits': '0'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s11
+end note
+case (s12)
+:聚合查询;
+note right
+前置观测（模型状态 s12）：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 2+
+操作结果：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 2+
+aggregate = {'pet_count': '1', 'selected_pet_name': 'ModelPet', 'selected_pet_visits': '2+'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s12
+end note
+case (s13)
+:聚合查询;
+note right
+前置观测（模型状态 s13）：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 1
+操作结果：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 1
+aggregate = {'pet_count': '1', 'selected_pet_name': 'EditedPet', 'selected_pet_visits': '1'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s13
+end note
+case (s14)
+:聚合查询;
+note right
+前置观测（模型状态 s14）：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 2+
+操作结果：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = ModelPet
+当前宠物存在 = 是
+当前宠物就诊数 = 2+
+aggregate = {'pet_count': '2+', 'selected_pet_name': 'ModelPet', 'selected_pet_visits': '2+'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s14
+end note
+case (s15)
+:聚合查询;
+note right
+前置观测（模型状态 s15）：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 1
+操作结果：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 1
+aggregate = {'pet_count': '2+', 'selected_pet_name': 'EditedPet', 'selected_pet_visits': '1'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s15
+end note
+case (s16)
+:聚合查询;
+note right
+前置观测（模型状态 s16）：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 2+
+操作结果：
+名下宠物数 = 1
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 2+
+aggregate = {'pet_count': '1', 'selected_pet_name': 'EditedPet', 'selected_pet_visits': '2+'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s16
+end note
+case (s17)
+:聚合查询;
+note right
+前置观测（模型状态 s17）：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 2+
+操作结果：
+名下宠物数 = 2+
+主人存在 = 是
+当前宠物名字 = EditedPet
+当前宠物存在 = 是
+当前宠物就诊数 = 2+
+aggregate = {'pet_count': '2+', 'selected_pet_name': 'EditedPet', 'selected_pet_visits': '2+'}
+响应类型 = object
+处理状态值 = 200
+后继模型状态：s17
+end note
+endswitch
+stop
+note right
+结束节点表示这一次操作结束，
+不表示订单、照片或其他业务对象进入终态。
+分支及结果均有训练记录和独立验证记录。
+end note
+@enduml

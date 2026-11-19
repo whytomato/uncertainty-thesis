@@ -1,0 +1,66 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title aks-store｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "API_48309" as API_48309
+participant "API_48380" as API_48380
+participant "DatabaseObserver" as DatabaseObserver
+note over Client
+验证查询 236；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> DatabaseObserver : 独立数据库回读 [证据 2393]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48309 : PUT /order [证据 2394]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2395]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48309 : PUT /order [证据 2396]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2397]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48380 : POST /api/orders [证据 2398]
+API_48380 --> Client : 201
+Client -> API_48309 : GET /order/62585 [证据 2399]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2400]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48380 : POST /api/orders [证据 2401]
+API_48380 --> Client : 201
+Client -> API_48309 : GET /order/25926 [证据 2402]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2403]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48309 : PUT /order [证据 2404]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2405]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48380 : POST /api/orders [证据 2406]
+API_48380 --> Client : 201
+Client -> API_48309 : GET /order/493 [证据 2407]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2408]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48309 : PUT /order [证据 2409]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2410]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48309 : GET /order/fetch [证据 2411]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2412]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48309 : PUT /order [证据 2413]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2414]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48309 : PUT /order [证据 2415]
+API_48309 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 2416]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+@enduml

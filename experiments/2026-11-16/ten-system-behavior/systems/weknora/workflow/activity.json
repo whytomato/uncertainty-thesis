@@ -1,0 +1,433 @@
+{
+  "system": "weknora",
+  "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/model-v1/model.json",
+  "source_sha256": "a2d31f6fe1b8a8451c807a87a90cfe62846347c6579fdb81719d71fb9122283f",
+  "kind": "reactive_business_activity",
+  "initial_model_state": "b0",
+  "states": [
+    {
+      "id": "b0",
+      "observation": {
+        "documents": "0",
+        "parse_status": null,
+        "selected_document_exists": false
+      },
+      "original_context_sets": [
+        [
+          "s0"
+        ]
+      ]
+    },
+    {
+      "id": "b1",
+      "observation": {
+        "documents": "1",
+        "parse_status": "completed",
+        "selected_document_exists": true
+      },
+      "original_context_sets": [
+        [
+          "s1",
+          "s2"
+        ],
+        [
+          "s2",
+          "s4"
+        ],
+        [
+          "s2",
+          "s3"
+        ]
+      ]
+    }
+  ],
+  "alphabet": [
+    "ask",
+    "delete_document",
+    "retrieve",
+    "upload"
+  ],
+  "nodes": [
+    {
+      "id": "initial",
+      "type": "InitialNode"
+    },
+    {
+      "id": "merge_b0",
+      "type": "MergeNode",
+      "state": "b0"
+    },
+    {
+      "id": "wait_b0",
+      "type": "AcceptEventAction",
+      "state": "b0",
+      "inputs": [
+        "upload"
+      ]
+    },
+    {
+      "id": "choose_b0",
+      "type": "DecisionNode",
+      "state": "b0"
+    },
+    {
+      "id": "merge_b1",
+      "type": "MergeNode",
+      "state": "b1"
+    },
+    {
+      "id": "wait_b1",
+      "type": "AcceptEventAction",
+      "state": "b1",
+      "inputs": [
+        "ask",
+        "delete_document",
+        "retrieve"
+      ]
+    },
+    {
+      "id": "choose_b1",
+      "type": "DecisionNode",
+      "state": "b1"
+    },
+    {
+      "id": "call_0",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "upload",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        },
+        "persisted_fact_in_chunks": true
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 2,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 1,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "upload",
+          "output": {
+            "observed": {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            },
+            "persisted_fact_in_chunks": true
+          },
+          "to": "s1",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+              "line": 1,
+              "step_index": 2,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+              "line": 5,
+              "step_index": 1,
+              "phase": "validation-v1",
+              "query_id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_1",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "ask",
+      "output": {
+        "answer_contains_selected_fact": true,
+        "assistant_message_persisted": true,
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 8,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "ask",
+          "output": {
+            "answer_contains_selected_fact": true,
+            "assistant_message_persisted": true,
+            "observed": {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            }
+          },
+          "to": "s4",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+              "line": 1,
+              "step_index": 6,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+              "line": 5,
+              "step_index": 8,
+              "phase": "validation-v1",
+              "query_id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_2",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "delete_document",
+      "output": {
+        "observed": {
+          "documents": "0",
+          "parse_status": null,
+          "selected_document_exists": false
+        }
+      },
+      "successor": "b0",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 8,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 3,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "delete_document",
+          "output": {
+            "observed": {
+              "documents": "0",
+              "parse_status": null,
+              "selected_document_exists": false
+            }
+          },
+          "to": "s0",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+              "line": 1,
+              "step_index": 8,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+              "line": 5,
+              "step_index": 3,
+              "phase": "validation-v1",
+              "query_id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_3",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "retrieve",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        },
+        "retrieved_selected_fact": true
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 6,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "retrieve",
+          "output": {
+            "observed": {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            },
+            "retrieved_selected_fact": true
+          },
+          "to": "s3",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+              "line": 1,
+              "step_index": 4,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+              "line": 5,
+              "step_index": 6,
+              "phase": "validation-v1",
+              "query_id": 5
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "f0",
+      "source": "merge_b0",
+      "target": "wait_b0"
+    },
+    {
+      "id": "f1",
+      "source": "wait_b0",
+      "target": "choose_b0"
+    },
+    {
+      "id": "f2",
+      "source": "merge_b1",
+      "target": "wait_b1"
+    },
+    {
+      "id": "f3",
+      "source": "wait_b1",
+      "target": "choose_b1"
+    },
+    {
+      "id": "f4",
+      "source": "initial",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f5",
+      "source": "choose_b0",
+      "target": "call_0",
+      "guard": {
+        "request": "upload"
+      }
+    },
+    {
+      "id": "f6",
+      "source": "call_0",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f7",
+      "source": "choose_b1",
+      "target": "call_1",
+      "guard": {
+        "request": "ask"
+      }
+    },
+    {
+      "id": "f8",
+      "source": "call_1",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f9",
+      "source": "choose_b1",
+      "target": "call_2",
+      "guard": {
+        "request": "delete_document"
+      }
+    },
+    {
+      "id": "f10",
+      "source": "call_2",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f11",
+      "source": "choose_b1",
+      "target": "call_3",
+      "guard": {
+        "request": "retrieve"
+      }
+    },
+    {
+      "id": "f12",
+      "source": "call_3",
+      "target": "merge_b1"
+    }
+  ],
+  "scope": "Frozen behavior at published operation granularity; read-only projection is explicitly recorded; no internal workflow inference",
+  "final_nodes": [],
+  "control_contract": "One external request at a time; guards enumerate known requests in current model context. Undefined combinations are outside this model, never default success.",
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 4,
+    "original_states": 5,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  }
+}

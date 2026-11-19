@@ -1,0 +1,278 @@
+[
+  {
+    "time": 1793175875.393475,
+    "kind": "process_start",
+    "name": "fight-real-narration",
+    "pid": 77636,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx512m",
+      "-Dquarkus.http.host=127.0.0.1",
+      "-Dquarkus.http.port=38487",
+      "-Dquarkus.otel.enabled=false",
+      "-Dquarkus.langchain4j.openai.api-key=local-only-unused",
+      "-Dquarkus.langchain4j.openai.base-url=http://127.0.0.1:11435/v1/",
+      "-Dquarkus.langchain4j.openai.chat-model.model-name=qwen3-vl:8b",
+      "-Dquarkus.langchain4j.openai.timeout=240s",
+      "-Dquarkus.langchain4j.openai.max-retries=1",
+      "-Dquarkus.langchain4j.openai.log-requests=true",
+      "-Dquarkus.langchain4j.openai.log-responses=true",
+      "-Dquarkus.langchain4j.openai.enable-integration=true",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-narration/target/quarkus-app/quarkus-run.jar"
+    ]
+  },
+  {
+    "time": 1793175876.461299,
+    "kind": "process_start",
+    "name": "fight-app",
+    "pid": 77639,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx512m",
+      "-Dquarkus.http.host=127.0.0.1",
+      "-Dquarkus.http.port=38482",
+      "-Dquarkus.mongodb.connection-string=mongodb://127.0.0.1:38417",
+      "-Dquarkus.mongodb.database=fights_live_research",
+      "-Dquarkus.otel.enabled=false",
+      "-Dkafka.bootstrap.servers=127.0.0.1:39092",
+      "-Dmp.messaging.connector.smallrye-kafka.apicurio.registry.url=http://127.0.0.1:38486/apis/registry/v2",
+      "-Dquarkus.rest-client.narration-client.url=http://127.0.0.1:38487",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-fights/target/quarkus-app/quarkus-run.jar"
+    ]
+  },
+  {
+    "time": 1793175881.6926851,
+    "kind": "http",
+    "method": "POST",
+    "path": "/api/fights",
+    "request": {
+      "hero": {
+        "name": "Captain Sunwaffle",
+        "level": 10,
+        "powers": "Flying and making waffles",
+        "picture": "https://example.test/hero.png"
+      },
+      "villain": {
+        "name": "Doctor Moonpickle",
+        "level": 100,
+        "powers": "Clever wordplay and harmless confetti",
+        "picture": "https://example.test/villain.png"
+      },
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly nonviolent puzzle contest.",
+        "picture": "https://example.test/park.png"
+      }
+    },
+    "status": 200,
+    "response": {
+      "id": "6ae1b14941ad65fd2b3e8462",
+      "fightDate": "2026-10-28T08:24:41.591598Z",
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPowers": "Clever wordplay and harmless confetti",
+      "winnerPicture": "https://example.test/villain.png",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPowers": "Flying and making waffles",
+      "loserPicture": "https://example.test/hero.png",
+      "winnerTeam": "villains",
+      "loserTeam": "heroes",
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly nonviolent puzzle contest.",
+        "picture": "https://example.test/park.png"
+      }
+    },
+    "seconds": 0.151
+  },
+  {
+    "time": 1793175881.713151,
+    "kind": "http",
+    "method": "GET",
+    "path": "/api/fights/6ae1b14941ad65fd2b3e8462",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "6ae1b14941ad65fd2b3e8462",
+      "fightDate": "2026-10-28T08:24:41.591Z",
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPowers": "Clever wordplay and harmless confetti",
+      "winnerPicture": "https://example.test/villain.png",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPowers": "Flying and making waffles",
+      "loserPicture": "https://example.test/hero.png",
+      "winnerTeam": "villains",
+      "loserTeam": "heroes",
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly nonviolent puzzle contest.",
+        "picture": "https://example.test/park.png"
+      }
+    },
+    "seconds": 0.02
+  },
+  {
+    "time": 1793175881.7134469,
+    "kind": "mongo_roundtrip",
+    "fight_id": "6ae1b14941ad65fd2b3e8462",
+    "response_date": "2026-10-28T08:24:41.591598Z",
+    "persisted_date": "2026-10-28T08:24:41.591Z"
+  },
+  {
+    "time": 1793175885.007228,
+    "kind": "registered_avro_event_decoded",
+    "content_id": 1,
+    "schema": {
+      "type": "record",
+      "name": "Fight",
+      "namespace": "io.quarkus.sample.superheroes.fight.schema",
+      "doc": "Fight entity",
+      "fields": [
+        {
+          "name": "id",
+          "type": [
+            "null",
+            {
+              "type": "string",
+              "avro.java.string": "String"
+            }
+          ],
+          "default": null
+        },
+        {
+          "name": "fightDate",
+          "type": {
+            "type": "long",
+            "logicalType": "timestamp-micros"
+          }
+        },
+        {
+          "name": "winnerName",
+          "type": {
+            "type": "string",
+            "avro.java.string": "String"
+          }
+        },
+        {
+          "name": "winnerLevel",
+          "type": "int"
+        },
+        {
+          "name": "winnerPicture",
+          "type": [
+            "null",
+            {
+              "type": "string",
+              "avro.java.string": "String"
+            }
+          ],
+          "default": null
+        },
+        {
+          "name": "loserName",
+          "type": {
+            "type": "string",
+            "avro.java.string": "String"
+          }
+        },
+        {
+          "name": "loserLevel",
+          "type": "int"
+        },
+        {
+          "name": "loserPicture",
+          "type": [
+            "null",
+            {
+              "type": "string",
+              "avro.java.string": "String"
+            }
+          ],
+          "default": null
+        },
+        {
+          "name": "winnerTeam",
+          "type": {
+            "type": "string",
+            "avro.java.string": "String"
+          }
+        },
+        {
+          "name": "loserTeam",
+          "type": {
+            "type": "string",
+            "avro.java.string": "String"
+          }
+        }
+      ]
+    },
+    "event": {
+      "id": "6ae1b14941ad65fd2b3e8462",
+      "fightDate": "2026-10-28 08:24:41.591598+00:00",
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPicture": "https://example.test/villain.png",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPicture": "https://example.test/hero.png",
+      "winnerTeam": "villains",
+      "loserTeam": "heroes"
+    }
+  },
+  {
+    "time": 1793175885.0075321,
+    "kind": "kafka_event",
+    "topic": "fights",
+    "partition": 0,
+    "offset": 0,
+    "fight_id": "6ae1b14941ad65fd2b3e8462",
+    "value_base64": "AAAAAAECMDZhZTFiMTQ5NDFhZDY1ZmQyYjNlODQ2MtysibfJuK8GIkRvY3RvciBNb29ucGlja2xlyAECQGh0dHBzOi8vZXhhbXBsZS50ZXN0L3ZpbGxhaW4ucG5nIkNhcHRhaW4gU3Vud2FmZmxlFAI6aHR0cHM6Ly9leGFtcGxlLnRlc3QvaGVyby5wbmcQdmlsbGFpbnMMaGVyb2Vz",
+    "headers": [],
+    "validation": "Actual binary event contains unique persisted id and both participants; no simulated producer or consumer response."
+  },
+  {
+    "time": 1793175885.026043,
+    "kind": "registry_artifacts",
+    "response": {
+      "artifacts": [
+        {
+          "id": "fights-value",
+          "name": "Fight",
+          "createdOn": "2026-10-28T08:24:42Z",
+          "createdBy": "",
+          "type": "AVRO",
+          "labels": [],
+          "state": "ENABLED",
+          "modifiedOn": "2026-10-28T08:24:42Z",
+          "modifiedBy": ""
+        }
+      ],
+      "count": 1
+    }
+  },
+  {
+    "time": 1793175885.026376,
+    "kind": "data_and_event_chain_completed",
+    "fight_id": "6ae1b14941ad65fd2b3e8462",
+    "boundary": "Explicit data-only run: original Fight POST, Mongo GET, Kafka Avro decoding and registered schema verified. Narration/model not called."
+  },
+  {
+    "time": 1793175885.064285,
+    "kind": "process_stop",
+    "name": "fight-app",
+    "code": 143
+  },
+  {
+    "time": 1793175885.103241,
+    "kind": "process_stop",
+    "name": "fight-real-narration",
+    "code": 143
+  }
+]

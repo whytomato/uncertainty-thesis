@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "otel_cart_valkey",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/otel/kafka-sql-pass-jaeger-v1-api-error-events.json",
+  "evidence_sha256": "61516ca3d8309f7ffb5fb940e97d2dd90cca99a2e6f704fb71df55936e620ed6",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "46cd093894b5d36a7849f47fe88ee7d109a25681cfce2d00b006ed3c520b4390",
+      "start": 1793788740.837703,
+      "end": 1793788740.8878698
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200/api/products?currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "6a40e089d3ec332292923b0f5e70a48c316ef1f32109f11ec093a659337bec80",
+      "start": 1793788740.888109,
+      "end": 1793788740.915781
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45200/api/cart",
+      "status": 200,
+      "evidence_pointer": "/2",
+      "request_sha256": "37290ee63259629960cd448d0fd80c9cd0663296480d513a2b1aed1ec1f38217",
+      "response_sha256": "5029da109388b4dc3bf07f12f7b9958f8f51340b9c95f323ad89b26e31a2e094",
+      "start": 1793788740.916074,
+      "end": 1793788740.948949
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "serverSha": "39c4978d683cb4186d1b54b507a8b68d627396b6",
+  "serverVersion": "5.2.3",
+  "clientVersion": "5.0.10",
+  "demoSha": "328137be5246ba7af83cf50967b90aeee01200b1",
+  "scope": "Original Express/FHIR/SQL implementation, loopback HTTP, PostgreSQL 16.15. Upstream test mocks cloud providers, node-fetch and BullMQ; original bed handler bundled with original 5.0.10 SDK. No subscription or worker delivery test.",
+  "observations": {
+    "transaction_flag_false": {
+      "result": {
+        "status": 200,
+        "body": {
+          "resourceType": "Bundle",
+          "type": "transaction-response",
+          "entry": [
+            {
+              "response": {
+                "outcome": {
+                  "resourceType": "OperationOutcome",
+                  "id": "created",
+                  "issue": [
+                    {
+                      "severity": "information",
+                      "code": "informational",
+                      "details": {
+                        "text": "Created"
+                      }
+                    }
+                  ]
+                },
+                "status": "201",
+                "location": "Patient/ae1800d4-0ea7-498e-9837-168ba63f12b8"
+              },
+              "resource": {
+                "resourceType": "Patient",
+                "identifier": [
+                  {
+                    "system": "https://example.org/synthetic",
+                    "value": "51e36909-443d-45e3-973c-fb45e0ec2f19"
+                  }
+                ],
+                "id": "ae1800d4-0ea7-498e-9837-168ba63f12b8",
+                "meta": {
+                  "versionId": "597332d6-47cb-4138-b3cb-39cf20e60270",
+                  "lastUpdated": "2026-10-08T09:58:10.665Z"
+                }
+              }
+            },
+            {
+              "response": {
+                "outcome": {
+                  "resourceType": "OperationOutcome",
+                  "issue": [
+                    {
+                      "severity": "error",
+                      "code": "structure",
+                      "details": {
+                        "text": "Expected single value for property"
+                      },
+                      "expression": [
+                        "Practitioner.gender"
+                      ]
+                    }
+                  ]
+                },
+                "status": "400"
+              }
+            }
+          ]
+        }
+      },
+      "persistedPatients": 1
+    },
+    "transaction_flag_true": {
+      "result": {
+        "status": 400,
+        "body": {
+          "resourceType": "OperationOutcome",
+          "issue": [
+            {
+              "severity": "error",
+              "code": "structure",
+              "details": {
+                "text": "Expected single value for property"
+              },
+              "expression": [
+                "Practitioner.gender"
+              ]
+            }
+          ],
+          "extension": [
+            {
+              "url": "https://medplum.com/fhir/StructureDefinition/tracing",
+              "extension": [
+                {
+                  "url": "requestId",
+                  "valueId": "d1d4c3a5-9999-4e4a-b7f4-205a9c394b6d"
+                },
+                {
+                  "url": "traceId",
+                  "valueId": "6884f3b296ef498919b7fec0721454a5"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "persistedPatients": 0
+    },
+    "batch_flag_true": {
+      "result": {
+        "status": 200,
+        "body": {
+          "resourceType": "Bundle",
+          "type": "batch-response",
+          "entry": [
+            {
+              "response": {
+                "outcome": {
+                  "resourceType": "OperationOutcome",
+                  "id": "created",
+                  "issue": [
+                    {
+                      "severity": "information",
+                      "code": "informational",
+                      "details": {
+                        "text": "Created"
+                      }
+                    }
+                  ]
+                },
+                "status": "201",
+                "location": "Patient/72c1955b-fde7-42c4-9680-0021c93c9437"
+              },
+              "resource": {
+                "resourceType": "Patient",
+                "id": "72c1955b-fde7-42c4-9680-0021c93c9437",
+                "meta": {
+                  "versionId": "ddf8155d-3f0c-40f2-b754-57808d8a80f7",
+                  "lastUpdated": "2026-10-08T09:58:10.709Z"
+                }
+              }
+            },
+            {
+              "response": {
+                "outcome": {
+                  "resourceType": "OperationOutcome",
+                  "issue": [
+                    {
+                      "severity": "error",
+                      "code": "structure",
+                      "details": {
+                        "text": "Expected single value for property"
+                      },
+                      "expression": [
+                        "Practitioner.gender"
+                      ]
+                    }
+                  ]
+                },
+                "status": "400"
+              }
+            }
+          ]
+        }
+      },
+      "persistedPatients": 1
+    },
+    "valid_transaction": {
+      "result": {
+        "status": 200,
+        "body": {
+          "resourceType": "Bundle",
+          "type": "transaction-response",
+          "entry": [
+            {
+              "response": {
+                "outcome": {
+                  "resourceType": "OperationOutcome",
+                  "id": "created",
+                  "issue": [
+                    {
+                      "severity": "information",
+                      "code": "informational",
+                      "details": {
+                        "text": "Created"
+                      }
+                    }
+                  ]
+                },
+                "status": "201",
+                "location": "Patient/805aec06-d8a6-4fea-9bf5-242475b73ee0"
+              },
+              "resource": {
+                "resourceType": "Patient",
+                "id": "805aec06-d8a6-4fea-9bf5-242475b73ee0",
+                "meta": {
+                  "versionId": "6837a42e-edc8-4e69-a8d0-093416cd2715",
+                  "lastUpdated": "2026-10-08T09:58:10.722Z"
+                }
+              }
+            },
+            {
+              "response": {
+                "outcome": {
+                  "resourceType": "OperationOutcome",
+                  "id": "created",
+                  "issue": [
+                    {
+                      "severity": "information",
+                      "code": "informational",
+                      "details": {
+                        "text": "Created"
+                      }
+                    }
+                  ]
+                },
+                "status": "201",
+                "location": "Practitioner/ff79cffb-17a3-42ab-a24b-a2b4b6b2b6ee"
+              },
+              "resource": {
+                "resourceType": "Practitioner",
+                "gender": "unknown",
+                "id": "ff79cffb-17a3-42ab-a24b-a2b4b6b2b6ee",
+                "meta": {
+                  "versionId": "444e1119-de33-4a4c-8401-471de3eb4262",
+                  "lastUpdated": "2026-10-08T09:58:10.723Z"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "patients": 1,
+      "practitioners": 1
+    },
+    "bed_success": {
+      "encounterCount": 1,
+      "roomStatus": "O"
+    },
+    "bed_missing_room": {
+      "error": "OperationOutcomeError: Not found",
+      "encounterCount": 1,
+      "encounterStatus": "arrived",
+      "communicationCount": 1,
+      "communicationStatus": "completed",
+      "unaffectedRoomStatus": "U",
+      "referenceChecks": false,
+      "transactionFeature": true
+    },
+    "bed_replay": {
+      "encounterCount": 2,
+      "ids": [
+        "4ab08a5e-a254-4e9e-a3f6-6882ad160447",
+        "760c186c-95e6-4594-9757-f55123f2d570"
+      ]
+    }
+  }
+}

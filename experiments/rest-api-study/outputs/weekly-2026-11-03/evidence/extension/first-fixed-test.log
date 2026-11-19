@@ -1,0 +1,37 @@
+test_01_shared_contract_runtime_inventory (__main__.TravelExtension.test_01_shared_contract_runtime_inventory) ... ok
+test_02_exclusive_resource_concurrent_booking (__main__.TravelExtension.test_02_exclusive_resource_concurrent_booking) ... FAIL
+test_03_mcp_restart_separates_protocol_from_business_state (__main__.TravelExtension.test_03_mcp_restart_separates_protocol_from_business_state) ... FAIL
+
+======================================================================
+FAIL: test_02_exclusive_resource_concurrent_booking (__main__.TravelExtension.test_02_exclusive_resource_concurrent_booking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/weekly-2026-11-03/tests/test_travel_extension_live.py", line 65, in test_02_exclusive_resource_concurrent_booking
+    self.assertEqual(sorted(row['statuses']),[201]+[400]*15)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [201, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500] != [201, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400]
+
+First differing element 1:
+500
+400
+
+- [201, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+?       ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^
+
++ [201, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400]
+?       ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^    ^
+
+
+======================================================================
+FAIL: test_03_mcp_restart_separates_protocol_from_business_state (__main__.TravelExtension.test_03_mcp_restart_separates_protocol_from_business_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/weekly-2026-11-03/tests/test_travel_extension_live.py", line 86, in test_03_mcp_restart_separates_protocol_from_business_state
+    if MODE=='fixed':self.assertIn('ConnectException',json.dumps(failed))
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ConnectException' not found in '{"jsonrpc": "2.0", "id": 5, "result": {"content": [{"type": "text", "text": "java.nio.channels.ClosedChannelException"}], "isError": true}}'
+
+----------------------------------------------------------------------
+Ran 3 tests in 10.894s
+
+FAILED (failures=2)

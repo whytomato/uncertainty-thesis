@@ -1,0 +1,88 @@
+{
+  "run": "uml-wrenai-20261117-182506-30f8b",
+  "system": "wrenai",
+  "roles": {
+    "db": "08b5ec05fbd3488f8ddeed6e2b25bfa047651862abb256663a3dde6b004af2ec",
+    "bootstrap": "a5fc12bf2dccb83c84d3c7496aa6f40f728279943730227edb218f83823fc382",
+    "engine": "14b1569e39cad2a22adec463fef508addf0e6a8b171a413861ba4d5b8c49cb61",
+    "ibis": "a855fc882e8e57937c744d264d0b92293653e422e9e658c0893daba14289268c",
+    "vectors": "d8386e78e536df121d4b0ab22a764fe2d96301badf9b1f388c7e1d61963e91fc",
+    "api": "7c0697e6db83f38d4d2eff63d948f65c4a894a43ba557d2495e80d68374f74ef",
+    "web": "081e6ec9cf87113736d51491a889499e345398e473585c115c119c8276fac65a"
+  },
+  "volumes": [
+    "uml-wrenai-20261117-182506-30f8b-db-0",
+    "uml-wrenai-20261117-182506-30f8b-application-data",
+    "uml-wrenai-20261117-182506-30f8b-vectors-0"
+  ],
+  "ports": [
+    48301,
+    48302
+  ],
+  "network": "713268fce43b5c351dbd249ac1ec8c8d6ee4c417ea4244cb59595555d53cd97f",
+  "events": [
+    {
+      "role": "db",
+      "image": "postgres:15.2-alpine",
+      "image_id": "sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c",
+      "ports": null
+    },
+    {
+      "dataset_setup": "CREATE TABLE orders (id integer PRIMARY KEY, customer text NOT NULL, amount numeric(12,2) NOT NULL, status text NOT NULL); INSERT INTO orders VALUES (1,'Alice',120.50,'paid'),(2,'Bob',80.25,'paid'),(3,'Chris',99.00,'cancelled');"
+    },
+    {
+      "role": "bootstrap",
+      "image": "ghcr.io/canner/wren-bootstrap:0.1.5",
+      "image_id": "sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada",
+      "ports": null
+    },
+    {
+      "role": "engine",
+      "image": "ghcr.io/canner/wren-engine:0.22.0",
+      "image_id": "sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91",
+      "ports": null
+    },
+    {
+      "role": "ibis",
+      "image": "ghcr.io/canner/wren-engine-ibis:0.22.0",
+      "image_id": "sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940",
+      "ports": null
+    },
+    {
+      "role": "vectors",
+      "image": "qdrant/qdrant:v1.15.0",
+      "image_id": "sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974",
+      "ports": null
+    },
+    {
+      "provider_compatibility": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ai-service/src/providers/llm/litellm.py",
+      "sha256": "8861aac87ca65336281b75b74450bf1ec423cbbe6932307398ee5f1f19bf264f",
+      "scope": "Historical explicit JSON object transport plus local strict schema validation; no fabricated model response. Not pristine upstream."
+    },
+    {
+      "docs_index_compatibility": {
+        "original_sha256": "cf80663e239d78be6cf2c19658f7bbc88a61620e49fdc8ac95a7b3be0d7b868b",
+        "patched_sha256": "c9e4e332ab7c7e8163d1a9d7e23693b25c3c486d86403d12adee6c11187ecf73",
+        "scope": "Recognize official Markdown preamble; strictly parse every entry; no empty-list network fallback"
+      }
+    },
+    {
+      "role": "api",
+      "image": "ghcr.io/canner/wren-ai-service:0.29.3",
+      "image_id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+      "ports": [
+        48301,
+        5555
+      ]
+    },
+    {
+      "role": "web",
+      "image": "ghcr.io/canner/wren-ui:0.32.3",
+      "image_id": "sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3",
+      "ports": [
+        48302,
+        3000
+      ]
+    }
+  ]
+}

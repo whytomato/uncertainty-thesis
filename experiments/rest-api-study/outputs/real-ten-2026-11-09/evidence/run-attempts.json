@@ -1,0 +1,142 @@
+[
+  {
+    "system": "gitea",
+    "path": "evidence/gitea/20261109-160610-8cea3e",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "vikunja",
+    "path": "evidence/vikunja/20261109-152032-31bff6",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_vikunja_live.py\", line 9, in <module>\n    l.ready('/api/v1/info')\n    ~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tools/lab_support.py\", line 74, in ready\n    try:\nKeyboardInterrupt\n"
+  },
+  {
+    "system": "vikunja",
+    "path": "evidence/vikunja/20261109-152406-23ed55",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "memos",
+    "path": "evidence/memos/20261109-152428-452980",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_memos_live.py\", line 16, in <module>\n    s,r=l.http('POST','/api/memos',{'content':'Invalid visibility','visibility':'NOT_A_VISIBILITY'});assert s==400,(s,r);assert snap('invalid_after')==a;l.verified('invalid_visibility_no_write','comment_after','invalid_after')\n                                                                                                            ^^^^^^\nAssertionError: (200, {'name': 'memos/Ltkh8hKfoywRQcPLSM3iTj', 'creator': 'users/coverage', 'content': 'Invalid visibility', 'visibility': 'PRIVATE', 'state': 'NORMAL', 'pinned': False, 'attachments': [], 'relations': [], 'reactions': [], 'tags': [], 'property': {'title': '', 'hasLink': False, 'hasCode': False, 'hasTaskList': False, 'hasIncompleteTasks': False, 'hasInlineImage': False}, 'snippet': 'Invalid visibility', 'createTime': '2026-11-09T07:24:43Z', 'updateTime': '2026-11-09T07:24:43Z'})\n"
+  },
+  {
+    "system": "memos",
+    "path": "evidence/memos/20261109-152620-487ca7",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "linkding",
+    "path": "evidence/linkding/20261109-152732-aad16e",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_linkding_live.py\", line 15, in <module>\n    s,r=l.http('POST','/api/bookmarks/',payload);assert s==201 and r['title']=='Coverage article',(s,r);bid=r['id'];a=snap('create_after');assert len(a['bookmark'])==1 and len(a['tag'])==2 and len(a['bookmark_tag'])==2;l.verified('fetch_and_create_tagged_bookmark','create_before','create_after')\n                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (201, {'id': 1, 'url': 'http://origin.test:8000/article.html', 'title': '', 'description': '', 'notes': '', 'web_archive_snapshot_url': 'https://web.archive.org/web/20261109072829/http://origin.test:8000/article.html', 'favicon_url': None, 'preview_image_url': None, 'is_archived': False, 'unread': True, 'shared': False, 'tag_names': ['maintenance', 'research'], 'date_added': '2026-11-09T07:28:29.129407Z', 'date_modified': '2026-11-09T07:28:29.129410Z', 'website_title': None, 'website_description': None})\n"
+  },
+  {
+    "system": "linkding",
+    "path": "evidence/linkding/20261109-152913-c1ea8c",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "miniflux",
+    "path": "evidence/miniflux/20261109-152957-6928b2",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_miniflux_live.py\", line 30, in <module>\n    s,r=l.http('PUT',f'/v1/feeds/{fid}/refresh');assert s==204,(s,r)\n                                                        ^^^^^^\nAssertionError: (500, {'error_message': 'fetcher: Get \"http://origin.test:8000/feed.xml\": dial tcp: lookup origin.test on 127.0.0.11:53: no such host'})\n"
+  },
+  {
+    "system": "miniflux",
+    "path": "evidence/miniflux/20261109-153142-913cf4",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_miniflux_live.py\", line 43, in <module>\n    s,r=l.http('POST','/v1/categories',{'title':'After database recovery'});assert s==500,(s,r)\n                                                                                   ^^^^^^\nAssertionError: (401, {'error_message': 'access unauthorized'})\n"
+  },
+  {
+    "system": "miniflux",
+    "path": "evidence/miniflux/20261109-153240-80e165",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "kanboard",
+    "path": "evidence/kanboard/20261109-153346-25d8ac",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_kanboard_live.py\", line 16, in <module>\n    b=snap('project_before');s,r=rpc('createProject',{'name':'Coverage project'});assert s==200 and type(r['result']) is int and r['result']>0,(s,r);pid=r['result'];a=snap('project_after');assert len(a['project'])==len(b['project'])+1 and len(a['columns'])>=4;l.verified('create_project_and_columns','project_before','project_after')\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_kanboard_live.py\", line 15, in snap\n    def snap(label):return l.snapshot(label,l.sql(volume,'db.sqlite',queries))\n                                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tools/lab_support.py\", line 88, in sql\n    out=self.c.containers.run(image,['python','-c',code],volumes={volume:{'bind':'/db','mode':'ro'}},network_mode='none',remove=True,labels=LABEL)\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/models/containers.py\", line 906, in run\n    raise ContainerError(\n        container, exit_status, command, image, out\n    )\ndocker.errors.ContainerError: Command '['python', '-c', 'import sqlite3,json; c=sqlite3.connect(\"file:/db/db.sqlite?mode=ro\",uri=True); c.row_factory=sqlite3.Row; q={\\'project\\': \\'select id,name,is_active from projects order by id\\', \\'columns\\': \\'select id,title,project_id,position from columns order by id\\', \\'task\\': \\'select id,title,project_id,column_id,is_active from tasks order by id\\', \\'subtask\\': \\'select id,task_id,title,status from subtasks order by id\\', \\'comment\\': \\'select id,task_id,comment from comments order by id\\'}; print(json.dumps({k:[dict(r) for r in c.execute(v)] for k,v in q.items()}))']' in image 'sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca' returned non-zero exit status 1: b'Traceback (most recent call last):\\n  File \"<string>\", line 1, in <module>\\n    import sqlite3,json; c=sqlite3.connect(\"file:/db/db.sqlite?mode=ro\",uri=True); c.row_factory=sqlite3.Row; q={\\'project\\': \\'select id,name,is_active from projects order by id\\', \\'columns\\': \\'select id,title,project_id,position from columns order by id\\', \\'task\\': \\'select id,title,project_id,column_id,is_active from tasks order by id\\', \\'subtask\\': \\'select id,task_id,title,status from subtasks order by id\\', \\'comment\\': \\'select id,task_id,comment from comments order by id\\'}; print(json.dumps({k:[dict(r) for r in c.execute(v)] for k,v in q.items()}))\\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ~~~~~~~~~^^^\\nsqlite3.OperationalError: unable to open database file\\n'\n"
+  },
+  {
+    "system": "kanboard",
+    "path": "evidence/kanboard/20261109-153605-46addd",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "freshrss",
+    "path": "evidence/freshrss/20261109-153718-7dc555",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_freshrss_live.py\", line 19, in <module>\n    b=snap('subscribe_before');s,r=post('subscription/quickadd',{'quickadd':'http://origin.test:8000/feed.xml'});assert s==200 and r['numResults']==1,(s,r);fid=r['streamId'];a=snap('subscribe_after');assert len(a['feed'])==1 and len(a['entry'])==1;eid=str(a['entry'][0]['id']);l.verified('subscribe_and_fetch_article','subscribe_before','subscribe_after')\n                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "system": "freshrss",
+    "path": "evidence/freshrss/20261109-154326-d3c938",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "navidrome",
+    "path": "evidence/navidrome/20261109-154508-5fd67c",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "mealie",
+    "path": "evidence/mealie/20261109-154725-e5111c",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/client.py\", line 275, in _raise_for_status\n    response.raise_for_status()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 400 Client Error: Bad Request for url: http+docker://localhost/v1.56/containers/create?name=rt-mealie-20261109-154725-e5111c-app\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_mealie_live.py\", line 7, in <module>\n    app=l.run('app','ghcr.io/mealie-recipes/mealie:v3.30.0',env={'DB_ENGINE':'sqlite','ALLOW_SIGNUP':'false','BASE_URL':l.base,'TZ':'UTC'},volumes={volume:{'bind':'/app/data','mode':'rw'}},port=9000)\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tools/lab_support.py\", line 70, in run\n    c=self.c.containers.run(**args);self.containers.append(c)\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/models/containers.py\", line 877, in run\n    container = self.create(image=image, command=command,\n                            detach=detach, **kwargs)\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/models/containers.py\", line 936, in create\n    resp = self.client.api.create_container(**create_kwargs)\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/container.py\", line 440, in create_container\n    return self.create_container_from_config(config, name, platform)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/container.py\", line 457, in create_container_from_config\n    return self._result(res, True)\n           ~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/client.py\", line 281, in _result\n    self._raise_for_status(response)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/client.py\", line 277, in _raise_for_status\n    raise create_api_error_from_http_exception(e) from e\n          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/errors.py\", line 39, in create_api_error_from_http_exception\n    raise cls(e, response=response, explanation=explanation) from e\ndocker.errors.APIError: 400 Client Error for http+docker://localhost/v1.56/containers/create?name=rt-mealie-20261109-154725-e5111c-app: Bad Request (\"Duplicate mount point: /app/data\")\n"
+  },
+  {
+    "system": "mealie",
+    "path": "evidence/mealie/20261109-155125-b50ed2",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_mealie_live.py\", line 9, in <module>\n    s,r=l.http('POST','/api/users/token',data={'username':'changeme@example.com','password':'MyPassword'});assert s==200,(s,r);l.session.headers['Authorization']='Bearer '+r['access_token'];l.verified('bootstrap_login')\n                                                                                                                  ^^^^^^\nAssertionError: (405, {'detail': 'Method Not Allowed'})\n"
+  },
+  {
+    "system": "mealie",
+    "path": "evidence/mealie/20261109-155210-9b5b0f",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  },
+  {
+    "system": "paperless",
+    "path": "evidence/paperless/20261109-155333-56f826",
+    "passed": false,
+    "clean": true,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_paperless_live.py\", line 43, in <module>\n    s,r=upload(document,'Duplicate invoice');assert s==200,(s,r);taskwait(r,'FAILURE');assert snap('duplicate_after')==a;l.verified('duplicate_document_async_failure_no_duplicate','consume_after','duplicate_after')\n                                                                 ~~~~~~~~^^^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_paperless_live.py\", line 36, in taskwait\n    if found and found[0]['status'] in ['SUCCESS','FAILURE']:assert found[0]['status']==status,found[0];return found[0]\n                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'id': 2, 'task_id': '17c29a88-1c90-4c1f-bbd0-bc8661a7792b', 'task_name': 'consume_file', 'task_file_name': 'research.pdf', 'type': 'manual_task', 'status': 'SUCCESS', 'date_created': '2026-11-09T08:03:07.165615Z', 'date_done': '2026-11-09T08:03:10.694953Z', 'result': 'Success. New document id 2 created', 'acknowledged': False, 'related_document': 2, 'duplicate_documents': [], 'owner': 2}\n"
+  },
+  {
+    "system": "paperless",
+    "path": "evidence/paperless/20261109-160433-5171cb",
+    "passed": true,
+    "clean": true,
+    "failure": null
+  }
+]

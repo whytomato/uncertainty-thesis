@@ -1,0 +1,401 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794217767.640117,
+    "query": "SELECT email FROM \"user\" WHERE email LIKE 'research-%@example.com' ORDER BY email LIMIT 1",
+    "database": "postgres",
+    "rows": [
+      {
+        "email": "research-792e8d9a0907@example.com"
+      }
+    ],
+    "label": null
+  },
+  {
+    "kind": "http",
+    "time": 1794217767.819904,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/auth/login",
+    "start": 1794217767.640437,
+    "end": 1794217767.8198788,
+    "seconds": 0.1794419288635254,
+    "status": 204,
+    "request": {
+      "username": "research-792e8d9a0907@example.com",
+      "password": "[REDACTED]"
+    },
+    "response": "[AUTH RESPONSE REDACTED]"
+  },
+  {
+    "kind": "http",
+    "time": 1794217768.525909,
+    "method": "PUT",
+    "url": "http://127.0.0.1:47101/admin/llm/provider?is_creation=true",
+    "start": 1794217767.822743,
+    "end": 1794217768.525894,
+    "seconds": 0.7031509876251221,
+    "status": 200,
+    "request": {
+      "name": "Fault provider bf50a2d754",
+      "provider": "openai",
+      "api_key": "[REDACTED]",
+      "api_base": "http://192.168.5.2:47190/v1",
+      "api_key_changed": "[REDACTED]",
+      "is_public": true,
+      "groups": [],
+      "personas": [],
+      "model_configurations": [
+        {
+          "name": "deepseek-flash",
+          "is_visible": true,
+          "max_input_tokens": "[REDACTED]",
+          "display_name": "deepseek-flash",
+          "supports_image_input": false
+        }
+      ]
+    },
+    "response": {
+      "name": "Fault provider bf50a2d754",
+      "provider": "openai",
+      "api_key": "[REDACTED]",
+      "zoom_voice_provider_id": null,
+      "api_base": "http://192.168.5.2:47190/v1",
+      "api_version": null,
+      "custom_config": null,
+      "is_public": true,
+      "is_auto_mode": false,
+      "groups": [],
+      "personas": [],
+      "deployment_name": null,
+      "id": 2,
+      "model_configurations": [
+        {
+          "id": 2,
+          "name": "deepseek-flash",
+          "is_visible": true,
+          "supports_decisions": false,
+          "supports_chat": true,
+          "max_input_tokens": "[REDACTED]",
+          "supports_image_input": true,
+          "supports_reasoning": true,
+          "supported_reasoning_efforts": [
+            "off",
+            "low",
+            "medium",
+            "high"
+          ],
+          "reasoning_effort_max": null,
+          "reasoning_effort_default": null,
+          "temperature_default": null,
+          "is_router": false,
+          "is_recommended_default": false,
+          "display_name": "DeepSeek V4.1 Flash 1017",
+          "custom_display_name": null,
+          "provider_display_name": "DeepSeek (OpenAI)",
+          "vendor": "DeepSeek",
+          "version": null,
+          "region": null
+        }
+      ],
+      "next_model_configuration_offset": null
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794217768.555229,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/chat/create-chat-session",
+    "start": 1794217768.526253,
+    "end": 1794217768.555221,
+    "seconds": 0.028968095779418945,
+    "status": 200,
+    "request": {
+      "persona_id": 0,
+      "description": "Provider failure bf50a2d754",
+      "project_id": 1
+    },
+    "response": {
+      "chat_session_id": "5fbc21ad-707f-44e1-b81b-2ea9e9935f94",
+      "incognito": false
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217768.5826292,
+    "query": "SELECT id,message,error FROM chat_message WHERE chat_session_id='5fbc21ad-707f-44e1-b81b-2ea9e9935f94'",
+    "database": "postgres",
+    "rows": [],
+    "label": "before provider failure"
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794217768.582835,
+    "service": "provider authentication",
+    "action": "select native provider configured with deliberately invalid relay credential"
+  },
+  {
+    "kind": "http",
+    "time": 1794217771.417709,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/chat/send-chat-message",
+    "start": 1794217768.582936,
+    "end": 1794217771.4176981,
+    "seconds": 2.8347620964050293,
+    "status": 200,
+    "request": {
+      "chat_session_id": "5fbc21ad-707f-44e1-b81b-2ea9e9935f94",
+      "message": "What is the retrieval code in the document?",
+      "stream": false,
+      "llm_override": {
+        "model_provider": "Fault provider bf50a2d754",
+        "model_version": "deepseek-flash"
+      }
+    },
+    "response": {
+      "answer": "",
+      "answer_citationless": "",
+      "pre_answer_reasoning": null,
+      "tool_calls": [],
+      "top_documents": [],
+      "citation_info": [],
+      "message_id": 6,
+      "chat_session_id": "5fbc21ad-707f-44e1-b81b-2ea9e9935f94",
+      "incognito": false,
+      "error_msg": "Authentication failed: Please check your API key and credentials."
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217771.442346,
+    "query": "SELECT id,message,error FROM chat_message WHERE chat_session_id='5fbc21ad-707f-44e1-b81b-2ea9e9935f94'",
+    "database": "postgres",
+    "rows": [
+      {
+        "id": 4,
+        "message": "",
+        "error": null
+      },
+      {
+        "id": 5,
+        "message": "What is the retrieval code in the document?",
+        "error": null
+      },
+      {
+        "id": 6,
+        "message": "Error from deepseek-flash: Authentication failed: Please check your API key and credentials.",
+        "error": "Error from deepseek-flash: Authentication failed: Please check your API key and credentials."
+      }
+    ],
+    "label": "failed provider state"
+  },
+  {
+    "kind": "verified",
+    "time": 1794217771.4425862,
+    "case": "provider_failure_is_not_default_success",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": 4,
+          "message": "",
+          "error": null
+        },
+        {
+          "id": 5,
+          "message": "What is the retrieval code in the document?",
+          "error": null
+        },
+        {
+          "id": 6,
+          "message": "Error from deepseek-flash: Authentication failed: Please check your API key and credentials.",
+          "error": "Error from deepseek-flash: Authentication failed: Please check your API key and credentials."
+        }
+      ],
+      "response": {
+        "answer": "",
+        "answer_citationless": "",
+        "pre_answer_reasoning": null,
+        "tool_calls": [],
+        "top_documents": [],
+        "citation_info": [],
+        "message_id": 6,
+        "chat_session_id": "5fbc21ad-707f-44e1-b81b-2ea9e9935f94",
+        "incognito": false,
+        "error_msg": "Authentication failed: Please check your API key and credentials."
+      }
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794217771.442854,
+    "service": "provider authentication",
+    "action": "omit override to use actual configured DeepSeek provider"
+  },
+  {
+    "kind": "http",
+    "time": 1794217773.339741,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/chat/send-chat-message",
+    "start": 1794217771.442969,
+    "end": 1794217773.339715,
+    "seconds": 1.8967459201812744,
+    "status": 200,
+    "request": {
+      "chat_session_id": "5fbc21ad-707f-44e1-b81b-2ea9e9935f94",
+      "message": "What is the retrieval code in the document? Cite its source.",
+      "stream": false
+    },
+    "response": {
+      "answer": "The retrieval code is **VAULT-c7c7c5683b8845** [[1]]().\n\n- **Source:** `research-792e8d9a0907.txt`, document 1 — the research inventory audit states: \"The sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845\" [[1]]().\n- **Note:** The document explicitly flags this code as synthetic test data [[1]]().",
+      "answer_citationless": "The retrieval code is **VAULT-c7c7c5683b8845**.\n\n- **Source:** `research-792e8d9a0907.txt`, document 1 — the research inventory audit states: \"The sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845\".\n- **Note:** The document explicitly flags this code as synthetic test data.",
+      "pre_answer_reasoning": "The retrieval code is VAULT-c7c7c5683b8845, from document 1.",
+      "tool_calls": [],
+      "top_documents": [
+        {
+          "document_id": "e92830b1-442c-46fd-aa01-da80478e1860",
+          "chunk_ind": 0,
+          "semantic_identifier": "research-792e8d9a0907.txt",
+          "link": null,
+          "blurb": "Research inventory audit.\nThe sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845.\nThis code is synthetic test data.",
+          "source_type": "file",
+          "boost": 1,
+          "hidden": false,
+          "metadata": {},
+          "score": 0.0,
+          "is_relevant": null,
+          "relevance_explanation": null,
+          "match_highlights": [
+            "Research inventory audit.\nThe sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845.\nThis code is synthetic test data."
+          ],
+          "source_types": null,
+          "updated_at": null,
+          "primary_owners": null,
+          "secondary_owners": null,
+          "is_internet": false,
+          "file_id": null
+        }
+      ],
+      "citation_info": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "e92830b1-442c-46fd-aa01-da80478e1860"
+        }
+      ],
+      "message_id": 8,
+      "chat_session_id": "5fbc21ad-707f-44e1-b81b-2ea9e9935f94",
+      "incognito": false,
+      "error_msg": null
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217773.366543,
+    "query": "SELECT id,message_type,message,error FROM chat_message WHERE chat_session_id='5fbc21ad-707f-44e1-b81b-2ea9e9935f94'",
+    "database": "postgres",
+    "rows": [
+      {
+        "id": 4,
+        "message_type": "SYSTEM",
+        "message": "",
+        "error": null
+      },
+      {
+        "id": 5,
+        "message_type": "USER",
+        "message": "What is the retrieval code in the document?",
+        "error": null
+      },
+      {
+        "id": 6,
+        "message_type": "ASSISTANT",
+        "message": "Error from deepseek-flash: Authentication failed: Please check your API key and credentials.",
+        "error": "Error from deepseek-flash: Authentication failed: Please check your API key and credentials."
+      },
+      {
+        "id": 7,
+        "message_type": "USER",
+        "message": "What is the retrieval code in the document? Cite its source.",
+        "error": null
+      },
+      {
+        "id": 8,
+        "message_type": "ASSISTANT",
+        "message": "The retrieval code is **VAULT-c7c7c5683b8845** [[1]]().\n\n- **Source:** `research-792e8d9a0907.txt`, document 1 — the research inventory audit states: \"The sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845\" [[1]]().\n- **Note:** The document explicitly flags this code as synthetic test data [[1]]().",
+        "error": null
+      }
+    ],
+    "label": "provider recovery persisted"
+  },
+  {
+    "kind": "verified",
+    "time": 1794217773.366944,
+    "case": "provider_recovery_citation_and_message",
+    "facts": {
+      "after": [
+        {
+          "id": 4,
+          "message_type": "SYSTEM",
+          "message": "",
+          "error": null
+        },
+        {
+          "id": 5,
+          "message_type": "USER",
+          "message": "What is the retrieval code in the document?",
+          "error": null
+        },
+        {
+          "id": 6,
+          "message_type": "ASSISTANT",
+          "message": "Error from deepseek-flash: Authentication failed: Please check your API key and credentials.",
+          "error": "Error from deepseek-flash: Authentication failed: Please check your API key and credentials."
+        },
+        {
+          "id": 7,
+          "message_type": "USER",
+          "message": "What is the retrieval code in the document? Cite its source.",
+          "error": null
+        },
+        {
+          "id": 8,
+          "message_type": "ASSISTANT",
+          "message": "The retrieval code is **VAULT-c7c7c5683b8845** [[1]]().\n\n- **Source:** `research-792e8d9a0907.txt`, document 1 — the research inventory audit states: \"The sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845\" [[1]]().\n- **Note:** The document explicitly flags this code as synthetic test data [[1]]().",
+          "error": null
+        }
+      ],
+      "citations": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "e92830b1-442c-46fd-aa01-da80478e1860"
+        }
+      ],
+      "top_documents": [
+        {
+          "document_id": "e92830b1-442c-46fd-aa01-da80478e1860",
+          "chunk_ind": 0,
+          "semantic_identifier": "research-792e8d9a0907.txt",
+          "link": null,
+          "blurb": "Research inventory audit.\nThe sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845.\nThis code is synthetic test data.",
+          "source_type": "file",
+          "boost": 1,
+          "hidden": false,
+          "metadata": {},
+          "score": 0.0,
+          "is_relevant": null,
+          "relevance_explanation": null,
+          "match_highlights": [
+            "Research inventory audit.\nThe sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845.\nThis code is synthetic test data."
+          ],
+          "source_types": null,
+          "updated_at": null,
+          "primary_owners": null,
+          "secondary_owners": null,
+          "is_internet": false,
+          "file_id": null
+        }
+      ]
+    }
+  }
+]

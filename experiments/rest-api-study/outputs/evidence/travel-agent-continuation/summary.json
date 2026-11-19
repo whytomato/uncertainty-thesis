@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "base_sha": "cd0e920d9cf7e842bf54cde6d8ed30bdc14fb3b8",
+  "provider": "Ollama qwen3-vl:8b-instruct + nomic-embed-text",
+  "central_booking_and_cancellation_passed": true,
+  "chat_history_restart_passed": true,
+  "memory_missing_before_fix": true,
+  "memory_present_after_fix": true,
+  "baseline_vector_score": 1.0,
+  "fixed_vector_score": 1.0,
+  "baseline_tests": {
+    "total": 4,
+    "passed": 3,
+    "failed": 1,
+    "log": "baseline/central-baseline-tests.log"
+  },
+  "fixed_tests": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "log": "fixed/central-fixed-tests.log"
+  },
+  "traced_chat_requests": 12,
+  "traced_embedding_requests": 14,
+  "trace_count_boundary": "The test also makes one direct embedding request to probe real Atlas vector search; that probe is outside the transparent Agent proxy count.",
+  "tools_called": [
+    "createFlightBooking",
+    "cancelFlightBooking"
+  ],
+  "thinking_characters_in_final_chat_responses": 0,
+  "central_http_seconds": [
+    11.012,
+    8.005,
+    5.768,
+    5.791,
+    15.744
+  ],
+  "patch_files": [
+    "patches/travel-local-provider.patch",
+    "patches/travel-memory-request.patch",
+    "patches/travel-local-agent.patch"
+  ],
+  "boundaries": [
+    "Seven real Java processes from fixed upstream plus the delivered Agent patch; original MCP and business services, no replacement handlers",
+    "New synthetic conversation per full test run; no hand-inserted vector memory",
+    "Cloud Bedrock and browser UI not tested",
+    "Booking repositories remain upstream in-memory implementations"
+  ],
+  "early_failure": "Local2048-token thinking attempt created CONFIRMED booking before memory-extraction timeout; failed/aborted attempts are archived separately.",
+  "semantic_scope_review": "semantic-observations.json",
+  "cleanup": "cleanup-check.json"
+}

@@ -1,0 +1,897 @@
+[
+  {
+    "name": "research-aks-product-service-1",
+    "id": "bdc8fc4b8aaee660523785ed94d07b0de47a9562dee7e05ed8e655c7363a69a6",
+    "labels": {
+      "com.docker.compose.config-hash": "64e5de041c02ae278ff6054744794b585c17469b62d839821fb742cde6a88e97",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:d0c23ce9cb9b264051912ee141cb0c2db8e894a9c4349bfbf54a9dccfb173074",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/aks.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "product-service-1",
+      "com.docker.compose.service": "product-service",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "aks-store"
+    }
+  },
+  {
+    "name": "research-aks-ai-service-1",
+    "id": "cfcb615130548c4fc90777b0749f605b4c3ce14a5f74fea4071bdf6bcac559e9",
+    "labels": {
+      "com.docker.compose.config-hash": "b10afc073c6012d3b34f84e6b8c16e56d5b24d057116675058621327086d400c",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:34889cc1744a4894d83658603fc29300819739daa9f508887e9a020577098539",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/aks.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "ai-service-1",
+      "com.docker.compose.service": "ai-service",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "aks-store"
+    }
+  },
+  {
+    "name": "research-otel-product-catalog-1",
+    "id": "01f8c721539d8715a88d7eda890f3bef66d3d6a2953a0d0ce3c0a4218dc94d02",
+    "labels": {
+      "com.docker.compose.config-hash": "ae3c0416b947f0eba2f3c0be8f9f50229476b675099cab2d8086f40793effe3e",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "astronomy-db:service_healthy:false,flagd:service_started:false,opamp-server:service_healthy:false,otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:163212f728e3e7a02116a96697d08220b64034290bc893fdaa78367296f264ae",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "product-catalog-1",
+      "com.docker.compose.service": "product-catalog",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-otel-collector-1",
+    "id": "8c583d2bd63c6f80bc3f8173aa74687b890a4d0643a72a0ea00358eccfb6bd7e",
+    "labels": {
+      "com.docker.compose.config-hash": "e2e18b1f40e92a920d1c8705d69454752365392e860d88d94d7c93b4cfb17cd7",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "opamp-server:service_healthy:false,opensearch:service_healthy:false,jaeger:service_started:false",
+      "com.docker.compose.image": "sha256:d1dcabdaf927330a58e269140411cb0ad25fe22556e4e530d53509c0a71fe2fe",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "otel-collector-1",
+      "com.docker.compose.service": "otel-collector",
+      "com.docker.compose.version": "5.7.0",
+      "org.opencontainers.image.created": "2026-09-02T22:50:59Z",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.name": "opentelemetry-collector-releases",
+      "org.opencontainers.image.revision": "5c31bfdc7e8a68aed5e173673c6946299a694ee6",
+      "org.opencontainers.image.source": "https://github.com/open-telemetry/opentelemetry-collector-releases",
+      "org.opencontainers.image.version": "0.160.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-quote-1",
+    "id": "c3e1e6245c17efedb173c1932fcd7ef3b701229f4969f67eb6490d6269bbf95a",
+    "labels": {
+      "com.docker.compose.config-hash": "f787a1d8eb15636241caee2c251e4aae3788e3722f6dd0e2d291bb596567c95f",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:27cdecebac172dcdee8b5a034db3beb7595e88ab8e8d0c3a16958987ef2c63ba",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "quote-1",
+      "com.docker.compose.service": "quote",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-shipping-1",
+    "id": "846539ba6f3f5fbf31d63ef1ae44d15c10d28f882713f48d72c7511428e4aec6",
+    "labels": {
+      "com.docker.compose.config-hash": "a94f22f07f37b208cc36ee0bf46423445d58cfd0ff62f50744c1c5404ba352e2",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "flagd:service_started:false,otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:e341ab5f2aaa62a237bbb2334bd7d2ae5aade0a7ecc340436e5344f6e94c1700",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "shipping-1",
+      "com.docker.compose.service": "shipping",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-recommendation-1",
+    "id": "5208abb13171753ca258038cb7407dfb783967545cd8b95ca263c57b8e026890",
+    "labels": {
+      "com.docker.compose.config-hash": "8a63d04f26f19697a20dd0c57d54a0c6ff91d386cd008febe8125f2a3c2eb796",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "flagd:service_started:false,otel-collector:service_started:false,product-catalog:service_started:false",
+      "com.docker.compose.image": "sha256:bdb9f15b254c33925ff4bab49636870be8a45d100ee8f09402a1d8cb62a4f4ca",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "recommendation-1",
+      "com.docker.compose.service": "recommendation",
+      "com.docker.compose.version": "5.7.0",
+      "org.opencontainers.image.ref.name": "ubuntu",
+      "org.opencontainers.image.version": "24.04",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-telemetry-docs-1",
+    "id": "f7e5f194fa666546366f2a060f509a2dfece729f381495264b5ed43148194d77",
+    "labels": {
+      "com.docker.compose.config-hash": "0fe468e1dc0c172721466a251fbfec815f4439fb3d9dc6ac5b9ce18e4d7f425a",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:d4022ca584a27d579208946537adf0c6341e381ac85ccdaa96e7fee0e65ef142",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "telemetry-docs-1",
+      "com.docker.compose.service": "telemetry-docs",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+      "org.opencontainers.image.created": "2026-07-13T04:33:13.239Z",
+      "org.opencontainers.image.description": "Unprivileged NGINX Dockerfiles",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.revision": "7aa47c1f70f442c9e60dfda36dfefa1a00c5f7b5",
+      "org.opencontainers.image.source": "https://github.com/nginx/docker-nginx-unprivileged",
+      "org.opencontainers.image.title": "docker-nginx-unprivileged",
+      "org.opencontainers.image.url": "https://github.com/nginx/docker-nginx-unprivileged",
+      "org.opencontainers.image.version": "1.31.2-alpine-otel",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-valkey-cart-1",
+    "id": "76da60948e030ea5bbdc3e0de27973c5b3b1cac8b106b23b5613e0c4eafac188",
+    "labels": {
+      "com.docker.compose.config-hash": "5582bdf0225a8222c2231de7b3f1989ead9cf472bffb70d9ae673c806981a61f",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:eb5a657e070199befde516f47a1015338b752f083e09c7736cb8c07d9ec99bdd",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "valkey-cart-1",
+      "com.docker.compose.service": "valkey-cart",
+      "com.docker.compose.version": "5.7.0",
+      "org.opencontainers.image.source": "https://github.com/valkey-io/valkey",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-opensearch-1",
+    "id": "b02e81c2aa4abe057aade328051e9201d2a5bff3ff02fdc1d42ed922f43ba626",
+    "labels": {
+      "DOCKERFILE": "https://github.com/opensearch-project/opensearch-build/blob/main/docker/release/dockerfiles/opensearch.al2.dockerfile",
+      "com.docker.compose.config-hash": "6ef4aa3eb699d4c9e5979914b31d1bbdf3f36e7ee10565a2e89960ce8a602260",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:126f483bff9f05eaf16f4ee556eeffc28c07f8afa8efbf90c0401051cab4ea51",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "opensearch-1",
+      "com.docker.compose.service": "opensearch",
+      "com.docker.compose.version": "5.7.0",
+      "org.label-schema.build-date": "2026-10-26T19:36:09Z",
+      "org.label-schema.description": "12228",
+      "org.label-schema.license": "Apache-2.0",
+      "org.label-schema.name": "opensearch",
+      "org.label-schema.schema-version": "1.0",
+      "org.label-schema.url": "https://opensearch.org",
+      "org.label-schema.vcs-url": "https://github.com/opensearch-project/OpenSearch",
+      "org.label-schema.vendor": "OpenSearch",
+      "org.label-schema.version": "3.9.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-frontend-proxy-1",
+    "id": "2da1a16cf34b15a19a2f4dfa3e90617a742531ca34c220aa38cf37932b34e075",
+    "labels": {
+      "com.docker.compose.config-hash": "aa36781096a7e9f9dbecc7b6abd37dd319f8f05f557194a17847d8fdbb37fa90",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "load-generator:service_started:false,opamp-server:service_healthy:false,telemetry-docs:service_healthy:false,flagd-ui:service_healthy:false,frontend:service_healthy:false,grafana:service_started:false,jaeger:service_started:false",
+      "com.docker.compose.image": "sha256:3589e58e26497466ee1ab447b902e644e87c5ea697eea645dbaf81cdff891e75",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "frontend-proxy",
+      "com.docker.compose.version": "5.7.0",
+      "org.opencontainers.image.version": "22.04",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-load-generator-1",
+    "id": "4ddc9233d2d6f666b81dc8ff73bd862ad163006357170e56460b40da9b3e3f6e",
+    "labels": {
+      "com.docker.compose.config-hash": "f0c0b581cdc8348cfe5aa165755517b8beae33ee70304c9935db6e9d2deb40c2",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "flagd:service_started:false,frontend:service_healthy:false",
+      "com.docker.compose.image": "sha256:0c68f1f179f3524ce8ef45f0de8d62f77b0bca786ce6e9cc4300db9657fc5154",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "load-generator",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-frontend-1",
+    "id": "0d762c951717eb2773fc4ed4d1aaddec8973e61ca3d4e3454e1c4620c436f29c",
+    "labels": {
+      "com.docker.compose.config-hash": "97fa867a0b53ef16263d95f168ff2a790ed8796c64fb5b1ad7a59c0a9b733930",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "shipping:service_started:false,image-provider:service_healthy:false,currency:service_healthy:false,cart:service_started:false,flagd:service_started:false,otel-collector:service_started:false,quote:service_healthy:false,recommendation:service_healthy:false,product-catalog:service_started:false,ad:service_healthy:false,checkout:service_started:false",
+      "com.docker.compose.image": "sha256:50c6506361c3c14ab787fde6815cfd5a42043ba64fa652b74205d5752f539c59",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "frontend",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-checkout-1",
+    "id": "73e4dd5aee753254adb0c3f00dba36217610828982860319611d86d6dafb6f3d",
+    "labels": {
+      "com.docker.compose.config-hash": "1bc85276ea19009ad987a6dff136017fa703449b1833198e509442561832919a",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "shipping:service_started:false,payment:service_healthy:false,cart:service_started:false,otel-collector:service_started:false,currency:service_healthy:false,product-catalog:service_started:false,flagd:service_started:false,kafka:service_healthy:false,email:service_healthy:false",
+      "com.docker.compose.image": "sha256:7cf7cc2ecb7ef35b21fbf14a1056bafcf2db2deef3dc373b5af7097f02d488b2",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "checkout",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-fraud-detection-1",
+    "id": "b017dd1b5500ed60ab99dc28efb128018570e5af922e4f0eeef1a54d9826bf56",
+    "labels": {
+      "com.docker.compose.config-hash": "ebefaf52aa6f0427eec5fe67c560bba2335e541cac83b31e3306bfc79596ca33",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "kafka:service_healthy:false,otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:b194f6934eb84cfa21bab22ca2572a5a0080505eec487d13c192aae9f475f503",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "fraud-detection",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-payment-1",
+    "id": "40424632035e2b33cf70b63caf1beb0e16cb83cb6a3ed2db7576e8740242bec1",
+    "labels": {
+      "com.docker.compose.config-hash": "03bd7b78068e1eb91c9f8f8f3429f3feb2610c0566c6f460ef542c8cdf8ec301",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "flagd:service_started:false,otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:4dac90037419d7e48706212939290000f9ca931263eb937184f99e88b95c5d68",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "payment",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-image-provider-1",
+    "id": "31469d627bf7414214ee17b9d27d1009f4fa0b5d7ad3dedbe077f9e1d741f66a",
+    "labels": {
+      "com.docker.compose.config-hash": "63b388584b11722a620cc5952c4fff22a610955ae9297e0685b806ebbcf79a8b",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:e242bb1984cf6e342217986ef122dfc5100c818108d686e1e04cde46a215d951",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "image-provider",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+      "org.opencontainers.image.created": "2026-01-26T04:07:20.178Z",
+      "org.opencontainers.image.description": "Unprivileged NGINX Dockerfiles",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.revision": "eb142eabcc0a3e282aea6f1e5592cfe773e86321",
+      "org.opencontainers.image.source": "https://github.com/nginx/docker-nginx-unprivileged",
+      "org.opencontainers.image.title": "docker-nginx-unprivileged",
+      "org.opencontainers.image.url": "https://github.com/nginx/docker-nginx-unprivileged",
+      "org.opencontainers.image.version": "1.29.3-alpine-otel",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-accounting-1",
+    "id": "ce40e22494e7390d6b5a170ad268e76046804b6c01df8087b2c7cee2e7e59c7c",
+    "labels": {
+      "com.docker.compose.config-hash": "4e5a6955117aeece2b170ab0e9b1783180cca6df30e641d4a728a52fd4978919",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "kafka:service_healthy:false,otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:9cc3b69b29ca7d8e623de7d1eaa900a27c9027bde252347b1c205baa89166bd7",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "accounting",
+      "com.docker.compose.version": "5.7.0",
+      "org.opencontainers.image.version": "24.04",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-email-1",
+    "id": "d992814b858cc247cdbaa94152d8b15a1a5ad9a48c6e88451892f0a30df7e5b2",
+    "labels": {
+      "com.docker.compose.config-hash": "930af9677789114594597fcdb3d2a2fb435ffed1d69387b5d20a4ba657d80d57",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:8a5d575a95fbc9440861861ffb3d7072518b5067b043c28cbdc0b39fd1a1e4c4",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "email",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-ad-1",
+    "id": "167f51b0ae64da4297df25b647b2e7179279a73f6c535d30acb659cc66d6192e",
+    "labels": {
+      "com.docker.compose.config-hash": "b5ded63b306bb380064be4b5ca864526efb4a4191329b0b42617e1b73054cdcc",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "flagd:service_started:false,otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:d982f849d635b55c94e0f1dde610168af920f3e294187b301e2c387fddb3864e",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "ad",
+      "com.docker.compose.version": "5.7.0",
+      "org.opencontainers.image.ref.name": "ubuntu",
+      "org.opencontainers.image.version": "24.04",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-flagd-ui-1",
+    "id": "eaebc52a2afe2a4c58295cc95a60b26e68c5411f0d9a7786a13f5eb76701255f",
+    "labels": {
+      "com.docker.compose.config-hash": "9226bc8160391149a83efb624cb4d201477aad2de967cf1b61c302da9c92ebe1",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "flagd:service_started:false,otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:9dff5947aba113da7f04989ab954a97e556d4e77b50d30b3ed518d5a523c1161",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "flagd-ui",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-cart-1",
+    "id": "d35a406b17a9d8bb47843a08d8ba733683f04c2caab140bb22ed3e7acd99b833",
+    "labels": {
+      "com.docker.compose.config-hash": "08be5a9e3d2ed7a2e53f10b977cbf4f6c2480ece6da63a7b62a96bcbc03e550c",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "opamp-server:service_healthy:false,otel-collector:service_started:false,valkey-cart:service_healthy:false,flagd:service_started:false",
+      "com.docker.compose.image": "sha256:fb6b4250ed98e1a7989211b89b751b7a867327b1ffd9a1f90256f569b7ebc545",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "cart",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-currency-1",
+    "id": "75b4ad448dfc410d9d7328ff03c7fc113b1fce2bf7c9d5a56279646c78f32f5b",
+    "labels": {
+      "com.docker.compose.config-hash": "3276f70aef5a620afae462d52be7d4ea7e61eada071c34ba44130654c899a59f",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "otel-collector:service_started:false",
+      "com.docker.compose.image": "sha256:7cc255cf7f9ca51e78f00715bad3e046aeebceade53578a39ce4063b2e70a2a7",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "currency",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-astronomy-db-1",
+    "id": "504bbf8b464b46b0a937671e67babc1901ba4f9c748a51999b4f997cf15f4dcd",
+    "labels": {
+      "com.docker.compose.config-hash": "48d52b01b69f3e1b6c4491764323423deb0e5bceb9a53871684c7b6d4c85268f",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:9a74990a5c776ff210361b67616b347750c66c36ea0dfbb4f575d19fcc3d8437",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "astronomy-db",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-kafka-1",
+    "id": "d2b5fee6499360f5efcbae3164f2c09a8c3f41ff7a9aca2d618ab117cb900d3e",
+    "labels": {
+      "com.docker.compose.config-hash": "2a7761bc78aa5666cd6b8f4c1a06d196ab891e10fdd58f84424a200b1f75aaad",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:6737bed2a45ddcace34b1f24699e28c3ae5fcb88ef93fc56716c7112330d7b9d",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "kafka",
+      "com.docker.compose.version": "5.7.0",
+      "org.label-schema.build-date": "2026-06-17",
+      "org.label-schema.description": "Apache Kafka",
+      "org.label-schema.name": "kafka",
+      "org.label-schema.vcs-url": "https://github.com/apache/kafka",
+      "org.opencontainers.image.authors": "Apache Kafka",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-jaeger-1",
+    "id": "3b2de5afc6d1032740e1b03e75cf75e4bb39b0937b23e260122f96dab58fd350",
+    "labels": {
+      "com.docker.compose.config-hash": "0f2bb5f80394896f88045d1ef9c87424e61532023a25b55c06f585226d58ffdc",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:45a405b6e16cebbf8b17c4cb7939fa209dc84513f40679571f36382f7dac5d7e",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "jaeger",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-prometheus-1",
+    "id": "ebbd2ca8d50fb93b70d0fb311e39e9d076a32fb4451eee9feba48d4efae1c89e",
+    "labels": {
+      "com.docker.compose.config-hash": "fd95de18b773d9dcbcfe2e5b3d8506025f1492099f384150b1b45e1a0d6670a2",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:fdc2817c672839a89ca64038ac6e623b7e9be1e4c8bd941bbf149c387e4fbe34",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "prometheus",
+      "com.docker.compose.version": "5.7.0",
+      "io.prometheus.image.variant": "busybox",
+      "maintainer": "The Prometheus Authors <prometheus-developers@googlegroups.com>",
+      "org.opencontainers.image.authors": "The Prometheus Authors",
+      "org.opencontainers.image.description": "The Prometheus monitoring system and time series database",
+      "org.opencontainers.image.documentation": "https://prometheus.io/docs",
+      "org.opencontainers.image.licenses": "Apache License 2.0",
+      "org.opencontainers.image.source": "https://github.com/prometheus/prometheus",
+      "org.opencontainers.image.title": "Prometheus",
+      "org.opencontainers.image.url": "https://github.com/prometheus/prometheus",
+      "org.opencontainers.image.vendor": "Prometheus",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-grafana-1",
+    "id": "a51387334eba8383e5c16dddfde341048555fc070946b586238310cbb0c29a40",
+    "labels": {
+      "com.docker.compose.config-hash": "f8fbf0e4969fe84d2e5fa2883b84899218363f1643ade3d56fe4f16ba1df9aee",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:a2b9816a8dd62be7ad47ae6d1ea8894cd88742d3588872fa01bff83e79bcb17a",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "grafana",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "Grafana Labs <hello@grafana.com>",
+      "org.opencontainers.image.source": "https://github.com/grafana/grafana",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-opamp-server-1",
+    "id": "329bd295c9126cfe1fd5c394c1098d00755af36f26282b0ef64c5d60d82d48ce",
+    "labels": {
+      "com.docker.compose.config-hash": "6a3708d042abc2b78969b3630dae6357c53ed390f52ac072140f8249709d8bdb",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:2ef56d55cc6165bc41c39a2767d286ef461ee64f56c5d352ef4c011471264be2",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "opamp-server",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-otel-flagd-1",
+    "id": "3acfc190e5da119ccbd75d5d79620819169a46649b344de3b1578cd89e4008aa",
+    "labels": {
+      "com.docker.compose.config-hash": "0ba4dce2ed0ed8e0643efeeda4b4f21693bc0474a0ae14a135b6d618917a0066",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:8c6606e378c4451c399dd0dfa396ec00972a7fe6fe98661edfb13c34e09dba4a",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-otel",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otel.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "flagd",
+      "com.docker.compose.version": "5.7.0",
+      "org.opencontainers.image.created": "2026-06-01T16:51:48.023Z",
+      "org.opencontainers.image.description": "A feature flag daemon with a Unix philosophy",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.revision": "80b9e9548163c1adbd28d45ca52364956e7fa08f",
+      "org.opencontainers.image.source": "https://github.com/open-feature/flagd",
+      "org.opencontainers.image.title": "flagd",
+      "org.opencontainers.image.url": "https://github.com/open-feature/flagd",
+      "org.opencontainers.image.version": "main",
+      "research.system": "otel"
+    }
+  },
+  {
+    "name": "research-banking-ui-app-1",
+    "id": "6a4fce882ecc4cdd9d5a9ab5d5a59da2fc1e21637cf6bd0952f224e3a6654310",
+    "labels": {
+      "com.docker.compose.config-hash": "89d6cf7ab58f61e3c408639c56f8f41678bb827d7038c1c1dfc59a3f8d45d324",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "gateway:service_healthy:false",
+      "com.docker.compose.image": "sha256:6b7776badadfe819c242c45f3bd9c5a8993e0e002e489be02dd6595dda807495",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-banking",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/banking-baseline.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "ui-app",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "banking"
+    }
+  },
+  {
+    "name": "research-aks-store-admin-1",
+    "id": "e4906147e1b4010f5b789d76a222c9869938300b6c0907ec04ee1a86cfcfd5bb",
+    "labels": {
+      "com.docker.compose.config-hash": "977cdac6a8d9726004ce2638f8b33b824a2f3d9e69fcf12c383b34ccd0b6ac87",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "makeline-service:service_started:false,product-service:service_started:false",
+      "com.docker.compose.image": "sha256:ea729a71a29fca7f0ec5a1fed27502029c89d82a412866aa4a3e272b1c6a70e2",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/aks.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "store-admin",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+      "research.system": "aks-store"
+    }
+  },
+  {
+    "name": "research-aks-store-front-1",
+    "id": "ee63cb3550163c1498f9df6a509cba858d326748ecbfdb68610c3f07edf9d5f0",
+    "labels": {
+      "com.docker.compose.config-hash": "bfbaf1da33dcbd33386f1f507a6534422958faa597558d45976efd4da7e9b029",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "order-service:service_started:false,product-service:service_started:false",
+      "com.docker.compose.image": "sha256:eb0293ec9237efd3b3c0664a046ba77ebdef507532a55dbb8b712972709f8a39",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/aks.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "store-front",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+      "research.system": "aks-store"
+    }
+  },
+  {
+    "name": "research-aks-documentdb-1",
+    "id": "483e8e292f49e9a3eedaf450d933ea061f08c91e27b76f2af1815274d5b86339",
+    "labels": {
+      "com.docker.compose.config-hash": "3d5f69951ed61f60f5544c3eba1730e445440c1e276836489a2d7c30f5edf333",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:a36ab09265aee647e950772264613b257b8bf89372cba54d17c281674fdea993",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/aks.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.replace": "documentdb-1",
+      "com.docker.compose.service": "documentdb",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "aks-store"
+    }
+  },
+  {
+    "name": "research-aks-makeline-service-1",
+    "id": "d6aa36084a7bcbd4cfde8c4cbb65b793ed5918214333765922016d5cb008fb1b",
+    "labels": {
+      "com.docker.compose.config-hash": "cf8fc455a8a67832fdcbd514b39f3bce32fc5ec3f2eef1e730613265d7838650",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "documentdb:service_healthy:false,rabbitmq:service_healthy:false",
+      "com.docker.compose.image": "sha256:691173d3914c75289fe9e3bea165d6e1308fd969162bd39d12db16774ed095d1",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/aks.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "makeline-service",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "aks-store"
+    }
+  },
+  {
+    "name": "research-aks-order-service-1",
+    "id": "c0fad9e211ded826ca636c9b8663b93a644376111de7ace4cb1bb34564b7e261",
+    "labels": {
+      "com.docker.compose.config-hash": "5b01758608888b81adb47ef06309d3128d7183ab5d31a0f0001be47b3fb0bd8e",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "rabbitmq:service_healthy:false",
+      "com.docker.compose.image": "sha256:e097e91eb5130498571336a5e3739d0810db36b33a71df1e32becadd371bc568",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/aks.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "order-service",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "aks-store"
+    }
+  },
+  {
+    "name": "research-aks-rabbitmq-1",
+    "id": "f6182a62e9149828a5da0d89650fd8ecb47cc0d83bcd55f99e676efecb32c862",
+    "labels": {
+      "com.docker.compose.config-hash": "e361b3c34d901006a0806c9e2fda306baed4eecab2009ef38317d9120d07beb1",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:79f6aeb94a3ae740a661ea161191d2635b32a0887c8fc0a55aeb31facd8204af",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/aks.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "rabbitmq",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "aks-store"
+    }
+  },
+  {
+    "name": "research-boutique-redis-cart-1",
+    "id": "9dfee2b07f3c142cde5130e4a0bc6e46d2f123ee803dafee504faf1683bf322e",
+    "labels": {
+      "com.docker.compose.config-hash": "602ea4e6dd13cb93799a4ed48a537a4a6e97c26380c00afb83b47be76a4df1ea",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:b8d831cd7faefb56db98e77ad421379ec35f6b5342a8cff9c8cde2cfd02ec837",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "redis-cart",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-emailservice-1",
+    "id": "5ca74ae2a25b5ab7ff53f4679438e4938c9d6d75fdcac7939fa22220daa9f45f",
+    "labels": {
+      "com.docker.compose.config-hash": "92a4840d0566cd90f690baaf0edd23589d18606eae81cd7d358e5a027c179442",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:1142813191b50f7e74bd1d8957d3b272496e9648b745d2c9914752b94356eade",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "emailservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-paymentservice-1",
+    "id": "f00fb008fdaa77c4a16b328c20acbf2c26e87b68a8fd373096d3caa17e926f48",
+    "labels": {
+      "com.docker.compose.config-hash": "d9be23087ac402f72cb4074cc28522e9b27a25d6e32d5659075e066064092b9e",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "paymentservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-currencyservice-1",
+    "id": "1e9073902c4f08973cda943b818d861a0032b6b840a46ce96c6c9d293615d7ff",
+    "labels": {
+      "com.docker.compose.config-hash": "32260c42c7e30f0eb20ae2177adf2a02cd8cbaf10eccef108afa9ca0d2204026",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "currencyservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-checkoutservice-1",
+    "id": "797e6305eba9e2a90ade1da0f5b95e35a272bc67855118a5b29e86ac824e2d44",
+    "labels": {
+      "com.docker.compose.config-hash": "3be0f5fa26f408957e40da5111320277f1b0c68d9336ce68508b379101589172",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "checkoutservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-frontend-1",
+    "id": "595c5f684660562e8af5ea2256504927b1835d0a896ac5b0eec7e3928f0311b8",
+    "labels": {
+      "com.docker.compose.config-hash": "e8f1475b89e005cc8f2866bdf26f985fd0f402921c36f1e8da59b45285ece093",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "frontend",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-cartservice-1",
+    "id": "b6a3ef5838c53f95510db589dda4f36225e1c55ef6f8afee6c03a559c875a290",
+    "labels": {
+      "com.docker.compose.config-hash": "a743e6cf80ef4bf7f2310e581182595883fb94fce31d1c941417583ca295490b",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:e5310c2aa45732e351c55c88051700d958dc7ed2693e66405fc6c70cf080109e",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "cartservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-recommendationservice-1",
+    "id": "947c3e5a9c0c3fa5b31ce6836813319e76189e6d54f5c756a045b0010e0f88d5",
+    "labels": {
+      "com.docker.compose.config-hash": "f1b65bae59a401083ab1f2a1a7426a5c7cffb86984e79ed336e3ba62b2c0b847",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:69291992f5511e9199d08c24a3ceb6470b39461933304fbdad1c7ddfc7358fd9",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "recommendationservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-adservice-1",
+    "id": "30dd46a1665a2fe485b7276251081deb79fc4d7a30ed9d0ad3e2740eb16ad00d",
+    "labels": {
+      "com.docker.compose.config-hash": "9a81f62fd858a424db39810c9aaa6eed98b245f8bee07a75da6e4fc8c0e8d538",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "adservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-productcatalogservice-1",
+    "id": "b987789d875be1edd75c3cbb6f8bf1d0b3c71487f2f7d45b491cc51262aa2476",
+    "labels": {
+      "com.docker.compose.config-hash": "c7071abf418465c9db7d15d98995bbc03fc87958482d55cd1a3cbb7ac9b4a74b",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:ba573405e9b03ea29970185eeaf0a9de9db7400b9104695e39d4dfc0fb651cb5",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "productcatalogservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  },
+  {
+    "name": "research-boutique-shippingservice-1",
+    "id": "2dfe6b05bb5350e5016b3db27e85eb3de60118dfec2efbca1483bd13c339edb8",
+    "labels": {
+      "com.docker.compose.config-hash": "13bdba09bc678a6df67afce849c378c07eb06062dd9a1e3a7667e2984aed67b0",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:3984397422ef1b45bd8a7c6736f935f4b6a41a1724ea39f9563b26733ed633e4",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "research-boutique",
+      "com.docker.compose.project.config_files": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/boutique.compose.json",
+      "com.docker.compose.project.working_dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config",
+      "com.docker.compose.service": "shippingservice",
+      "com.docker.compose.version": "5.7.0",
+      "research.system": "boutique"
+    }
+  }
+]

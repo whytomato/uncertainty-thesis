@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_paperless_live.py", line 43, in <module>
+    s,r=upload(document,'Duplicate invoice');assert s==200,(s,r);taskwait(r,'FAILURE');assert snap('duplicate_after')==a;l.verified('duplicate_document_async_failure_no_duplicate','consume_after','duplicate_after')
+                                                                 ~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_paperless_live.py", line 36, in taskwait
+    if found and found[0]['status'] in ['SUCCESS','FAILURE']:assert found[0]['status']==status,found[0];return found[0]
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'id': 2, 'task_id': '17c29a88-1c90-4c1f-bbd0-bc8661a7792b', 'task_name': 'consume_file', 'task_file_name': 'research.pdf', 'type': 'manual_task', 'status': 'SUCCESS', 'date_created': '2026-11-09T08:03:07.165615Z', 'date_done': '2026-11-09T08:03:10.694953Z', 'result': 'Success. New document id 2 created', 'acknowledged': False, 'related_document': 2, 'duplicate_documents': [], 'owner': 2}

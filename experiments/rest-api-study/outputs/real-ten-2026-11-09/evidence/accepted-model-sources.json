@@ -1,0 +1,455 @@
+[
+  {
+    "system": "gitea",
+    "source": "evidence/gitea/20261109-160610-8cea3e/events.json",
+    "sha256": "a7097be8a8e7c22179fd40dce14e5fbaf33bfc77504aa8e665eb2ef4f49fd4ce",
+    "result": {
+      "passed": true,
+      "system": "gitea",
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_gitea_live.py",
+      "cases": [
+        "create_repository",
+        "duplicate_repository_no_change",
+        "create_issue",
+        "create_comment",
+        "associate_issue_label",
+        "invalid_issue_no_change",
+        "unauthorized_issue_no_change",
+        "database_lock_failure_no_partial_write",
+        "database_lock_recovery",
+        "close_issue_updates_related_counts",
+        "restart_persists_issue_comment_label"
+      ],
+      "http_cases": 11,
+      "non_http_cases": 1,
+      "test_sha256": "2655beba30eae9565433b5179a9fa6e709798701adcd4569b6d7db8ee8ca0ea5",
+      "contract_operations": 467
+    },
+    "test": "tests/test_gitea_live.py",
+    "run": {
+      "system": "gitea",
+      "start": 1794211570.237488,
+      "port": 46800,
+      "run_id": "20261109-160610-8cea3e"
+    },
+    "cleanup": {
+      "time": 1794211576.633601,
+      "errors": [],
+      "listening": {
+        "46800": false
+      },
+      "registry": {}
+    },
+    "non_http_checks": [
+      {
+        "pointer": "/49",
+        "observation": {
+          "kind": "verified_non_http",
+          "time": 1794211576.612381,
+          "case": "real_git_http_clone_readback",
+          "commit": "5f2dae9f8ae6860a52629b34beafee087f4b1e25",
+          "server_commit": "5f2dae9f8ae6860a52629b34beafee087f4b1e25",
+          "readme": "# database-recovery\n\nSynthetic persistence and recovery acceptance"
+        }
+      }
+    ]
+  },
+  {
+    "system": "vikunja",
+    "source": "evidence/vikunja/20261109-152406-23ed55/events.json",
+    "sha256": "fb4280890a7f5106af2660133a3d7991412ad8598855a467077ab350ae3f3d33",
+    "result": {
+      "passed": true,
+      "system": "vikunja",
+      "cases": [
+        "register_and_login",
+        "create_project",
+        "create_task",
+        "label_and_comment_relations",
+        "invalid_task_no_state_change",
+        "database_locked_no_partial_task",
+        "database_lock_recovery",
+        "complete_task",
+        "restart_persistence"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_vikunja_live.py",
+      "test_sha256": "2d2609e452b51fb89dc7e84db4adfd4fbbaf659c7cdc99ac7dd8cd09aefe03d5",
+      "database": "SQLite WAL; original 5000ms busy timeout",
+      "business": "project/task/label/comment",
+      "external_dependencies": "none required for tested business; SMTP disabled"
+    },
+    "test": "tests/test_vikunja_live.py",
+    "run": {
+      "system": "vikunja",
+      "start": 1794209046.28647,
+      "port": 46901,
+      "run_id": "20261109-152406-23ed55"
+    },
+    "cleanup": {
+      "time": 1794209052.861639,
+      "errors": [],
+      "port": 46901,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-vikunja-20261109-152406-23ed55-db"
+      ]
+    },
+    "non_http_checks": []
+  },
+  {
+    "system": "memos",
+    "source": "evidence/memos/20261109-152620-487ca7/events.json",
+    "sha256": "0e1d44840a41795e6419e8435ee1e7b549b8fb7b083ab58619e097326ecfbdd8",
+    "result": {
+      "passed": true,
+      "system": "memos",
+      "cases": [
+        "create_account_and_signin",
+        "create_space_membership",
+        "create_space_memo",
+        "comment_and_relation",
+        "space_visibility_requires_space",
+        "write_lock_failure",
+        "write_lock_recovery",
+        "archive_memo",
+        "restart_persistence",
+        "delete_memo_comment_subtree"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_memos_live.py",
+      "test_sha256": "3b2d83c9bab5c37751c4535da8368ca126c110a7a9c7feda823947aec7b0b2e1",
+      "database": "SQLite WAL; original 10000ms busy timeout",
+      "business": "space/membership/memo/comment/archive/delete"
+    },
+    "test": "tests/test_memos_live.py",
+    "run": {
+      "system": "memos",
+      "start": 1794209180.056654,
+      "port": 46902,
+      "run_id": "20261109-152620-487ca7"
+    },
+    "cleanup": {
+      "time": 1794209196.3991182,
+      "errors": [],
+      "port": 46902,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-memos-20261109-152620-487ca7-data"
+      ]
+    },
+    "non_http_checks": []
+  },
+  {
+    "system": "linkding",
+    "source": "evidence/linkding/20261109-152913-c1ea8c/events.json",
+    "sha256": "aca0dfa9773ad36c04484b31dd99ba4aa43adf414d03fee6967478f18929fd50",
+    "result": {
+      "passed": true,
+      "system": "linkding",
+      "cases": [
+        "fetch_and_create_tagged_bookmark",
+        "invalid_url_no_state_change",
+        "update_tags_and_read_state",
+        "database_write_lock_failure",
+        "database_write_lock_recovery",
+        "archive_bookmark",
+        "restart_persistence",
+        "delete_bookmark_clears_associations"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_linkding_live.py",
+      "test_sha256": "02ced21e753d37957dbad5deb7f24b88d43e79549719a3a9c4266d677812d8ca",
+      "database": "SQLite file, original Django settings",
+      "business": "bookmark metadata fetch/tags/read/archive/delete",
+      "limit": "archive here is bookmark flag; not proof of Internet Archive or HTML snapshot success"
+    },
+    "test": "tests/test_linkding_live.py",
+    "run": {
+      "system": "linkding",
+      "start": 1794209353.3642828,
+      "port": 46903,
+      "run_id": "20261109-152913-c1ea8c"
+    },
+    "cleanup": {
+      "time": 1794209384.5869608,
+      "errors": [],
+      "port": 46903,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-linkding-20261109-152913-c1ea8c-data"
+      ]
+    },
+    "non_http_checks": []
+  },
+  {
+    "system": "miniflux",
+    "source": "evidence/miniflux/20261109-153240-80e165/events.json",
+    "sha256": "2dc59a05baf8be9e8242cdd17365202bcfde6bd72ad14c410f113fdbe678613e",
+    "result": {
+      "passed": true,
+      "system": "miniflux",
+      "cases": [
+        "create_category",
+        "fetch_feed_and_persist_entry",
+        "read_and_bookmark_entry",
+        "invalid_category_no_write",
+        "feed_origin_failure_retains_entries",
+        "feed_origin_recovery_without_duplicate",
+        "database_outage_no_partial_business_write",
+        "database_reconnect_and_retry",
+        "restart_persistence"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_miniflux_live.py",
+      "test_sha256": "a220eabae97d631972713817fbbed33a76fcef71e5cef11469b5dbef8a82cbb1",
+      "database": "PostgreSQL 18, pgdata named volume",
+      "business": "category/feed/article/read/bookmark plus origin and database outages"
+    },
+    "test": "tests/test_miniflux_live.py",
+    "run": {
+      "system": "miniflux",
+      "start": 1794209560.8497999,
+      "port": 46904,
+      "run_id": "20261109-153240-80e165"
+    },
+    "cleanup": {
+      "time": 1794209585.988298,
+      "errors": [],
+      "port": 46904,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-miniflux-20261109-153240-80e165-postgres"
+      ]
+    },
+    "non_http_checks": []
+  },
+  {
+    "system": "kanboard",
+    "source": "evidence/kanboard/20261109-153605-46addd/events.json",
+    "sha256": "a1d33debcdfaea48bfc10bd1d97a16296ba5e005dd478501f38e8b4f1b91bdd4",
+    "result": {
+      "passed": true,
+      "system": "kanboard",
+      "cases": [
+        "authenticated_project_list",
+        "create_project_and_columns",
+        "create_task",
+        "create_subtask_and_comment",
+        "invalid_task_rpc_false_no_write",
+        "database_write_lock_failure",
+        "database_write_lock_recovery",
+        "close_task",
+        "restart_persistence"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_kanboard_live.py",
+      "test_sha256": "846f778bef88a02b735a5e2b21bba08b942d1e3f2ed5b60a11caeda664bf3f78",
+      "database": "SQLite via original PHP PDO",
+      "business": "project/column/task/subtask/comment",
+      "protocol": "JSON-RPC over HTTP; method count separate from route count"
+    },
+    "test": "tests/test_kanboard_live.py",
+    "run": {
+      "system": "kanboard",
+      "start": 1794209765.321871,
+      "port": 46905,
+      "run_id": "20261109-153605-46addd",
+      "support_sha256_at_start": "8fe8e17bdce1a2fef9dbfd399fd46dab2b875189ebf37066cbf6124e0bfd16d1"
+    },
+    "cleanup": {
+      "time": 1794209802.799202,
+      "errors": [],
+      "port": 46905,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-kanboard-20261109-153605-46addd-data",
+        "rt-kanboard-20261109-153605-46addd-app-auto-0",
+        "rt-kanboard-20261109-153605-46addd-app-auto-2"
+      ]
+    },
+    "non_http_checks": []
+  },
+  {
+    "system": "freshrss",
+    "source": "evidence/freshrss/20261109-154326-d3c938/events.json",
+    "sha256": "711d1c1cd3935ad6798d4bd5f1a1fc3acfab70af0f247efd30e5e912db0cdd81",
+    "result": {
+      "passed": true,
+      "system": "freshrss",
+      "cases": [
+        "official_install_and_api_login",
+        "subscribe_and_fetch_article",
+        "move_feed_to_category",
+        "read_and_star_article",
+        "invalid_subscription_action_no_write",
+        "database_lock_reports_business_error",
+        "database_lock_recovery",
+        "restart_persistence"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_freshrss_live.py",
+      "test_sha256": "648e4ab3aa4a9e1b4f4e7f43891ac25d34474930a8dbe5df5fd4ae44a2e093ee",
+      "database": "SQLite per-user persistent database",
+      "business": "RSS subscription/category/article read/star; original Google Reader compatible API"
+    },
+    "test": "tests/test_freshrss_live.py",
+    "run": {
+      "system": "freshrss",
+      "start": 1794210206.9143438,
+      "port": 46906,
+      "run_id": "20261109-154326-d3c938",
+      "support_sha256_at_start": "279ee707403ff87db9cecd586e4ecbaf2fa6538f2807bbfa906e6f924de16520"
+    },
+    "cleanup": {
+      "time": 1794210292.352706,
+      "errors": [],
+      "port": 46906,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-freshrss-20261109-154326-d3c938-data"
+      ]
+    },
+    "non_http_checks": []
+  },
+  {
+    "system": "navidrome",
+    "source": "evidence/navidrome/20261109-154508-5fd67c/events.json",
+    "sha256": "e5f88152a4cc151d05b851b658739d35388c3a1a54a0b2b3b87d8b09f8a2e425",
+    "result": {
+      "passed": true,
+      "system": "navidrome",
+      "cases": [
+        "create_administrator",
+        "scan_real_audio_into_database",
+        "create_playlist_with_track",
+        "star_song",
+        "download_exact_original_audio",
+        "nonexistent_playlist_rejected",
+        "database_lock_business_failure",
+        "database_lock_recovery",
+        "restart_persistence"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_navidrome_live.py",
+      "test_sha256": "44aa7c2edd7301ba4f665fa6647ccc253e3ff87546dcd3348fb8bd44d20481d2",
+      "database": "SQLite WAL, original 15000ms busy timeout",
+      "business": "music scan/playlist/track/star/download",
+      "protocol": "Subsonic HTTP API; status field checked separately from HTTP status"
+    },
+    "test": "tests/test_navidrome_live.py",
+    "run": {
+      "system": "navidrome",
+      "start": 1794210308.159541,
+      "port": 46907,
+      "run_id": "20261109-154508-5fd67c",
+      "support_sha256_at_start": "279ee707403ff87db9cecd586e4ecbaf2fa6538f2807bbfa906e6f924de16520"
+    },
+    "cleanup": {
+      "time": 1794210399.4145548,
+      "errors": [],
+      "port": 46907,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-navidrome-20261109-154508-5fd67c-data",
+        "rt-navidrome-20261109-154508-5fd67c-music"
+      ]
+    },
+    "non_http_checks": []
+  },
+  {
+    "system": "mealie",
+    "source": "evidence/mealie/20261109-155210-9b5b0f/events.json",
+    "sha256": "1e99f958df260bce3c2e3fda940612cacc2b649fa0e4d1d3e58da6a894c07997",
+    "result": {
+      "passed": true,
+      "system": "mealie",
+      "cases": [
+        "bootstrap_login",
+        "create_recipe",
+        "plan_recipe_for_dinner",
+        "create_grocery_list_and_item",
+        "check_grocery_item",
+        "invalid_date_no_write",
+        "database_lock_no_partial_recipe",
+        "database_lock_recovery",
+        "restart_persistence"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_mealie_live.py",
+      "test_sha256": "f04df062ab2eee5f9dfd5c8445252634bd351bc52d8994f980a05b7ce75a9fdb",
+      "database": "SQLite persistent /app/data/mealie.db",
+      "business": "recipe/meal plan/shopping list/item completion",
+      "limits": "optional AI and external recipe import not configured or verified"
+    },
+    "test": "tests/test_mealie_live.py",
+    "run": {
+      "system": "mealie",
+      "start": 1794210730.3330328,
+      "port": 46908,
+      "run_id": "20261109-155210-9b5b0f",
+      "support_sha256_at_start": "f63e7c19cc3f404ce0b6a00f499523ab4e1a55b77bfaf41f613e95ac49126d9d"
+    },
+    "cleanup": {
+      "time": 1794210746.3023949,
+      "errors": [],
+      "port": 46908,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-mealie-20261109-155210-9b5b0f-data"
+      ]
+    },
+    "non_http_checks": []
+  },
+  {
+    "system": "paperless",
+    "source": "evidence/paperless/20261109-160433-5171cb/events.json",
+    "sha256": "3a66e69b858b9dc5ff35ba2a07997e21a758eac68e94984d804bbb62968845b3",
+    "result": {
+      "passed": true,
+      "system": "paperless",
+      "cases": [
+        "original_service_login",
+        "create_tag_and_correspondent",
+        "upload_queue_extract_and_persist_document",
+        "duplicate_document_async_failure_no_duplicate",
+        "invalid_tag_no_write",
+        "broker_outage_no_document_commit",
+        "broker_recovery_consumes_exactly_one",
+        "database_outage_no_business_write",
+        "database_recovery",
+        "restart_persistence"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_paperless_live.py",
+      "test_sha256": "a3180a953b6bfbe283ebc9fde9f2d5fafd96f97476ade3bcae92833b926bf2aa",
+      "database": "PostgreSQL 18",
+      "middleware": "Valkey 9 actual broker plus original Celery worker and document parser",
+      "business": "PDF upload/async extraction/tag/correspondent/duplicate detection",
+      "limits": "Office converters, mail ingestion, cloud AI and image OCR accuracy not verified"
+    },
+    "test": "tests/test_paperless_live.py",
+    "run": {
+      "system": "paperless",
+      "start": 1794211473.31528,
+      "port": 46909,
+      "run_id": "20261109-160433-5171cb",
+      "support_sha256_at_start": "63be164036fa7147bca7386585a03512b315e8037ed7eec6b7976bcdd7a79f66"
+    },
+    "cleanup": {
+      "time": 1794211545.0974238,
+      "errors": [],
+      "port": 46909,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-paperless-20261109-160433-5171cb-postgres",
+        "rt-paperless-20261109-160433-5171cb-valkey",
+        "rt-paperless-20261109-160433-5171cb-data",
+        "rt-paperless-20261109-160433-5171cb-media",
+        "rt-paperless-20261109-160433-5171cb-consume",
+        "rt-paperless-20261109-160433-5171cb-export"
+      ]
+    },
+    "non_http_checks": []
+  }
+]

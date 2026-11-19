@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "account_outage_recovery_cosmos_unchanged",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json",
+  "evidence_sha256": "8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "status": 502,
+      "evidence_pointer": "/15",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "12df1b49976abe316c8e8871ebcd873ee912ea0808ce360cb2ae0560e78ab316",
+      "start": 1794223255.889502,
+      "end": 1794223266.021918
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "status": 502,
+      "evidence_pointer": "/17",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "12df1b49976abe316c8e8871ebcd873ee912ea0808ce360cb2ae0560e78ab316",
+      "start": 1794223266.1338398,
+      "end": 1794223266.135983
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "status": 200,
+      "evidence_pointer": "/18",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "0057ea53b345d6161a9e9350c59d8ea8ac99166013d54fdca2f54fe51bc356f8",
+      "start": 1794223268.146313,
+      "end": 1794223268.398077
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

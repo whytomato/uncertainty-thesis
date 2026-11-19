@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "shopping_agent_order_readback",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/shopping/agent-order-explicit-events.json",
+  "evidence_sha256": "42d45f3550719f0ec3dded485c65f85fca787e1e6642e2aa555b04bd19e5d1f8",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45420/api/v1/products/1",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "f1b155e259ac5ab54599a41d257d56281bf863baeb6c7366e726f117f3cd9d75",
+      "start": 1793782620.079614,
+      "end": 1793782620.097888
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45500/api/v1/agent?conversationId=a79bf91d-7ec8-4406-b034-e267226cef81&userInput=Please+call+createOrder+exactly+once+with+this+data%2C+then+return+its+orderId%3A+%7B%22customerName%22%3A+%22Research+Agent%22%2C+%22customerEmail%22%3A+%22agent-8c5e424b%40example.com%22%2C+%22items%22%3A+%5B%7B%22productId%22%3A+1%2C+%22productName%22%3A+%22Wireless+Gaming+Mouse%22%2C+%22quantity%22%3A+1%2C+%22unitPrice%22%3A+59.99%7D%5D%7D",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "66ab0d060170311c920e008214abb25e5ded9fb8e5aab89bd8c021cc9b4a86ac",
+      "start": 1793782620.09845,
+      "end": 1793782642.08059
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45430/api/v1/orders",
+      "status": 200,
+      "evidence_pointer": "/2",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "a80997953a6243791561630fa77e53199eeb688c6b3c8dc9b280a80ba683d815",
+      "start": 1793782642.0809228,
+      "end": 1793782642.0959208
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

@@ -1,0 +1,307 @@
+[
+  {
+    "time": 1793176233.7183511,
+    "kind": "process_start",
+    "name": "fight-real-narration",
+    "pid": 78723,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx512m",
+      "-Dquarkus.http.host=127.0.0.1",
+      "-Dquarkus.http.port=38487",
+      "-Dquarkus.otel.enabled=false",
+      "-Dquarkus.langchain4j.openai.api-key=local-only-unused",
+      "-Dquarkus.langchain4j.openai.base-url=http://127.0.0.1:11435/v1/",
+      "-Dquarkus.langchain4j.openai.chat-model.model-name=qwen3-vl:8b",
+      "-Dquarkus.langchain4j.openai.timeout=240s",
+      "-Dquarkus.langchain4j.openai.max-retries=1",
+      "-Dquarkus.langchain4j.openai.log-requests=true",
+      "-Dquarkus.langchain4j.openai.log-responses=true",
+      "-Dquarkus.langchain4j.openai.enable-integration=true",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-narration/target/quarkus-app/quarkus-run.jar"
+    ]
+  },
+  {
+    "time": 1793176234.7807229,
+    "kind": "process_start",
+    "name": "fight-app",
+    "pid": 78726,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx512m",
+      "-Dquarkus.http.host=127.0.0.1",
+      "-Dquarkus.http.port=38482",
+      "-Dquarkus.mongodb.connection-string=mongodb://127.0.0.1:38417",
+      "-Dquarkus.mongodb.database=fights_live_research",
+      "-Dquarkus.otel.enabled=false",
+      "-Dkafka.bootstrap.servers=127.0.0.1:39092",
+      "-Dmp.messaging.connector.smallrye-kafka.apicurio.registry.url=http://127.0.0.1:38486/apis/registry/v2",
+      "-Dquarkus.rest-client.narration-client.url=http://127.0.0.1:38487",
+      "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/narrateFight\".timeout.value=180",
+      "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/narrateFight\".timeout.unit=seconds",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-fights/target/quarkus-app/quarkus-run.jar"
+    ]
+  },
+  {
+    "time": 1793176240.5839858,
+    "kind": "http",
+    "method": "POST",
+    "path": "/api/fights",
+    "request": {
+      "hero": {
+        "name": "Captain Sunwaffle",
+        "level": 10,
+        "powers": "Flying and making waffles",
+        "picture": "https://example.test/hero.png"
+      },
+      "villain": {
+        "name": "Doctor Moonpickle",
+        "level": 100,
+        "powers": "Clever wordplay and harmless confetti",
+        "picture": "https://example.test/villain.png"
+      },
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly nonviolent puzzle contest.",
+        "picture": "https://example.test/park.png"
+      }
+    },
+    "status": 200,
+    "response": {
+      "id": "6ae1b2b008fa7c87a0a2e505",
+      "fightDate": "2026-10-28T08:30:40.438187Z",
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPowers": "Clever wordplay and harmless confetti",
+      "winnerPicture": "https://example.test/villain.png",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPowers": "Flying and making waffles",
+      "loserPicture": "https://example.test/hero.png",
+      "winnerTeam": "villains",
+      "loserTeam": "heroes",
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly nonviolent puzzle contest.",
+        "picture": "https://example.test/park.png"
+      }
+    },
+    "seconds": 0.201
+  },
+  {
+    "time": 1793176240.610194,
+    "kind": "http",
+    "method": "GET",
+    "path": "/api/fights/6ae1b2b008fa7c87a0a2e505",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": "6ae1b2b008fa7c87a0a2e505",
+      "fightDate": "2026-10-28T08:30:40.438Z",
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPowers": "Clever wordplay and harmless confetti",
+      "winnerPicture": "https://example.test/villain.png",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPowers": "Flying and making waffles",
+      "loserPicture": "https://example.test/hero.png",
+      "winnerTeam": "villains",
+      "loserTeam": "heroes",
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly nonviolent puzzle contest.",
+        "picture": "https://example.test/park.png"
+      }
+    },
+    "seconds": 0.026
+  },
+  {
+    "time": 1793176240.6104882,
+    "kind": "mongo_roundtrip",
+    "fight_id": "6ae1b2b008fa7c87a0a2e505",
+    "response_date": "2026-10-28T08:30:40.438187Z",
+    "persisted_date": "2026-10-28T08:30:40.438Z"
+  },
+  {
+    "time": 1793176243.676322,
+    "kind": "registered_avro_event_decoded",
+    "content_id": 1,
+    "schema": {
+      "type": "record",
+      "name": "Fight",
+      "namespace": "io.quarkus.sample.superheroes.fight.schema",
+      "doc": "Fight entity",
+      "fields": [
+        {
+          "name": "id",
+          "type": [
+            "null",
+            {
+              "type": "string",
+              "avro.java.string": "String"
+            }
+          ],
+          "default": null
+        },
+        {
+          "name": "fightDate",
+          "type": {
+            "type": "long",
+            "logicalType": "timestamp-micros"
+          }
+        },
+        {
+          "name": "winnerName",
+          "type": {
+            "type": "string",
+            "avro.java.string": "String"
+          }
+        },
+        {
+          "name": "winnerLevel",
+          "type": "int"
+        },
+        {
+          "name": "winnerPicture",
+          "type": [
+            "null",
+            {
+              "type": "string",
+              "avro.java.string": "String"
+            }
+          ],
+          "default": null
+        },
+        {
+          "name": "loserName",
+          "type": {
+            "type": "string",
+            "avro.java.string": "String"
+          }
+        },
+        {
+          "name": "loserLevel",
+          "type": "int"
+        },
+        {
+          "name": "loserPicture",
+          "type": [
+            "null",
+            {
+              "type": "string",
+              "avro.java.string": "String"
+            }
+          ],
+          "default": null
+        },
+        {
+          "name": "winnerTeam",
+          "type": {
+            "type": "string",
+            "avro.java.string": "String"
+          }
+        },
+        {
+          "name": "loserTeam",
+          "type": {
+            "type": "string",
+            "avro.java.string": "String"
+          }
+        }
+      ]
+    },
+    "event": {
+      "id": "6ae1b2b008fa7c87a0a2e505",
+      "fightDate": "2026-10-28 08:30:40.438187+00:00",
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPicture": "https://example.test/villain.png",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPicture": "https://example.test/hero.png",
+      "winnerTeam": "villains",
+      "loserTeam": "heroes"
+    }
+  },
+  {
+    "time": 1793176243.676662,
+    "kind": "kafka_event",
+    "topic": "fights",
+    "partition": 0,
+    "offset": 3,
+    "fight_id": "6ae1b2b008fa7c87a0a2e505",
+    "value_base64": "AAAAAAECMDZhZTFiMmIwMDhmYTdjODdhMGEyZTUwNdbupY3MuK8GIkRvY3RvciBNb29ucGlja2xlyAECQGh0dHBzOi8vZXhhbXBsZS50ZXN0L3ZpbGxhaW4ucG5nIkNhcHRhaW4gU3Vud2FmZmxlFAI6aHR0cHM6Ly9leGFtcGxlLnRlc3QvaGVyby5wbmcQdmlsbGFpbnMMaGVyb2Vz",
+    "headers": [],
+    "validation": "Actual binary event contains unique persisted id and both participants; no simulated producer or consumer response."
+  },
+  {
+    "time": 1793176243.687188,
+    "kind": "registry_artifacts",
+    "response": {
+      "artifacts": [
+        {
+          "id": "fights-value",
+          "name": "Fight",
+          "createdOn": "2026-10-28T08:24:42Z",
+          "createdBy": "",
+          "type": "AVRO",
+          "labels": [],
+          "state": "ENABLED",
+          "modifiedOn": "2026-10-28T08:24:42Z",
+          "modifiedBy": ""
+        }
+      ],
+      "count": 1
+    }
+  },
+  {
+    "time": 1793176357.254477,
+    "kind": "http",
+    "method": "POST",
+    "path": "/api/fights/narrate",
+    "request": {
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPowers": "Clever wordplay and harmless confetti",
+      "winnerPicture": "https://example.test/villain.png",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPowers": "Flying and making waffles",
+      "loserPicture": "https://example.test/hero.png",
+      "winnerTeam": "villains",
+      "loserTeam": "heroes",
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly nonviolent puzzle contest.",
+        "picture": "https://example.test/park.png"
+      }
+    },
+    "status": 200,
+    "response": "Maple Park’s annual \"Puzzle Palooza\" was usually a sweet, sticky affair—until Doctor Moonpickle decided to \"enhance\" the wordplay challenge. Captain Sunwaffle, soaring overhead with a sizzling stack of golden waffles, tried to \"solve\" the riddle: \"What’s the best way to eat a puzzle?\" He cheerfully announced, \"Waffle-able!\" with a grin. But Moonpickle, perched on a confetti-covered bench, just winked and declared, \"Nonsense! It’s *waffle-able*! You’re *waffle-able*!\" The park’s cheerful chatter instantly turned into a confused chorus of \"Waffle-able?!\" as Moonpickle’s confetti cannon spun into action.\n\nCaptain Sunwaffle, trying to stay airborne while juggling his waffle-making kit, attempted a playful \"waffle-able\" flip. But Moonpickle’s confetti, shaped like tiny, harmless waffles, swirled around him like a sugary snowstorm. \"You’re *waffle-able*!\" Moonpickle repeated, his words bouncing off the confetti like playful bouncy balls. Sunwaffle’s waffle-creation powers, usually so dependable, suddenly felt... *confetti-adjacent*. He tried to fly *through* the confetti, but it just gently tickled his wings and made his waffle stack wobble precariously.\n\nThe contest’s organizer, Ms. Pudding, called for a \"confetti ceasefire\" as Moonpickle’s harmless confetti formed a tiny, shimmering \"Waffle-able\" trophy. Sunwaffle, still mid-air, gently landed his waffle stack on the ground, looking slightly bewildered. \"I... I win?\" he asked, holding up a perfectly round waffle. Moonpickle beamed, \"Only if you *waffle-able*! You’re *waffle-able*!\" The park erupted in laughter, not confusion, as the confetti gently settled into a neat, waffle-shaped pile. Captain Sunwaffle just chuckled, \"Alright, Moonpickle, you win the *waffle-able* contest! Next time, maybe *waffle-able* waffles?\" \n\nThe park buzzed with renewed cheer. Moonpickle’s harmless confetti now decorated the victory cake, while Captain Sunwaffle, dusting off a single confetti-waffle, promised to bring \"waffle-able\" snacks for the next puzzle. The contest’s true winner? The sheer, sugary joy of a friendly, confetti-filled day where words, not weapons, decided the outcome. Everyone agreed: Maple Park’s best \"waffle-able\" moment was definitely *waffle-able*!",
+    "seconds": 113.681
+  },
+  {
+    "time": 1793176357.255255,
+    "kind": "real_business_chain_completed",
+    "fight_id": "6ae1b2b008fa7c87a0a2e505",
+    "winner": "Doctor Moonpickle",
+    "boundary": "Direct original APIs; UI and random fighter/location lookup not included. Model semantic result requires reading recorded narration."
+  },
+  {
+    "time": 1793176357.335823,
+    "kind": "process_stop",
+    "name": "fight-app",
+    "code": 143
+  },
+  {
+    "time": 1793176357.373603,
+    "kind": "process_stop",
+    "name": "fight-real-narration",
+    "code": 143
+  }
+]

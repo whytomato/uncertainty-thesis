@@ -1,0 +1,242 @@
+{
+  "method": "AALpy 2.0.0 Moore RPNI generalized state merging; transition output is destination Moore output",
+  "input_completion": null,
+  "unknown_edges": "not specified; fail prediction if requested",
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "access": [],
+      "observation": {
+        "selected_task_status": null,
+        "selected_thread_exists": false
+      }
+    },
+    {
+      "id": "s1",
+      "access": [
+        "ask_sql"
+      ],
+      "observation": {
+        "selected_task_status": "FINISHED",
+        "selected_thread_exists": false
+      }
+    },
+    {
+      "id": "s2",
+      "access": [
+        "ask_sql",
+        "observe"
+      ],
+      "observation": {
+        "selected_task_status": "FINISHED",
+        "selected_thread_exists": false
+      }
+    },
+    {
+      "id": "s3",
+      "access": [
+        "ask_sql",
+        "observe",
+        "execute_sql"
+      ],
+      "observation": {
+        "selected_task_status": "FINISHED",
+        "selected_thread_exists": false
+      }
+    },
+    {
+      "id": "s4",
+      "access": [
+        "ask_sql",
+        "observe",
+        "save_thread"
+      ],
+      "observation": {
+        "selected_task_status": "FINISHED",
+        "selected_thread_exists": true
+      }
+    },
+    {
+      "id": "s5",
+      "access": [
+        "ask_sql",
+        "observe",
+        "save_thread",
+        "observe"
+      ],
+      "observation": {
+        "selected_task_status": "FINISHED",
+        "selected_thread_exists": true
+      }
+    },
+    {
+      "id": "s6",
+      "access": [
+        "ask_sql",
+        "observe",
+        "save_thread",
+        "observe",
+        "execute_sql"
+      ],
+      "observation": {
+        "selected_task_status": "FINISHED",
+        "selected_thread_exists": true
+      }
+    },
+    {
+      "id": "s7",
+      "access": [
+        "ask_sql",
+        "observe",
+        "save_thread",
+        "observe",
+        "ask_sql"
+      ],
+      "observation": {
+        "selected_task_status": "FINISHED",
+        "selected_thread_exists": true
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": null,
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s0",
+      "input": "ask_sql",
+      "output": {
+        "candidate_sql_present": true,
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "input": "execute_sql",
+      "output": {
+        "independent_result_matches": true,
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s2",
+      "input": "save_thread",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        },
+        "thread_response_persisted": true
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s3",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s4",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "input": "execute_sql",
+      "output": {
+        "independent_result_matches": true,
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s5",
+      "input": "ask_sql",
+      "output": {
+        "candidate_sql_present": true,
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s7"
+    },
+    {
+      "from": "s5",
+      "input": "save_thread",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        },
+        "thread_response_persisted": true
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s6",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s7",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s5"
+    }
+  ]
+}

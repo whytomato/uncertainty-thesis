@@ -1,0 +1,45 @@
+from pathlib import Path
+import json,hashlib,collections,re,time
+O=Path(__file__).resolve().parents[1];ROOT=O.parents[1]
+rows=json.loads((O/'evidence/repository-measurements.json').read_text())['repositories'];by={r['system']:r for r in rows};stars={r['system']:r for r in json.loads((O/'evidence/original-stars.json').read_text())}
+# Decisions are research judgments. Facts below are linked to inspected pinned sources and prior live evidence.
+data=[
+('petclinic','Spring Petclinic Microservices','原项目 / 业务微服务 / 小规模对照','保留。Customers、Visits、Vets 分工明确，Gateway 聚合与 GenAI 工具访问涉及跨服务数据；Visits 有独立数据库状态。它规模较小，但不是空接口，适合检验小规模系统中的时间、工具参数与持久化差异。','Customers、Visits、Vets；Gateway、GenAI；Config、Discovery 属支撑组件','HSQLDB：Customers/Vets 本轮历史配置为内存，Visits 为文件；源码另含 MySQL schema。Eureka、Config 是可部署支撑组件，历史本地验收未全部启用。','owners、pets、visits、vets/specialties；历史日期写入/SQL 回读和 Gateway 聚合；Customers/Vets 重启保留尚不能宣称通过。','spring-petclinic-visits-service/src/main/resources/db/mysql/schema.sql'),
+('quarkus','Quarkus Super Heroes','原项目 / 业务微服务','保留。独立角色服务、对战聚合、地点 gRPC、Kafka 事件与统计，以及 AI 旁白，提供同步和异步传播的交叉证据。Quarkus 是底层框架，选的是其 Super Heroes 业务应用。','Heroes、Villains、Fights、Locations、Statistics、Narration、Fight Image','Hero/Villain PostgreSQL 18；Locations MariaDB 11.5；Fight MongoDB；Kafka + Apicurio Avro；统计在内存。','SQL 角色 → MongoDB 对战 → Kafka offset → 统计读回；真实旁白有段数约束失败；图片生成提供方未通过。','rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java'),
+('banking','Online Banking','原项目 / 业务微服务','保留。账户、转账、流水、持久化与异步处理具有真实状态关联，可检验部分失败和恢复；AI 云依赖缺口必须保留。','Gateway；客户、账户、交易等 .NET 服务；Redis Streams Go processor；Foundry worker/copilot 是待验组件','Cosmos DB vNext 本地模拟器：12 个容器与分区键；Redis Streams；Foundry 为外部依赖。','历史转账 25：1000/100 → 975/125，两边流水和 Redis/Cosmos 读回；缺模型风控返回 503。Foundry 开户与 copilot 未验收。',''),
+('eshop','eShop','原项目 / 业务微服务','保留。Catalog、Basket、Ordering、Identity 与异步订单处理具有不同数据所有权；订单状态和购物车清理可由数据库与事件互证。','Catalog、Basket gRPC、Ordering、Identity、Webhooks、PaymentProcessor；WebApp/BFF；Aspire 只作编排','PostgreSQL+pgvector：catalogdb、identitydb、orderingdb、webhooksdb；Redis 购物车；RabbitMQ 事件。','Submitted → AwaitingValidation → StockConfirmed → Paid 与 SQL 一致；PaymentProcessor 是模拟支付。可选聊天未启用，不能计为真实 AI 通过。','src/eShop.AppHost/Program.cs'),
+('otel','OpenTelemetry Astronomy Shop','原项目 / 业务微服务 / 传播对照','保留。相比 Boutique，多了订单异步落库与较完整的跨服务 trace，可研究 HTTP/gRPC/Kafka 混合传播；AI Agent 和镜像源码对应仍须补验。','商品、购物车、Checkout、Accounting 等业务服务；Collector/Jaeger/Prometheus/OpenSearch 属可观测支撑，不计业务服务','Valkey 购物车；PostgreSQL 商品与 accounting orders/order_items；Kafka 订单；OpenSearch 日志、Prometheus 指标、Jaeger 内存追踪。','历史订单/SQL/Kafka/11 服务同 trace 已对应；支付和邮件是模拟。历史镜像 revision 与固定源码不完全一致，不能用源码直接解释该次运行的内部行为。Shopping Agent 默认 VCR 路径尚不能算真实模型通过。','docker-compose.yml'),
+('aks-store','AKS Store','原项目 / 业务微服务 / 异步状态对照','保留。商品、下单、制作处理独立，RabbitMQ 消费后写入 DocumentDB；状态 0/1/2 能逐次读回，AI 商品文案也有原链路证据。','Product、Order、MakeLine、AI；Store Front/Admin 为前端','Product 目录内存；RabbitMQ 订单队列；DocumentDB（PostgreSQL Mongo 兼容接口）orderdb.orders。','历史 order 0 → 1 → 2 与独立数据库记录一致；短随机 ID 冲突未测；图片服务缺可用提供方。','docker-compose.yml'),
+('onyx','Onyx','新增产品 / 分布式 AI 应用','补入。持久化聊天、连接器索引、文件存储、检索与独立模型服务构成较长业务链。后台 worker 不算独立业务微服务。','API、后台索引/Celery worker、推理/索引 model server、Web、MCP；可选 code interpreter','固定 v5.1.0 Compose：PostgreSQL 15.2、OpenSearch 3.6.0、Redis 7.4、SeaweedFS 4.47；MinIO 为可选旧存储。','document、connector_credential_pair、chat_session、chat_message 等数据库实体；索引可见性、权限传播、模型失败与消息持久化需要实测。','backend/onyx/db/models.py'),
+('weknora','WeKnora','新增产品 / 主应用加文档解析服务','补入。知识库、文件、分块、会话、Agent、权限和异步处理有完整业务实体。核心业务多在同一 Go 应用内，不能把目录模块算成微服务。','Go API/业务与任务处理、独立 docreader（默认 gRPC）、前端、原生 Agent 工具；可选 sandbox/MCP','固定 v0.9.0 默认 PostgreSQL（ParadeDB 0.25.11-pg17）、Redis 7、local files；docreader 50051。Qdrant/Milvus/MinIO/Neo4j 等是可选 profile，不能写成已全部启用。','knowledge_bases、knowledge/chunks、sessions/messages 的类型与路由；解析/索引/检索与租户权限是待测状态。','internal/router/routes_knowledge.go'),
+('wrenai','WrenAI GenBI 应用','新增产品 / 多服务 AI 数据应用','补入固定应用版 0.29.2。UI/GraphQL、AI Service、Wren Engine/Ibis 与 Qdrant 分工明确，SQL 生成、校验、纠错和实际查询构成研究链。当前最新仓库产品方向不同，不能把新 CLI/SDK 版本混入本次应用源码。','Wren UI、Wren AI Service、Wren Engine、Ibis server；bootstrap 是初始化任务','应用版 .env：UI 0.32.3、AI 0.29.3、Engine/Ibis 0.22.0、Qdrant 1.15.0、SQLite 元数据；分析数据源另接。','UI 项目/线程元数据与 AI 临时任务结果必须区分；_ask_results 是 TTLCache，不是持久化任务表。allow_dry_plan_fallback 默认 true，需要单独验证其降级边界。SQL Engine 为外部仓库依赖，不计入本仓库代码量。','wren-ai-service/src/web/v1/services/ask.py'),
+('immich','Immich','新增产品 / 主应用、异步 worker 与 ML 服务','补入。资产、相册、文件、队列、图像嵌入与语义检索具有真实持久状态，补充非 LLM 的模型不确定性。它不是多 Agent 系统，主 API 与 worker 共享业务代码。','Immich server/API 与异步任务；独立 machine-learning HTTP 服务；客户端','固定 v3.3.6 Compose：PostgreSQL 14 + VectorChord 0.4.3/pgvectors 0.2.0、Valkey 9、原始媒体卷、模型缓存卷。','asset、album、smart_search；真实 encodeImage/encodeText 和向量查询。模型维度变化与数据库维度校验、队列失败和重试值得实验。','server/src/services/smart-info.service.ts')]
+historical=json.loads((ROOT/'outputs/services-behavior-2026-11-04/evidence/model-correspondence/behavior-evidence-map.json').read_text())['models']
+selected=[]
+for sid,name,arch,reason,services,db,state,evidence in data:
+ r=by[sid];star=stars.get(sid) or {'stars':r['stars'],'collected_at_utc':r['stars_collected_at'],'api_url':'https://api.github.com/repos/'+r['repo']}
+ categories=collections.Counter();dirs=collections.Counter()
+ for f in r['files']:
+  if f['category']!='non_test_source':continue
+  rel=f['file'];dirs['/'.join(rel.split('/')[:2])]+=f['nonblank_lines']
+  if any(x in Path(rel).parts for x in ['ee','enterprise']):kind='enterprise_source'
+  elif re.match(r'^(frontend|web|mobile|web-app|wren-ui)(/|$)',rel) or '/static/' in rel:kind='client_or_web'
+  else:kind='server_or_other_implementation'
+  categories[kind]+=f['nonblank_lines']
+ entry={'system':sid,'name':name,'original':sid in stars,'identity':'官方示例/参考业务应用' if sid in stars else '独立业务产品应用','architecture':arch,'decision':reason,'services':services,'database_middleware':db,'state_and_limits':state,'source':{k:r[k] for k in ['repo','version','commit','source_path','source_url']},'stars':star,'counts':r['counts'],'implementation_split':dict(categories),'top_implementation_directories':dirs.most_common(16),'interfaces':{'source_declaration_candidates':len(r['declaration_candidates']),'openapi_file_entries':len(r['contract_entries']),'openapi_distinct_method_paths_across_files':r['unique_contract_method_paths'],'rpc_distinct_package_service_methods':len(r['rpc_unique_methods']),'graphql_declaration_candidates':len(r['graphql_candidates'])},'full_dependency_acceptance':False,'runtime_status':'historical_partial_evidence' if sid in stars else 'not_executed_this_selection','source_fact_files':[]}
+ paths=[evidence] if evidence else []
+ extra={'onyx':['deployment/docker_compose/docker-compose.yml','backend/onyx/server/query_and_chat/chat_backend.py'],'weknora':['docker-compose.yml','internal/router/routes_chat.go'],'wrenai':['docker/docker-compose.yaml','docker/.env.example','wren-ui/src/apollo/server/schema.ts','wren-ai-service/src/pipelines/generation/utils/sql.py'],'immich':['docker/docker-compose.yml','server/src/services/search.service.ts','server/src/schema/tables/smart-search.table.ts']}
+ paths+=extra.get(sid,[])
+ for rel in paths:
+  p=Path(r['source_path'])/rel
+  if p.exists():entry['source_fact_files'].append({'file':rel,'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'url':r['source_url'].replace('/tree/','/blob/')+'/'+rel})
+ observed=[st for m in historical if m['system']==sid for st in m.get('steps',[])]
+ entry['interfaces']['historical_model_http_records']=len(observed)
+ entry['interfaces']['historical_model_unique_method_endpoints']=len({(st['method'],st['endpoint']) for st in observed})
+ selected.append(entry)
+excluded=[]
+reasons={'shopping':'正式样本淘汰：实现约 1.3 千行，产品/订单为内存；与 Travel 结构重复。保留自然语言工具参数失败证据作为补充。','travel':'正式样本淘汰：约 2.5 千行，航班/酒店/车辆订单均为 ConcurrentHashMap；MongoDB 保存对话/向量，不保存预订。中央 Agent 已有真实证据，但业务状态不足以支撑完整数据库与恢复实验。','smartfix':'正式样本淘汰：设备/历史/备件多数为静态字典，工单为内存。虽然真实 RAG/SQLite/Chroma 已测试，多进程数量仍不能证明业务微服务复杂度。保留模型缺失和向量维度回归。','boutique':'正式样本淘汰：主要内部协议为 gRPC，持久状态主要是 Redis 购物车；支付随机返回交易号，邮件模拟；与状态证据更丰富的 OTel 电商样本重复。'}
+for sid,reason in reasons.items():
+ r=by[sid];excluded.append({'system':sid,'decision':reason,'source_nonblank_lines':r['counts']['non_test_source'],'stars':stars[sid],'source_url':r['source_url'],'evidence_retained':True})
+result={'collected_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'selected':selected,'excluded_originals':excluded,'policy':'原十套优先，微服务优先；排除业务状态太薄或重复的系统，不设单独 star/行数门槛；例项目身份允许且明示。','acceptance':'十套是选定的研究样本，不等于十套完整依赖全部跑通。旧证据与本轮实测分别报告。','other_candidates':{'openhands':'当前 v1.37.0 仓库为 Canvas，关键 server 在 companion 仓库；不把 SDK/前端当完整业务系统。','librechat':'产品可用作备选，但当前采集 v0.8.8 为 prerelease；与 Onyx/WeKnora 的聊天检索重复，业务拆分较弱。','anythingllm':'产品备选；与 Onyx/WeKnora 同属知识库聊天，单主服务结构优先级低。','maxun':'提取产品备选；完整自主 Agent 为云端边界，本地 OSS 不能据宣传视为全部 Agent 功能。','twenty':'代码量大但不自动胜出；CRM 主应用/worker 结构不能直接替代业务微服务，AI 授权与版本范围还需核实。','paperless':'有原生 AI 能力，不能写成无 AI；前轮实际验证的是文档入库和队列，保留为补充。'}}
+(O/'selection.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print('selected',len(selected),'original',sum(s['original'] for s in selected))

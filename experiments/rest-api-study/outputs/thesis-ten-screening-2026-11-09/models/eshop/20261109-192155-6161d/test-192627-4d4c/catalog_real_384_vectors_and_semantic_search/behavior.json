@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "catalog_real_384_vectors_and_semantic_search",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192627-4d4c/events.json",
+  "evidence_sha256": "9ac836195fd8d5a0ce969c580d066734cddeb2c3330beca96190172641d10a5d",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items?api-version=1.0",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "614b9c46bd06671b9a7a3198109ffd6247b710cacaa74a359976f88fb0e72f3d",
+      "start": 1794223587.8780951,
+      "end": 1794223587.884356
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://localhost:5222/api/catalog/items?api-version=1.0",
+      "status": 201,
+      "evidence_pointer": "/2",
+      "request_sha256": "bbc20d75726642132dd844e11d1ea15381ad7a63d3cae9bc7645001def9ca979",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1794223587.915699,
+      "end": 1794223587.944257
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://localhost:5222/api/catalog/items?api-version=1.0",
+      "status": 201,
+      "evidence_pointer": "/3",
+      "request_sha256": "753a97d7fe6ea8a653e5bf7af00509d4709c019a0c4d0e711fa6aa59a196d37e",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1794223587.944514,
+      "end": 1794223587.965415
+    },
+    {
+      "id": "request_4",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items/withsemanticrelevance/waterproof%20mountain%20jacket?api-version=1.0",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "3b258f13c2b1630e523c4d5fc00d47374db77b72773d72dc0f9511ae8b11d777",
+      "start": 1794223588.002362,
+      "end": 1794223588.02706
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

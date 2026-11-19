@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Immich · real_ml_vector_and_semantic_search",
+    "subtitle": "本轮真实 HTTP 观测；数据库/模型旁证在报告单列",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase",
+    "visual_preset": "editorial"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-1",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/queues/smartSearch",
+      "tag": "/33",
+      "width": 210
+    },
+    {
+      "id": "observed-2",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "PUT → 200",
+      "sublabel": "/api/jobs/smartSearch",
+      "tag": "/35",
+      "width": 210
+    },
+    {
+      "id": "observed-3",
+      "lane": "observations",
+      "col": 2,
+      "type": "backend",
+      "label": "POST → 200",
+      "sublabel": "/api/search/smart",
+      "tag": "/51",
+      "width": 210
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-1",
+      "to": "observed-2",
+      "role": "main"
+    },
+    {
+      "id": "order-1",
+      "from": "observed-2",
+      "to": "observed-3",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据位置",
+      "items": [
+        "run: 20261109-170339-6f9307",
+        "{ID} 仅缩写 UUID；精确请求路径见报告。",
+        "不将 HTTP 顺序推断为内部因果链。"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-1",
+    "observed-2",
+    "observed-3"
+  ]
+}

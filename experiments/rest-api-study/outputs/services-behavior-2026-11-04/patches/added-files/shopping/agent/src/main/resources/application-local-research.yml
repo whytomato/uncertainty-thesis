@@ -1,0 +1,22 @@
+# Opt-in local execution; keeps the upstream MCP and MongoDB Atlas memory path.
+spring:
+  docker:
+    compose:
+      enabled: false
+  ai:
+    retry:
+      max-attempts: 1
+    model:
+      chat: ollama
+      embedding: ollama
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11435}
+      chat:
+        options:
+          model: qwen3-vl:8b-instruct
+          temperature: 0
+          num-ctx: 16384
+          num-predict: 4096
+      embedding:
+        options:
+          model: nomic-embed-text

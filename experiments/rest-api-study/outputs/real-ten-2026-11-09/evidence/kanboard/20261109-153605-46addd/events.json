@@ -1,0 +1,1123 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794209765.3028228,
+    "commit": "2ddb31bf72d355727d0639fc3423630f3bae1a9c",
+    "release": "v1.2.57",
+    "source_nonblank_lines": 75624,
+    "domain": "看板项目管理",
+    "entities": "project / column / swimlane / task / subtask / comment"
+  },
+  {
+    "kind": "image",
+    "time": 1794209765.3350348,
+    "reference": "kanboard/kanboard:v1.2.57",
+    "id": "sha256:637989624e5362af2b97bfb4be1936fb6b111ea7cbdffea0ae8bd3068dc84125",
+    "repo_digests": [
+      "kanboard/kanboard@sha256:637989624e5362af2b97bfb4be1936fb6b111ea7cbdffea0ae8bd3068dc84125"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.description": "Kanboard is project management software that focuses on the Kanban methodology",
+      "org.opencontainers.image.documentation": "https://docs.kanboard.org",
+      "org.opencontainers.image.licenses": "MIT",
+      "org.opencontainers.image.source": "https://github.com/kanboard/kanboard",
+      "org.opencontainers.image.title": "Kanboard",
+      "org.opencontainers.image.url": "https://kanboard.org",
+      "org.opencontainers.image.vendor": "Kanboard"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209765.4450922,
+    "role": "app",
+    "name": "rt-kanboard-20261109-153605-46addd-app",
+    "id": "20dd479b2c2758482a9dbf9a25df42680ea6e8564c46c1f96b372b5b0f6b8881",
+    "image_id": "sha256:637989624e5362af2b97bfb4be1936fb6b111ea7cbdffea0ae8bd3068dc84125",
+    "port": 80,
+    "environment": {
+      "API_AUTHENTICATION_TOKEN": "[REDACTED]"
+    },
+    "volumes": {
+      "rt-kanboard-20261109-153605-46addd-data": {
+        "bind": "/var/www/app/data",
+        "mode": "rw"
+      },
+      "rt-kanboard-20261109-153605-46addd-app-auto-0": {
+        "bind": "/etc/nginx/ssl",
+        "mode": "rw"
+      },
+      "rt-kanboard-20261109-153605-46addd-app-auto-2": {
+        "bind": "/var/www/app/plugins",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209766.720572,
+    "start": 1794209766.71445,
+    "end": 1794209766.720534,
+    "seconds": 0.0060842037200927734,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getAllProjects",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": [],
+      "id": 1
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209766.7208161,
+    "case": "authenticated_project_list",
+    "facts": {}
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209766.735232,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209766.871953,
+    "label": "project_before",
+    "value": {
+      "project": [],
+      "columns": [],
+      "task": [],
+      "subtask": [],
+      "comment": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209766.878506,
+    "start": 1794209766.8721259,
+    "end": 1794209766.87848,
+    "seconds": 0.006354093551635742,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "createProject",
+      "params": {
+        "name": "Coverage project"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": 1,
+      "id": 2
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209766.89009,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209767.024755,
+    "label": "project_after",
+    "value": {
+      "project": [
+        {
+          "id": 1,
+          "name": "Coverage project",
+          "is_active": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "title": "Backlog",
+          "project_id": 1,
+          "position": 1
+        },
+        {
+          "id": 2,
+          "title": "Ready",
+          "project_id": 1,
+          "position": 2
+        },
+        {
+          "id": 3,
+          "title": "Work in progress",
+          "project_id": 1,
+          "position": 3
+        },
+        {
+          "id": 4,
+          "title": "Done",
+          "project_id": 1,
+          "position": 4
+        }
+      ],
+      "task": [],
+      "subtask": [],
+      "comment": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209767.0249448,
+    "case": "create_project_and_columns",
+    "facts": {
+      "state_labels": [
+        "project_before",
+        "project_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209767.034794,
+    "start": 1794209767.025036,
+    "end": 1794209767.0347729,
+    "seconds": 0.009736776351928711,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "createTask",
+      "params": {
+        "title": "Inspect pump",
+        "project_id": 1
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": 1,
+      "id": 3
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209767.047782,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209767.174687,
+    "label": "task_after",
+    "value": {
+      "project": [
+        {
+          "id": 1,
+          "name": "Coverage project",
+          "is_active": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "title": "Backlog",
+          "project_id": 1,
+          "position": 1
+        },
+        {
+          "id": 2,
+          "title": "Ready",
+          "project_id": 1,
+          "position": 2
+        },
+        {
+          "id": 3,
+          "title": "Work in progress",
+          "project_id": 1,
+          "position": 3
+        },
+        {
+          "id": 4,
+          "title": "Done",
+          "project_id": 1,
+          "position": 4
+        }
+      ],
+      "task": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 1
+        }
+      ],
+      "subtask": [],
+      "comment": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209767.174882,
+    "case": "create_task",
+    "facts": {
+      "state_labels": [
+        "project_after",
+        "task_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209767.180314,
+    "start": 1794209767.174998,
+    "end": 1794209767.1802912,
+    "seconds": 0.005293130874633789,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "createSubtask",
+      "params": {
+        "task_id": 1,
+        "title": "Disconnect power"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": 1,
+      "id": 4
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209767.184263,
+    "start": 1794209767.1805062,
+    "end": 1794209767.184243,
+    "seconds": 0.003736734390258789,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "createComment",
+      "params": {
+        "task_id": 1,
+        "user_id": 1,
+        "content": "Independent witness"
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": 1,
+      "id": 5
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209767.197717,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209767.328809,
+    "label": "children_after",
+    "value": {
+      "project": [
+        {
+          "id": 1,
+          "name": "Coverage project",
+          "is_active": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "title": "Backlog",
+          "project_id": 1,
+          "position": 1
+        },
+        {
+          "id": 2,
+          "title": "Ready",
+          "project_id": 1,
+          "position": 2
+        },
+        {
+          "id": 3,
+          "title": "Work in progress",
+          "project_id": 1,
+          "position": 3
+        },
+        {
+          "id": 4,
+          "title": "Done",
+          "project_id": 1,
+          "position": 4
+        }
+      ],
+      "task": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 1
+        }
+      ],
+      "subtask": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "title": "Disconnect power",
+          "status": 0
+        }
+      ],
+      "comment": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209767.329018,
+    "case": "create_subtask_and_comment",
+    "facts": {
+      "state_labels": [
+        "task_after",
+        "children_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209767.331838,
+    "start": 1794209767.329143,
+    "end": 1794209767.331817,
+    "seconds": 0.0026738643646240234,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "createTask",
+      "params": {
+        "title": "",
+        "project_id": 1
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": false,
+      "id": 6
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209767.344044,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209767.475552,
+    "label": "invalid_after",
+    "value": {
+      "project": [
+        {
+          "id": 1,
+          "name": "Coverage project",
+          "is_active": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "title": "Backlog",
+          "project_id": 1,
+          "position": 1
+        },
+        {
+          "id": 2,
+          "title": "Ready",
+          "project_id": 1,
+          "position": 2
+        },
+        {
+          "id": 3,
+          "title": "Work in progress",
+          "project_id": 1,
+          "position": 3
+        },
+        {
+          "id": 4,
+          "title": "Done",
+          "project_id": 1,
+          "position": 4
+        }
+      ],
+      "task": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 1
+        }
+      ],
+      "subtask": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "title": "Disconnect power",
+          "status": 0
+        }
+      ],
+      "comment": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209767.475779,
+    "case": "invalid_task_rpc_false_no_write",
+    "facts": {
+      "note": "HTTP 200 with result=false is business failure",
+      "state_labels": [
+        "children_after",
+        "invalid_after"
+      ]
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794209767.4879858,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209767.587564,
+    "role": "db-lock",
+    "name": "rt-kanboard-20261109-153605-46addd-db-lock",
+    "id": "8d5c65bffebe9f171ade42eb723fcae4e29e51d64b2a7e739c740af6c26eff0f",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-kanboard-20261109-153605-46addd-data": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794209767.7958,
+    "dependency": "SQLite",
+    "action": "BEGIN IMMEDIATE external write lock",
+    "container": "8d5c65bffebe9f171ade42eb723fcae4e29e51d64b2a7e739c740af6c26eff0f"
+  },
+  {
+    "kind": "http",
+    "time": 1794209798.650343,
+    "start": 1794209767.796478,
+    "end": 1794209798.650273,
+    "seconds": 30.853795051574707,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "createTask",
+      "params": {
+        "title": "Recovered task",
+        "project_id": 1
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "error": {
+        "code": 0,
+        "message": "SQL Error[HY000]: SQLSTATE[HY000]: General error: 5 database is locked"
+      },
+      "id": 7
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209798.680935,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209798.836134,
+    "label": "locked_after",
+    "value": {
+      "project": [
+        {
+          "id": 1,
+          "name": "Coverage project",
+          "is_active": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "title": "Backlog",
+          "project_id": 1,
+          "position": 1
+        },
+        {
+          "id": 2,
+          "title": "Ready",
+          "project_id": 1,
+          "position": 2
+        },
+        {
+          "id": 3,
+          "title": "Work in progress",
+          "project_id": 1,
+          "position": 3
+        },
+        {
+          "id": 4,
+          "title": "Done",
+          "project_id": 1,
+          "position": 4
+        }
+      ],
+      "task": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 1
+        }
+      ],
+      "subtask": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "title": "Disconnect power",
+          "status": 0
+        }
+      ],
+      "comment": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794209800.9161868,
+    "dependency": "SQLite",
+    "action": "external lock process stopped; rollback releases lock"
+  },
+  {
+    "kind": "verified",
+    "time": 1794209800.916505,
+    "case": "database_write_lock_failure",
+    "facts": {
+      "state_labels": [
+        "invalid_after",
+        "locked_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209800.924331,
+    "start": 1794209800.916706,
+    "end": 1794209800.924299,
+    "seconds": 0.007592916488647461,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "createTask",
+      "params": {
+        "title": "Recovered task",
+        "project_id": 1
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": 2,
+      "id": 8
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209800.942989,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209801.082458,
+    "label": "recovery_after",
+    "value": {
+      "project": [
+        {
+          "id": 1,
+          "name": "Coverage project",
+          "is_active": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "title": "Backlog",
+          "project_id": 1,
+          "position": 1
+        },
+        {
+          "id": 2,
+          "title": "Ready",
+          "project_id": 1,
+          "position": 2
+        },
+        {
+          "id": 3,
+          "title": "Work in progress",
+          "project_id": 1,
+          "position": 3
+        },
+        {
+          "id": 4,
+          "title": "Done",
+          "project_id": 1,
+          "position": 4
+        }
+      ],
+      "task": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 1
+        },
+        {
+          "id": 2,
+          "title": "Recovered task",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 1
+        }
+      ],
+      "subtask": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "title": "Disconnect power",
+          "status": 0
+        }
+      ],
+      "comment": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209801.082726,
+    "case": "database_write_lock_recovery",
+    "facts": {
+      "state_labels": [
+        "locked_after",
+        "recovery_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209801.08889,
+    "start": 1794209801.082888,
+    "end": 1794209801.0888672,
+    "seconds": 0.005979299545288086,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "closeTask",
+      "params": {
+        "task_id": 1
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": true,
+      "id": 9
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209801.1011698,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209801.233336,
+    "label": "closed_after",
+    "value": {
+      "project": [
+        {
+          "id": 1,
+          "name": "Coverage project",
+          "is_active": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "title": "Backlog",
+          "project_id": 1,
+          "position": 1
+        },
+        {
+          "id": 2,
+          "title": "Ready",
+          "project_id": 1,
+          "position": 2
+        },
+        {
+          "id": 3,
+          "title": "Work in progress",
+          "project_id": 1,
+          "position": 3
+        },
+        {
+          "id": 4,
+          "title": "Done",
+          "project_id": 1,
+          "position": 4
+        }
+      ],
+      "task": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 0
+        },
+        {
+          "id": 2,
+          "title": "Recovered task",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 1
+        }
+      ],
+      "subtask": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "title": "Disconnect power",
+          "status": 2
+        }
+      ],
+      "comment": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209801.233572,
+    "case": "close_task",
+    "facts": {
+      "state_labels": [
+        "recovery_after",
+        "closed_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209802.481159,
+    "start": 1794209802.4745111,
+    "end": 1794209802.481094,
+    "seconds": 0.006582736968994141,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "getTask",
+      "params": {
+        "task_id": 1
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": {
+        "id": 1,
+        "title": "Inspect pump",
+        "description": "",
+        "date_creation": 1794209767,
+        "color_id": "yellow",
+        "project_id": 1,
+        "column_id": 1,
+        "owner_id": 0,
+        "position": 1,
+        "is_active": 0,
+        "date_completed": 1794209801,
+        "score": 0,
+        "date_due": 0,
+        "category_id": 0,
+        "creator_id": 0,
+        "date_modification": 1794209801,
+        "reference": "",
+        "date_started": 0,
+        "time_spent": 0,
+        "time_estimated": 0,
+        "swimlane_id": 1,
+        "date_moved": 1794209767,
+        "recurrence_status": 0,
+        "recurrence_trigger": 0,
+        "recurrence_factor": 0,
+        "recurrence_timeframe": 0,
+        "recurrence_basedate": 0,
+        "recurrence_parent": null,
+        "recurrence_child": null,
+        "priority": 0,
+        "external_provider": null,
+        "external_uri": null,
+        "url": "http://localhost/task/1",
+        "color": {
+          "name": "Yellow",
+          "background": "rgb(245, 247, 196)",
+          "border": "rgb(223, 227, 45)"
+        }
+      },
+      "id": 10
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794209802.4978309,
+    "engine": "SQLite",
+    "volume": "rt-kanboard-20261109-153605-46addd-data",
+    "file": "db.sqlite",
+    "queries": {
+      "project": "select id,name,is_active from projects order by id",
+      "columns": "select id,title,project_id,position from columns order by id",
+      "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+      "subtask": "select id,task_id,title,status from subtasks order by id",
+      "comment": "select id,task_id,comment from comments order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209802.6361349,
+    "label": "restart_after",
+    "value": {
+      "project": [
+        {
+          "id": 1,
+          "name": "Coverage project",
+          "is_active": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "title": "Backlog",
+          "project_id": 1,
+          "position": 1
+        },
+        {
+          "id": 2,
+          "title": "Ready",
+          "project_id": 1,
+          "position": 2
+        },
+        {
+          "id": 3,
+          "title": "Work in progress",
+          "project_id": 1,
+          "position": 3
+        },
+        {
+          "id": 4,
+          "title": "Done",
+          "project_id": 1,
+          "position": 4
+        }
+      ],
+      "task": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 0
+        },
+        {
+          "id": 2,
+          "title": "Recovered task",
+          "project_id": 1,
+          "column_id": 1,
+          "is_active": 1
+        }
+      ],
+      "subtask": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "title": "Disconnect power",
+          "status": 2
+        }
+      ],
+      "comment": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209802.6363919,
+    "case": "restart_persistence",
+    "facts": {
+      "state_labels": [
+        "closed_after",
+        "restart_after"
+      ]
+    }
+  }
+]

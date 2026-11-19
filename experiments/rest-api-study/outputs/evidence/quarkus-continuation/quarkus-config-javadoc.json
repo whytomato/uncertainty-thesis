@@ -1,0 +1,316 @@
+{
+  "elements" : {
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceBuildTimeConfig.StrategiesConfig.BeforeRetryConfig.methodName" : {
+      "description" : "The name of the method to call before retrying. The method belongs to the same class\nas the guarded method. The method must have no parameters and return {@code void}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceBuildTimeConfig.StrategiesConfig.FallbackConfig.fallbackMethod" : {
+      "description" : "The name of the method to call on fallback. The method belongs to the same class\nas the guarded method. The method must have a signature matching the signature\nof the guarded method.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceBuildTimeConfig.StrategiesConfig.beforeRetry" : {
+      "description" : "Configuration of the {@code @BeforeRetry} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceBuildTimeConfig.StrategiesConfig.fallback" : {
+      "description" : "Configuration of the {@code @Fallback} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceBuildTimeConfig.strategies" : {
+      "description" : "Configuration of fault tolerance strategies; either global, per class, or per method.\nKeys are:\n\n<ul>\n<li>{@code global}: for global configuration</li>\n<li>{@code \"<classname>\"}: for per class configuration</li>\n<li>{@code \"<classname>/<methodname>\"}: for per method configuration</li>\n</ul>\n\nNote that configuration follows the MicroProfile Fault Tolerance specification.\nThat is, if an annotation is present on a method, the configuration must be per method;\nif an annotation is present on a class, the configuration must be per class.\nGlobal configuration is a fallback for both per method and per class configuration,\nbut per class configuration is <em>not</em> a fallback for per method configuration.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.ApplyGuardConfig.enabled" : {
+      "description" : "Whether the {@code @ApplyGuard} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.ApplyGuardConfig.value" : {
+      "description" : "The {@link io.smallrye.common.annotation.Identifier @Identifier}\nof the {@link io.smallrye.faulttolerance.api.Guard Guard}\nor {@link io.smallrye.faulttolerance.api.TypedGuard TypedGuard}\nto use on the annotated method.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.AsynchronousConfig.enabled" : {
+      "description" : "Whether the {@code @Asynchronous} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.AsynchronousNonBlockingConfig.enabled" : {
+      "description" : "Whether the {@code @AsynchronousNonBlocking} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.BeforeRetryConfig.enabled" : {
+      "description" : "Whether the {@code @BeforeRetry} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.BeforeRetryConfig.value" : {
+      "description" : "The class of the {@link BeforeRetryHandler} to call before retrying.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.BulkheadConfig.enabled" : {
+      "description" : "Whether the {@code @Bulkhead} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.BulkheadConfig.value" : {
+      "description" : "The maximum number of concurrent invocations.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.BulkheadConfig.waitingTaskQueue" : {
+      "description" : "The maximum number of queued asynchronous invocations. Asynchronous invocations are queued\nwhen the number of concurrent invocations in progress has already reached the maximum.\nSynchronous invocations are not queued at all and are rejected immediately.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CircuitBreakerConfig.delay" : {
+      "description" : "The delay after which an open circuit breaker will move to half-open.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CircuitBreakerConfig.delayUnit" : {
+      "description" : "The unit for {@link #delay()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CircuitBreakerConfig.enabled" : {
+      "description" : "Whether the {@code @CircuitBreaker} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CircuitBreakerConfig.failOn" : {
+      "description" : "The exception types that are considered failures.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CircuitBreakerConfig.failureRatio" : {
+      "description" : "The ratio of failures within the rolling window that will move a closed circuit breaker to open.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CircuitBreakerConfig.requestVolumeThreshold" : {
+      "description" : "The size of the circuit breaker rolling window.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CircuitBreakerConfig.skipOn" : {
+      "description" : "The exception types that are not considered failures. Takes priority over {@link #failOn()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CircuitBreakerConfig.successThreshold" : {
+      "description" : "The number of successful executions that move a half-open circuit breaker to closed.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CustomBackoffConfig.enabled" : {
+      "description" : "Whether the {@code @CustomBackoff} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.CustomBackoffConfig.value" : {
+      "description" : "The class of the {@link CustomBackoffStrategy} that will be used to compute retry delays.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.ExponentialBackoffConfig.enabled" : {
+      "description" : "Whether the {@code @ExponentialBackoff} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.ExponentialBackoffConfig.factor" : {
+      "description" : "The multiplicative factor used when determining a delay between two retries. A delay is computed\nas {@code factor * previousDelay}, resulting in an exponential growth.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.ExponentialBackoffConfig.maxDelay" : {
+      "description" : "The maximum delay between retries.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.ExponentialBackoffConfig.maxDelayUnit" : {
+      "description" : "The unit for {@link #maxDelay()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.FallbackConfig.applyOn" : {
+      "description" : "The exception types that are considered failures and hence should trigger fallback.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.FallbackConfig.enabled" : {
+      "description" : "Whether the {@code @Fallback} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.FallbackConfig.skipOn" : {
+      "description" : "The exception types that are not considered failures and hence should not trigger fallback.\nTakes priority over {@link #applyOn()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.FallbackConfig.value" : {
+      "description" : "The class of the {@link FallbackHandler} to call on fallback.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.FibonacciBackoffConfig.enabled" : {
+      "description" : "Whether the {@code @FibonacciBackoff} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.FibonacciBackoffConfig.maxDelay" : {
+      "description" : "The maximum delay between retries.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.FibonacciBackoffConfig.maxDelayUnit" : {
+      "description" : "The unit for {@link #maxDelay()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RateLimitConfig.enabled" : {
+      "description" : "Whether the {@code @RateLimit} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RateLimitConfig.minSpacing" : {
+      "description" : "Minimum time between two consecutive invocations. If the time between two consecutive\ninvocations is shorter, the second invocation is rejected.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RateLimitConfig.minSpacingUnit" : {
+      "description" : "The unit for {@link #minSpacing()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RateLimitConfig.type" : {
+      "description" : "The type of type windows used for rate limiting.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RateLimitConfig.value" : {
+      "description" : "The maximum number of invocations in a time window.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RateLimitConfig.window" : {
+      "description" : "The time window length.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RateLimitConfig.windowUnit" : {
+      "description" : "The unit for {@link #window()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.abortOn" : {
+      "description" : "The exception types that are not considered failures and hence should not be retried.\nTakes priority over {@link #retryOn()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.delay" : {
+      "description" : "The delay between retry attempts.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.delayUnit" : {
+      "description" : "The unit for {@link #delay()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.enabled" : {
+      "description" : "Whether the {@code @Retry} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.jitter" : {
+      "description" : "The maximum jitter to apply for the delay between retry attempts.\nThe actual delay will be in the interval {@code [delay - jitter, delay + jitter]},\nbut will not be negative.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.jitterUnit" : {
+      "description" : "The unit for {@link #jitter()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.maxDuration" : {
+      "description" : "The maximum duration for which to retry.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.maxDurationUnit" : {
+      "description" : "The unit for {@link #maxDuration()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.maxRetries" : {
+      "description" : "The maximum number of retry attempts.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryConfig.retryOn" : {
+      "description" : "The exception types that are considered failures and hence should be retried.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryWhenConfig.enabled" : {
+      "description" : "Whether the {@code @RetryWhen} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryWhenConfig.exception" : {
+      "description" : "Class of the predicate that will be used to determine whether the invocation should be retried\nif the guarded method has thrown an exception.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.RetryWhenConfig.result" : {
+      "description" : "Class of the predicate that will be used to determine whether the invocation should be retried\nif the guarded method has returned a result.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.TimeoutConfig.enabled" : {
+      "description" : "Whether the {@code @Timeout} strategy is enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.TimeoutConfig.unit" : {
+      "description" : "The unit for {@link #value()}.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.TimeoutConfig.value" : {
+      "description" : "The timeout to enforce.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.applyGuard" : {
+      "description" : "Configuration of the {@code @ApplyGuard} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.asynchronous" : {
+      "description" : "Configuration of the {@code @Asynchronous} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.asynchronousNonBlocking" : {
+      "description" : "Configuration of the {@code @AsynchronousNonBlocking} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.beforeRetry" : {
+      "description" : "Configuration of the {@code @BeforeRetry} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.bulkhead" : {
+      "description" : "Configuration of the {@code @Bulkhead} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.circuitBreaker" : {
+      "description" : "Configuration of the {@code @CircuitBreaker} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.customBackoff" : {
+      "description" : "Configuration of the {@code @CustomBackoff} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.exponentialBackoff" : {
+      "description" : "Configuration of the {@code @ExponentialBackoff} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.fallback" : {
+      "description" : "Configuration of the {@code @Fallback} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.fibonacciBackoff" : {
+      "description" : "Configuration of the {@code @FibonacciBackoff} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.rateLimit" : {
+      "description" : "Configuration of the {@code @RateLimit} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.retry" : {
+      "description" : "Configuration of the {@code @Retry} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.retryWhen" : {
+      "description" : "Configuration of the {@code @RetryWhen} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.StrategiesConfig.timeout" : {
+      "description" : "Configuration of the {@code @Timeout} fault tolerance strategy.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.enabled" : {
+      "description" : "Whether fault tolerance strategies are enabled. Note that {@code @Fallback}\nis always enabled, this applies to all other strategies.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.metricsEnabled" : {
+      "description" : "Whether fault tolerance metrics are enabled.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.mpCompatibility" : {
+      "description" : "Whether SmallRye Fault Tolerance should be compatible with the MicroProfile\nFault Tolerance specification.",
+      "format" : "JAVADOC"
+    },
+    "io.quarkus.smallrye.faulttolerance.runtime.config.SmallRyeFaultToleranceConfig.strategies" : {
+      "description" : "Configuration of fault tolerance strategies; either global, per class, or per method.\nKeys are:\n\n<ul>\n<li>{@code global}: for global configuration</li>\n<li>{@code \"<classname>\"}: for per class configuration</li>\n<li>{@code \"<classname>/<methodname>\"}: for per method configuration</li>\n</ul>\n\nNote that configuration follows the MicroProfile Fault Tolerance specification.\nThat is, if an annotation is present on a method, the configuration must be per method;\nif an annotation is present on a class, the configuration must be per class.\nGlobal configuration is a fallback for both per method and per class configuration,\nbut per class configuration is <em>not</em> a fallback for per method configuration.",
+      "format" : "JAVADOC"
+    }
+  },
+  "extension" : {
+    "artifactId" : "quarkus-smallrye-fault-tolerance",
+    "detected" : true,
+    "groupId" : "io.quarkus",
+    "guideUrl" : "https://quarkus.io/guides/smallrye-fault-tolerance",
+    "name" : "SmallRye Fault Tolerance",
+    "nameSource" : "EXTENSION_METADATA"
+  }
+}

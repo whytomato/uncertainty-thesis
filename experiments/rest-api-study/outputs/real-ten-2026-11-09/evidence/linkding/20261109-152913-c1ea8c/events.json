@@ -1,0 +1,772 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794209353.343009,
+    "commit": "24b5ad6cc9bde497b5d1b1e86aed5a2fb7d25c2f",
+    "release": "v1.47.0",
+    "source_nonblank_lines": 14978,
+    "domain": "书签与网页归档",
+    "entities": "user / bookmark / tag / shared bookmark / asset"
+  },
+  {
+    "kind": "image",
+    "time": 1794209353.380589,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209353.543099,
+    "role": "input-origin",
+    "name": "rt-linkding-20261109-152913-c1ea8c-input-origin",
+    "id": "aa3f5d5d9696b08535234ef5ea9aa924a0feca75837d42f5a0b1aa9c4b689760",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {}
+  },
+  {
+    "kind": "synthetic_input_origin",
+    "time": 1794209353.5432792,
+    "hostname": "origin.test",
+    "files": {
+      "article.html": "56ebb28af723b941ca49005b1663a1f5c2adea56752d8454e79f13794ad90abc"
+    },
+    "purpose": "test-owned HTML/RSS input; original application fetches and persists it"
+  },
+  {
+    "kind": "image",
+    "time": 1794209353.556875,
+    "reference": "sissbruecker/linkding:1.47.0",
+    "id": "sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
+    "repo_digests": [
+      "sissbruecker/linkding@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.source": "https://github.com/sissbruecker/linkding"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209353.672821,
+    "role": "app",
+    "name": "rt-linkding-20261109-152913-c1ea8c-app",
+    "id": "7c82304817c8e27d3428f343bca80e70825e517d2643f7450e6227ddd8da2321",
+    "image_id": "sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
+    "port": 9090,
+    "environment": {
+      "LD_ALLOWED_INTERNAL_HOSTS": "origin.test",
+      "LD_SUPERUSER_NAME": "coverage",
+      "LD_SUPERUSER_PASSWORD": "[REDACTED]"
+    },
+    "volumes": {
+      "rt-linkding-20261109-152913-c1ea8c-data": {
+        "bind": "/etc/linkding/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "bootstrap",
+    "time": 1794209356.003934,
+    "method": "original Django management shell; administrator and API credential only, business writes use API",
+    "credentials": "not retained"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209356.1611981,
+    "label": "create_before",
+    "value": {
+      "bookmark": [],
+      "tag": [],
+      "bookmark_tag": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209356.241749,
+    "start": 1794209356.161377,
+    "end": 1794209356.241708,
+    "seconds": 0.08033108711242676,
+    "method": "POST",
+    "url": "http://127.0.0.1:46903/api/bookmarks/",
+    "status": 201,
+    "request": {
+      "url": "http://origin.test:8000/article.html",
+      "tag_names": [
+        "research",
+        "maintenance"
+      ],
+      "unread": true
+    },
+    "response": {
+      "id": 1,
+      "url": "http://origin.test:8000/article.html",
+      "title": "Coverage article",
+      "description": "Synthetic inspection article",
+      "notes": "",
+      "web_archive_snapshot_url": "https://web.archive.org/web/20261109072916/http://origin.test:8000/article.html",
+      "favicon_url": null,
+      "preview_image_url": null,
+      "is_archived": false,
+      "unread": true,
+      "shared": false,
+      "tag_names": [
+        "maintenance",
+        "research"
+      ],
+      "date_added": "2026-11-09T07:29:16.350984Z",
+      "date_modified": "2026-11-09T07:29:16.350987Z",
+      "website_title": null,
+      "website_description": null
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209356.3976681,
+    "label": "create_after",
+    "value": {
+      "bookmark": [
+        {
+          "id": 1,
+          "url": "http://origin.test:8000/article.html",
+          "title": "Coverage article",
+          "description": "Synthetic inspection article",
+          "unread": 1,
+          "is_archived": 0,
+          "shared": 0,
+          "owner_id": 1
+        }
+      ],
+      "tag": [
+        {
+          "id": 1,
+          "name": "maintenance",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "name": "research",
+          "owner_id": 1
+        }
+      ],
+      "bookmark_tag": [
+        {
+          "id": 1,
+          "bookmark_id": 1,
+          "tag_id": 1
+        },
+        {
+          "id": 2,
+          "bookmark_id": 1,
+          "tag_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209356.397839,
+    "case": "fetch_and_create_tagged_bookmark",
+    "facts": {
+      "state_labels": [
+        "create_before",
+        "create_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209356.402744,
+    "start": 1794209356.397939,
+    "end": 1794209356.402726,
+    "seconds": 0.004786968231201172,
+    "method": "POST",
+    "url": "http://127.0.0.1:46903/api/bookmarks/",
+    "status": 400,
+    "request": {
+      "url": "not-a-url"
+    },
+    "response": {
+      "url": [
+        "Enter a valid URL."
+      ]
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209356.561182,
+    "label": "invalid_after",
+    "value": {
+      "bookmark": [
+        {
+          "id": 1,
+          "url": "http://origin.test:8000/article.html",
+          "title": "Coverage article",
+          "description": "Synthetic inspection article",
+          "unread": 1,
+          "is_archived": 0,
+          "shared": 0,
+          "owner_id": 1
+        }
+      ],
+      "tag": [
+        {
+          "id": 1,
+          "name": "maintenance",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "name": "research",
+          "owner_id": 1
+        }
+      ],
+      "bookmark_tag": [
+        {
+          "id": 1,
+          "bookmark_id": 1,
+          "tag_id": 1
+        },
+        {
+          "id": 2,
+          "bookmark_id": 1,
+          "tag_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209356.561366,
+    "case": "invalid_url_no_state_change",
+    "facts": {
+      "state_labels": [
+        "create_after",
+        "invalid_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209356.570148,
+    "start": 1794209356.561474,
+    "end": 1794209356.5701172,
+    "seconds": 0.008643150329589844,
+    "method": "PATCH",
+    "url": "http://127.0.0.1:46903/api/bookmarks/1/",
+    "status": 200,
+    "request": {
+      "notes": "Read and verified",
+      "tag_names": [
+        "research",
+        "reviewed"
+      ],
+      "unread": false
+    },
+    "response": {
+      "id": 1,
+      "url": "http://origin.test:8000/article.html",
+      "title": "Coverage article",
+      "description": "Synthetic inspection article",
+      "notes": "Read and verified",
+      "web_archive_snapshot_url": "https://web.archive.org/web/20261109072916/http://origin.test:8000/article.html",
+      "favicon_url": null,
+      "preview_image_url": null,
+      "is_archived": false,
+      "unread": false,
+      "shared": false,
+      "tag_names": [
+        "research",
+        "reviewed"
+      ],
+      "date_added": "2026-11-09T07:29:16.350984Z",
+      "date_modified": "2026-11-09T07:29:16.691785Z",
+      "website_title": null,
+      "website_description": null
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209356.722281,
+    "label": "update_after",
+    "value": {
+      "bookmark": [
+        {
+          "id": 1,
+          "url": "http://origin.test:8000/article.html",
+          "title": "Coverage article",
+          "description": "Synthetic inspection article",
+          "unread": 0,
+          "is_archived": 0,
+          "shared": 0,
+          "owner_id": 1
+        }
+      ],
+      "tag": [
+        {
+          "id": 1,
+          "name": "maintenance",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "name": "research",
+          "owner_id": 1
+        },
+        {
+          "id": 3,
+          "name": "reviewed",
+          "owner_id": 1
+        }
+      ],
+      "bookmark_tag": [
+        {
+          "id": 2,
+          "bookmark_id": 1,
+          "tag_id": 2
+        },
+        {
+          "id": 3,
+          "bookmark_id": 1,
+          "tag_id": 3
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209356.722532,
+    "case": "update_tags_and_read_state",
+    "facts": {
+      "state_labels": [
+        "invalid_after",
+        "update_after"
+      ]
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794209356.735208,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209356.831717,
+    "role": "db-lock",
+    "name": "rt-linkding-20261109-152913-c1ea8c-db-lock",
+    "id": "740e38d517e06aae3b3f98411db1e83211d8933f22a6e448a1cccad74dee409b",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-linkding-20261109-152913-c1ea8c-data": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794209357.045307,
+    "dependency": "SQLite",
+    "action": "BEGIN IMMEDIATE external write lock",
+    "container": "740e38d517e06aae3b3f98411db1e83211d8933f22a6e448a1cccad74dee409b"
+  },
+  {
+    "kind": "http",
+    "time": 1794209362.2211561,
+    "start": 1794209357.0459409,
+    "end": 1794209362.221087,
+    "seconds": 5.175146102905273,
+    "method": "PATCH",
+    "url": "http://127.0.0.1:46903/api/bookmarks/1/",
+    "status": 500,
+    "request": {
+      "title": "Recovered title"
+    },
+    "response": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209362.3976572,
+    "label": "locked_after",
+    "value": {
+      "bookmark": [
+        {
+          "id": 1,
+          "url": "http://origin.test:8000/article.html",
+          "title": "Coverage article",
+          "description": "Synthetic inspection article",
+          "unread": 0,
+          "is_archived": 0,
+          "shared": 0,
+          "owner_id": 1
+        }
+      ],
+      "tag": [
+        {
+          "id": 1,
+          "name": "maintenance",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "name": "research",
+          "owner_id": 1
+        },
+        {
+          "id": 3,
+          "name": "reviewed",
+          "owner_id": 1
+        }
+      ],
+      "bookmark_tag": [
+        {
+          "id": 2,
+          "bookmark_id": 1,
+          "tag_id": 2
+        },
+        {
+          "id": 3,
+          "bookmark_id": 1,
+          "tag_id": 3
+        }
+      ]
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794209364.478488,
+    "dependency": "SQLite",
+    "action": "external lock process stopped; rollback releases lock"
+  },
+  {
+    "kind": "verified",
+    "time": 1794209364.4787982,
+    "case": "database_write_lock_failure",
+    "facts": {
+      "state_labels": [
+        "update_after",
+        "locked_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209364.48677,
+    "start": 1794209364.478988,
+    "end": 1794209364.4867358,
+    "seconds": 0.0077478885650634766,
+    "method": "PATCH",
+    "url": "http://127.0.0.1:46903/api/bookmarks/1/",
+    "status": 200,
+    "request": {
+      "title": "Recovered title"
+    },
+    "response": {
+      "id": 1,
+      "url": "http://origin.test:8000/article.html",
+      "title": "Recovered title",
+      "description": "Synthetic inspection article",
+      "notes": "Read and verified",
+      "web_archive_snapshot_url": "https://web.archive.org/web/20261109072916/http://origin.test:8000/article.html",
+      "favicon_url": null,
+      "preview_image_url": null,
+      "is_archived": false,
+      "unread": false,
+      "shared": false,
+      "tag_names": [
+        "research",
+        "reviewed"
+      ],
+      "date_added": "2026-11-09T07:29:16.350984Z",
+      "date_modified": "2026-11-09T07:29:24.495547Z",
+      "website_title": null,
+      "website_description": null
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209364.63255,
+    "label": "recovery_after",
+    "value": {
+      "bookmark": [
+        {
+          "id": 1,
+          "url": "http://origin.test:8000/article.html",
+          "title": "Recovered title",
+          "description": "Synthetic inspection article",
+          "unread": 0,
+          "is_archived": 0,
+          "shared": 0,
+          "owner_id": 1
+        }
+      ],
+      "tag": [
+        {
+          "id": 1,
+          "name": "maintenance",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "name": "research",
+          "owner_id": 1
+        },
+        {
+          "id": 3,
+          "name": "reviewed",
+          "owner_id": 1
+        }
+      ],
+      "bookmark_tag": [
+        {
+          "id": 2,
+          "bookmark_id": 1,
+          "tag_id": 2
+        },
+        {
+          "id": 3,
+          "bookmark_id": 1,
+          "tag_id": 3
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209364.632798,
+    "case": "database_write_lock_recovery",
+    "facts": {
+      "state_labels": [
+        "locked_after",
+        "recovery_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209364.6366951,
+    "start": 1794209364.632927,
+    "end": 1794209364.636677,
+    "seconds": 0.0037500858306884766,
+    "method": "POST",
+    "url": "http://127.0.0.1:46903/api/bookmarks/1/archive/",
+    "status": 204,
+    "request": null,
+    "response": ""
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209364.773664,
+    "label": "archive_after",
+    "value": {
+      "bookmark": [
+        {
+          "id": 1,
+          "url": "http://origin.test:8000/article.html",
+          "title": "Recovered title",
+          "description": "Synthetic inspection article",
+          "unread": 0,
+          "is_archived": 1,
+          "shared": 0,
+          "owner_id": 1
+        }
+      ],
+      "tag": [
+        {
+          "id": 1,
+          "name": "maintenance",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "name": "research",
+          "owner_id": 1
+        },
+        {
+          "id": 3,
+          "name": "reviewed",
+          "owner_id": 1
+        }
+      ],
+      "bookmark_tag": [
+        {
+          "id": 2,
+          "bookmark_id": 1,
+          "tag_id": 2
+        },
+        {
+          "id": 3,
+          "bookmark_id": 1,
+          "tag_id": 3
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209364.773912,
+    "case": "archive_bookmark",
+    "facts": {
+      "state_labels": [
+        "recovery_after",
+        "archive_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209368.1382542,
+    "start": 1794209368.0840268,
+    "end": 1794209368.138227,
+    "seconds": 0.054200172424316406,
+    "method": "GET",
+    "url": "http://127.0.0.1:46903/api/bookmarks/1/",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 1,
+      "url": "http://origin.test:8000/article.html",
+      "title": "Recovered title",
+      "description": "Synthetic inspection article",
+      "notes": "Read and verified",
+      "web_archive_snapshot_url": "https://web.archive.org/web/20261109072916/http://origin.test:8000/article.html",
+      "favicon_url": null,
+      "preview_image_url": null,
+      "is_archived": true,
+      "unread": false,
+      "shared": false,
+      "tag_names": [
+        "research",
+        "reviewed"
+      ],
+      "date_added": "2026-11-09T07:29:16.350984Z",
+      "date_modified": "2026-11-09T07:29:24.646839Z",
+      "website_title": null,
+      "website_description": null
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209368.2787352,
+    "label": "restart_after",
+    "value": {
+      "bookmark": [
+        {
+          "id": 1,
+          "url": "http://origin.test:8000/article.html",
+          "title": "Recovered title",
+          "description": "Synthetic inspection article",
+          "unread": 0,
+          "is_archived": 1,
+          "shared": 0,
+          "owner_id": 1
+        }
+      ],
+      "tag": [
+        {
+          "id": 1,
+          "name": "maintenance",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "name": "research",
+          "owner_id": 1
+        },
+        {
+          "id": 3,
+          "name": "reviewed",
+          "owner_id": 1
+        }
+      ],
+      "bookmark_tag": [
+        {
+          "id": 2,
+          "bookmark_id": 1,
+          "tag_id": 2
+        },
+        {
+          "id": 3,
+          "bookmark_id": 1,
+          "tag_id": 3
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209368.279003,
+    "case": "restart_persistence",
+    "facts": {
+      "state_labels": [
+        "archive_after",
+        "restart_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209368.285386,
+    "start": 1794209368.2791622,
+    "end": 1794209368.285368,
+    "seconds": 0.00620579719543457,
+    "method": "DELETE",
+    "url": "http://127.0.0.1:46903/api/bookmarks/1/",
+    "status": 204,
+    "request": null,
+    "response": ""
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209368.424842,
+    "label": "delete_after",
+    "value": {
+      "bookmark": [],
+      "tag": [
+        {
+          "id": 1,
+          "name": "maintenance",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "name": "research",
+          "owner_id": 1
+        },
+        {
+          "id": 3,
+          "name": "reviewed",
+          "owner_id": 1
+        }
+      ],
+      "bookmark_tag": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209368.425101,
+    "case": "delete_bookmark_clears_associations",
+    "facts": {
+      "retained_tags": 3,
+      "state_labels": [
+        "restart_after",
+        "delete_after"
+      ]
+    }
+  }
+]

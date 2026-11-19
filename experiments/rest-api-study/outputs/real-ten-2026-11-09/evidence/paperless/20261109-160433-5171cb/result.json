@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "system": "paperless",
+  "cases": [
+    "original_service_login",
+    "create_tag_and_correspondent",
+    "upload_queue_extract_and_persist_document",
+    "duplicate_document_async_failure_no_duplicate",
+    "invalid_tag_no_write",
+    "broker_outage_no_document_commit",
+    "broker_recovery_consumes_exactly_one",
+    "database_outage_no_business_write",
+    "database_recovery",
+    "restart_persistence"
+  ],
+  "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_paperless_live.py",
+  "test_sha256": "a3180a953b6bfbe283ebc9fde9f2d5fafd96f97476ade3bcae92833b926bf2aa",
+  "database": "PostgreSQL 18",
+  "middleware": "Valkey 9 actual broker plus original Celery worker and document parser",
+  "business": "PDF upload/async extraction/tag/correspondent/duplicate detection",
+  "limits": "Office converters, mail ingestion, cloud AI and image OCR accuracy not verified"
+}

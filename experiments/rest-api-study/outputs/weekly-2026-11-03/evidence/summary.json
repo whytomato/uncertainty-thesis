@@ -1,0 +1,530 @@
+{
+  "report_date": "2026-11-03",
+  "live_baseline_commit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+  "live_scope": "real Config, Customers, Visits and Gateway; real HSQLDB; static SimpleDiscoveryClient; transport proxy deliberately loses one successful POST response; no LLM this week",
+  "live_cases_per_variant": 4,
+  "baseline_log": "live-baseline-final-test.log",
+  "fixed_log": "live-fixed-release-test.log",
+  "observations": {
+    "baseline": [
+      {
+        "kind": "verified",
+        "time": 1793706164.599683,
+        "case": "legitimate_empty_then_saved_visit",
+        "empty": {
+          "id": 11,
+          "firstName": "WeekEmpty",
+          "lastName": "Research",
+          "address": "1 Test Road",
+          "city": "Testville",
+          "telephone": "1234567890",
+          "pets": [
+            {
+              "id": 14,
+              "name": "WeekProbe",
+              "birthDate": "2023-12-31T16:00:00.000Z",
+              "type": {
+                "name": "dog"
+              },
+              "visits": []
+            }
+          ]
+        },
+        "filled": {
+          "id": 11,
+          "firstName": "WeekEmpty",
+          "lastName": "Research",
+          "address": "1 Test Road",
+          "city": "Testville",
+          "telephone": "1234567890",
+          "pets": [
+            {
+              "id": 14,
+              "name": "WeekProbe",
+              "birthDate": "2023-12-31T16:00:00.000Z",
+              "type": {
+                "name": "dog"
+              },
+              "visits": [
+                {
+                  "id": 5,
+                  "petId": 14,
+                  "date": "2026-11-02",
+                  "description": "weekly factual control"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "verified",
+        "time": 1793706164.652586,
+        "case": "lost_response_after_committed_write",
+        "mode": "baseline",
+        "client_status": 201,
+        "client_body": {
+          "address": "2 Test Road",
+          "city": "Testville",
+          "firstName": "WeekRetry1793706164600009000",
+          "id": 13,
+          "lastName": "Research",
+          "pets": [],
+          "telephone": "1234567890"
+        },
+        "backend_writes": 2,
+        "persisted_ids": [
+          12,
+          13
+        ],
+        "meaning": "reproduced duplicate"
+      },
+      {
+        "kind": "verified",
+        "time": 1793706173.043872,
+        "case": "outage_and_recovery",
+        "mode": "baseline",
+        "visit_count_before": 4,
+        "observations": [
+          {
+            "status": 200,
+            "body": {
+              "id": 6,
+              "firstName": "Jean",
+              "lastName": "Coleman",
+              "address": "105 N. Lake St.",
+              "city": "Monona",
+              "telephone": "6085552654",
+              "pets": [
+                {
+                  "id": 8,
+                  "name": "Max",
+                  "birthDate": "2012-09-03T16:00:00.000Z",
+                  "type": {
+                    "name": "cat"
+                  },
+                  "visits": []
+                },
+                {
+                  "id": 7,
+                  "name": "Samantha",
+                  "birthDate": "2012-09-03T16:00:00.000Z",
+                  "type": {
+                    "name": "cat"
+                  },
+                  "visits": []
+                }
+              ]
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "id": 6,
+              "firstName": "Jean",
+              "lastName": "Coleman",
+              "address": "105 N. Lake St.",
+              "city": "Monona",
+              "telephone": "6085552654",
+              "pets": [
+                {
+                  "id": 8,
+                  "name": "Max",
+                  "birthDate": "2012-09-03T16:00:00.000Z",
+                  "type": {
+                    "name": "cat"
+                  },
+                  "visits": []
+                },
+                {
+                  "id": 7,
+                  "name": "Samantha",
+                  "birthDate": "2012-09-03T16:00:00.000Z",
+                  "type": {
+                    "name": "cat"
+                  },
+                  "visits": []
+                }
+              ]
+            }
+          },
+          {
+            "status": 200,
+            "body": {
+              "id": 6,
+              "firstName": "Jean",
+              "lastName": "Coleman",
+              "address": "105 N. Lake St.",
+              "city": "Monona",
+              "telephone": "6085552654",
+              "pets": [
+                {
+                  "id": 8,
+                  "name": "Max",
+                  "birthDate": "2012-09-03T16:00:00.000Z",
+                  "type": {
+                    "name": "cat"
+                  },
+                  "visits": []
+                },
+                {
+                  "id": 7,
+                  "name": "Samantha",
+                  "birthDate": "2012-09-03T16:00:00.000Z",
+                  "type": {
+                    "name": "cat"
+                  },
+                  "visits": []
+                }
+              ]
+            }
+          }
+        ],
+        "recovered": {
+          "id": 6,
+          "firstName": "Jean",
+          "lastName": "Coleman",
+          "address": "105 N. Lake St.",
+          "city": "Monona",
+          "telephone": "6085552654",
+          "pets": [
+            {
+              "id": 8,
+              "name": "Max",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": [
+                {
+                  "id": 2,
+                  "petId": 8,
+                  "date": "2013-01-01",
+                  "description": "rabies shot"
+                },
+                {
+                  "id": 3,
+                  "petId": 8,
+                  "date": "2013-01-02",
+                  "description": "neutered"
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "name": "Samantha",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": [
+                {
+                  "id": 1,
+                  "petId": 7,
+                  "date": "2012-12-31",
+                  "description": "rabies shot"
+                },
+                {
+                  "id": 4,
+                  "petId": 7,
+                  "date": "2013-01-03",
+                  "description": "spayed"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "verified",
+        "time": 1793706173.130559,
+        "case": "runtime_endpoint_inventory",
+        "services": [
+          "api-gateway",
+          "customers-service",
+          "visits-service"
+        ]
+      }
+    ],
+    "fixed": [
+      {
+        "kind": "verified",
+        "time": 1793706373.083627,
+        "case": "legitimate_empty_then_saved_visit",
+        "empty": {
+          "id": 11,
+          "firstName": "WeekEmpty",
+          "lastName": "Research",
+          "address": "1 Test Road",
+          "city": "Testville",
+          "telephone": "1234567890",
+          "pets": [
+            {
+              "id": 14,
+              "name": "WeekProbe",
+              "birthDate": "2023-12-31T16:00:00.000Z",
+              "type": {
+                "name": "dog"
+              },
+              "visits": []
+            }
+          ]
+        },
+        "filled": {
+          "id": 11,
+          "firstName": "WeekEmpty",
+          "lastName": "Research",
+          "address": "1 Test Road",
+          "city": "Testville",
+          "telephone": "1234567890",
+          "pets": [
+            {
+              "id": 14,
+              "name": "WeekProbe",
+              "birthDate": "2023-12-31T16:00:00.000Z",
+              "type": {
+                "name": "dog"
+              },
+              "visits": [
+                {
+                  "id": 5,
+                  "petId": 14,
+                  "date": "2026-11-02",
+                  "description": "weekly factual control"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "verified",
+        "time": 1793706373.185353,
+        "case": "lost_response_after_committed_write",
+        "mode": "fixed",
+        "client_status": 503,
+        "client_body": "The request outcome is unknown. It may have completed; check the result before retrying.",
+        "backend_writes": 1,
+        "persisted_ids": [
+          12
+        ],
+        "meaning": "no automatic duplicate; outcome still uncertain to caller"
+      },
+      {
+        "kind": "verified",
+        "time": 1793706386.2189682,
+        "case": "outage_and_recovery",
+        "mode": "fixed",
+        "visit_count_before": 4,
+        "observations": [
+          {
+            "status": 503,
+            "body": {
+              "timestamp": "2026-11-03T11:46:14.611Z",
+              "path": "/api/gateway/owners/6",
+              "status": 503,
+              "error": "Service Unavailable",
+              "requestId": "3805a147-9"
+            }
+          },
+          {
+            "status": 503,
+            "body": {
+              "timestamp": "2026-11-03T11:46:14.642Z",
+              "path": "/api/gateway/owners/6",
+              "status": 503,
+              "error": "Service Unavailable",
+              "requestId": "e6a304bd-10"
+            }
+          },
+          {
+            "status": 503,
+            "body": {
+              "timestamp": "2026-11-03T11:46:14.663Z",
+              "path": "/api/gateway/owners/6",
+              "status": 503,
+              "error": "Service Unavailable",
+              "requestId": "9f08ff99-11"
+            }
+          }
+        ],
+        "recovered": {
+          "id": 6,
+          "firstName": "Jean",
+          "lastName": "Coleman",
+          "address": "105 N. Lake St.",
+          "city": "Monona",
+          "telephone": "6085552654",
+          "pets": [
+            {
+              "id": 8,
+              "name": "Max",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": [
+                {
+                  "id": 2,
+                  "petId": 8,
+                  "date": "2013-01-01",
+                  "description": "rabies shot"
+                },
+                {
+                  "id": 3,
+                  "petId": 8,
+                  "date": "2013-01-02",
+                  "description": "neutered"
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "name": "Samantha",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": [
+                {
+                  "id": 1,
+                  "petId": 7,
+                  "date": "2012-12-31",
+                  "description": "rabies shot"
+                },
+                {
+                  "id": 4,
+                  "petId": 7,
+                  "date": "2013-01-03",
+                  "description": "spayed"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "verified",
+        "time": 1793706386.337238,
+        "case": "runtime_endpoint_inventory",
+        "services": [
+          "api-gateway",
+          "customers-service",
+          "visits-service"
+        ]
+      }
+    ]
+  },
+  "source_extraction": {
+    "petclinic": {
+      "java_files": 53,
+      "facts": {
+        "type_declaration": 61,
+        "method": 152,
+        "invocation": 275,
+        "resilience_hint": 2,
+        "http_mapping": 15,
+        "catch": 3,
+        "annotation_hint": 4
+      },
+      "mapping_roles": {
+        "server_declaration": 15
+      },
+      "commit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+      "parse_errors": []
+    },
+    "travel": {
+      "java_files": 86,
+      "facts": {
+        "type_declaration": 89,
+        "method": 257,
+        "invocation": 890,
+        "http_mapping": 28,
+        "annotation_hint": 27
+      },
+      "mapping_roles": {
+        "server_declaration": 1,
+        "interface_contract": 27
+      },
+      "commit": "cd0e920d9cf7e842bf54cde6d8ed30bdc14fb3b8",
+      "parse_errors": []
+    },
+    "heroes": {
+      "java_files": 67,
+      "facts": {
+        "type_declaration": 81,
+        "method": 263,
+        "invocation": 837,
+        "annotation_hint": 32,
+        "http_mapping": 8,
+        "resilience_hint": 11
+      },
+      "mapping_roles": {
+        "client_contract": 5,
+        "server_declaration": 3
+      },
+      "commit": "483dab11ef1ae47090315696f3ce77771e72e177",
+      "parse_errors": []
+    }
+  },
+  "gateway_unit_tests": [
+    {
+      "name": "org.springframework.samples.petclinic.api.application.VisitsServiceClientIntegrationTest",
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.623"
+    },
+    {
+      "name": "org.springframework.samples.petclinic.api.ApiGatewayApplicationTests",
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "4.673"
+    },
+    {
+      "name": "org.springframework.samples.petclinic.api.boundary.web.ApiGatewayControllerTest",
+      "tests": "2",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "5.627"
+    },
+    {
+      "name": "org.springframework.samples.petclinic.api.boundary.web.FallbackControllerTest",
+      "tests": "2",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.979"
+    },
+    {
+      "name": "org.springframework.samples.petclinic.api.ApiGatewayApplicationRouterTest",
+      "tests": "4",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.076"
+    }
+  ],
+  "extractor_regression_tests": 6,
+  "mapping_comparison": {
+    "scope": "literal server annotation mappings in three live modules",
+    "expected_count": 14,
+    "observed_count": 14,
+    "matched_count": 14,
+    "missing_at_runtime": [],
+    "missing_in_source": [],
+    "excluded_functional_routes": [
+      {
+        "module": "api-gateway",
+        "predicate": "((((((GET && /**) && org.springframework.samples.petclinic.api.ApiGatewayApplication$$Lambda/0x000000e8015e3958@5e5980bd) && !/api/**) && !/actuator/**) && !/webjars/**) && !/fallback)"
+      }
+    ],
+    "passed": true
+  },
+  "probability_estimated": false,
+  "sysml_model_generated": false
+}

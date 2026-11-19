@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "weknora · restart_preserves_knowledge_and_session",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-1",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/v1/sessions/{ID}",
+      "tag": "/33",
+      "width": 210
+    },
+    {
+      "id": "observed-2",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "POST → 200",
+      "sublabel": "/api/v1/knowledge-search",
+      "tag": "/34",
+      "width": 210
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-1",
+      "to": "observed-2",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据范围",
+      "items": [
+        "运行：20261109-175141-cacac/test-175536-c40d",
+        "数据库前后状态与恢复结果见报告对应表。",
+        "仅表示外部 HTTP 观测顺序；不推断内部因果。"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-1",
+    "observed-2"
+  ]
+}

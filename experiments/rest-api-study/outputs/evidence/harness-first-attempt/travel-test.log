@@ -1,0 +1,37 @@
+test_01_three_mcp_catalogs (__main__.TravelLive.test_01_three_mcp_catalogs) ... ok
+test_02_three_domain_mcp_write_read_cancel (__main__.TravelLive.test_02_three_domain_mcp_write_read_cancel) ... ERROR
+test_03_reverse_hotel_dates_are_confirmed (__main__.TravelLive.test_03_reverse_hotel_dates_are_confirmed) ... ERROR
+test_04_empty_flight_booking_is_confirmed (__main__.TravelLive.test_04_empty_flight_booking_is_confirmed) ... ok
+test_05_reverse_car_dates_are_confirmed (__main__.TravelLive.test_05_reverse_car_dates_are_confirmed) ... ERROR
+
+======================================================================
+ERROR: test_02_three_domain_mcp_write_read_cancel (__main__.TravelLive.test_02_three_domain_mcp_write_read_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_travel_live.py", line 69, in test_02_three_domain_mcp_write_read_cancel
+    _,rooms=self.req('hotels','GET',f"/api/v1/hotels/{hotel['id']}/rooms"); room=next(x for x in rooms if x['available'])
+                                                      ~~~~~^^^^^^
+KeyError: 'id'
+
+======================================================================
+ERROR: test_03_reverse_hotel_dates_are_confirmed (__main__.TravelLive.test_03_reverse_hotel_dates_are_confirmed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_travel_live.py", line 90, in test_03_reverse_hotel_dates_are_confirmed
+    _,rooms=self.req('hotels','GET',f"/api/v1/hotels/{hotel['id']}/rooms");room=next(x for x in rooms if x['available'])
+                                                      ~~~~~^^^^^^
+KeyError: 'id'
+
+======================================================================
+ERROR: test_05_reverse_car_dates_are_confirmed (__main__.TravelLive.test_05_reverse_car_dates_are_confirmed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_travel_live.py", line 105, in test_05_reverse_car_dates_are_confirmed
+    status,booking=self.req('cars','POST','/api/v1/bookings',{'locationId':car['locationId'],'carId':car['id'],'drivers':[],'pickUpDate':'2027-02-10','returnDate':'2027-02-01'})
+                                                                                                     ~~~^^^^^^
+KeyError: 'id'
+
+----------------------------------------------------------------------
+Ran 5 tests in 26.124s
+
+FAILED (errors=3)

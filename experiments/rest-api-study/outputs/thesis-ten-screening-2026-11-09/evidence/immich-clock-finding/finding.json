@@ -1,0 +1,9 @@
+{
+  "observed": "新建数据库迁移时间戳在序号顺序上倒退；InitialMigration 08:53:10.561Z，后续 StackSyncChanges 08:53:10.462Z；API 进程拒绝启动。",
+  "evidence": "../immich/20261109-165307-d3f782/migration-order-readback.json",
+  "correlation": "Lima 在 16:53:10+08:00 报 guest clock adjusted，偏差139ms；chronyc tracking 报 Frequency 12772.218 ppm slow。",
+  "cause_assessment": "数据库迁移日志依赖墙上时钟顺序，VM 回拨使迁移顺序检查失败；同时运行的 chrony 与 Lima 校时冲突为环境诱因。没有注入假时间或修改迁移记录。",
+  "official_source": "https://github.com/lima-vm/lima/blob/v2.2.1/pkg/hostagent/timesync.go",
+  "remediation": "专用 VM 暂停 chrony，复位内核频率与 tick，使用 Lima 单一校时；采样确认时钟不回退后重跑。失败数据库保留。",
+  "runtime_changes_not_business_patches": true
+}

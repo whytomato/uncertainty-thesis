@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ragflow",
+    "repository": "infiniflow/ragflow",
+    "name": "RAGFlow",
+    "domain": "知识库、文档处理与 Agent",
+    "fit": "AI＋API＋多服务处理链",
+    "architecture": "当前 README 描述统一 Go 程序的 API、Admin、Ingestor、Syncer 运行模式；不能沿用旧版 Python 架构或直接称为独立业务微服务。",
+    "research": "文档摄取／同步完成之前的检索可见性，检索证据不足，外部模型或工具失败如何影响回答。",
+    "boundary": "上述为待核查研究切口，不是已复现缺陷；本轮只读取官方资料。",
+    "license_note": "Apache-2.0",
+    "url": "https://github.com/infiniflow/ragflow",
+    "sha": "a110027d0e24c750bec48ac800c800a1cfb6c2ba",
+    "commit_date": "2026-10-08T09:55:24Z",
+    "default_branch": "main",
+    "archived": false,
+    "github_license": "Apache-2.0",
+    "sources": [
+      {
+        "file": "README.md",
+        "url": "https://github.com/infiniflow/ragflow/blob/a110027d0e24c750bec48ac800c800a1cfb6c2ba/README.md",
+        "sha256": "df66638493e541745e68e1bd4afa1298eca5b9c0b425c1d34efaf2b1ae565787"
+      },
+      {
+        "file": "LICENSE",
+        "url": "https://github.com/infiniflow/ragflow/blob/a110027d0e24c750bec48ac800c800a1cfb6c2ba/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ],
+    "verification": "官方仓库 README／许可文件初筛；未安装、未运行",
+    "readme_line": 131,
+    "architecture_source": "https://github.com/infiniflow/ragflow/blob/a110027d0e24c750bec48ac800c800a1cfb6c2ba/README.md#L131"
+  },
+  {
+    "id": "conductor",
+    "repository": "conductor-oss/conductor",
+    "name": "Conductor OSS",
+    "domain": "通用工作流、微服务与 AI 编排",
+    "fit": "REST API＋分布式 Worker＋AI/MCP 工作流",
+    "architecture": "编排服务器与 Worker 可独立扩展；仓库提供 rest 模块及持久化任务状态、重试和超时机制。",
+    "research": "Worker 执行结果与编排器已知状态的差异、超时后的重试、动态分支及恢复过程中的证据传播。",
+    "boundary": "是编排平台，具体业务来自工作流与 Worker；有重试能力不等于存在重复副作用缺陷。",
+    "license_note": "Apache-2.0",
+    "url": "https://github.com/conductor-oss/conductor",
+    "sha": "755e7536ab501e86fe59407fc5b5907426435324",
+    "commit_date": "2026-10-06T22:24:37Z",
+    "default_branch": "main",
+    "archived": false,
+    "github_license": "Apache-2.0",
+    "sources": [
+      {
+        "file": "README.md",
+        "url": "https://github.com/conductor-oss/conductor/blob/755e7536ab501e86fe59407fc5b5907426435324/README.md",
+        "sha256": "66eb52a73fe18605d54bf4759951dc8aebef593180254ab914007c90601e3c99"
+      },
+      {
+        "file": "LICENSE",
+        "url": "https://github.com/conductor-oss/conductor/blob/755e7536ab501e86fe59407fc5b5907426435324/LICENSE",
+        "sha256": "5a09b5eb8064615992192a13ffa6875568225d1e5bef991a48ca9d48ba3c0dc8"
+      }
+    ],
+    "verification": "官方仓库 README／许可文件初筛；未安装、未运行",
+    "readme_line": 306,
+    "architecture_source": "https://github.com/conductor-oss/conductor/blob/755e7536ab501e86fe59407fc5b5907426435324/README.md#L306"
+  },
+  {
+    "id": "edgex",
+    "repository": "edgexfoundry/edgex-go",
+    "name": "EdgeX Foundry / edgex-go",
+    "domain": "物联网与边缘计算",
+    "fit": "REST API＋明确的微服务系统",
+    "architecture": "Go 核心／支持服务仓库，REST 请求经代理到各服务；消息总线也是数据路径的一部分。",
+    "research": "设备离线、读数时效、命令响应缺失，以及数据经服务链传递时的未知状态。",
+    "boundary": "核心仓库不以 LLM Agent 为主要功能；传感误差分布和丢包率不能仅从框架文档推得。",
+    "license_note": "Apache-2.0",
+    "url": "https://github.com/edgexfoundry/edgex-go",
+    "sha": "e2a681eafcfdec2a9582db82a442c5d2743648ae",
+    "commit_date": "2026-10-05T07:48:49Z",
+    "default_branch": "main",
+    "archived": false,
+    "github_license": "Apache-2.0",
+    "sources": [
+      {
+        "file": "README.md",
+        "url": "https://github.com/edgexfoundry/edgex-go/blob/e2a681eafcfdec2a9582db82a442c5d2743648ae/README.md",
+        "sha256": "df8d62a8b7ffca9c628e6b5cbf1dc4ed2223efc9f73f2ba1075a7cb795f0e305"
+      },
+      {
+        "file": "LICENSE",
+        "url": "https://github.com/edgexfoundry/edgex-go/blob/e2a681eafcfdec2a9582db82a442c5d2743648ae/LICENSE",
+        "sha256": "a88d15b80c84a53d3d94876d718db924f6e59bf5cbc6a9328415bb3c0269f963"
+      }
+    ],
+    "verification": "官方仓库 README／许可文件初筛；未安装、未运行",
+    "readme_line": 10,
+    "architecture_source": "https://github.com/edgexfoundry/edgex-go/blob/e2a681eafcfdec2a9582db82a442c5d2743648ae/README.md#L10"
+  },
+  {
+    "id": "dify",
+    "repository": "langgenius/dify",
+    "name": "Dify",
+    "domain": "通用 AI 应用与 Agent 工作流",
+    "fit": "AI／Agent＋应用 API／外部工具",
+    "architecture": "README 明确 AI 工作流、RAG、Agent、模型接入与应用 API；本轮尚未核定其全部独立部署边界。",
+    "research": "工具返回值缺失、模型输出差异、知识检索不足，以及失败结果进入后续工作流节点的方式。",
+    "boundary": "不能仅凭多容器称为微服务；源码可查，但许可不是未经修改的 Apache-2.0，单列为附加条件候选。",
+    "license_note": "Dify 自定义许可，基于 Apache-2.0 并附加条件",
+    "url": "https://github.com/langgenius/dify",
+    "sha": "c27ede8f5bebf51d2833f8d66593509b876611ec",
+    "commit_date": "2026-10-08T09:49:37Z",
+    "default_branch": "main",
+    "archived": false,
+    "github_license": "NOASSERTION",
+    "sources": [
+      {
+        "file": "README.md",
+        "url": "https://github.com/langgenius/dify/blob/c27ede8f5bebf51d2833f8d66593509b876611ec/README.md",
+        "sha256": "8eb87aa99e246498d50d4ea4ca40a880b904207c96120dbb0c8148ef02218b7f"
+      },
+      {
+        "file": "LICENSE",
+        "url": "https://github.com/langgenius/dify/blob/c27ede8f5bebf51d2833f8d66593509b876611ec/LICENSE",
+        "sha256": "232cf91474932d5110ed304e53b6b742a58463857c571fae803fdf2ac36d7bb3"
+      }
+    ],
+    "verification": "官方仓库 README／许可文件初筛；未安装、未运行",
+    "readme_line": 114,
+    "architecture_source": "https://github.com/langgenius/dify/blob/c27ede8f5bebf51d2833f8d66593509b876611ec/README.md#L114"
+  }
+]

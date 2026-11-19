@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "database_read_outage_and_recovery",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json",
+  "evidence_sha256": "a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47302/api/graphql",
+      "status": 200,
+      "evidence_pointer": "/22",
+      "request_sha256": "00e0dc32bd59f54202f11ddfd7c3733eda46ddcf99296e4745da3fd2671a1c88",
+      "response_sha256": "79c67fb525a936dafa3235df4f3140e16efeada3464aceb2b1f88fc9b2d2e5e2",
+      "start": 1794219890.639392,
+      "end": 1794219891.004856
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47302/api/graphql",
+      "status": 200,
+      "evidence_pointer": "/24",
+      "request_sha256": "00e0dc32bd59f54202f11ddfd7c3733eda46ddcf99296e4745da3fd2671a1c88",
+      "response_sha256": "f76bc210d3729f9b0025b446b276ea7dac2f87f1c898e7eabdd995aa565182d3",
+      "start": 1794219893.1644769,
+      "end": 1794219893.194197
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

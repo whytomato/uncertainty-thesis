@@ -1,0 +1,32 @@
+{
+  "verified_current_cases": 7,
+  "first_four_attempts": [
+    {
+      "run": "20261109-163807-2db614",
+      "classification": "测试契约错误",
+      "cause": "测试误以为 v3 相册详情有 assets 数组；当前原版使用 assetCount 等元数据，已补 SQL album_asset 关联断言。"
+    },
+    {
+      "run": "20261109-165241-8c419f",
+      "classification": "测试 SQL 引号错误",
+      "cause": "测试拼接 SQL 的引号错误；不归因于产品。"
+    },
+    {
+      "run": "20261109-165307-d3f782",
+      "classification": "环境诱发的迁移顺序拒绝",
+      "cause": "Lima 校时回拨叠加 chrony 速率校正；迁移时间戳顺序反转。数据保留，未跳过校验。"
+    },
+    {
+      "run": "20261109-170046-4d0057",
+      "classification": "原应用 worker 就绪竞态；人工停止无效等待",
+      "cause": "API ping 先就绪，worker ML repository 尚未 setup；SmartSearch 任务失败。保留失败队列，后续用原生 run-jobs 接口重试。"
+    }
+  ],
+  "passed_run": "20261109-170339-6f9307",
+  "limits": [
+    "1 张合成红色图片仅验证推理、向量持久化和搜索回读，不评价视觉语义准确率。",
+    "未测试 OCR/人脸识别质量、OAuth 或多用户权限。",
+    "数据库故障时未插入幽灵相册；成功恢复不外推为所有事务具备原子性。"
+  ],
+  "source_code_modified": false
+}

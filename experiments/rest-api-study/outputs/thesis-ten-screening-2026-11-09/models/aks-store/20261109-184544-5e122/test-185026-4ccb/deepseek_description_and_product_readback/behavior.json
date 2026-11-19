@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "deepseek_description_and_product_readback",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json",
+  "evidence_sha256": "a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45380/api/products",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "20d008649ec2d3cb2105a35892c0413ddccf7c7642bb19f1ba7c2163856662a0",
+      "start": 1794221426.957889,
+      "end": 1794221426.960164
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45381/api/ai/generate/description",
+      "status": 200,
+      "evidence_pointer": "/7",
+      "request_sha256": "c804f17ec731bb642e1c405f54598c30778a110c5acdec65a1837cd02228bf99",
+      "response_sha256": "1cd3ff911797a2096e81807abeb80e444d8a19c4abb202b48f2b6e3c7fa98b54",
+      "start": 1794221426.9612532,
+      "end": 1794221431.347105
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45312/",
+      "status": 200,
+      "evidence_pointer": "/8",
+      "request_sha256": "7cd1b56470350ba349cd446ccae7a3c46de9be51f3d39f5dea731cebc98ccecd",
+      "response_sha256": "ed3fc75c1c625612c2378e262b1ce56b6274dd3a3d24a8e19ca1250a9a181977",
+      "start": 1794221431.3475718,
+      "end": 1794221431.350581
+    },
+    {
+      "id": "request_4",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45380/api/products",
+      "status": 200,
+      "evidence_pointer": "/9",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "040c1d7303ef8bc9df55c93140bdc93ea1a323d9484e68f9e66072f2fe519d7b",
+      "start": 1794221431.350956,
+      "end": 1794221431.352428
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

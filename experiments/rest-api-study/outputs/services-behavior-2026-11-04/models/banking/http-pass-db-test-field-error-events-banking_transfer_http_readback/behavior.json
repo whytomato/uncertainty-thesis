@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "banking_transfer_http_readback",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/banking/http-pass-db-test-field-error-events.json",
+  "evidence_sha256": "4eb05d0cd83d246c56cc5dcf9662861d735170ab620537abf8fe2d725e88f10a",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45600/api/auth/register",
+      "status": 201,
+      "evidence_pointer": "/0",
+      "request_sha256": "1e07581d2fff5d7b16914202a134029020702ee3d4717da4786a8b972975f02d",
+      "response_sha256": "481cd847778a0c396f9552430def682dcf2b2f357e8134ce1d4e7f66bbd873ff",
+      "start": 1793788281.6900532,
+      "end": 1793788282.11287
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45600/api/auth/login",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "3a2052b51e60e3c365b026f891d0feae81e505ec2152fb018fd244df2c948a41",
+      "response_sha256": "f4ff5a1a363636a53d85edeefa80a0c04467e285252bc4d6abb6c2b846212a41",
+      "start": 1793788282.113368,
+      "end": 1793788282.3703182
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45600/api/accounts",
+      "status": 200,
+      "evidence_pointer": "/2",
+      "request_sha256": "dd26d0769f5bbc793a5f8b01ae7e1662bd28547b33d08fc98f4dcc5dc90e838d",
+      "response_sha256": "358cb7208333a8cfb6d02fd0a884f31c70bd992dacaca21991ac6e485b62ffa5",
+      "start": 1793788282.370671,
+      "end": 1793788282.407136
+    },
+    {
+      "id": "request_4",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45600/api/accounts",
+      "status": 200,
+      "evidence_pointer": "/3",
+      "request_sha256": "eefc4b4fa87d9e9b050aa2cf8c368606b3754c983ff2dac591f1ba5d4cd1250c",
+      "response_sha256": "26681438f6c6ed6b3a91c0593891cda0983ef782fd06e5e8d6e332de9de647ac",
+      "start": 1793788282.407357,
+      "end": 1793788282.4211578
+    },
+    {
+      "id": "request_5",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45600/api/transfers",
+      "status": 201,
+      "evidence_pointer": "/4",
+      "request_sha256": "cc23212568db66d5e50f336b95c31f54f47a069c3bfe575ae9e2ae040bc30567",
+      "response_sha256": "b0fa70bc809266702f073682049853035814bc9a17ffc2ee19095b3c7bda2c65",
+      "start": 1793788282.421464,
+      "end": 1793788283.6480598
+    },
+    {
+      "id": "request_6",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45600/api/transfers/c494461d-18bb-4f6d-a188-9d1352565149",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "b0fa70bc809266702f073682049853035814bc9a17ffc2ee19095b3c7bda2c65",
+      "start": 1793788283.648463,
+      "end": 1793788283.6708841
+    },
+    {
+      "id": "request_7",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45600/api/accounts/9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "status": 200,
+      "evidence_pointer": "/6",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "950770792eeabd52270e84bcde33feb5e6fd5762f510d4d218f312e539b5e597",
+      "start": 1793788283.6712399,
+      "end": 1793788283.678976
+    },
+    {
+      "id": "request_8",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45600/api/transactions/account/9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "status": 200,
+      "evidence_pointer": "/7",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "fe4d07826889d5aad77931ef8333244248f09807c29e69ab3f866d97afb09337",
+      "start": 1793788283.679224,
+      "end": 1793788283.712387
+    },
+    {
+      "id": "request_9",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45600/api/accounts/f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+      "status": 200,
+      "evidence_pointer": "/8",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "d521ccc411abc4b90983085869ed00939c7c2e0bcd2c397d0bc84f25cf13184c",
+      "start": 1793788283.712706,
+      "end": 1793788283.7173362
+    },
+    {
+      "id": "request_10",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45600/api/transactions/account/f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+      "status": 200,
+      "evidence_pointer": "/9",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "175e516ed719fbf3d38db3d8c1555ecb166b85d1b5b36cd03d17207e5795abe8",
+      "start": 1793788283.71763,
+      "end": 1793788283.727027
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

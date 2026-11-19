@@ -1,0 +1,10 @@
+"""Regress actual failed Agent cart lookup against the SAME retained Valkey state."""
+import sys,traceback
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools/ai_runtime'))
+from common import *
+d=Deployment('otel',attach=True);e=Evidence(d,__file__)
+try:
+ failures=[p for p in d.dest.glob('test-*/events.json') if (p.parent/'failure.txt').exists()];source=failures[-1];events=json.loads(source.read_text());facts=next(x['facts'] for x in events if x.get('case')=='agent_tool_cart_write_valkey');user=facts['user'];product=facts['product'];r=d.role('valkey-cart').exec_run(['valkey-cli','--raw','HGET',user,'cart']);assert r.exit_code==0;before=r.output;e.record('database_read',database='Valkey',query=['HGET',user,'cart'],protobuf_hex=before.hex(),label='same failed-test user before repaired read');assert before.hex()==facts['after_hex'];e.record('state_snapshot',source=str(source.relative_to(O)),description='original failed read used user_id and returned empty userId/items while this same cart was populated')
+ s,result=e.http('POST','http://127.0.0.1:47410/prompt',{'message':f'Use get_cart once to read cart for user {user}, currency USD. Do not modify it.','history':[]},timeout=240);assert s==200;messages=[m for m in result['response']['messages'] if m.get('type')=='tool' and m.get('name')=='get_cart'];assert len(messages)==1;cart=json.loads(messages[0]['content']);assert cart['userId']==user and any(x['productId']==product and x['quantity']==2 for x in cart['items']);r=d.role('valkey-cart').exec_run(['valkey-cli','--raw','HGET',user,'cart']);assert r.exit_code==0 and r.output==before;e.record('database_read',database='Valkey',query=['HGET',user,'cart'],protobuf_hex=r.output.hex(),label='same cart after repaired read');e.verified('get_cart_contract_same_data_recovery',user=user,tool_cart=cart,cache_unchanged=True,failed_source=str(source.relative_to(O)));e.finish(real_deepseek=True,VCR=False)
+except BaseException:(e.dest/'failure.txt').write_text(traceback.format_exc());d.logs();raise

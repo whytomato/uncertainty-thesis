@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title immich｜上传并等待处理完成（单次操作）
+start
+note right
+适用范围：仅包含下列已验证的模型状态。
+未列出的状态与操作组合不在本图范围内。
+条件表示操作前的观测，不代表源码内部判断。
+end note
+:上传并等待处理完成;
+note right
+前置观测（模型状态 s0）：
+当前资产关联相册 = 否
+资产状态 = 无
+当前资产向量已保存 = 否
+当前资产存在 = 否
+资产在回收站 = 否
+操作结果：
+当前资产关联相册 = 否
+资产状态 = active
+当前资产向量已保存 = 是
+当前资产存在 = 是
+资产在回收站 = 否
+上传结果 = created
+后继模型状态：s1
+end note
+stop
+note right
+结束节点表示这一次操作结束，
+不表示订单、照片或其他业务对象进入终态。
+分支及结果均有训练记录和独立验证记录。
+end note
+@enduml

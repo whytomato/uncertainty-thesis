@@ -1,0 +1,83 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794209627.013258,
+    "commit": "2ddb31bf72d355727d0639fc3423630f3bae1a9c",
+    "release": "v1.2.57",
+    "source_nonblank_lines": 170930,
+    "domain": "看板项目管理",
+    "entities": "project / column / swimlane / task / subtask / comment"
+  },
+  {
+    "kind": "image",
+    "time": 1794209661.251019,
+    "reference": "kanboard/kanboard:v1.2.57",
+    "id": "sha256:637989624e5362af2b97bfb4be1936fb6b111ea7cbdffea0ae8bd3068dc84125",
+    "repo_digests": [
+      "kanboard/kanboard@sha256:637989624e5362af2b97bfb4be1936fb6b111ea7cbdffea0ae8bd3068dc84125"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.description": "Kanboard is project management software that focuses on the Kanban methodology",
+      "org.opencontainers.image.documentation": "https://docs.kanboard.org",
+      "org.opencontainers.image.licenses": "MIT",
+      "org.opencontainers.image.source": "https://github.com/kanboard/kanboard",
+      "org.opencontainers.image.title": "Kanboard",
+      "org.opencontainers.image.url": "https://kanboard.org",
+      "org.opencontainers.image.vendor": "Kanboard"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209661.3694248,
+    "role": "app",
+    "name": "rt-kanboard-20261109-153346-25d8ac-app",
+    "id": "1b2c9afb26c108f2733317d7058d6998c8d220d206514184ea6f6d7d2085105b",
+    "image_id": "sha256:637989624e5362af2b97bfb4be1936fb6b111ea7cbdffea0ae8bd3068dc84125",
+    "port": 80,
+    "environment": {
+      "API_AUTHENTICATION_TOKEN": "[REDACTED]"
+    },
+    "volumes": {
+      "rt-kanboard-20261109-153346-25d8ac-data": {
+        "bind": "/var/www/app/data",
+        "mode": "rw"
+      },
+      "rt-kanboard-20261109-153346-25d8ac-app-auto-0": {
+        "bind": "/etc/nginx/ssl",
+        "mode": "rw"
+      },
+      "rt-kanboard-20261109-153346-25d8ac-app-auto-2": {
+        "bind": "/var/www/app/plugins",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209662.649256,
+    "start": 1794209662.6414678,
+    "end": 1794209662.6492128,
+    "seconds": 0.007745027542114258,
+    "method": "POST",
+    "url": "http://127.0.0.1:46905/jsonrpc.php",
+    "status": 200,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getAllProjects",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "result": [],
+      "id": 1
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209662.649444,
+    "case": "authenticated_project_list",
+    "facts": {}
+  }
+]

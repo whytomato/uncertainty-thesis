@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "legitimate_empty_then_saved_visit",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/weekly-2026-11-03/evidence/live-fixed-release/events.json",
+  "evidence_sha256": "6f69bfe3fd50ff3d3e5f252e3844c1edd122d150692bba976e34d2e9396d3240",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:29180/api/customer/owners",
+      "status": 201,
+      "evidence_pointer": "/6",
+      "request_sha256": "58b307c3b2d5d14a964116dcaab0bca0183390dfff152d3d757ce98d075f8bd1",
+      "response_sha256": "9b1c955883857ba2f7386748dedf1fc1ef416c60b7156f5250924ebfc76807ac",
+      "start": 1793706370.483623,
+      "end": 1793706371.257623
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:29180/api/customer/owners/11/pets",
+      "status": 201,
+      "evidence_pointer": "/8",
+      "request_sha256": "c82f5f812c32addb4ea10a16643f1eac6383a24138cb973c30aa2e087202f8a1",
+      "response_sha256": "3f3cd4482640b06c2f2704919265ad3c1628a06dff34c2f8d153ade3cb7cfb22",
+      "start": 1793706371.258599,
+      "end": 1793706371.621599
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:29180/api/gateway/owners/11",
+      "status": 200,
+      "evidence_pointer": "/9",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "cecc0b456d305085e5783c019629fcea42ccd12ab9dc3b8a2be88506465f8b1b",
+      "start": 1793706371.6227882,
+      "end": 1793706372.834788
+    },
+    {
+      "id": "request_4",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:29180/api/visit/owners/11/pets/14/visits",
+      "status": 201,
+      "evidence_pointer": "/10",
+      "request_sha256": "4e998034b3c538d223227e1ba33d1b146c05f87ff56cb4898c63ac5109d68b81",
+      "response_sha256": "08df29336c137ce3849def26bdc3a5778bdc6e84dd82a2bd9d7c9e57128d3a81",
+      "start": 1793706372.835729,
+      "end": 1793706373.0267289
+    },
+    {
+      "id": "request_5",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:29180/api/gateway/owners/11",
+      "status": 200,
+      "evidence_pointer": "/11",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "29fb7cd0106c45c231224662791af43d5761b399dbe0f75c7862cc6428d1bb6a",
+      "start": 1793706373.0279188,
+      "end": 1793706373.082919
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

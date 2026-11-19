@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "petclinic_visible_visits_snapshot",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/petclinic/migration-events.json",
+  "evidence_sha256": "e2e0876be47ac31a2c490f8c854ceb39931dfc5f46800619dc287444077e0730",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41082/owners",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "ba55b4f429c6b96eff85b24ca2b0edf476389ec5c4b614dc51d2371bfb28152b",
+      "start": 1793785493.6784708,
+      "end": 1793785493.703052
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41083/pets/visits?petId=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "8b05c8df6936f9bd776b6471648a80cdd17ff67426ddae1ac83c66d39fd4ea99",
+      "start": 1793785493.703435,
+      "end": 1793785493.7096288
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41083/pets/visits?petId=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14",
+      "status": 200,
+      "evidence_pointer": "/2",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "8b05c8df6936f9bd776b6471648a80cdd17ff67426ddae1ac83c66d39fd4ea99",
+      "start": 1793785494.1951349,
+      "end": 1793785494.199945
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

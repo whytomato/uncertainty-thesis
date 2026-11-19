@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "native_launch",
+    "time": 1794223370.12031,
+    "model": "deepseek-flash",
+    "embedding": "all-minilm",
+    "credential_scope": "local memory relay placeholder; actual key absent",
+    "model_env_inheritance_unverified": true
+  },
+  {
+    "kind": "database_sequence_repair",
+    "time": 1794223587.791851,
+    "sql": "BEGIN; LOCK TABLE \"Catalog\" IN SHARE ROW EXCLUSIVE MODE; SELECT last_value FROM \"Catalog_Id_seq\"; SELECT max(\"Id\"),count(*) FROM \"Catalog\"; SELECT setval(pg_get_serial_sequence('\"Catalog\"', 'Id'),GREATEST((SELECT max(\"Id\") FROM \"Catalog\"),(SELECT last_value FROM \"Catalog_Id_seq\"))); COMMIT;",
+    "result": "BEGIN\nLOCK TABLE\n1\n101|101\n101\nCOMMIT\n",
+    "rows_deleted": 0,
+    "source_patch_scope": "Fix future seed initialization; current database repaired with recorded transaction. Existing API process need not restart for sequence repair."
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794223768.8126972,
+    "errors": [],
+    "preserved_volumes": [
+      "0ff31ac213426f2b373d1afe6393d5acb48b73806a23cfe94c4459521bb14e5e",
+      "7e15ae5229c26c9c509a936ed1b8b5e5179e3a35598fb479bb22eef5c2b1d0ea",
+      "0ff31ac213426f2b373d1afe6393d5acb48b73806a23cfe94c4459521bb14e5e",
+      "7e15ae5229c26c9c509a936ed1b8b5e5179e3a35598fb479bb22eef5c2b1d0ea"
+    ]
+  }
+]

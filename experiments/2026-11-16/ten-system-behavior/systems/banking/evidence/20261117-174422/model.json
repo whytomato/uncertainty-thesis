@@ -1,0 +1,163 @@
+{
+  "method": "AALpy L*",
+  "scope": "two fresh accounts with total USD 25; transfer USD 25 in either direction; self-transfer and insufficiency preserved",
+  "initial": "s0",
+  "alphabet": [
+    "a_to_b",
+    "b_to_a",
+    "self_transfer",
+    "read_balances"
+  ],
+  "learning_info": {
+    "learning_rounds": 1,
+    "automaton_size": 2,
+    "queries_learning": 32,
+    "steps_learning": 80,
+    "queries_eq_oracle": 10,
+    "steps_eq_oracle": 65,
+    "learning_time": 40.24,
+    "eq_oracle_time": 20.29,
+    "total_time": 60.53,
+    "characterization_set": [
+      [
+        "a_to_b"
+      ],
+      [
+        "b_to_a"
+      ],
+      [
+        "self_transfer"
+      ],
+      [
+        "read_balances"
+      ]
+    ],
+    "cache_saved": 4
+  },
+  "states": [
+    {
+      "id": "s0",
+      "access": [],
+      "observation": {
+        "a_balance": 25,
+        "b_balance": 0
+      }
+    },
+    {
+      "id": "s1",
+      "access": [
+        "a_to_b"
+      ],
+      "observation": {
+        "a_balance": 0,
+        "b_balance": 25
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "a_to_b",
+      "to": "s1",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": "Completed"
+      }
+    },
+    {
+      "from": "s0",
+      "input": "b_to_a",
+      "to": "s0",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": null
+      }
+    },
+    {
+      "from": "s0",
+      "input": "self_transfer",
+      "to": "s0",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": null
+      }
+    },
+    {
+      "from": "s0",
+      "input": "read_balances",
+      "to": "s0",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": null
+      }
+    },
+    {
+      "from": "s1",
+      "input": "a_to_b",
+      "to": "s1",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": null
+      }
+    },
+    {
+      "from": "s1",
+      "input": "b_to_a",
+      "to": "s0",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": "Completed"
+      }
+    },
+    {
+      "from": "s1",
+      "input": "self_transfer",
+      "to": "s1",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": null
+      }
+    },
+    {
+      "from": "s1",
+      "input": "read_balances",
+      "to": "s1",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": null
+      }
+    }
+  ]
+}

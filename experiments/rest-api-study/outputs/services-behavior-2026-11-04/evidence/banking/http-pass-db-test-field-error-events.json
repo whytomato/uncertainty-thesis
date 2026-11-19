@@ -1,0 +1,296 @@
+[
+  {
+    "kind": "http",
+    "start": 1793788281.6900532,
+    "end": 1793788282.11287,
+    "time": 1793788282.11287,
+    "seconds": 0.42281675338745117,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/auth/register",
+    "status": 201,
+    "request": {
+      "username": "research_d36e26e60232",
+      "password": "[redacted ephemeral password]",
+      "email": "research_d36e26e60232@example.com",
+      "firstName": "Research",
+      "lastName": "Acceptance"
+    },
+    "response": {
+      "userId": "a680d69f-2d94-4fa0-8b56-454614a6620c",
+      "username": "research_d36e26e60232"
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788282.113368,
+    "end": 1793788282.3703182,
+    "time": 1793788282.3703182,
+    "seconds": 0.25695013999938965,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/auth/login",
+    "status": 200,
+    "request": {
+      "username": "research_d36e26e60232",
+      "password": "[redacted ephemeral password]"
+    },
+    "response": {
+      "token": "[redacted bearer token]",
+      "userId": "a680d69f-2d94-4fa0-8b56-454614a6620c",
+      "username": "research_d36e26e60232",
+      "role": "user",
+      "expiresIn": 3600
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788282.370671,
+    "end": 1793788282.407136,
+    "time": 1793788282.407136,
+    "seconds": 0.03646492958068848,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/accounts",
+    "status": 200,
+    "request": {
+      "accountType": "Checking",
+      "initialBalance": 1000,
+      "currency": "USD"
+    },
+    "response": {
+      "id": "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "accountNumber": "ACC30360542",
+      "accountType": "Checking",
+      "balance": 1000,
+      "currency": "USD",
+      "createdAt": "2026-11-04T10:31:22.4783279Z"
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788282.407357,
+    "end": 1793788282.4211578,
+    "time": 1793788282.4211578,
+    "seconds": 0.013800859451293945,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/accounts",
+    "status": 200,
+    "request": {
+      "accountType": "Savings",
+      "initialBalance": 100,
+      "currency": "USD"
+    },
+    "response": {
+      "id": "f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+      "accountNumber": "ACC29234983",
+      "accountType": "Savings",
+      "balance": 100,
+      "currency": "USD",
+      "createdAt": "2026-11-04T10:31:22.5028716Z"
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788282.421464,
+    "end": 1793788283.6480598,
+    "time": 1793788283.6480598,
+    "seconds": 1.2265958786010742,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/transfers",
+    "status": 201,
+    "request": {
+      "fromAccountId": "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "toAccountId": "f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+      "fromAccountNumber": "ACC30360542",
+      "toAccountNumber": "ACC29234983",
+      "amount": 25,
+      "description": "Research live dependency verification"
+    },
+    "response": {
+      "id": "c494461d-18bb-4f6d-a188-9d1352565149",
+      "userId": "a680d69f-2d94-4fa0-8b56-454614a6620c",
+      "fromAccountId": "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "toAccountId": "f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+      "fromAccountNumber": "ACC30360542",
+      "toAccountNumber": "ACC29234983",
+      "amount": 25,
+      "currency": "USD",
+      "status": "Completed",
+      "initiatedAt": "2026-11-04T10:31:23.2472591Z",
+      "completedAt": "2026-11-04T10:31:23.6284918Z",
+      "description": "Research live dependency verification",
+      "failureReason": null
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788283.648463,
+    "end": 1793788283.6708841,
+    "time": 1793788283.6708841,
+    "seconds": 0.02242112159729004,
+    "method": "GET",
+    "url": "http://127.0.0.1:45600/api/transfers/c494461d-18bb-4f6d-a188-9d1352565149",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "c494461d-18bb-4f6d-a188-9d1352565149",
+      "userId": "a680d69f-2d94-4fa0-8b56-454614a6620c",
+      "fromAccountId": "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "toAccountId": "f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+      "fromAccountNumber": "ACC30360542",
+      "toAccountNumber": "ACC29234983",
+      "amount": 25,
+      "currency": "USD",
+      "status": "Completed",
+      "initiatedAt": "2026-11-04T10:31:23.2472591Z",
+      "completedAt": "2026-11-04T10:31:23.6284918Z",
+      "description": "Research live dependency verification",
+      "failureReason": null
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788283.6712399,
+    "end": 1793788283.678976,
+    "time": 1793788283.678976,
+    "seconds": 0.0077362060546875,
+    "method": "GET",
+    "url": "http://127.0.0.1:45600/api/accounts/9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "userId": "a680d69f-2d94-4fa0-8b56-454614a6620c",
+      "accountNumber": "ACC30360542",
+      "accountType": "Checking",
+      "balance": 975,
+      "currency": "USD",
+      "createdAt": "2026-11-04T10:31:22.4783279Z",
+      "isActive": true
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788283.679224,
+    "end": 1793788283.712387,
+    "time": 1793788283.712387,
+    "seconds": 0.03316307067871094,
+    "method": "GET",
+    "url": "http://127.0.0.1:45600/api/transactions/account/9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": "8de33b1d-d1fb-435f-b271-54f7462fee18",
+        "accountId": "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+        "userId": "a680d69f-2d94-4fa0-8b56-454614a6620c",
+        "amount": -25,
+        "currency": "USD",
+        "type": "Transfer",
+        "status": "Completed",
+        "description": "Research live dependency verification",
+        "timestamp": "2026-11-04T10:31:23.5363084Z",
+        "relatedTransactionId": "c494461d-18bb-4f6d-a188-9d1352565149",
+        "category": "Transfer"
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "start": 1793788283.712706,
+    "end": 1793788283.7173362,
+    "time": 1793788283.7173362,
+    "seconds": 0.004630088806152344,
+    "method": "GET",
+    "url": "http://127.0.0.1:45600/api/accounts/f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+      "userId": "a680d69f-2d94-4fa0-8b56-454614a6620c",
+      "accountNumber": "ACC29234983",
+      "accountType": "Savings",
+      "balance": 125,
+      "currency": "USD",
+      "createdAt": "2026-11-04T10:31:22.5028716Z",
+      "isActive": true
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788283.71763,
+    "end": 1793788283.727027,
+    "time": 1793788283.727027,
+    "seconds": 0.009397029876708984,
+    "method": "GET",
+    "url": "http://127.0.0.1:45600/api/transactions/account/f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": "bea5a83e-da7c-45cd-bc61-8bb796088a72",
+        "accountId": "f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd",
+        "userId": "a680d69f-2d94-4fa0-8b56-454614a6620c",
+        "amount": 25,
+        "currency": "USD",
+        "type": "Transfer",
+        "status": "Completed",
+        "description": "Research live dependency verification",
+        "timestamp": "2026-11-04T10:31:23.6085942Z",
+        "relatedTransactionId": "c494461d-18bb-4f6d-a188-9d1352565149",
+        "category": "Transfer"
+      }
+    ]
+  },
+  {
+    "kind": "verified",
+    "case": "banking_transfer_http_readback",
+    "time": 1793788283.727293,
+    "facts": {
+      "transfer_id": "c494461d-18bb-4f6d-a188-9d1352565149",
+      "account_ids": [
+        "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+        "f9c5c0cd-886e-4ff1-a8eb-1f2c33e50edd"
+      ],
+      "expected_balances": [
+        975,
+        125
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "start": 1793788283.727438,
+    "end": 1793788283.740146,
+    "time": 1793788283.740146,
+    "seconds": 0.012707948684692383,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/transfers",
+    "status": 400,
+    "request": {
+      "fromAccountId": "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "toAccountId": "9cf2511d-e20e-41f7-acbb-2264ff6899e5",
+      "fromAccountNumber": "ACC30360542",
+      "toAccountNumber": "ACC30360542",
+      "amount": 25,
+      "description": "Research live dependency verification"
+    },
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "ToAccountId": [
+          "ToAccountId must not equal FromAccountId (self-transfers are not allowed)."
+        ]
+      },
+      "traceId": "00-906be1087fc97b1fe7dad6af44129272-ba7f58d03c62a951-01"
+    }
+  },
+  {
+    "kind": "verified",
+    "case": "banking_reject_self_transfer",
+    "time": 1793788283.740486,
+    "facts": {
+      "status": 400
+    }
+  }
+]

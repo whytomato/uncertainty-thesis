@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "eshop_original_mobile_bff_catalog",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/eshop/bff-events.json",
+  "evidence_sha256": "fcc17415392404fa3bd5a291fafc14c244aa5b44508008f8a64ce327b25049ee",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items?api-version=1.0",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "7887f1cd7aa10e6ee80cf2e3db4e5e5cbc7aa28156ec06795e6a5876c6a33af8",
+      "start": 1793790594.445409,
+      "end": 1793790594.487787
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://localhost:55303/catalog-api/api/catalog/items?api-version=1.0",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "7887f1cd7aa10e6ee80cf2e3db4e5e5cbc7aa28156ec06795e6a5876c6a33af8",
+      "start": 1793790594.488322,
+      "end": 1793790594.5791879
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

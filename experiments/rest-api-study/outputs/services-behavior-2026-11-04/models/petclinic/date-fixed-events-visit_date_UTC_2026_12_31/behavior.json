@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "visit_date_UTC_2026-12-31",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/petclinic/date-fixed-events.json",
+  "evidence_sha256": "aacabafc062beab8b81c3f0cdd1872da131b7ba2d45636a529ed6a19f29bba59",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47983/owners/1/pets/1/visits",
+      "status": 201,
+      "evidence_pointer": "/15",
+      "request_sha256": "78fca40c00da5c9bd414896d7b0833bc4b845e8b87ce19ec9f5b6eafa839dae3",
+      "response_sha256": "820f6580ba840fb185eed6da490a2fd8249e28274449124bf23cfa16c18fe94f",
+      "start": 1793783454.364506,
+      "end": 1793783454.3681312
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:47983/owners/1/pets/1/visits",
+      "status": 200,
+      "evidence_pointer": "/16",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "a2acf805a2d159f246f03520eccc99051ca38f4911bf01c827c8d56ea5f9d706",
+      "start": 1793783454.36835,
+      "end": 1793783454.371647
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

@@ -1,0 +1,18 @@
+2026-11-10 验证记录
+
+本次只读审计：
+PYTHONDONTWRITEBYTECODE=1 python3 audit_existing.py /Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核 audit-results.json
+结果：61/61 来源哈希一致；61/61 HTTP 步骤重建一致；61/61 SysML 字节重建一致；failures=[]。
+
+原始项目环境：
+/Users/whytomato/Documents/Codex/2026-10-28/zai
+PYTHONDONTWRITEBYTECODE=1 work/real-ten-2026-11-09/venv/bin/python -m unittest discover -s outputs/thesis-ten-screening-2026-11-09/tests -p test_screening_integrity.py -v
+结果：14 passed。
+
+桌面报告目录中：
+PYTHONDONTWRITEBYTECODE=1 /Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/bin/python -m unittest discover -s tests -p test_report_pagination.py -v
+结果：8 passed。
+
+环境边界：系统 Python 缺 yaml；桌面拷贝不包含原工作区的全部相对路径依赖。完整性测试在原工作区使用原虚拟环境执行。没有为通过测试安装新依赖。
+上述为归档证据、生成器、完整性和报告检查，不是新模型学习性能或新业务实测。
+额外核查：三次 OTel 迟到写入记录，每次故障 HTTP 响应中 add_to_cart 工具消息恰为 1 条且含错误；未建立底层重试次数证据。

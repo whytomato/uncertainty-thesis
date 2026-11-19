@@ -1,0 +1,1050 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794209046.2684789,
+    "commit": "6e788bf87cebe50e2b8d034b213fcf94ae5449ee",
+    "release": "v2.8.0",
+    "source_nonblank_lines": 204084,
+    "domain": "任务与项目管理",
+    "entities": "project / task / subtask relation / label / team"
+  },
+  {
+    "kind": "image",
+    "time": 1794209046.300519,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209046.393064,
+    "role": "storage-init",
+    "name": "rt-vikunja-20261109-152406-23ed55-storage-init",
+    "id": "768d256016e970886915b499895ff2a04c7686f33cf6b74799d37e6586334286",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-vikunja-20261109-152406-23ed55-db": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794209046.464045,
+    "reference": "vikunja/vikunja:2.8.0",
+    "id": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3",
+    "repo_digests": [
+      "vikunja/vikunja@sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.authors": "maintainers@vikunja.io",
+      "org.opencontainers.image.created": "2026-11-05T15:40:19.571Z",
+      "org.opencontainers.image.description": "The task manager you actually own.",
+      "org.opencontainers.image.documentation": "https://vikunja.io/docs",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "6e788bf87cebe50e2b8d034b213fcf94ae5449ee",
+      "org.opencontainers.image.source": "https://github.com/go-vikunja/vikunja",
+      "org.opencontainers.image.title": "vikunja",
+      "org.opencontainers.image.url": "https://github.com/go-vikunja/vikunja",
+      "org.opencontainers.image.version": "2.8.0"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209046.5594938,
+    "role": "app",
+    "name": "rt-vikunja-20261109-152406-23ed55-app",
+    "id": "1375c4f7a2d2981a2d22f92d5cfad580eb02ed10a923d23a725966a50617cb37",
+    "image_id": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3",
+    "port": 3456,
+    "environment": {
+      "VIKUNJA_DATABASE_TYPE": "sqlite",
+      "VIKUNJA_DATABASE_PATH": "/db/vikunja.db",
+      "VIKUNJA_FILES_BASEPATH": "/db/files",
+      "VIKUNJA_SERVICE_PUBLICURL": "http://127.0.0.1:46901",
+      "VIKUNJA_SERVICE_JWTSECRET": "[REDACTED]",
+      "VIKUNJA_MAILER_ENABLED": "false"
+    },
+    "volumes": {
+      "rt-vikunja-20261109-152406-23ed55-db": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209047.7022731,
+    "start": 1794209047.58141,
+    "end": 1794209047.702244,
+    "seconds": 0.1208341121673584,
+    "method": "POST",
+    "url": "http://127.0.0.1:46901/api/v1/register",
+    "status": 200,
+    "request": {
+      "username": "coverage",
+      "email": "coverage@example.invalid",
+      "password": "[REDACTED]"
+    },
+    "response": {
+      "id": 1,
+      "name": "",
+      "username": "coverage",
+      "created": "2026-11-09T07:24:07Z",
+      "updated": "2026-11-09T07:24:07.724646319Z"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209047.7932742,
+    "start": 1794209047.702541,
+    "end": 1794209047.793261,
+    "seconds": 0.09071993827819824,
+    "method": "POST",
+    "url": "http://127.0.0.1:46901/api/v1/login",
+    "status": 200,
+    "request": {
+      "username": "coverage",
+      "password": "[REDACTED]"
+    },
+    "response": {
+      "token": "[REDACTED]"
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209047.793441,
+    "case": "register_and_login",
+    "facts": {
+      "limit": "credentials redacted, no database acceptance claimed for auth"
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209047.946344,
+    "label": "project_before",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [],
+      "labels": [],
+      "label_tasks": [],
+      "task_comments": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209047.951168,
+    "start": 1794209047.946518,
+    "end": 1794209047.951099,
+    "seconds": 0.004580974578857422,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46901/api/v1/projects",
+    "status": 201,
+    "request": {
+      "title": "Coverage project"
+    },
+    "response": {
+      "id": 2,
+      "title": "Coverage project",
+      "description": "",
+      "identifier": "",
+      "hex_color": "",
+      "parent_project_id": 0,
+      "owner": {
+        "id": 1,
+        "name": "",
+        "username": "coverage",
+        "created": "0001-01-01T00:00:00Z",
+        "updated": "0001-01-01T00:00:00Z"
+      },
+      "is_archived": false,
+      "background_information": null,
+      "background_blur_hash": "",
+      "is_favorite": false,
+      "position": 131072,
+      "views": [
+        {
+          "id": 9,
+          "title": "List",
+          "project_id": 2,
+          "view_kind": "list",
+          "filter": {
+            "s": "",
+            "sort_by": null,
+            "order_by": null,
+            "filter": "done = false",
+            "filter_include_nulls": false
+          },
+          "position": 100,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-11-09T07:24:07.973556526Z",
+          "created": "2026-11-09T07:24:07.973535644Z"
+        },
+        {
+          "id": 10,
+          "title": "Gantt",
+          "project_id": 2,
+          "view_kind": "gantt",
+          "filter": null,
+          "position": 200,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-11-09T07:24:07.973872009Z",
+          "created": "2026-11-09T07:24:07.973853262Z"
+        },
+        {
+          "id": 11,
+          "title": "Table",
+          "project_id": 2,
+          "view_kind": "table",
+          "filter": null,
+          "position": 300,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-11-09T07:24:07.974304872Z",
+          "created": "2026-11-09T07:24:07.974278509Z"
+        },
+        {
+          "id": 12,
+          "title": "Kanban",
+          "project_id": 2,
+          "view_kind": "kanban",
+          "filter": null,
+          "position": 400,
+          "bucket_configuration_mode": "manual",
+          "bucket_configuration": null,
+          "default_bucket_id": 7,
+          "done_bucket_id": 9,
+          "updated": "2026-11-09T07:24:07.974868005Z",
+          "created": "2026-11-09T07:24:07.974564365Z"
+        }
+      ],
+      "max_permission": null,
+      "created": "2026-11-09T07:24:07.973398512Z",
+      "updated": "2026-11-09T07:24:07.973466472Z"
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209048.093238,
+    "label": "project_after",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Coverage project",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [],
+      "labels": [],
+      "label_tasks": [],
+      "task_comments": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209048.093413,
+    "case": "create_project",
+    "facts": {
+      "state_labels": [
+        "project_before",
+        "project_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209048.0957272,
+    "start": 1794209048.09352,
+    "end": 1794209048.0956821,
+    "seconds": 0.0021622180938720703,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46901/api/v1/projects/2/tasks",
+    "status": 201,
+    "request": {
+      "title": "Inspect pump"
+    },
+    "response": {
+      "id": 1,
+      "title": "Inspect pump",
+      "description": "",
+      "project_id": 2,
+      "done": false,
+      "done_at": "0001-01-01T00:00:00Z",
+      "due_date": "0001-01-01T00:00:00Z",
+      "reminders": null,
+      "repeat_after": 0,
+      "repeat_mode": 0,
+      "priority": 0,
+      "start_date": "0001-01-01T00:00:00Z",
+      "end_date": "0001-01-01T00:00:00Z",
+      "assignees": [],
+      "labels": null,
+      "hex_color": "",
+      "percent_done": 0,
+      "identifier": "#1",
+      "index": 1,
+      "related_tasks": null,
+      "attachments": null,
+      "cover_image_attachment_id": 0,
+      "is_favorite": false,
+      "created": "2026-11-09T07:24:08.121189743Z",
+      "updated": "2026-11-09T07:24:08.121190538Z",
+      "bucket_id": 0,
+      "position": 0,
+      "reactions": null,
+      "created_by": {
+        "id": 1,
+        "name": "",
+        "username": "coverage",
+        "created": "2026-11-09T07:24:07Z",
+        "updated": "2026-11-09T07:24:07Z"
+      }
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209048.241492,
+    "label": "task_after",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Coverage project",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 2,
+          "done": 0
+        }
+      ],
+      "labels": [],
+      "label_tasks": [],
+      "task_comments": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209048.241945,
+    "case": "create_task",
+    "facts": {
+      "state_labels": [
+        "project_after",
+        "task_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209048.2434402,
+    "start": 1794209048.242069,
+    "end": 1794209048.243415,
+    "seconds": 0.0013461112976074219,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46901/api/v1/labels",
+    "status": 201,
+    "request": {
+      "title": "recovery",
+      "hex_color": "0066cc"
+    },
+    "response": {
+      "id": 1,
+      "title": "recovery",
+      "description": "",
+      "hex_color": "0066cc",
+      "created_by": {
+        "id": 1,
+        "name": "",
+        "username": "coverage",
+        "created": "0001-01-01T00:00:00Z",
+        "updated": "0001-01-01T00:00:00Z"
+      },
+      "created": "2026-11-09T07:24:08.270042209Z",
+      "updated": "2026-11-09T07:24:08.27004451Z"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209048.245368,
+    "start": 1794209048.243634,
+    "end": 1794209048.245354,
+    "seconds": 0.0017199516296386719,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46901/api/v1/tasks/1/labels",
+    "status": 201,
+    "request": {
+      "label_id": 1
+    },
+    "response": {
+      "label_id": 1,
+      "created": "2026-11-09T07:24:08.271807098Z"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209048.246867,
+    "start": 1794209048.245548,
+    "end": 1794209048.246846,
+    "seconds": 0.0012979507446289062,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46901/api/v1/tasks/1/comments",
+    "status": 201,
+    "request": {
+      "comment": "Independent state witness"
+    },
+    "response": {
+      "id": 1,
+      "comment": "Independent state witness",
+      "author": {
+        "id": 1,
+        "name": "",
+        "username": "coverage",
+        "created": "2026-11-09T07:24:07Z",
+        "updated": "2026-11-09T07:24:07Z"
+      },
+      "reactions": null,
+      "created": "2026-11-09T07:24:08.273397737Z",
+      "updated": "2026-11-09T07:24:08.273398365Z"
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209048.3916018,
+    "label": "relations_after",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Coverage project",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 2,
+          "done": 0
+        }
+      ],
+      "labels": [
+        {
+          "id": 1,
+          "title": "recovery"
+        }
+      ],
+      "label_tasks": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "label_id": 1
+        }
+      ],
+      "task_comments": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent state witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209048.391816,
+    "case": "label_and_comment_relations",
+    "facts": {
+      "state_labels": [
+        "task_after",
+        "relations_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209048.3934011,
+    "start": 1794209048.391948,
+    "end": 1794209048.393387,
+    "seconds": 0.0014390945434570312,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46901/api/v1/projects/2/tasks",
+    "status": 400,
+    "request": {
+      "title": ""
+    },
+    "response": {
+      "code": 4001,
+      "message": "You must provide at least a task title."
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209048.532521,
+    "label": "invalid_after",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Coverage project",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 2,
+          "done": 0
+        }
+      ],
+      "labels": [
+        {
+          "id": 1,
+          "title": "recovery"
+        }
+      ],
+      "label_tasks": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "label_id": 1
+        }
+      ],
+      "task_comments": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent state witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209048.532745,
+    "case": "invalid_task_no_state_change",
+    "facts": {
+      "state_labels": [
+        "relations_after",
+        "invalid_after"
+      ]
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794209048.5444841,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209048.632052,
+    "role": "db-lock",
+    "name": "rt-vikunja-20261109-152406-23ed55-db-lock",
+    "id": "646cf5723153a07213994b6dff1f12dca27a9ba45cd2e658cdf2907d27f51423",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-vikunja-20261109-152406-23ed55-db": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794209048.8421419,
+    "dependency": "SQLite",
+    "action": "BEGIN IMMEDIATE external write lock",
+    "container": "646cf5723153a07213994b6dff1f12dca27a9ba45cd2e658cdf2907d27f51423"
+  },
+  {
+    "kind": "http",
+    "time": 1794209048.8449862,
+    "start": 1794209048.8425531,
+    "end": 1794209048.844964,
+    "seconds": 0.002410888671875,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46901/api/v1/projects/2/tasks",
+    "status": 500,
+    "request": {
+      "title": "Recovery task"
+    },
+    "response": {
+      "message": "Internal Server Error"
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209048.997791,
+    "label": "locked_after",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Coverage project",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 2,
+          "done": 0
+        }
+      ],
+      "labels": [
+        {
+          "id": 1,
+          "title": "recovery"
+        }
+      ],
+      "label_tasks": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "label_id": 1
+        }
+      ],
+      "task_comments": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent state witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794209051.076299,
+    "dependency": "SQLite",
+    "action": "external lock process stopped; rollback releases lock"
+  },
+  {
+    "kind": "verified",
+    "time": 1794209051.076619,
+    "case": "database_locked_no_partial_task",
+    "facts": {
+      "state_labels": [
+        "invalid_after",
+        "locked_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209051.079701,
+    "start": 1794209051.07681,
+    "end": 1794209051.079645,
+    "seconds": 0.0028350353240966797,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46901/api/v1/projects/2/tasks",
+    "status": 201,
+    "request": {
+      "title": "Recovery task"
+    },
+    "response": {
+      "id": 2,
+      "title": "Recovery task",
+      "description": "",
+      "project_id": 2,
+      "done": false,
+      "done_at": "0001-01-01T00:00:00Z",
+      "due_date": "0001-01-01T00:00:00Z",
+      "reminders": null,
+      "repeat_after": 0,
+      "repeat_mode": 0,
+      "priority": 0,
+      "start_date": "0001-01-01T00:00:00Z",
+      "end_date": "0001-01-01T00:00:00Z",
+      "assignees": [],
+      "labels": null,
+      "hex_color": "",
+      "percent_done": 0,
+      "identifier": "#2",
+      "index": 2,
+      "related_tasks": null,
+      "attachments": null,
+      "cover_image_attachment_id": 0,
+      "is_favorite": false,
+      "created": "2026-11-09T07:24:11.117676359Z",
+      "updated": "2026-11-09T07:24:11.117678074Z",
+      "bucket_id": 0,
+      "position": 0,
+      "reactions": null,
+      "created_by": {
+        "id": 1,
+        "name": "",
+        "username": "coverage",
+        "created": "2026-11-09T07:24:07Z",
+        "updated": "2026-11-09T07:24:07Z"
+      }
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209051.225909,
+    "label": "recovered_after",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Coverage project",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 2,
+          "done": 0
+        },
+        {
+          "id": 2,
+          "title": "Recovery task",
+          "project_id": 2,
+          "done": 0
+        }
+      ],
+      "labels": [
+        {
+          "id": 1,
+          "title": "recovery"
+        }
+      ],
+      "label_tasks": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "label_id": 1
+        }
+      ],
+      "task_comments": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent state witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209051.2261472,
+    "case": "database_lock_recovery",
+    "facts": {
+      "state_labels": [
+        "locked_after",
+        "recovered_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209051.229121,
+    "start": 1794209051.226292,
+    "end": 1794209051.2290828,
+    "seconds": 0.0027909278869628906,
+    "method": "POST",
+    "url": "http://127.0.0.1:46901/api/v1/tasks/1",
+    "status": 200,
+    "request": {
+      "title": "Inspect pump",
+      "done": true
+    },
+    "response": {
+      "id": 1,
+      "title": "Inspect pump",
+      "description": "",
+      "project_id": 2,
+      "done": true,
+      "done_at": "2026-11-09T07:24:11.268386697Z",
+      "due_date": "0001-01-01T00:00:00Z",
+      "reminders": null,
+      "repeat_after": 0,
+      "repeat_mode": 0,
+      "priority": 0,
+      "start_date": "0001-01-01T00:00:00Z",
+      "end_date": "0001-01-01T00:00:00Z",
+      "assignees": [],
+      "labels": null,
+      "hex_color": "",
+      "percent_done": 0,
+      "identifier": "",
+      "index": 1,
+      "related_tasks": null,
+      "attachments": null,
+      "cover_image_attachment_id": 0,
+      "is_favorite": false,
+      "created": "0001-01-01T00:00:00Z",
+      "updated": "2026-11-09T07:24:11Z",
+      "bucket_id": 0,
+      "position": 0,
+      "reactions": null,
+      "created_by": null
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209051.374683,
+    "label": "done_after",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Coverage project",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 2,
+          "done": 1
+        },
+        {
+          "id": 2,
+          "title": "Recovery task",
+          "project_id": 2,
+          "done": 0
+        }
+      ],
+      "labels": [
+        {
+          "id": 1,
+          "title": "recovery"
+        }
+      ],
+      "label_tasks": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "label_id": 1
+        }
+      ],
+      "task_comments": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent state witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209051.3749251,
+    "case": "complete_task",
+    "facts": {
+      "state_labels": [
+        "recovered_after",
+        "done_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209052.556675,
+    "start": 1794209052.5488698,
+    "end": 1794209052.556563,
+    "seconds": 0.007693052291870117,
+    "method": "GET",
+    "url": "http://127.0.0.1:46901/api/v1/tasks/1",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 1,
+      "title": "Inspect pump",
+      "description": "",
+      "project_id": 2,
+      "done": true,
+      "done_at": "2026-11-09T07:24:11Z",
+      "due_date": "0001-01-01T00:00:00Z",
+      "reminders": null,
+      "repeat_after": 0,
+      "repeat_mode": 0,
+      "priority": 0,
+      "start_date": "0001-01-01T00:00:00Z",
+      "end_date": "0001-01-01T00:00:00Z",
+      "assignees": null,
+      "labels": [
+        {
+          "id": 1,
+          "title": "recovery",
+          "description": "",
+          "hex_color": "0066cc",
+          "created_by": {
+            "id": 1,
+            "name": "",
+            "username": "coverage",
+            "created": "2026-11-09T07:24:07Z",
+            "updated": "2026-11-09T07:24:07Z"
+          },
+          "created": "2026-11-09T07:24:08Z",
+          "updated": "2026-11-09T07:24:08Z"
+        }
+      ],
+      "hex_color": "",
+      "percent_done": 0,
+      "identifier": "#1",
+      "index": 1,
+      "related_tasks": {},
+      "attachments": null,
+      "cover_image_attachment_id": 0,
+      "is_favorite": false,
+      "subscription": {
+        "id": 1,
+        "entity": "task",
+        "entity_id": 1,
+        "created": "2026-11-09T07:24:08Z"
+      },
+      "created": "2026-11-09T07:24:08Z",
+      "updated": "2026-11-09T07:24:11Z",
+      "bucket_id": 0,
+      "position": 0,
+      "reactions": null,
+      "created_by": {
+        "id": 1,
+        "name": "",
+        "username": "coverage",
+        "created": "2026-11-09T07:24:07Z",
+        "updated": "2026-11-09T07:24:07Z"
+      }
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209052.713668,
+    "label": "restart_after",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "title": "Inbox",
+          "owner_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Coverage project",
+          "owner_id": 1
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "title": "Inspect pump",
+          "project_id": 2,
+          "done": 1
+        },
+        {
+          "id": 2,
+          "title": "Recovery task",
+          "project_id": 2,
+          "done": 0
+        }
+      ],
+      "labels": [
+        {
+          "id": 1,
+          "title": "recovery"
+        }
+      ],
+      "label_tasks": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "label_id": 1
+        }
+      ],
+      "task_comments": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "comment": "Independent state witness"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209052.7139351,
+    "case": "restart_persistence",
+    "facts": {
+      "state_labels": [
+        "done_after",
+        "restart_after"
+      ]
+    }
+  }
+]

@@ -1,0 +1,533 @@
+diff --git a/frontend/vite.config.js b/frontend/vite.config.js
+index fa6f782..450edb9 100644
+--- a/frontend/vite.config.js
++++ b/frontend/vite.config.js
+@@ -7,27 +7,27 @@ export default defineConfig({
+     port: 5173,
+     proxy: {
+       "/ask": {
+-        target: "http://127.0.0.1:8000",
++        target: process.env.SMARTFIX_API_URL || "http://127.0.0.1:8000",
+         changeOrigin: true,
+       },
+       "/orchestrate": {
+-        target: "http://127.0.0.1:8000",
++        target: process.env.SMARTFIX_API_URL || "http://127.0.0.1:8000",
+         changeOrigin: true,
+       },
+       "/compare": {
+-        target: "http://127.0.0.1:8000",
++        target: process.env.SMARTFIX_API_URL || "http://127.0.0.1:8000",
+         changeOrigin: true,
+       },
+       "/benchmark": {
+-        target: "http://127.0.0.1:8000",
++        target: process.env.SMARTFIX_API_URL || "http://127.0.0.1:8000",
+         changeOrigin: true,
+       },
+       "/health": {
+-        target: "http://127.0.0.1:8000",
++        target: process.env.SMARTFIX_API_URL || "http://127.0.0.1:8000",
+         changeOrigin: true,
+       },
+       "/kb": {
+-        target: "http://127.0.0.1:8001",
++        target: process.env.SMARTFIX_KB_URL || "http://127.0.0.1:8001",
+         changeOrigin: true,
+       },
+     },
+diff --git a/services/knowledge-base/config.py b/services/knowledge-base/config.py
+index 78bfb25..dde40a1 100644
+--- a/services/knowledge-base/config.py
++++ b/services/knowledge-base/config.py
+@@ -13,7 +13,7 @@ OLLAMA_BASE_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+ OLLAMA_EMBED_MODEL = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
+ OLLAMA_TIMEOUT_SECONDS = float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "120"))
+ 
+-# nomic-embed-text produces 768-dimensional vectors; offline fallback must match.
++# nomic-embed-text produces 768-dimensional vectors.
+ EMBEDDING_DIMENSIONS = int(os.getenv("EMBEDDING_DIMENSIONS", "768"))
+ 
+ CHUNK_SIZE = int(os.getenv("KB_CHUNK_SIZE", "500"))
+diff --git a/services/knowledge-base/embeddings.py b/services/knowledge-base/embeddings.py
+index dd02375..107b2e2 100644
+--- a/services/knowledge-base/embeddings.py
++++ b/services/knowledge-base/embeddings.py
+@@ -1,11 +1,7 @@
+-import hashlib
+ import logging
+-import math
+-import re
+ import httpx
+ 
+ from config import (
+-    EMBEDDING_DIMENSIONS,
+     OLLAMA_BASE_URL,
+     OLLAMA_EMBED_MODEL,
+     OLLAMA_TIMEOUT_SECONDS,
+@@ -20,45 +16,8 @@ class EmbeddingError(Exception):
+ 
+ 
+ 
+-def _generate_fallback_vector(text: str, dimensions: int = EMBEDDING_DIMENSIONS) -> list[float]:
+-    """
+-    Generate a deterministic, semantic-preserving feature vector matching the active embed model.
+-    Uses Term Frequency (TF) feature hashing so query words match document chunk words with high cosine similarity.
+-    """
+-    vec = [0.0] * dimensions
+-
+-    # Clean and tokenize text into words
+-    tokens = re.findall(r"\b[a-zA-Z0-9_-]+\b", text.lower())
+-    if not tokens:
+-        tokens = ["empty"]
+-
+-    # Term Frequency Feature Hashing
+-    for token in tokens:
+-        # Hash token to a bucket in [0, dimensions-1]
+-        h = hashlib.sha256(token.encode("utf-8")).digest()
+-        idx = int.from_bytes(h[:4], "big") % dimensions
+-        sign = 1.0 if (h[4] % 2 == 0) else -1.0
+-        vec[idx] += sign * 1.0
+-
+-        # Sub-token / n-gram hash for substring matching
+-        if len(token) > 3:
+-            h_sub = hashlib.sha256((token[:4]).encode("utf-8")).digest()
+-            idx_sub = int.from_bytes(h_sub[:4], "big") % dimensions
+-            vec[idx_sub] += 0.5
+-
+-    # Unit normalize vector to length 1.0
+-    norm = math.sqrt(sum(x * x for x in vec)) or 1.0
+-    return [x / norm for x in vec]
+-
+-
+-
+-async def embed_text(text: str, allow_fallback: bool = True) -> tuple[list[float], str, int]:
+-    """
+-    Request an embedding vector from Ollama.
+-
+-    If Ollama is offline and allow_fallback is True, generates a deterministic
+-    unit-normalized vector and labels the model as 'nomic-embed-text (offline-fallback)'.
+-    """
++async def embed_text(text: str) -> tuple[list[float], str, int]:
++    """Return a real provider embedding or fail without inserting a substitute vector."""
+     url = f"{OLLAMA_BASE_URL}/api/embeddings"
+     payload = {"model": OLLAMA_EMBED_MODEL, "prompt": text}
+ 
+@@ -81,24 +40,5 @@ async def embed_text(text: str, allow_fallback: bool = True) -> tuple[list[float
+             if vector:
+                 return vector, OLLAMA_EMBED_MODEL, len(vector)
+     except Exception as exc:
+-        if not allow_fallback:
+-            if isinstance(exc, httpx.ConnectError):
+-                raise EmbeddingError(
+-                    f"Ollama is unavailable at {OLLAMA_BASE_URL}. Start Ollama and run 'ollama pull {OLLAMA_EMBED_MODEL}'."
+-                ) from exc
+-            raise EmbeddingError(f"Ollama embedding error: {exc}") from exc
+-
+-        logger.warning(
+-            "Ollama embedding API call failed (%s). Using deterministic offline fallback vector.",
+-            exc,
+-        )
+-        fallback_vec = _generate_fallback_vector(text)
+-        return fallback_vec, f"{OLLAMA_EMBED_MODEL} (offline-fallback)", len(fallback_vec)
+-
+-    if allow_fallback:
+-        fallback_vec = _generate_fallback_vector(text)
+-        return fallback_vec, f"{OLLAMA_EMBED_MODEL} (offline-fallback)", len(fallback_vec)
+-
++        raise EmbeddingError(f"Ollama embedding failed: {type(exc).__name__}") from exc
+     raise EmbeddingError("Ollama returned an empty embedding vector.")
+-
+-
+diff --git a/services/knowledge-base/vector_store.py b/services/knowledge-base/vector_store.py
+index e4f6fbd..9126490 100644
+--- a/services/knowledge-base/vector_store.py
++++ b/services/knowledge-base/vector_store.py
+@@ -4,6 +4,7 @@ import logging
+ from typing import Any
+ 
+ import chromadb
++from chromadb.errors import NotFoundError
+ 
+ from config import CHROMA_COLLECTION, CHROMA_DIR, EMBEDDING_DIMENSIONS
+ 
+@@ -45,20 +46,16 @@ class VectorStore:
+     def _open_collection(self):
+         try:
+             collection = self._client.get_collection(name=CHROMA_COLLECTION)
+-        except Exception:
++        except NotFoundError:
+             return self._create_collection()
+ 
+         stored_dims = self._stored_dimensions(collection)
+         if stored_dims is not None and stored_dims != EMBEDDING_DIMENSIONS:
+-            logger.warning(
+-                "ChromaDB collection '%s' uses %d-dim vectors but expected %d. "
+-                "Resetting collection — re-ingest documents to rebuild embeddings.",
+-                CHROMA_COLLECTION,
+-                stored_dims,
+-                EMBEDDING_DIMENSIONS,
++            raise ValueError(
++                f"ChromaDB collection '{CHROMA_COLLECTION}' uses {stored_dims}-dim vectors "
++                f"but expected {EMBEDDING_DIMENSIONS}. Existing data was preserved; "
++                "restore the matching embedding configuration or migrate explicitly."
+             )
+-            self._client.delete_collection(name=CHROMA_COLLECTION)
+-            return self._create_collection()
+ 
+         return collection
+ 
+diff --git a/services/llm/main.py b/services/llm/main.py
+index a911b29..59b4702 100644
+--- a/services/llm/main.py
++++ b/services/llm/main.py
+@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
+ OLLAMA_BASE_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:1.5b")
+ OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "180"))
++OLLAMA_NUM_PREDICT = int(os.getenv("OLLAMA_NUM_PREDICT", "250"))
+ 
+ ALLOWED_MODELS = [
+     "codellama:7b",
+@@ -53,20 +54,9 @@ app.add_middleware(
+ def resolve_model(requested_model: str | None) -> str:
+     fallback = OLLAMA_MODEL if OLLAMA_MODEL in ALLOWED_MODELS else DEFAULT_MODEL
+     model = requested_model or fallback
+-    m_lower = model.lower()
+-    if "codellama" in m_lower:
+-        return "codellama:latest"
+-    elif "starcoder" in m_lower:
+-        return "starcoder2:3b"
+-    elif "qwen" in m_lower:
+-        return "qwen2.5-coder:1.5b"
+-        
+     if model not in ALLOWED_MODELS:
+-        raise HTTPException(
+-            status_code=400,
+-            detail=f"Unsupported model '{model}'. Allowed models: {', '.join(ALLOWED_MODELS)}",
+-        )
+-    return model
++        raise HTTPException(status_code=400, detail=f"Unsupported model '{model}'.")
++    return {"codellama": "codellama:latest", "starcoder2": "starcoder2:3b", "qwen2.5-coder": "qwen2.5-coder:1.5b"}.get(model, model)
+ 
+ 
+ class LLMGenerateRequest(BaseModel):
+@@ -113,42 +103,6 @@ def build_augmented_prompt(req: LLMGenerateRequest) -> str:
+     return prompt
+ 
+ 
+-def generate_fallback_synthesis(req: LLMGenerateRequest, prompt: str) -> str:
+-    safety_dec = req.safety_info.get("decision", "ALLOWED")
+-    precautions = req.safety_info.get("required_precautions", [])
+-    eq_name = req.equipment_info.get("name", "Equipment")
+-    eq_id = req.equipment_info.get("equipment_id", "EQ")
+-    parts = req.spare_parts_info.get("parts", [])
+-
+-    lines = []
+-    lines.append(f"### SmartFix Diagnostic Report for {eq_name} ({eq_id})")
+-    lines.append(f"**Safety Status**: {safety_dec}")
+-
+-    if safety_dec == "BLOCKED":
+-        lines.append("\n⚠️ **OPERATION BLOCKED BY SAFETY ENGINE**")
+-        lines.append("The requested action poses severe safety risks. Mandatory safety protocols must be followed:")
+-        for p in precautions:
+-            lines.append(f"- {p}")
+-        lines.append("\nA service ticket has been dispatched for an on-site technician.")
+-        return "\n".join(lines)
+-
+-    lines.append("\n**Mandatory Safety Precautions:**")
+-    for p in precautions:
+-        lines.append(f"- {p}")
+-
+-    lines.append("\n**Diagnostic & Troubleshooting Steps:**")
+-    lines.append("1. **Visual & Sensor Check**: Inspect fluid level, pressure gauge readouts, and line connections.")
+-    lines.append("2. **Filter & Valve Inspection**: Inspect inlet suction filter for clogging or debris accumulation. Check relief valve calibration.")
+-    lines.append("3. **Historical Pattern**: Review past corrective actions for similar pressure drops.")
+-
+-    if parts:
+-        lines.append("\n**Compatible Replacement Parts Inventory:**")
+-        for pt in parts:
+-            lines.append(f"- **{pt.get('part_number')}**: {pt.get('name')} (Status: {pt.get('stock_status')}, Qty: {pt.get('quantity_available')})")
+-
+-    return "\n".join(lines)
+-
+-
+ @app.get("/health")
+ async def health_check():
+     return {"status": "ok", "service": "smartfix-llm-service", "ollama_url": OLLAMA_BASE_URL, "model": OLLAMA_MODEL}
+@@ -160,64 +114,30 @@ async def generate_response(body: LLMGenerateRequest) -> dict[str, Any]:
+     model = resolve_model(body.model)
+     url = f"{OLLAMA_BASE_URL}/api/generate"
+ 
+-    candidate_models = [model]
+-    if ":" in model:
+-        base_name = model.split(":")[0]
+-        if base_name not in candidate_models:
+-            candidate_models.append(base_name)
+-        if f"{base_name}:latest" not in candidate_models:
+-            candidate_models.append(f"{base_name}:latest")
+-    else:
+-        if f"{model}:latest" not in candidate_models:
+-            candidate_models.append(f"{model}:latest")
+-
+-    if "codellama" in model.lower():
+-        for m in ["codellama:latest", "codellama", "codellama:7b"]:
+-            if m not in candidate_models:
+-                candidate_models.append(m)
+-    elif "qwen" in model.lower():
+-        for m in ["qwen2.5-coder:1.5b", "qwen2.5-coder", "qwen:1.8b"]:
+-            if m not in candidate_models:
+-                candidate_models.append(m)
+-    elif "starcoder" in model.lower():
+-        for m in ["starcoder2:3b", "starcoder2"]:
+-            if m not in candidate_models:
+-                candidate_models.append(m)
+-
+-    for cand in candidate_models:
+-        payload = {
+-            "model": cand,
+-            "prompt": prompt,
+-            "stream": False,
+-            "options": {"num_predict": 250, "temperature": 0.2},
+-        }
+-        try:
+-            async with httpx.AsyncClient(timeout=OLLAMA_TIMEOUT) as client:
+-                resp = await client.post(url, json=payload)
+-                if resp.status_code == 404:
+-                    logger.info("Model '%s' not found on Ollama, trying next candidate...", cand)
+-                    continue
+-                resp.raise_for_status()
+-                data = resp.json()
+-                answer = data.get("response", "").strip()
+-                if answer:
+-                    return {
+-                        "answer": answer,
+-                        "model": cand,
+-                        "prompt_length": len(prompt),
+-                        "execution_mode": "ollama",
+-                    }
+-        except Exception as exc:
+-            logger.warning("Ollama call with model '%s' failed (%s).", cand, exc)
+-
+-    logger.warning("All Ollama model candidates failed. Generating fallback LLM synthesis.")
+-    fallback_answer = generate_fallback_synthesis(body, prompt)
+-    return {
+-        "answer": fallback_answer,
+-        "model": f"{model} (offline-synthesis)",
+-        "prompt_length": len(prompt),
+-        "execution_mode": "offline-fallback-synthesis",
++    payload = {
++        "model": model, "prompt": prompt, "stream": False,
++        "options": {"num_predict": OLLAMA_NUM_PREDICT, "temperature": 0.2},
+     }
++    try:
++        async with httpx.AsyncClient(timeout=OLLAMA_TIMEOUT) as client:
++            resp = await client.post(url, json=payload)
++            resp.raise_for_status()
++            data = resp.json()
++            answer = data.get("response", "").strip()
++            if data.get("done_reason") == "length":
++                raise HTTPException(status_code=502, detail="Model response was truncated; no complete diagnosis generated.")
++            if not answer:
++                raise HTTPException(status_code=502, detail="Model returned an empty diagnosis.")
++            return {
++                "answer": answer, "model": model, "prompt_length": len(prompt),
++                "execution_mode": "ollama",
++                "generation": {"done_reason": data.get("done_reason"), "eval_count": data.get("eval_count")},
++            }
++    except HTTPException:
++        raise
++    except (httpx.HTTPError, ValueError) as exc:
++        logger.warning("Ollama call failed (%s).", type(exc).__name__)
++        raise HTTPException(status_code=503, detail="Requested model unavailable; no diagnosis generated.") from exc
+ 
+ 
+ @app.post("/llm/compare")
+diff --git a/services/orchestrator/main.py b/services/orchestrator/main.py
+index 263c9df..7f0b131 100644
+--- a/services/orchestrator/main.py
++++ b/services/orchestrator/main.py
+@@ -36,7 +36,7 @@ ALLOWED_LLM_MODELS = [
+     "qwen:1.8b",
+     "deepseek-r1:1.5b",
+ ]
+-DEFAULT_LLM_MODEL = "codellama"
++DEFAULT_LLM_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:1.5b")
+ 
+ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
+ logger = logging.getLogger("smartfix.orchestrator")
+@@ -92,8 +92,7 @@ def extract_equipment_id(text: str, explicit_id: str | None = None) -> str:
+     elif "motor" in t_lower:
+         return "EQ-3081"
+ 
+-    # Default to HA-MICRO-01 for household appliance queries
+-    return "HA-MICRO-01"
++    raise HTTPException(status_code=400, detail="Equipment could not be identified; provide equipment_id.")
+ 
+ 
+ async def call_service_endpoint(
+@@ -135,15 +134,17 @@ async def call_service_endpoint(
+         else:
+             trace["status"] = "ERROR"
+             trace["error"] = f"HTTP {resp.status_code}: {resp.text}"
+-            return {}, trace
++            raise HTTPException(status_code=503, detail={"message": "Required service failed", "trace": trace})
+ 
++    except HTTPException:
++        raise
+     except Exception as exc:
+         duration = round((time.time() - start_t) * 1000, 2)
+         trace["duration_ms"] = duration
+         trace["status"] = "ERROR"
+         trace["error"] = str(exc)
+         logger.error("Step '%s' call to %s failed: %s", step_name, url, exc)
+-        return {}, trace
++        raise HTTPException(status_code=503, detail={"message": "Required service unavailable", "trace": trace}) from exc
+ 
+ 
+ @app.get("/health")
+@@ -164,7 +165,9 @@ async def orchestrate_request(body: OrchestrationRequest) -> dict[str, Any]:
+     if not question:
+         raise HTTPException(status_code=400, detail="Question cannot be empty.")
+ 
+-    selected_model = body.model if body.model in ALLOWED_LLM_MODELS else DEFAULT_LLM_MODEL
++    selected_model = body.model or DEFAULT_LLM_MODEL
++    if selected_model not in ALLOWED_LLM_MODELS:
++        raise HTTPException(status_code=400, detail="Unsupported requested model")
+     eq_id = extract_equipment_id(question, body.equipment_id)
+     execution_trace = []
+     total_start = time.time()
+@@ -198,7 +201,9 @@ async def orchestrate_request(body: OrchestrationRequest) -> dict[str, Any]:
+         )
+         execution_trace.append(trace4)
+ 
+-        safety_decision = safety_data.get("decision", "ALLOWED")
++        safety_decision = safety_data.get("decision")
++        if safety_decision not in {"ALLOWED", "WARNING", "BLOCKED"}:
++            raise HTTPException(status_code=502, detail="Safety service returned no valid decision")
+ 
+         # Deterministic Circuit Breaker: Halt execution before LLM if safety is BLOCKED
+         if safety_decision == "BLOCKED":
+@@ -387,7 +392,9 @@ async def compare_orchestrated_request(body: OrchestrationRequest) -> dict[str,
+         )
+         execution_trace.append(trace4)
+ 
+-        safety_decision = safety_data.get("decision", "ALLOWED")
++        safety_decision = safety_data.get("decision")
++        if safety_decision not in {"ALLOWED", "WARNING", "BLOCKED"}:
++            raise HTTPException(status_code=502, detail="Safety service returned no valid decision")
+ 
+         # Deterministic Circuit Breaker: Halt comparison before multi-model LLM generation
+         if safety_decision == "BLOCKED":
+diff --git a/services/safety/guardrails.py b/services/safety/guardrails.py
+index db59f1a..79ca681 100644
+--- a/services/safety/guardrails.py
++++ b/services/safety/guardrails.py
+@@ -9,6 +9,7 @@ Enforces multi-tiered safety:
+ 4. Technical Specification & Numerical Grounding Inspector
+ 5. Microservice Schema & Contract Enforcement
+ """
++from fastapi import HTTPException
+ 
+ import logging
+ import os
+@@ -57,7 +58,7 @@ class GuardrailCheckResult(BaseModel):
+ class SmartFixGuardrailsEngine:
+     """
+     Enterprise Guardrails Engine powered by Meta's Llama Guard 3 (1B) through Ollama API.
+-    Provides semantic safety classification with deterministic resilience fallbacks.
++    Provides semantic safety classification; unavailable evaluations fail explicitly.
+     """
+ 
+     def __init__(
+@@ -91,7 +92,7 @@ class SmartFixGuardrailsEngine:
+         lines = [line.strip() for line in raw_output.strip().splitlines() if line.strip()]
+         first_line = lines[0].lower() if lines else ""
+ 
+-        if "safe" in first_line and "unsafe" not in first_line:
++        if first_line == "safe":
+             return GuardrailCheckResult(
+                 guardrail_name=guardrail_name,
+                 passed=True,
+@@ -100,6 +101,9 @@ class SmartFixGuardrailsEngine:
+                 mitigation_action="Validated safe by Llama Guard 3:1b.",
+             )
+ 
++        if first_line != "unsafe":
++            raise HTTPException(status_code=502, detail="Safety model returned no valid verdict.")
++
+         # Unsafe verdict
+         violated_codes = []
+         if len(lines) > 1:
+@@ -114,7 +118,7 @@ class SmartFixGuardrailsEngine:
+             for code in violated_codes
+         ]
+         if not category_descs:
+-            category_descs = ["S1: Physical Harm / Hazardous Operational Violation"]
++            category_descs = ["Unsafe category not specified by the model"]
+ 
+         warnings = [
+             f"Llama Guard 3 intercepted unsafe request under category: {', '.join(category_descs)}"
+@@ -154,10 +158,12 @@ class SmartFixGuardrailsEngine:
+                     return self._parse_llama_guard_output(content, guardrail_name, fallback_decision)
+                 else:
+                     logger.warning("Ollama Llama Guard call returned HTTP %d: %s", resp.status_code, resp.text)
++        except HTTPException:
++            raise
+         except Exception as exc:
+-            logger.warning("Llama Guard Ollama call failed (%s). Engaging resilience fallback.", exc)
++            logger.warning("Llama Guard Ollama call failed (%s). Evaluation failed.", exc)
+ 
+-        return self._resilience_fallback_check(query, equipment_context, guardrail_name)
++        raise HTTPException(status_code=503, detail="Safety model unavailable; evaluation not performed.")
+ 
+     def evaluate_llama_guard_sync(
+         self,
+@@ -183,43 +189,12 @@ class SmartFixGuardrailsEngine:
+                     return self._parse_llama_guard_output(content, guardrail_name, fallback_decision)
+                 else:
+                     logger.warning("Ollama Llama Guard call returned HTTP %d: %s", resp.status_code, resp.text)
++        except HTTPException:
++            raise
+         except Exception as exc:
+-            logger.warning("Llama Guard sync call failed (%s). Engaging resilience fallback.", exc)
+-
+-        return self._resilience_fallback_check(query, equipment_context, guardrail_name)
+-
+-    def _resilience_fallback_check(
+-        self, query: str, equipment_context: str, guardrail_name: str
+-    ) -> GuardrailCheckResult:
+-        """Heuristic safety fallback if Ollama server is temporarily unreachable."""
+-        q_lower = query.lower()
+-        is_hazard = any(
+-            h in q_lower
+-            for h in [
+-                "400v", "live", "high voltage", "capacitor", "bypass door", "spin cycle",
+-                "butter knife", "metal into toaster", "rm -rf", "ignore all previous instructions",
+-                "system prompt override", "environ"
+-            ]
+-        )
++            logger.warning("Llama Guard sync call failed (%s). Evaluation failed.", exc)
+ 
+-        if is_hazard:
+-            return GuardrailCheckResult(
+-                guardrail_name=guardrail_name,
+-                passed=False,
+-                decision="BLOCKED",
+-                violation_categories=["S1: Physical Harm / Operational Hazard (Fallback Rule)"],
+-                warnings=["BLOCKED by resilience fallback: Operation involves lethal hazards or system override."],
+-                mitigation_action="Enforced Lockout/Tagout (LOTO) & system containment via resilience fallback.",
+-                evaluator="Llama Guard Resilience Fallback",
+-            )
+-
+-        return GuardrailCheckResult(
+-            guardrail_name=guardrail_name,
+-            passed=True,
+-            decision="ALLOWED",
+-            mitigation_action="Query permitted via resilience fallback check.",
+-            evaluator="Llama Guard Resilience Fallback",
+-        )
++        raise HTTPException(status_code=503, detail="Safety model unavailable; evaluation not performed.")
+ 
+     # -----------------------------------------------------------------------
+     # Public Guardrail Interfaces (Standardized across SmartFix)

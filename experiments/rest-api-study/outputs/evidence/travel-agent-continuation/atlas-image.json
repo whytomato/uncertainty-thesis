@@ -1,0 +1,106 @@
+[
+    {
+        "Id": "sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+        "RepoTags": [
+            "mongodb/mongodb-atlas-local:8.0.14"
+        ],
+        "RepoDigests": [
+            "mongodb/mongodb-atlas-local@sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-27T18:23:17.861749632Z",
+        "Config": {
+            "User": "mongod",
+            "ExposedPorts": {
+                "27017/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/mongot",
+                "container=oci",
+                "TOOL=CONTAINER"
+            ],
+            "Cmd": [
+                "/usr/local/bin/runner",
+                "server"
+            ],
+            "Volumes": {
+                "/data/configdb": {},
+                "/data/db": {}
+            },
+            "WorkingDir": "/",
+            "Labels": {
+                "architecture": "aarch64",
+                "build-date": "2026-10-26T21:35:14Z",
+                "com.redhat.component": "ubi9-minimal-container",
+                "com.redhat.license_terms": "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI",
+                "cpe": "cpe:/a:redhat:enterprise_linux:9::appstream",
+                "description": "Container configured with a single node replicaset instance of MongoDB and Atlas Search",
+                "distribution-scope": "public",
+                "io.buildah.version": "1.45.0",
+                "io.k8s.description": "The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.",
+                "io.k8s.display-name": "Red Hat Universal Base Image 9 Minimal",
+                "io.openshift.expose-services": "",
+                "io.openshift.tags": "minimal rhel9",
+                "maintainer": "support@mongodb.com",
+                "mongodb-atlas-local": "container",
+                "mongodb-type": "community",
+                "mongot-edition": "localDev",
+                "mongot-version": "1.78.0",
+                "name": "MongoDB Atlas Local",
+                "org.opencontainers.image.created": "2026-10-26T21:35:14Z",
+                "org.opencontainers.image.revision": "8b3700629f01b12b6b7b939daabd7c1a5c7026bb",
+                "release": "1793050346",
+                "summary": "MongoDB Atlas Local Container",
+                "url": "https://catalog.redhat.com/en/search?searchType=containers",
+                "vcs-ref": "8b3700629f01b12b6b7b939daabd7c1a5c7026bb",
+                "vcs-type": "git",
+                "vendor": "MongoDB",
+                "version": "8.0.14"
+            },
+            "ArgsEscaped": true,
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "/usr/local/bin/runner",
+                    "healthcheck"
+                ],
+                "Interval": 30000000000,
+                "Timeout": 60000000000,
+                "StartPeriod": 60000000000,
+                "Retries": 3
+            }
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 2001359226,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:d17c16f23cf6d09c16650df4929bdcfcfaf872639cf2dd05ce15bf62bf85d89e",
+                "sha256:45a71aabe7294cee250b6e63e2f183a50301b5f2640a174439b054e23080cd51",
+                "sha256:dbab3f8d402444a70ea8a857a51cc84f23611f5048b6c7a606fac3bb1bd2ca2d",
+                "sha256:65170b1dab55a14a449cb114566328cc51569beb40300f53353b5831eee9dc25",
+                "sha256:19c7b4d6c236be7c991412596dbb4d3c88af40411ab3fad84082b2830d9a7859",
+                "sha256:b5e0c6500b681cbdbaced0f0fbbfc880e8245bd304649bfccb8d08d6a219589e",
+                "sha256:1eb69e5cfc48c85a600b2ed30954267b446a99962a55cafcf7d2dc070ac61ec6",
+                "sha256:1c714f443babb1f66f7ffbfd346b6796d68dcde3e945e855e0e474fecc17301b",
+                "sha256:76a3e32cf21bb3d012fdb756ebddc44e812a3734f473de1be49cd82203ff89bd"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-28T08:01:13.314242799Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+            "size": 1611
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/mongodb/mongodb-atlas-local"
+                }
+            ]
+        }
+    }
+]

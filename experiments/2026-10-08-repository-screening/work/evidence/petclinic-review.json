@@ -1,0 +1,484 @@
+{
+  "date": "2026-10-13",
+  "repository": "https://github.com/spring-petclinic/spring-petclinic-microservices",
+  "sha": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+  "license": "Apache-2.0",
+  "summary": "Petclinic 是宠物诊所示例：管理主人与宠物资料，登记和查询就诊记录，浏览兽医及专长，并提供能查询资料、新增主人和宠物的聊天助手。系统采用 Spring Boot／Spring Cloud 微服务，前端为 Vue，业务接口主要使用 HTTP REST。",
+  "scope": "本节基于固定提交的控制器、调用代码、配置、前端和官方文档。只梳理工程事实与阅读入口，不部署、不调用模型、不运行测试，也不预设不确定性类别或传播关系。",
+  "services": [
+    {
+      "name": "API Gateway＋Vue 前端",
+      "detail": "提供页面，按 /api/customer、/api/visit、/api/vet、/api/genai 转发请求；另有 /api/gateway/owners/{ownerId} 聚合接口。",
+      "refs": [
+        "route",
+        "aggregate",
+        "owner_page",
+        "chat_page"
+      ]
+    },
+    {
+      "name": "Customers",
+      "detail": "保存主人、宠物及宠物类型，提供查询、新增和修改接口。",
+      "refs": [
+        "owner",
+        "pet"
+      ]
+    },
+    {
+      "name": "Visits",
+      "detail": "按 petId 保存和查询就诊日期、描述；支持一次查询多只宠物的记录。",
+      "refs": [
+        "visit",
+        "visit_model"
+      ]
+    },
+    {
+      "name": "Vets",
+      "detail": "读取兽医及专长资料；列表方法使用 @Cacheable(\"vets\")。",
+      "refs": [
+        "vet"
+      ]
+    },
+    {
+      "name": "GenAI",
+      "detail": "Spring AI 聊天入口，注册四个工具：listOwners、addOwnerToPetclinic、listVets、addPetToOwner。主人与宠物操作调用 Customers，兽医查询走 SimpleVectorStore。",
+      "refs": [
+        "chat",
+        "tools",
+        "provider",
+        "ai_beans"
+      ]
+    },
+    {
+      "name": "Config／Discovery／观测组件",
+      "detail": "Config Server 提供集中配置，Eureka 提供服务发现；Admin、Zipkin、Prometheus、Grafana 用于管理和观测，不承担诊所业务。",
+      "refs": [
+        "readme",
+        "config",
+        "compose"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "name": "普通页面操作",
+      "detail": "浏览器 → Gateway 路由 → Customers／Visits／Vets → 各服务的 Repository。路由去掉前两段前缀，例如 /api/customer/owners 转为 Customers 的 /owners。",
+      "refs": [
+        "route",
+        "owner",
+        "visit",
+        "vet"
+      ]
+    },
+    {
+      "name": "主人详情聚合",
+      "detail": "浏览器 → GET /api/gateway/owners/{ownerId} → Customers /owners/{ownerId} → 取出 petId 列表 → Visits /pets/visits?petId=… → 按 petId 合并回主人详情。",
+      "refs": [
+        "owner_page",
+        "aggregate",
+        "customer_client",
+        "visit_client"
+      ]
+    },
+    {
+      "name": "聊天与工具",
+      "detail": "ChatBox → /api/genai/chatclient → PetclinicChatClient → 模型与注册工具。工具通过 AIDataProvider 直接访问 Customers，或检索 GenAI 内的向量库；不经过主人详情聚合接口。",
+      "refs": [
+        "chat_page",
+        "chat",
+        "tools",
+        "provider"
+      ]
+    },
+    {
+      "name": "兽医检索数据",
+      "detail": "启动时优先加载随仓库提供的 vectorstore.json；文件不存在时，才从 Vets /vets 读取数据并生成向量。查询时 getVets 使用 topK=20，未提供查询参数时 topK=50。此路径不等于每次实时查询 Vets。",
+      "refs": [
+        "vector",
+        "provider",
+        "ai_beans"
+      ]
+    }
+  ],
+  "api_note": "以下外部路径由网关路由与控制器映射共同核对，供阅读代码使用，不代表已实测可用。网关对转发路由使用 StripPrefix=2；表中的 {ownerId} 是实际请求写法，部分内部映射原样使用 *。聊天入口属于动作型 HTTP API。",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/customer/owners",
+      "service": "Customers",
+      "internal": "/owners",
+      "meaning": "主人列表，含所属宠物。",
+      "refs": [
+        "owner"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/owners",
+      "service": "Customers",
+      "internal": "/owners",
+      "meaning": "新增主人；请求含 firstName、lastName、address、city、telephone；创建返回 201。",
+      "refs": [
+        "owner",
+        "owner_request"
+      ]
+    },
+    {
+      "method": "GET／PUT",
+      "path": "/api/customer/owners/{ownerId}",
+      "service": "Customers",
+      "internal": "/owners/{ownerId}",
+      "meaning": "读取／更新主人；PUT 成功返回 204。",
+      "refs": [
+        "owner"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/petTypes",
+      "service": "Customers",
+      "internal": "/petTypes",
+      "meaning": "读取宠物类型。",
+      "refs": [
+        "pet"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/owners/{ownerId}/pets",
+      "service": "Customers",
+      "internal": "/owners/{ownerId}/pets",
+      "meaning": "新增宠物；字段见 PetRequest，包含 name、birthDate、typeId；创建返回 201。",
+      "refs": [
+        "pet",
+        "pet_request"
+      ]
+    },
+    {
+      "method": "GET／PUT",
+      "path": "/api/customer/owners/{ownerId}/pets/{petId}",
+      "service": "Customers",
+      "internal": "/owners/*/pets/{petId}",
+      "meaning": "查询／更新宠物。更新方法实际从请求体 id 取 petId，不能只看 URL 理解实现。",
+      "refs": [
+        "pet",
+        "pet_request"
+      ]
+    },
+    {
+      "method": "GET／POST",
+      "path": "/api/visit/owners/{ownerId}/pets/{petId}/visits",
+      "service": "Visits",
+      "internal": "/owners/*/pets/{petId}/visits",
+      "meaning": "读取／新增就诊记录；date、description 见 Visit，服务从路径设置 petId；创建返回 201。",
+      "refs": [
+        "visit",
+        "visit_model"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/visit/pets/visits?petId=1,2",
+      "service": "Visits",
+      "internal": "/pets/visits?petId=1,2",
+      "meaning": "批量查询，返回含 items 列表的对象。",
+      "refs": [
+        "visit",
+        "visit_client"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/vet/vets",
+      "service": "Vets",
+      "internal": "/vets",
+      "meaning": "兽医及专长列表。",
+      "refs": [
+        "vet"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/gateway/owners/{ownerId}",
+      "service": "Gateway",
+      "internal": "同外部路径",
+      "meaning": "主人、宠物与就诊记录的聚合结果。",
+      "refs": [
+        "aggregate"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/genai/chatclient",
+      "service": "GenAI",
+      "internal": "/chatclient",
+      "meaning": "输入查询字符串，输出聊天文本；前端以 JSON.stringify(query) 发送。",
+      "refs": [
+        "chat",
+        "chat_page",
+        "frontend"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "name": "从主人详情开始",
+      "detail": "沿 OwnerDetailsPage → ApiGatewayController → 两个 ServiceClient 阅读，记录每一步读取哪些数据、返回哪些字段、在哪里合并。聚合代码把 Visits 调用异常转成空记录；应结合调用方能看到的信息分析，暂不据此给出类别。",
+      "refs": [
+        "owner_page",
+        "aggregate",
+        "customer_client",
+        "visit_client",
+        "gateway_tests"
+      ]
+    },
+    {
+      "name": "再看请求与写入",
+      "detail": "对照请求 DTO、Resource 和实体，阅读主人、宠物、就诊记录的校验、关联和保存过程。尤其保留路径参数、请求体字段与实际使用值的区别；参数校验失败本身不自动构成不确定性。",
+      "refs": [
+        "owner_request",
+        "pet_request",
+        "owner",
+        "pet",
+        "visit",
+        "visit_model"
+      ]
+    },
+    {
+      "name": "核对网关与页面如何表示结果",
+      "detail": "路由配置有 CircuitBreaker，并为 POST 的 503 响应配置一次重试；默认 TimeLimiter 写为 10 秒，前端超时写为 15 秒。/fallback 的 GET／POST 处理器返回 503，与详情聚合的空记录处理不同。过滤器组合及运行时生效行为尚未验证。",
+      "refs": [
+        "route",
+        "gateway",
+        "fallback",
+        "frontend"
+      ]
+    },
+    {
+      "name": "AI 工具与聊天输出",
+      "detail": "读提示词、四个 @Tool 方法及 AIDataProvider 的访问路径。listVets 捕获 JacksonException 后返回空列表，聊天入口捕获异常后返回固定不可用文本；这些是代码处理规则，尚不能推断真实模型会如何回答。提示词提到 visits，但当前工具集中没有就诊查询或新增工具。",
+      "refs": [
+        "chat",
+        "tools",
+        "provider"
+      ]
+    },
+    {
+      "name": "检索材料与业务数据",
+      "detail": "对照向量加载分支、Vets 接口及 topK，确认检索依据来自哪个数据版本、哪些字段进入工具返回值。仓库提供预生成向量文件；本轮未测检索质量、数据同步或模型效果。",
+      "refs": [
+        "vector",
+        "vet",
+        "provider",
+        "ai_config"
+      ]
+    },
+    {
+      "name": "文档和已有测试",
+      "detail": "README 用于了解功能、服务与数据库选项，docker-compose.yml 用于辨认部署依赖；原测试用于理解作者预期。Chaos Monkey 文档仅作为后续实验入口，注入设置不能当自然运行分布。本轮没有执行这些脚本或测试。",
+      "refs": [
+        "readme",
+        "compose",
+        "gateway_tests",
+        "chaos"
+      ]
+    }
+  ],
+  "boundaries": [
+    "实际运行配置还会从独立的 spring-petclinic-microservices-config 仓库读取；本仓库指向 main，本轮未固定该配置仓库版本。因此主仓库 SHA 不能单独代表完整运行环境。",
+    "业务服务各自有 Repository 和数据库脚本；README 给出默认 HSQLDB 与可选 MySQL。数据库实例是否隔离、最终超时与重试参数，以实际加载的配置为准。",
+    "既往网关组件测试使用了下游替身，记录保留在历史附录。本节没有新增运行证据，已分析流程也不能当作完全未知的评价样本。",
+    "建议先分析主人详情这一条路径，再分别加入写入操作和 AI 工具。发现结果需明确观察主体、时间点、未知命题和证据；材料不足时保留未知。"
+  ],
+  "sources": {
+    "readme": {
+      "file": "README.md",
+      "label": "README：功能、服务与 AI",
+      "line": 87,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/README.md#L87",
+      "sha256": "6feaa85318f41a362354e9307cfe42e8eaa42d2552f0aff7b626c1802a0ad695"
+    },
+    "route": {
+      "file": "spring-petclinic-api-gateway/src/main/resources/application.yml",
+      "label": "网关路由与过滤器",
+      "line": 10,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/resources/application.yml#L10",
+      "sha256": "6cc8fcf6d3cf9ae4ac1416ed9ae7fea2e056462c88959fb2b83ed5ccdf887a30"
+    },
+    "aggregate": {
+      "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java",
+      "label": "ApiGatewayController",
+      "line": 54,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#L54",
+      "sha256": "bb815e3727be7e56330072d54774944ef5029d66d2d7e56976d7c60dbeafbb21"
+    },
+    "customer_client": {
+      "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java",
+      "label": "CustomersServiceClient",
+      "line": 35,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java#L35",
+      "sha256": "e143b78217975d0a6c2d0da704e483cd931180c7bb95cc76cad3807cc852e4f5"
+    },
+    "visit_client": {
+      "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java",
+      "label": "VisitsServiceClient",
+      "line": 42,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java#L42",
+      "sha256": "d7d1437c4dce96d4de5f636511d3bcf5549df4a11b7826fde0375bce358f1e13"
+    },
+    "fallback": {
+      "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/FallbackController.java",
+      "label": "FallbackController",
+      "line": 12,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/FallbackController.java#L12",
+      "sha256": "527ddcbf17597319d5d4fd76f25f0a8c59b9830203a94cd493d0d8095cf80b56"
+    },
+    "gateway": {
+      "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java",
+      "label": "网关启动与超时配置",
+      "line": 85,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java#L85",
+      "sha256": "a6d485fdb94ab2d828cd8b0bf87bcac042358d804c7b40938c20fdebbe387f53"
+    },
+    "owner": {
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java",
+      "label": "OwnerResource",
+      "line": 39,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java#L39",
+      "sha256": "c72a9c611a46ab96db76421646fdde93ff8b1530bfb57ff29b847ed9e7b8d2fe"
+    },
+    "pet": {
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java",
+      "label": "PetResource",
+      "line": 50,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetResource.java#L50",
+      "sha256": "a05628f88f38872183f5540dbe1562f71d2de250b476dd6de917b3b61aaa568b"
+    },
+    "owner_request": {
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerRequest.java",
+      "label": "OwnerRequest",
+      "line": 6,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/OwnerRequest.java#L6",
+      "sha256": "2405941bfab3fb4678020e86f2c799c4ca55731bf5aec61fe7fcc8c2eaec3829"
+    },
+    "pet_request": {
+      "file": "spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetRequest.java",
+      "label": "PetRequest",
+      "line": 27,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/web/PetRequest.java#L27",
+      "sha256": "e68a10d7a52409d105a8e2a775fe47396e17dabbd0648eaad6c984652599596d"
+    },
+    "visit": {
+      "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java",
+      "label": "VisitResource",
+      "line": 56,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java#L56",
+      "sha256": "0bf7d4638add57363cde29b964d9fcc44ac55da9df320ff1ebfebc5c9f0786cd"
+    },
+    "visit_model": {
+      "file": "spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/Visit.java",
+      "label": "Visit 数据字段",
+      "line": 31,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/Visit.java#L31",
+      "sha256": "1ba057811b032114a7c3ebf70672ac946857bbf93f8313685d74263c707db71b"
+    },
+    "vet": {
+      "file": "spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetResource.java",
+      "label": "VetResource",
+      "line": 34,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetResource.java#L34",
+      "sha256": "c4725470e149e191ba55194686411d09aaf43d2c575ae6ec84e43a5b019b3a92"
+    },
+    "chat": {
+      "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicChatClient.java",
+      "label": "PetclinicChatClient",
+      "line": 31,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicChatClient.java#L31",
+      "sha256": "434546a64aab15cd508738f4c83d891830ebc6a7c9372cae138b0d94a84f2ccf"
+    },
+    "tools": {
+      "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicTools.java",
+      "label": "PetclinicTools",
+      "line": 38,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicTools.java#L38",
+      "sha256": "568f44a01d0f40e62813d6ea8209106f7ee63badbf16bc484d7b81b2f51816dd"
+    },
+    "provider": {
+      "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java",
+      "label": "AIDataProvider",
+      "line": 42,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java#L42",
+      "sha256": "ca097a1a1ac235ff70d21bbc9d47ea5f694a20abe41aad5efa04850fbeb0d41e"
+    },
+    "vector": {
+      "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/VectorStoreController.java",
+      "label": "向量数据加载",
+      "line": 49,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/VectorStoreController.java#L49",
+      "sha256": "970113aceee8402189c83baeb6ab796f4cec0f3fa1582c05bb82d35bac4d7587"
+    },
+    "ai_beans": {
+      "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIBeanConfiguration.java",
+      "label": "SimpleVectorStore 配置",
+      "line": 20,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIBeanConfiguration.java#L20",
+      "sha256": "a56c6d1f0776af08e73b854fe53ff49f154b9f08de74584676d1d0b0a8960c1a"
+    },
+    "ai_config": {
+      "file": "spring-petclinic-genai-service/src/main/resources/application.yml",
+      "label": "模型配置",
+      "line": 10,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/resources/application.yml#L10",
+      "sha256": "54c1c0c9608491b07c72e8d5e01716b393982aa3dfcd68dc2c7e0005c57f6830"
+    },
+    "frontend": {
+      "file": "spring-petclinic-api-gateway/src/main/resources/static/scripts/api/client.js",
+      "label": "前端 HTTP 客户端",
+      "line": 1,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/resources/static/scripts/api/client.js#L1",
+      "sha256": "4c9ff1ca87ac6f960d77b7fddfb33993556b6716f8276877ec278860142b6c35"
+    },
+    "owner_page": {
+      "file": "spring-petclinic-api-gateway/src/main/resources/static/scripts/pages/OwnerDetailsPage.js",
+      "label": "主人详情页面",
+      "line": 13,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/resources/static/scripts/pages/OwnerDetailsPage.js#L13",
+      "sha256": "712a93e23a773c3ff12b617523a874ef2042b027f07a2e964cc75153d12e836c"
+    },
+    "chat_page": {
+      "file": "spring-petclinic-api-gateway/src/main/resources/static/scripts/components/ChatBox.js",
+      "label": "聊天页面",
+      "line": 47,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/resources/static/scripts/components/ChatBox.js#L47",
+      "sha256": "70ebbe2919fe320db73a2938c97fb8efa64ae5e04d62e3f1c5d33d92bab4a978"
+    },
+    "config": {
+      "file": "spring-petclinic-config-server/src/main/resources/application.yml",
+      "label": "Config Server 配置",
+      "line": 7,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-config-server/src/main/resources/application.yml#L7",
+      "sha256": "92f7c34cb2c45dce26c2d3b79f91c7582fefaaf16dec582202ed4e6f529448d4"
+    },
+    "compose": {
+      "file": "docker-compose.yml",
+      "label": "部署组件清单",
+      "line": 1,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/docker-compose.yml#L1",
+      "sha256": "1c27bdbbd654cd520eecb190c66140d7c540c4803bc8c57194450af8b6051e29"
+    },
+    "chaos": {
+      "file": "scripts/chaos/README.md",
+      "label": "Chaos Monkey 使用说明",
+      "line": 1,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/scripts/chaos/README.md#L1",
+      "sha256": "b014d05c1695965cea58d454bd40c990b25fec182fed3cdb89ab19b0281c0878"
+    },
+    "gateway_tests": {
+      "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java",
+      "label": "原有网关测试",
+      "line": 1,
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java#L1",
+      "sha256": "db6d79b846a8b6ae2932376675fe27cfc1da4a26889f59f09ce2495c2c12afa7"
+    }
+  }
+}

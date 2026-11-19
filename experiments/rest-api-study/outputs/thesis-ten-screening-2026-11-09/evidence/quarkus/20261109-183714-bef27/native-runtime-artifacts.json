@@ -1,0 +1,171 @@
+{
+  "note": "Captured process command records plus current retained artifact hashes; hashes do not prove historical source-build reproducibility. API/SQL acceptance is separately recorded.",
+  "native_services": [
+    {
+      "role": "rest-heroes",
+      "pid_at_start": 82331,
+      "jar": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-heroes/target/quarkus-app/quarkus-run.jar",
+      "jar_sha256": "feab8b0606fd8fd7dea402c539bfdf25c9716072f8df2ff1877a515c8db83e0e",
+      "config": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-Dquarkus.http.host=127.0.0.1",
+        "-Dquarkus.otel.enabled=false",
+        "-Dquarkus.log.console.level=DEBUG",
+        "-Dquarkus.http.port=42003",
+        "-Dquarkus.hibernate-orm.schema-management.strategy=validate",
+        "-Dquarkus.hibernate-orm.sql-load-script=no-file",
+        "-Dquarkus.datasource.reactive.url=postgresql://127.0.0.1:42013/heroes_database",
+        "-Dquarkus.datasource.username=superman",
+        "-Dquarkus.datasource.password=superman",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-heroes/target/quarkus-app/quarkus-run.jar"
+      ]
+    },
+    {
+      "role": "rest-villains",
+      "pid_at_start": 82337,
+      "jar": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-villains/target/quarkus-app/quarkus-run.jar",
+      "jar_sha256": "ba026a8075c90cba0fa7d387071c6f93ec3ee5b1fc4b160d54c94311f2f3150f",
+      "config": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-Dquarkus.http.host=127.0.0.1",
+        "-Dquarkus.otel.enabled=false",
+        "-Dquarkus.log.console.level=DEBUG",
+        "-Dquarkus.http.port=42004",
+        "-Dquarkus.hibernate-orm.schema-management.strategy=validate",
+        "-Dquarkus.hibernate-orm.sql-load-script=no-file",
+        "-Dquarkus.datasource.jdbc.url=jdbc:postgresql://127.0.0.1:42014/villains_database",
+        "-Dquarkus.datasource.username=superbad",
+        "-Dquarkus.datasource.password=superbad",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-villains/target/quarkus-app/quarkus-run.jar"
+      ]
+    },
+    {
+      "role": "grpc-locations",
+      "pid_at_start": 82342,
+      "jar": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/grpc-locations/target/quarkus-app/quarkus-run.jar",
+      "jar_sha256": "56a7a7c676d40faf926d945763881ac0de800afd45ea6707b43da44e71316b92",
+      "config": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-Dquarkus.http.host=127.0.0.1",
+        "-Dquarkus.otel.enabled=false",
+        "-Dquarkus.log.console.level=DEBUG",
+        "-Dquarkus.http.port=42009",
+        "-Dquarkus.hibernate-orm.schema-management.strategy=validate",
+        "-Dquarkus.hibernate-orm.sql-load-script=no-file",
+        "-Dquarkus.datasource.jdbc.url=jdbc:mariadb://127.0.0.1:42019/locations_database",
+        "-Dquarkus.datasource.username=locations",
+        "-Dquarkus.datasource.password=locations",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/grpc-locations/target/quarkus-app/quarkus-run.jar"
+      ]
+    },
+    {
+      "role": "rest-narration",
+      "pid_at_start": 82471,
+      "jar": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-narration/target/quarkus-app/quarkus-run.jar",
+      "jar_sha256": "d844be449971b16e45c7000c32cccd39e9fd5f16578c8030a1479f286ec4d340",
+      "config": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-Dquarkus.http.host=127.0.0.1",
+        "-Dquarkus.otel.enabled=false",
+        "-Dquarkus.log.console.level=DEBUG",
+        "-Dquarkus.http.port=42007",
+        "-Dquarkus.langchain4j.openai.enable-integration=true",
+        "-Dquarkus.langchain4j.openai.base-url=http://127.0.0.1:47192/v1/",
+        "-Dquarkus.langchain4j.openai.api-key=research-runtime",
+        "-Dquarkus.langchain4j.openai.chat-model.model-name=deepseek-flash",
+        "-Dquarkus.langchain4j.openai.timeout=240s",
+        "-Dquarkus.langchain4j.openai.max-retries=1",
+        "-Dquarkus.langchain4j.openai.log-requests=false",
+        "-Dquarkus.langchain4j.openai.log-responses=false",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.narration.service.NarrationService$$QuarkusImpl/narrate\".fallback.enabled=false",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-narration/target/quarkus-app/quarkus-run.jar"
+      ]
+    },
+    {
+      "role": "event-statistics",
+      "pid_at_start": 82348,
+      "jar": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/event-statistics/target/quarkus-app/quarkus-run.jar",
+      "jar_sha256": "ef7986ccae74980b9f7ca52976ced91d7bf1c52927a259311723ff832f17675f",
+      "config": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-Dquarkus.http.host=127.0.0.1",
+        "-Dquarkus.otel.enabled=true",
+        "-Dquarkus.log.console.level=DEBUG",
+        "-Dquarkus.http.port=42005",
+        "-Dkafka.bootstrap.servers=127.0.0.1:39092",
+        "-Dmp.messaging.connector.smallrye-kafka.apicurio.registry.url=http://127.0.0.1:38486/apis/registry/v2",
+        "-Dquarkus.otel.sdk.disabled=true",
+        "-Dmp.messaging.incoming.fights.group.id=quarkus-fullstack-20261104",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/event-statistics/target/quarkus-app/quarkus-run.jar"
+      ]
+    },
+    {
+      "role": "rest-fights",
+      "pid_at_start": 82351,
+      "jar": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-fights/target/quarkus-app/quarkus-run.jar",
+      "jar_sha256": "b30686abc3890f512b2fa8a4f760d27a8d3dbffec35b3efadc3c45b52a1abe46",
+      "config": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-Dquarkus.http.host=127.0.0.1",
+        "-Dquarkus.otel.enabled=false",
+        "-Dquarkus.log.console.level=DEBUG",
+        "-Dquarkus.http.port=42002",
+        "-Dkafka.bootstrap.servers=127.0.0.1:39092",
+        "-Dmp.messaging.connector.smallrye-kafka.apicurio.registry.url=http://127.0.0.1:38486/apis/registry/v2",
+        "-Dquarkus.mongodb.connection-string=mongodb://127.0.0.1:38417",
+        "-Dquarkus.mongodb.database=fights_fullstack_20261104",
+        "-Dquarkus.stork.hero-service.service-discovery.address-list=127.0.0.1:42003",
+        "-Dquarkus.stork.villain-service.service-discovery.address-list=127.0.0.1:42004",
+        "-Dquarkus.stork.narration-service.service-discovery.address-list=127.0.0.1:42007",
+        "-Dquarkus.grpc.clients.locations.host=127.0.0.1",
+        "-Dquarkus.grpc.clients.locations.port=42009",
+        "-Dquarkus.rest-client.narration-client.read-timeout=240000",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/narrateFight\".timeout.value=180",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/narrateFight\".timeout.unit=seconds",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/narrateFight\".fallback.enabled=false",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/generateImageFromNarration\".fallback.enabled=false",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/findRandomFighters\".fallback.enabled=false",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/findRandomHero\".fallback.enabled=false",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/findRandomVillain\".fallback.enabled=false",
+        "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/findRandomLocation\".fallback.enabled=false",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-fights/target/quarkus-app/quarkus-run.jar"
+      ]
+    },
+    {
+      "role": "ui-super-heroes",
+      "pid_at_start": 82359,
+      "jar": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/ui-super-heroes/target/quarkus-app/quarkus-run.jar",
+      "jar_sha256": "1c10f43951fff4d423e3efe1f3003ca1791471e4b2e613b7490d902e13833e64",
+      "config": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-Dquarkus.http.host=127.0.0.1",
+        "-Dquarkus.otel.enabled=false",
+        "-Dquarkus.log.console.level=DEBUG",
+        "-Dquarkus.http.port=42000",
+        "-Dapi.base.url=http://127.0.0.1:42002",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/ui-super-heroes/target/quarkus-app/quarkus-run.jar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "time": 1793174495.246651,
+    "kind": "process_started",
+    "name": "travel-agent-model-proxy",
+    "pid": 72400,
+    "command": [
+      "python3",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/model_trace_proxy.py",
+      "--trace",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/evidence/travel-agent-continuation/model-trace.jsonl"
+    ]
+  },
+  {
+    "time": 1793174495.248964,
+    "kind": "process_started",
+    "name": "central-cars-microservice",
+    "pid": 72401,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/cars/cars-microservice/target/cars-microservice-1.0-SNAPSHOT.jar",
+      "--server.port=38100",
+      "--server.address=127.0.0.1"
+    ]
+  },
+  {
+    "time": 1793174495.2504,
+    "kind": "process_started",
+    "name": "central-cars-mcp-server",
+    "pid": 72402,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/cars/cars-mcp-server/target/cars-mcp-server-1.0-SNAPSHOT.jar",
+      "--server.port=38101",
+      "--server.address=127.0.0.1"
+    ]
+  },
+  {
+    "time": 1793174497.3820832,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38101/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "research-smoke",
+          "version": "1.0"
+        }
+      },
+      "id": 1
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {
+          "completions": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": true
+          },
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "cars-mcp-server",
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "time": 1793174497.385204,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38101/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized",
+      "params": {}
+    },
+    "response": {}
+  },
+  {
+    "time": 1793174497.3868642,
+    "kind": "process_started",
+    "name": "central-flights-microservice",
+    "pid": 72412,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/flights/flights-microservice/target/flights-microservice-1.0-SNAPSHOT.jar",
+      "--server.port=38200",
+      "--server.address=127.0.0.1"
+    ]
+  },
+  {
+    "time": 1793174497.388265,
+    "kind": "process_started",
+    "name": "central-flights-mcp-server",
+    "pid": 72413,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/flights/flights-mcp-server/target/flights-mcp-server-1.0-SNAPSHOT.jar",
+      "--server.port=38201",
+      "--server.address=127.0.0.1"
+    ]
+  },
+  {
+    "time": 1793174499.512627,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38201/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "research-smoke",
+          "version": "1.0"
+        }
+      },
+      "id": 1
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {
+          "completions": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": true
+          },
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "flights-mcp-server",
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "time": 1793174499.515758,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38201/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized",
+      "params": {}
+    },
+    "response": {}
+  },
+  {
+    "time": 1793174499.517474,
+    "kind": "process_started",
+    "name": "central-hotels-microservice",
+    "pid": 72423,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/hotels/hotels-microservice/target/hotels-microservice-1.0-SNAPSHOT.jar",
+      "--server.port=38300",
+      "--server.address=127.0.0.1"
+    ]
+  },
+  {
+    "time": 1793174499.51888,
+    "kind": "process_started",
+    "name": "central-hotels-mcp-server",
+    "pid": 72424,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/hotels/hotels-mcp-server/target/hotels-mcp-server-1.0-SNAPSHOT.jar",
+      "--server.port=38301",
+      "--server.address=127.0.0.1"
+    ]
+  },
+  {
+    "time": 1793174501.6646569,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38301/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "research-smoke",
+          "version": "1.0"
+        }
+      },
+      "id": 1
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {
+          "completions": {},
+          "logging": {},
+          "prompts": {
+            "listChanged": true
+          },
+          "resources": {
+            "subscribe": false,
+            "listChanged": true
+          },
+          "tools": {
+            "listChanged": true
+          }
+        },
+        "serverInfo": {
+          "name": "hotels-mcp-server",
+          "version": "1.0.0"
+        }
+      }
+    }
+  },
+  {
+    "time": 1793174501.668418,
+    "kind": "mcp",
+    "url": "http://127.0.0.1:38301/mcp",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized",
+      "params": {}
+    },
+    "response": {}
+  },
+  {
+    "time": 1793174501.668664,
+    "kind": "conversation",
+    "id": "dc4920b8-2560-480e-9c90-4508edcd1900"
+  },
+  {
+    "time": 1793174501.670351,
+    "kind": "process_started",
+    "name": "travel-central-agent",
+    "pid": 72430,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx512m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/travel/agent/target/agent-1.0-SNAPSHOT.jar",
+      "--spring.profiles.active=local-research",
+      "--server.port=38500",
+      "--server.address=127.0.0.1"
+    ]
+  },
+  {
+    "time": 1793174524.7103622,
+    "kind": "process_stopped",
+    "name": "central-hotels-mcp-server",
+    "code": -9
+  },
+  {
+    "time": 1793174524.7485492,
+    "kind": "process_stopped",
+    "name": "central-hotels-microservice",
+    "code": 143
+  },
+  {
+    "time": 1793174544.7615979,
+    "kind": "process_stopped",
+    "name": "central-flights-mcp-server",
+    "code": -9
+  },
+  {
+    "time": 1793174544.7962182,
+    "kind": "process_stopped",
+    "name": "central-flights-microservice",
+    "code": 143
+  },
+  {
+    "time": 1793174564.820916,
+    "kind": "process_stopped",
+    "name": "central-cars-mcp-server",
+    "code": -9
+  },
+  {
+    "time": 1793174564.859765,
+    "kind": "process_stopped",
+    "name": "central-cars-microservice",
+    "code": 143
+  },
+  {
+    "time": 1793174564.8613272,
+    "kind": "process_stopped",
+    "name": "travel-agent-model-proxy",
+    "code": -15
+  }
+]

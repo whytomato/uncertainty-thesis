@@ -1,0 +1,68 @@
+{
+  "system": "banking",
+  "model_sha256": "9bdf143384864b59a6291741f7a925e82afa23618973f5f0d39840753f352cdc",
+  "transitions": 8,
+  "activity_nodes": 13,
+  "activity_flows": 17,
+  "undefined_state_input_pairs": [],
+  "pair_coverage": {
+    "possible_in_model": 32,
+    "training": 32,
+    "validation": 32,
+    "observed_either": 32,
+    "not_seen_in_validation": []
+  },
+  "replayed_sequences": {
+    "training": 42,
+    "validation": 50
+  },
+  "replayed_steps": {
+    "training": 145,
+    "validation": 450
+  },
+  "raw_event_types": {
+    "http": 963,
+    "database_read": 850,
+    "redis_stream": 1
+  },
+  "sources": [
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/model.json",
+      "sha256": "9bdf143384864b59a6291741f7a925e82afa23618973f5f0d39840753f352cdc"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+      "sha256": "b63057910e49bcd67510f01976338e6cebce485428f96dbc0d17b52ff0619365"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/events.jsonl",
+      "sha256": "0a87708f3dcd716e349505f825b7f7a32f2d0bce557752c95d8c133537647fe5"
+    }
+  ],
+  "activity_json_sha256": "59a2b7454fbbcd819dfd8ecff68265f4b51fadcd8395d3f08be190a29d0830e5",
+  "internal_workflow_complete": false,
+  "translation": "exact finite-state to reactive activity translation; overview is hierarchical, not a mined test trace",
+  "live_retest_this_revision": false,
+  "business_view_states": 2,
+  "business_view_transitions": 6,
+  "projection": {
+    "hidden_reads": [
+      "read_balances"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 2,
+    "original_states": 2,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  },
+  "business_pair_coverage": {
+    "ignored_reads": [
+      "read_balances"
+    ],
+    "possible_in_model": 18,
+    "training": 18,
+    "validation": 18,
+    "observed_either": 18,
+    "not_seen_in_validation": [],
+    "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+  }
+}

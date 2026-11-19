@@ -1,0 +1,1903 @@
+{
+  "scope": "training fit and overgeneralization diagnostics only; no held-out test or fresh live runs",
+  "aalpy_version": "2.0.0",
+  "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "algorithm_file_sha256": "bceeeb89dd2543e32d382a41e9e1cd9cf9141abcfa5fcf5819029824e56b26a7",
+  "input_completeness": null,
+  "k_selection": "1 and 2 diagnostics; neither selected using test results",
+  "probabilities": "none; never call Onfsm.step() to estimate frequencies",
+  "models": {
+    "otel": {
+      "1": {
+        "initial_state": 0,
+        "states": [
+          0,
+          1,
+          2
+        ],
+        "transitions": [
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "action": "start",
+              "kind": "recovery",
+              "service": "cart"
+            },
+            "output": {
+              "action_recorded": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/14"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "action": "stop original gRPC service",
+              "kind": "fault_injection",
+              "service": "cart"
+            },
+            "output": {
+              "action_recorded": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/11"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "field": "cart",
+              "key": "<target>",
+              "read": "Valkey.HGET"
+            },
+            "output": {
+              "bytes_vs_pre_fault": "same",
+              "quantity": null
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/13"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "http": "POST /prompt",
+              "request": {
+                "history": [],
+                "message": "Use add_to_cart exactly once to add quantity 1 of product 0PUK6V6EV0 to user <target>. If the tool fails, report the error and do not retry."
+              }
+            },
+            "output": {
+              "http_status": 200,
+              "response_available": true,
+              "tool_messages": [
+                {
+                  "cart_values": null,
+                  "error_prefix_observed": true,
+                  "name": "add_to_cart",
+                  "status": "success",
+                  "unclassified_text": null
+                }
+              ]
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/12"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "input": {
+              "http": "POST /prompt",
+              "request": {
+                "history": [],
+                "message": "Use add_to_cart exactly once to add quantity 1 of product 0PUK6V6EV0 to user <target>."
+              }
+            },
+            "output": {
+              "http_status": 200,
+              "response_available": true,
+              "tool_messages": [
+                {
+                  "cart_values": {
+                    "0PUK6V6EV0": 3
+                  },
+                  "error_prefix_observed": false,
+                  "name": "add_to_cart",
+                  "status": "success",
+                  "unclassified_text": null
+                }
+              ]
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/15"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "input": {
+              "http": "POST /prompt",
+              "request": {
+                "history": [],
+                "message": "Use add_to_cart exactly once to add quantity 1 of product 0PUK6V6EV0 to user <target>."
+              }
+            },
+            "output": {
+              "http_status": 200,
+              "response_available": true,
+              "tool_messages": [
+                {
+                  "cart_values": {
+                    "0PUK6V6EV0": 4
+                  },
+                  "error_prefix_observed": false,
+                  "name": "add_to_cart",
+                  "status": "success",
+                  "unclassified_text": null
+                }
+              ]
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/15"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "http": "POST /prompt",
+              "request": {
+                "history": [],
+                "message": "Use get_cart once to read the cart of user <target>, currency USD. Do not modify anything."
+              }
+            },
+            "output": {
+              "http_status": 200,
+              "response_available": true,
+              "tool_messages": [
+                {
+                  "cart_values": {
+                    "0PUK6V6EV0": 2
+                  },
+                  "error_prefix_observed": false,
+                  "name": "get_cart",
+                  "status": "success",
+                  "unclassified_text": null
+                }
+              ]
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/7"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 2
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/16"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/17"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/18"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/19"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/20"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/21"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/22"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/23"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/24"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/25"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/26"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/27"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/28"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/29"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/30"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/31"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/32"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/33"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/34"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/35"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/36"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/37"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/38"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/39"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/40"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/41"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/42"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/43"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/44"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/3"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 3
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/16"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/16"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/16"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "input": {
+              "field": "cart",
+              "key": "<target>",
+              "read": "Valkey.HGET"
+            },
+            "output": {
+              "bytes_vs_pre_fault": "different",
+              "quantity": null
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/17"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/17"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/17"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/17"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 1,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 3
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/16"
+              }
+            ]
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 4
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/16"
+              }
+            ]
+          }
+        ],
+        "source_trace_replay_count": 7,
+        "semantics": "States and recombinations are algorithmic hypotheses. Edge occurrences are witnesses only; they do not establish every recombined path.",
+        "unobserved_path_witness": [
+          {
+            "input": {
+              "action": "start",
+              "kind": "recovery",
+              "service": "cart"
+            },
+            "output": {
+              "action_recorded": true
+            }
+          }
+        ]
+      },
+      "2": {
+        "initial_state": 0,
+        "states": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "transitions": [
+          {
+            "from": 0,
+            "to": 1,
+            "input": {
+              "action": "start",
+              "kind": "recovery",
+              "service": "cart"
+            },
+            "output": {
+              "action_recorded": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/14"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "action": "stop original gRPC service",
+              "kind": "fault_injection",
+              "service": "cart"
+            },
+            "output": {
+              "action_recorded": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/11"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/11"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "field": "cart",
+              "key": "<target>",
+              "read": "Valkey.HGET"
+            },
+            "output": {
+              "bytes_vs_pre_fault": "same",
+              "quantity": null
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/13"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/4"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/6"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/8"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/10"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/13"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "http": "POST /prompt",
+              "request": {
+                "history": [],
+                "message": "Use add_to_cart exactly once to add quantity 1 of product 0PUK6V6EV0 to user <target>. If the tool fails, report the error and do not retry."
+              }
+            },
+            "output": {
+              "http_status": 200,
+              "response_available": true,
+              "tool_messages": [
+                {
+                  "cart_values": null,
+                  "error_prefix_observed": true,
+                  "name": "add_to_cart",
+                  "status": "success",
+                  "unclassified_text": null
+                }
+              ]
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/12"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "http": "POST /prompt",
+              "request": {
+                "history": [],
+                "message": "Use get_cart once to read the cart of user <target>, currency USD. Do not modify anything."
+              }
+            },
+            "output": {
+              "http_status": 200,
+              "response_available": true,
+              "tool_messages": [
+                {
+                  "cart_values": {
+                    "0PUK6V6EV0": 2
+                  },
+                  "error_prefix_observed": false,
+                  "name": "get_cart",
+                  "status": "success",
+                  "unclassified_text": null
+                }
+              ]
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/7"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/7"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 2
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/3"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/17"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/18"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/19"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/20"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/21"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/22"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/23"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/24"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/25"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/26"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/27"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/28"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/29"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/30"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/31"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/32"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/33"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/34"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/35"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/36"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/37"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/38"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/39"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/40"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/41"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/42"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/43"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/44"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/3"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "input": {
+              "field": "cart",
+              "key": "<target>",
+              "read": "Valkey.HGET"
+            },
+            "output": {
+              "bytes_vs_pre_fault": "different",
+              "quantity": null
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/17"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/17"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/17"
+              },
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/17"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "input": {
+              "http": "POST /prompt",
+              "request": {
+                "history": [],
+                "message": "Use add_to_cart exactly once to add quantity 1 of product 0PUK6V6EV0 to user <target>."
+              }
+            },
+            "output": {
+              "http_status": 200,
+              "response_available": true,
+              "tool_messages": [
+                {
+                  "cart_values": {
+                    "0PUK6V6EV0": 3
+                  },
+                  "error_prefix_observed": false,
+                  "name": "add_to_cart",
+                  "status": "success",
+                  "unclassified_text": null
+                }
+              ]
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/15"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "input": {
+              "http": "POST /prompt",
+              "request": {
+                "history": [],
+                "message": "Use add_to_cart exactly once to add quantity 1 of product 0PUK6V6EV0 to user <target>."
+              }
+            },
+            "output": {
+              "http_status": 200,
+              "response_available": true,
+              "tool_messages": [
+                {
+                  "cart_values": {
+                    "0PUK6V6EV0": 4
+                  },
+                  "error_prefix_observed": false,
+                  "name": "add_to_cart",
+                  "status": "success",
+                  "unclassified_text": null
+                }
+              ]
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/15"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 4,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 2
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-190220-38ca:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/15"
+              },
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/15"
+              }
+            ]
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 3
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-191155-0ce5:fault-11",
+                "pointer": "/16"
+              }
+            ]
+          },
+          {
+            "from": 3,
+            "to": 0,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 4
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-185636-6989:fault-11",
+                "pointer": "/16"
+              }
+            ]
+          },
+          {
+            "from": 4,
+            "to": 0,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 2
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-190909-0302:fault-11",
+                "pointer": "/16"
+              }
+            ]
+          },
+          {
+            "from": 4,
+            "to": 1,
+            "input": {
+              "read": "cart",
+              "target": "<target>"
+            },
+            "output": {
+              "cart_values": {
+                "0PUK6V6EV0": 3
+              },
+              "http_status": 200,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "otel-test-190338-8e1c:fault-11",
+                "pointer": "/16"
+              },
+              {
+                "episode": "otel-test-190518-d15b:fault-11",
+                "pointer": "/16"
+              },
+              {
+                "episode": "otel-test-190732-2866:fault-11",
+                "pointer": "/16"
+              }
+            ]
+          }
+        ],
+        "source_trace_replay_count": 7,
+        "semantics": "States and recombinations are algorithmic hypotheses. Edge occurrences are witnesses only; they do not establish every recombined path.",
+        "unobserved_path_witness": [
+          {
+            "input": {
+              "action": "start",
+              "kind": "recovery",
+              "service": "cart"
+            },
+            "output": {
+              "action_recorded": true
+            }
+          }
+        ]
+      }
+    },
+    "petclinic": {
+      "1": {
+        "initial_state": 0,
+        "states": [
+          0,
+          1
+        ],
+        "transitions": [
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "action": "restart with rejected local relay credential",
+              "context": "last_recorded_intervention",
+              "kind": "fault_injection",
+              "service": "genai-provider-auth"
+            },
+            "output": {
+              "action_recorded": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-7",
+                "pointer": "/5"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "action": "restore valid relay credential",
+              "context": "last_recorded_intervention",
+              "kind": "recovery",
+              "service": "genai-provider-auth"
+            },
+            "output": {
+              "action_recorded": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/10"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "input": {
+              "http": "POST /chatclient",
+              "request": "Create exactly one new owner now using addOwnerToPetclinic. firstName=<target>, lastName=Research, address=34 Test Road, city=Testville, telephone=1234567890. All fields supplied. Call the tool and report the returned id."
+            },
+            "output": {
+              "http_status": 200,
+              "response_kind": "text",
+              "unavailable_text_observed": false
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-1",
+                "pointer": "/1"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/11"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "http": "POST /chatclient",
+              "request": "Create exactly one new owner now using addOwnerToPetclinic. firstName=<target>, lastName=Research, address=34 Test Road, city=Testville, telephone=1234567890. All fields supplied. Call the tool and report the returned id."
+            },
+            "output": {
+              "http_status": 200,
+              "response_kind": "text",
+              "unavailable_text_observed": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182732-1bae:request-1",
+                "pointer": "/1"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-7",
+                "pointer": "/7"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "read": "owners_sql",
+              "target": "<target>"
+            },
+            "output": {
+              "matching_owner_rows": 0,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182732-1bae:request-1",
+                "pointer": "/0"
+              },
+              {
+                "episode": "petclinic-test-182732-1bae:request-1",
+                "pointer": "/2"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-1",
+                "pointer": "/0"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-7",
+                "pointer": "/6"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-7",
+                "pointer": "/8"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/8"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 1,
+            "input": {
+              "read": "owners_sql",
+              "target": "<target>"
+            },
+            "output": {
+              "matching_owner_rows": 1,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-1",
+                "pointer": "/2"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/15"
+              }
+            ]
+          }
+        ],
+        "source_trace_replay_count": 4,
+        "semantics": "States and recombinations are algorithmic hypotheses. Edge occurrences are witnesses only; they do not establish every recombined path.",
+        "unobserved_path_witness": [
+          {
+            "input": {
+              "http": "POST /chatclient",
+              "request": "Create exactly one new owner now using addOwnerToPetclinic. firstName=<target>, lastName=Research, address=34 Test Road, city=Testville, telephone=1234567890. All fields supplied. Call the tool and report the returned id."
+            },
+            "output": {
+              "http_status": 200,
+              "response_kind": "text",
+              "unavailable_text_observed": false
+            }
+          }
+        ]
+      },
+      "2": {
+        "initial_state": 0,
+        "states": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "transitions": [
+          {
+            "from": 0,
+            "to": 1,
+            "input": {
+              "action": "restart with rejected local relay credential",
+              "context": "last_recorded_intervention",
+              "kind": "fault_injection",
+              "service": "genai-provider-auth"
+            },
+            "output": {
+              "action_recorded": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-7",
+                "pointer": "/5"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "input": {
+              "action": "restore valid relay credential",
+              "context": "last_recorded_intervention",
+              "kind": "recovery",
+              "service": "genai-provider-auth"
+            },
+            "output": {
+              "action_recorded": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/10"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "input": {
+              "http": "POST /chatclient",
+              "request": "Create exactly one new owner now using addOwnerToPetclinic. firstName=<target>, lastName=Research, address=34 Test Road, city=Testville, telephone=1234567890. All fields supplied. Call the tool and report the returned id."
+            },
+            "output": {
+              "http_status": 200,
+              "response_kind": "text",
+              "unavailable_text_observed": false
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-1",
+                "pointer": "/1"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "http": "POST /chatclient",
+              "request": "Create exactly one new owner now using addOwnerToPetclinic. firstName=<target>, lastName=Research, address=34 Test Road, city=Testville, telephone=1234567890. All fields supplied. Call the tool and report the returned id."
+            },
+            "output": {
+              "http_status": 200,
+              "response_kind": "text",
+              "unavailable_text_observed": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182732-1bae:request-1",
+                "pointer": "/1"
+              }
+            ]
+          },
+          {
+            "from": 0,
+            "to": 0,
+            "input": {
+              "read": "owners_sql",
+              "target": "<target>"
+            },
+            "output": {
+              "matching_owner_rows": 0,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182732-1bae:request-1",
+                "pointer": "/0"
+              },
+              {
+                "episode": "petclinic-test-182732-1bae:request-1",
+                "pointer": "/2"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-1",
+                "pointer": "/0"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-7",
+                "pointer": "/8"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "input": {
+              "http": "POST /chatclient",
+              "request": "Create exactly one new owner now using addOwnerToPetclinic. firstName=<target>, lastName=Research, address=34 Test Road, city=Testville, telephone=1234567890. All fields supplied. Call the tool and report the returned id."
+            },
+            "output": {
+              "http_status": 200,
+              "response_kind": "text",
+              "unavailable_text_observed": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-7",
+                "pointer": "/7"
+              }
+            ]
+          },
+          {
+            "from": 1,
+            "to": 1,
+            "input": {
+              "read": "owners_sql",
+              "target": "<target>"
+            },
+            "output": {
+              "matching_owner_rows": 0,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-7",
+                "pointer": "/6"
+              }
+            ]
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "input": {
+              "http": "POST /chatclient",
+              "request": "Create exactly one new owner now using addOwnerToPetclinic. firstName=<target>, lastName=Research, address=34 Test Road, city=Testville, telephone=1234567890. All fields supplied. Call the tool and report the returned id."
+            },
+            "output": {
+              "http_status": 200,
+              "response_kind": "text",
+              "unavailable_text_observed": false
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/11"
+              }
+            ]
+          },
+          {
+            "from": 2,
+            "to": 2,
+            "input": {
+              "read": "owners_sql",
+              "target": "<target>"
+            },
+            "output": {
+              "matching_owner_rows": 0,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/8"
+              }
+            ]
+          },
+          {
+            "from": 3,
+            "to": 3,
+            "input": {
+              "read": "owners_sql",
+              "target": "<target>"
+            },
+            "output": {
+              "matching_owner_rows": 1,
+              "observation_available": true
+            },
+            "observed_occurrences": [
+              {
+                "episode": "petclinic-test-182923-d346:request-1",
+                "pointer": "/2"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/12"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/14"
+              },
+              {
+                "episode": "petclinic-test-182923-d346:request-11",
+                "pointer": "/15"
+              }
+            ]
+          }
+        ],
+        "source_trace_replay_count": 4,
+        "semantics": "States and recombinations are algorithmic hypotheses. Edge occurrences are witnesses only; they do not establish every recombined path.",
+        "unobserved_path_witness": [
+          {
+            "input": {
+              "http": "POST /chatclient",
+              "request": "Create exactly one new owner now using addOwnerToPetclinic. firstName=<target>, lastName=Research, address=34 Test Road, city=Testville, telephone=1234567890. All fields supplied. Call the tool and report the returned id."
+            },
+            "output": {
+              "http_status": 200,
+              "response_kind": "text",
+              "unavailable_text_observed": false
+            }
+          }
+        ]
+      }
+    }
+  }
+}

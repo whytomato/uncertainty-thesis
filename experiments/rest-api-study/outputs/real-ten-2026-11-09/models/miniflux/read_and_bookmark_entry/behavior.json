@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "read_and_bookmark_entry",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/evidence/miniflux/20261109-153240-80e165/events.json",
+  "evidence_sha256": "2dc59a05baf8be9e8242cdd17365202bcfde6bd72ad14c410f113fdbe678613e",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "PUT",
+      "endpoint": "http://127.0.0.1:46904/v1/entries",
+      "status": 204,
+      "evidence_pointer": "/15",
+      "request_sha256": "8af1c9cdfc896714cd6b009cd585b4d10c393d5d668ca17cf9d313ac3178c84b",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1794209563.679604,
+      "end": 1794209563.727676
+    },
+    {
+      "id": "request_2",
+      "method": "PUT",
+      "endpoint": "http://127.0.0.1:46904/v1/entries/1/bookmark",
+      "status": 204,
+      "evidence_pointer": "/16",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1794209563.727913,
+      "end": 1794209563.774931
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

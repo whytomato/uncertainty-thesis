@@ -1,0 +1,171 @@
+{
+  "processes": [
+    {
+      "name": "hsql",
+      "pid": 33217,
+      "command": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xmx192m",
+        "-cp",
+        "/Users/whytomato/.m2/repository/org/hsqldb/hsqldb/2.7.3/hsqldb-2.7.3.jar",
+        "org.hsqldb.server.Server",
+        "--address",
+        "127.0.0.1",
+        "--port",
+        "39001",
+        "--database.0",
+        "file:/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/petclinic-behavior/evidence/conformance-20261116-182659/database/customers",
+        "--dbname.0",
+        "customers",
+        "--database.1",
+        "file:/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/petclinic-behavior/evidence/conformance-20261116-182659/database/visits",
+        "--dbname.1",
+        "visits"
+      ]
+    },
+    {
+      "name": "config-server",
+      "pid": 33218,
+      "command": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-config-server/target/spring-petclinic-config-server-4.0.1.jar",
+        "--server.port=38888",
+        "--server.address=127.0.0.1",
+        "--spring.config.import=optional:configserver:http://127.0.0.1:38888/",
+        "--eureka.client.service-url.defaultZone=http://127.0.0.1:38761/eureka/",
+        "--eureka.instance.prefer-ip-address=true",
+        "--eureka.instance.ip-address=127.0.0.1",
+        "--eureka.instance.lease-renewal-interval-in-seconds=1",
+        "--eureka.client.registry-fetch-interval-seconds=1",
+        "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+        "--management.tracing.enabled=false",
+        "--spring.profiles.active=native",
+        "--spring.cloud.config.server.native.search-locations=file:/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic-config/"
+      ]
+    },
+    {
+      "name": "discovery-server",
+      "pid": 33223,
+      "command": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-discovery-server/target/spring-petclinic-discovery-server-4.0.1.jar",
+        "--server.port=38761",
+        "--server.address=127.0.0.1",
+        "--spring.config.import=optional:configserver:http://127.0.0.1:38888/",
+        "--eureka.client.service-url.defaultZone=http://127.0.0.1:38761/eureka/",
+        "--eureka.instance.prefer-ip-address=true",
+        "--eureka.instance.ip-address=127.0.0.1",
+        "--eureka.instance.lease-renewal-interval-in-seconds=1",
+        "--eureka.client.registry-fetch-interval-seconds=1",
+        "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+        "--management.tracing.enabled=false"
+      ]
+    },
+    {
+      "name": "customers-service",
+      "pid": 33240,
+      "command": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar",
+        "--server.port=38081",
+        "--server.address=127.0.0.1",
+        "--spring.config.import=optional:configserver:http://127.0.0.1:38888/",
+        "--eureka.client.service-url.defaultZone=http://127.0.0.1:38761/eureka/",
+        "--eureka.instance.prefer-ip-address=true",
+        "--eureka.instance.ip-address=127.0.0.1",
+        "--eureka.instance.lease-renewal-interval-in-seconds=1",
+        "--eureka.client.registry-fetch-interval-seconds=1",
+        "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+        "--management.tracing.enabled=false",
+        "--spring.datasource.url=jdbc:hsqldb:hsql://127.0.0.1:39001/customers",
+        "--spring.datasource.username=sa",
+        "--spring.datasource.password=",
+        "--spring.sql.init.mode=always"
+      ]
+    },
+    {
+      "name": "visits-service",
+      "pid": 33249,
+      "command": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar",
+        "--server.port=38082",
+        "--server.address=127.0.0.1",
+        "--spring.config.import=optional:configserver:http://127.0.0.1:38888/",
+        "--eureka.client.service-url.defaultZone=http://127.0.0.1:38761/eureka/",
+        "--eureka.instance.prefer-ip-address=true",
+        "--eureka.instance.ip-address=127.0.0.1",
+        "--eureka.instance.lease-renewal-interval-in-seconds=1",
+        "--eureka.client.registry-fetch-interval-seconds=1",
+        "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+        "--management.tracing.enabled=false",
+        "--spring.datasource.url=jdbc:hsqldb:hsql://127.0.0.1:39001/visits",
+        "--spring.datasource.username=sa",
+        "--spring.datasource.password=",
+        "--spring.sql.init.mode=always"
+      ]
+    },
+    {
+      "name": "api-gateway",
+      "pid": 33252,
+      "command": [
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+        "-Xms32m",
+        "-Xmx256m",
+        "-jar",
+        "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-api-gateway/target/spring-petclinic-api-gateway-4.0.1.jar",
+        "--server.port=38080",
+        "--server.address=127.0.0.1",
+        "--spring.config.import=optional:configserver:http://127.0.0.1:38888/",
+        "--eureka.client.service-url.defaultZone=http://127.0.0.1:38761/eureka/",
+        "--eureka.instance.prefer-ip-address=true",
+        "--eureka.instance.ip-address=127.0.0.1",
+        "--eureka.instance.lease-renewal-interval-in-seconds=1",
+        "--eureka.client.registry-fetch-interval-seconds=1",
+        "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+        "--management.tracing.enabled=false"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/Users/whytomato/.m2/repository/org/hsqldb/hsqldb/2.7.3/hsqldb-2.7.3.jar",
+      "sha256": "6f2f77eedbe75cfbe26bf30d73b13de0cc57fb7cdb27a92ed8c1a012f0e2363a"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-config-server/target/spring-petclinic-config-server-4.0.1.jar",
+      "sha256": "87238dcd43db5b66d7e8c0197fe69c7747e179b92f5b38bfad6ac5c6a200f9b8"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-discovery-server/target/spring-petclinic-discovery-server-4.0.1.jar",
+      "sha256": "c35e2882df051251edb61780119b5c4952da6f41f0b22cb1da81c02a04a12f87"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar",
+      "sha256": "4e0d3abd5fcb67c2e9eb3227f268fa7740ad514fa5f19080e89febf6140e8ab6"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar",
+      "sha256": "e6f6a2ca867a7aad3f7b5b61036783a555bee5f7416afd649ef1bdcf265107fc"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-api-gateway/target/spring-petclinic-api-gateway-4.0.1.jar",
+      "sha256": "153858c358f992a8eb348561409a833f0a0a524f9f2ce89ab9f540ef53e307b7"
+    }
+  ],
+  "scope": "Customers + Visits + Gateway + Config + Eureka; no AI/Vets workload",
+  "source_commit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+  "source_patch_sha256": "67add7b35fb7b67abfda0dcfe02af9ee614bdfc8e9c251999827108082c96bc3"
+}

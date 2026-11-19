@@ -1,0 +1,108 @@
+{
+  "run": "uml-banking-20261117-174422-a5bcd",
+  "system": "banking",
+  "roles": {
+    "cosmos": "32f37ec450ebcf0771908ad6c92e2a914a0c5036d6a4248119b83e8c44d2986b",
+    "database-observer": "8dca2a2e55597295290753cb4acb87313552ed22beaaf9ac41dab0c8e516517c",
+    "redis": "4a9678af82a6eaa3c3a41c9039761f0d165ad5ca5f259dd3a69a4c5d3f6ab4cb",
+    "user-service": "ba30505ee20ca3377847dfae12c1d2bb21279720c2105b2748dc75c926ce4148",
+    "account-service": "9da38bbbe30d65aaed053c82ecccc26e4f89b05e7887d5b28362f2a0412f998f",
+    "transaction-service": "4ea466ee939f701cfa42f123cf4a8294557407417ff70b338b63fac3ed140f36",
+    "transfer-service": "0e5a71509c9fa32f6827e8c5589e739ee486def76aad6d3f617e18c56264838f",
+    "authority-service": "45b8e044a4a5573693c3a568214b2b3c8f9acae94b65420a9c5566c90de52446",
+    "event-processor": "b54adf89e02b91de39f87062624e1ab49065203e83e5dcc2f5ec27d6cea82d65"
+  },
+  "volumes": [
+    "uml-banking-20261117-174422-a5bcd-cosmos-0",
+    "uml-banking-20261117-174422-a5bcd-redis-0"
+  ],
+  "ports": [
+    48890,
+    48866,
+    48818,
+    48854,
+    48858,
+    48826
+  ],
+  "network": "009d5d3b3867a7bc49571585924aa86f40f1c2551fa01cd41814d4f3c62ea1f3",
+  "events": [
+    {
+      "role": "cosmos",
+      "image": "mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-latest",
+      "image_id": "sha256:db53613dae19d0a3d5ad50688d14aa6e957af082dafea56b52e1bd3a6b3f1406",
+      "ports": [
+        48890,
+        8081
+      ]
+    },
+    {
+      "role": "database-observer",
+      "image": "research-banking-account-opening-service",
+      "image_id": "sha256:66533b70b1fca1dd811f2b0374bb9154eb30bc5ec89db8f44599c918b96dfb8a",
+      "ports": null
+    },
+    {
+      "schema_source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/infra/cloud/cosmos.tf",
+      "sha256": "65949aa8ca1e22d3aa32307e1322b0899508eff2b9d0b7516fb558dc2da39044",
+      "exit_code": 0,
+      "output": "{\"container\": \"Users\", \"partition\": [\"/id\"], \"created_or_read\": true}\n{\"container\": \"Accounts\", \"partition\": [\"/id\"], \"created_or_read\": true}\n{\"container\": \"Transactions\", \"partition\": [\"/accountId\"], \"created_or_read\": true}\n{\"container\": \"Transfers\", \"partition\": [\"/id\"], \"created_or_read\": true}\n{\"container\": \"login-audits\", \"partition\": [\"/id\"], \"created_or_read\": true}\n{\"container\": \"ChatSessions\", \"partition\": [\"/userId\"], \"created_or_read\": true}\n{\"container\": \"account-applications\", \"partition\": [\"/id\"], \"created_or_read\": true}\n{\"container\": \"copilot-approvals\", \"partition\": [\"/requesterId\"], \"created_or_read\": true}\n{\"container\": \"authority-policy\", \"partition\": [\"/id\"], \"created_or_read\": true}\n{\"container\": \"copilot-sessions\", \"partition\": [\"/sessionId\"], \"created_or_read\": true}\n{\"container\": \"copilot-artifacts\", \"partition\": [\"/sessionId\"], \"created_or_read\": true}\n{\"container\": \"copilot-traces\", \"partition\": [\"/runId\"], \"created_or_read\": true}\n"
+    },
+    {
+      "role": "redis",
+      "image": "redis:7-alpine",
+      "image_id": "sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f",
+      "ports": null
+    },
+    {
+      "role": "user-service",
+      "image": "research-banking-user-service",
+      "image_id": "sha256:31455b4a22acc380cb62a53da39db55ff68230570a8e091e5643848643d701f1",
+      "ports": [
+        48866,
+        8080
+      ]
+    },
+    {
+      "role": "account-service",
+      "image": "research-banking-account-service",
+      "image_id": "sha256:00b4d9222c033fad5c68d417472f061b7ec61a9c99509915c4ad3af596c2798c",
+      "ports": [
+        48818,
+        8080
+      ]
+    },
+    {
+      "role": "transaction-service",
+      "image": "research-banking-transaction-service",
+      "image_id": "sha256:8a9ef320a06f2392792093aef8cf55b78ffe6359fb8f518a2dea949e213ae868",
+      "ports": [
+        48854,
+        8080
+      ]
+    },
+    {
+      "role": "transfer-service",
+      "image": "research-banking-transfer-service",
+      "image_id": "sha256:718a76e5761ad63edaf2be8111755ff8f8f5d6d18f869d2a6f17f43ff56891a2",
+      "ports": [
+        48858,
+        8080
+      ]
+    },
+    {
+      "role": "authority-service",
+      "image": "research-banking-authority-service",
+      "image_id": "sha256:ecb306617dab3b7dd40f2b823627900aa3b4f5311bcaa6c136779bd321605096",
+      "ports": [
+        48826,
+        8080
+      ]
+    },
+    {
+      "role": "event-processor",
+      "image": "research-banking-event-processor",
+      "image_id": "sha256:08456d93eef34d1c087730547d80f8d9ed01fe6076de403dffe4951e2f588d06",
+      "ports": null
+    }
+  ]
+}

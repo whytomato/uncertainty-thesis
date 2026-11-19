@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "heroes-crud-992d3c0e73",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/quarkus/precise-crud-events.json",
+  "evidence_sha256": "dcfb378153e0452ffef8ae0fc61dc30aff1e5de31cacffdd1b5b9911ec8af5cb",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:42003/api/heroes",
+      "status": 201,
+      "evidence_pointer": "/events/0",
+      "request_sha256": "ae4fed4eb1d1047386bff7ee7070074c3e7f9bc92b96e8b64ed3489ccd83bc28",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1793784772.443778,
+      "end": 1793784772.526765
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:42003/api/heroes/5051",
+      "status": 200,
+      "evidence_pointer": "/events/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "84a3d6b8c24eaf42672a12d8df34f23eab042cd15095af4fcebf1924775d2904",
+      "start": 1793784772.5270321,
+      "end": 1793784772.537429
+    },
+    {
+      "id": "request_3",
+      "method": "PUT",
+      "endpoint": "http://127.0.0.1:42003/api/heroes/5051",
+      "status": 204,
+      "evidence_pointer": "/events/2",
+      "request_sha256": "8a3aa63d7beb7d1d7c9666bd979adbeb9419417301654fe27e23187381af7b9b",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1793784772.537642,
+      "end": 1793784772.548834
+    },
+    {
+      "id": "request_4",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:42003/api/heroes/5051",
+      "status": 200,
+      "evidence_pointer": "/events/3",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "8a3aa63d7beb7d1d7c9666bd979adbeb9419417301654fe27e23187381af7b9b",
+      "start": 1793784772.549014,
+      "end": 1793784772.551093
+    },
+    {
+      "id": "request_5",
+      "method": "PATCH",
+      "endpoint": "http://127.0.0.1:42003/api/heroes/5051",
+      "status": 200,
+      "evidence_pointer": "/events/4",
+      "request_sha256": "151a38a2fbdf9526b8c5170ebb35afb91c976af03e55d6db6c1a376526d3c323",
+      "response_sha256": "5933df5c878c4e7356db7352c2b59ddf1c1990066834b92b9d351bbd375af452",
+      "start": 1793784772.551218,
+      "end": 1793784772.5578701
+    },
+    {
+      "id": "request_6",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:42003/api/heroes/5051",
+      "status": 200,
+      "evidence_pointer": "/events/5",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "5933df5c878c4e7356db7352c2b59ddf1c1990066834b92b9d351bbd375af452",
+      "start": 1793784772.558026,
+      "end": 1793784772.565363
+    },
+    {
+      "id": "request_7",
+      "method": "DELETE",
+      "endpoint": "http://127.0.0.1:42003/api/heroes/5051",
+      "status": 204,
+      "evidence_pointer": "/events/6",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1793784772.565541,
+      "end": 1793784772.574347
+    },
+    {
+      "id": "request_8",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:42003/api/heroes/5051",
+      "status": 404,
+      "evidence_pointer": "/events/7",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1793784772.574518,
+      "end": 1793784772.576412
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

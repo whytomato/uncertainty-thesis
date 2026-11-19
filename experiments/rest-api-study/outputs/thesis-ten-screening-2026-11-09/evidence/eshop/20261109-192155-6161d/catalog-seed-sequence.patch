@@ -1,0 +1,14 @@
+--- a/CatalogContextSeed.cs
++++ b/CatalogContextSeed.cs
+@@ -71,6 +71,11 @@
+             await context.CatalogItems.AddRangeAsync(catalogItems);
+             logger.LogInformation("Seeded catalog with {NumItems} items", context.CatalogItems.Count());
+             await context.SaveChangesAsync();
++            // Explicit fixture IDs do not advance PostgreSQL identity sequences.
++            await context.Database.ExecuteSqlRawAsync("""
++                SELECT setval(pg_get_serial_sequence('"Catalog"', 'Id'),
++                    (SELECT MAX("Id") FROM "Catalog"));
++                """);
+         }
+     }
+ 

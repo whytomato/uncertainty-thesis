@@ -1,0 +1,76 @@
+2026-10-13 研究口径调整：先从工程材料发现不确定性并建模，不在选库阶段预分配类别或性质。
+当前目录数据源为 work/evidence/repository-review.json；构建器生成 JSON 的 repository_review 和简报。
+initial_selection 记录起步建议：Petclinic、Eventuate Saga、Astronomy Shop、Traccar，以及建议阅读范围和固定源码入口。按流程清晰度、可追踪性和范围选择，不预设不确定性类别。
+Petclinic 详细分析数据源为 work/evidence/petclinic-review.json，随清单写入 petclinic_review，并直接呈现在主报告的 petclinic-detail 一节。包含功能、服务调用关系、11 组主要接口和固定源码入口；本轮仅静态核查，未部署或运行业务测试。
+主清单保留 20 项的功能、架构、REST API、AI、工程资料与边界，取消按不确定性类别筛选／排序。
+论文用于概念定义及后续表达；先前 paper-aligned-review.json 和 environment-location-candidates.json 仅保留为历史人工分析，不作为标准答案。
+新增四库的原始源码、SHA、许可和哈希仍在 work/evidence/environment-location-discovery/；现列于 additional_candidates。
+未新增部署、模型调用或业务测试；下文为历史行为记录，不能把已分析案例当完全未知样本。
+
+REST API / 微服务不确定性候选累计调研（参照已校正）
+日期：2026-10-08；本文件路径相对调研目录。
+正文 restapi-uncertainty-research.html 为选库简报；research-details.html 保留完整资料与验证记录。
+在调研目录运行 python3 work/build_report.py 可同步生成正文、附录、清单和证据包。
+当前范围：业务领域不限，重点 REST API、AI／Agent、微服务；先找仓库，不逐个完成测试。
+新增初筛：RAGFlow、Conductor OSS、EdgeX Foundry、Dify（附加许可条件）。
+四个仓库的 README／许可／SHA 在 broader_candidates 和 work/evidence/discovery；未安装运行。
+以下为先前验证的复现记录，不是新候选必须完成的任务。
+
+1. repository-candidates.json 固定了 8 个上游仓库的 URL、SHA、源码证据。
+   在 work/repos/<local_name> 下载对应仓库，再 git checkout --detach <sha>。
+   当前工作区已有这些克隆；不要用最新 main 替代记录的 SHA。
+2. 在 work/repos/medplum-transfer-center-demo 执行：
+   npm ci --ignore-scripts --no-audit --no-fund
+   npm test
+3. 在 work/repos/opentelemetry-demo/src/payment 执行：
+   npm ci --ignore-scripts --no-audit --no-fund
+4. 在调研目录根执行：
+   work/repos/medplum-transfer-center-demo/node_modules/.bin/vitest run --config tests/medplum.vitest.config.mjs
+   node --test tests/payment.smoke.cjs
+   python3 -m unittest discover -s tests -p 'test_*.py' -v
+5. healthcare 用例需原仓库，默认 /Users/whytomato/Desktop/healthcare。
+   其他环境设置 HEALTHCARE_SOURCE 指向提交 2f3a21e42641ed4e2a63f536cc0493cfa2ac1a83。
+   HTTP 用例只监听 127.0.0.1 随机端口，需要允许本地回环连接。
+   python3 -m unittest discover -s tests -p "test_healthcare*.py" -v
+   现有 6 个用例，新增原急诊 Agent 到 GP HTTP 提示词的差分测试；固定模型响应，不调用真实 LLM。
+
+执行环境：Node v26.7.0、npm 11.19.0、Python 3.14.7、Temurin 21.0.12.1+1、.NET SDK 10.0.302。
+6. Petclinic：python3 tests/run_petclinic.py；脚本使用 work/runtime 下 JDK 和隔离 Maven 缓存，
+   以固定提交建立工作副本、加入 tests/petclinic 下差分用例，原仓库不变。
+7. eShop：python3 tests/run_eshop.py；脚本固定 SHA 并设置工作区运行时和依赖缓存。
+   首次需要网络恢复 NuGet；不需要容器，未运行真实 broker／数据库。
+8. 论文电商：python3 tests/run_uncermaster.py；隔离 Maven 工程复制 6 个原始 Kotlin 文件和原 proto，校验字节一致。
+   3 个真实 loopback HTTP＋1 个固定信号用例＋3 个 H2 JPA／真实 gRPC 订单用例。
+   订单服务直接调用，没有 Kafka；H2 不是 PostgreSQL。原 1.60.1 生成器的 arm64 标记文件实际为 x86，
+   因此测试工程使用 gRPC 1.76.0 生成器及直接运行库依赖；原业务文件未改，不等同原部署环境复现。
+9. Astronomy Shop Agent 工具：
+   python3 -m venv work/runtime/otel-tools-env
+   work/runtime/otel-tools-env/bin/python -m pip install --require-hashes -r tests/otel-tools-requirements.txt
+   work/runtime/otel-tools-env/bin/python tests/otel_agent_tools_smoke.py
+   requirements 为上游锁文件的精确 HTTP 客户端依赖子集；只访问本地合成 HTTP 服务。
+   5 个用例不含框架／模型／真实电商后端，独立环境避免改变其他项目依赖。
+10. Astronomy Shop 框架边界：
+   work/runtime/otel-tools-env/bin/python -m pip install --require-hashes -r tests/otel-framework-requirements.txt
+   work/runtime/otel-tools-env/bin/python tests/otel_framework_smoke.py
+   4 个用例：500、接受后断连、正常订单、缺少必填参数。
+   执行原 MCP 注册代码与 Streamable HTTP；LangChain 仅执行 tool 包装，不含完整 Agent 循环。
+   精确版本及 SHA256 取自原 MCP 锁文件，实际环境另见 otel-framework-environment.txt。
+   后端仍为合成 HTTP 服务；不把工具 status=success／isError=false 当成订单成功。
+上游代码未修改。Medplum npm lock 和支付服务 npm lock 均随固定提交获取。
+测试是行为刻画，不是缺陷修复验收；包括对已知问题现状的断言。
+没有部署真实医疗服务，没有真实患者数据，没有真实支付，没有 LLM API 调用。
+
+按用户最新要求，本阶段完成仓库筛选；以下仅为可选深入方向，不必逐项测试：
+- Petclinic 网关实测已完成；AI 工具 Jackson 异常的可达性仍需核验。
+- Medplum 已完成 7 个真实 HTTP／PostgreSQL 用例；订阅投递与缺失许可文本仍可后续核对。
+  入口 tests/run_medplum_server.py，依赖准备见 work/prepare_medplum_runtime.py；工作副本 work/replays/medplum-server-39c4978d。
+  使用 Medplum 39c4978d683cb4186d1b54b507a8b68d627396b6 的服务端依赖锁文件，npm ci --workspace=@medplum/server --include-workspace-root --ignore-scripts。
+  Node 24.21.0、PostgreSQL 16.15.0、Redis 7.4.2；Redis 在工作区 make -j4 BUILD_TLS=no 编译。只监听本地回环，测试结束自动停止。
+- eShop 已完成 4 个处理器组件实测；继续验证 PostgreSQL 与 RabbitMQ 边界。
+- 论文电商已定位：Man Zhang 等（2026）arXiv:2603.02551 第 5 节脚注 10，man-zhang/microservices-projects/ecommerce。
+- 指定电商的 H2／gRPC 重放和 healthcare Agent 提示词传播均已实测；Astronomy Shop 原 HTTP 工具也已完成 5 个用例；另有 4 个框架用例确认失败文本可与成功工具状态并存；模型行为尚未验证。
+- python3 work/audit_train_ticket_traces.py 可复查作者 30 份 F1 cancel2.json 的顺序与去重，得到 27 份不同内容。
+  生成源码版本未知，不能当作当前 F1 源码的已验证运行数据。
+- Train Ticket 材料主分支 ddd6760e00495b3cbca23df794490edfa8cc584d；F1 分支 4d660725abdc138eba1e94ea81c45d91baaa04a6。
+  在仓库内 git fetch --depth 1 origin ts-error-process-seq-F1；用 git show <F1-sha>:<path> 读取原分支源码，勿把主分支当成 F1。
+- 保留来源、未知与未验证状态，不添加无证据概率，不把运行时错误全当不确定性。

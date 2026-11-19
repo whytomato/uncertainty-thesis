@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "provider_failure_is_not_default_success",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/onyx/20261109-172744-903bd/test-174927-4995/events.json",
+  "evidence_sha256": "69e8afc2373d99be1e71926a4c769774ca0edf93760d1b92a859faa519c60c71",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47101/auth/login",
+      "status": 204,
+      "evidence_pointer": "/1",
+      "request_sha256": "d1fac41ed0563b4071e496c247a1bdf5f1890d29185fe5ffd39c10a1b8df31a6",
+      "response_sha256": "aaf041741e4c72dede0bf82c5bcf7d825d1c6683cd01a75dc6e857290f74f1dd",
+      "start": 1794217767.640437,
+      "end": 1794217767.8198788
+    },
+    {
+      "id": "request_2",
+      "method": "PUT",
+      "endpoint": "http://127.0.0.1:47101/admin/llm/provider?is_creation=true",
+      "status": 200,
+      "evidence_pointer": "/2",
+      "request_sha256": "e06bd6fd6f6fd813a16a8b90a02f78e13e1ac50cd237e87f765b7207d77f0cea",
+      "response_sha256": "17c5e742f82d02f8f87fe19ab4e0d77fda727a46fbce6fbf1e5be5f64f806e03",
+      "start": 1794217767.822743,
+      "end": 1794217768.525894
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47101/chat/create-chat-session",
+      "status": 200,
+      "evidence_pointer": "/3",
+      "request_sha256": "c847ae38e146d90b6316bb5a4add1f5c0875c08e53d32afffd69e0817e7dc942",
+      "response_sha256": "8d9ab16868ef9d9733e9908b14ac89b6dacd438e96fbedd442a3e469246a5ef7",
+      "start": 1794217768.526253,
+      "end": 1794217768.555221
+    },
+    {
+      "id": "request_4",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47101/chat/send-chat-message",
+      "status": 200,
+      "evidence_pointer": "/6",
+      "request_sha256": "a937656f26d9ca29b2fa448cf90b2d513c7aaf024e646f6874bf78f13219bcf1",
+      "response_sha256": "e71f9fd95c51821c1c5054d0b7965cfb0dda6dda0f18203c0189347ea7f23213",
+      "start": 1794217768.582936,
+      "end": 1794217771.4176981
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

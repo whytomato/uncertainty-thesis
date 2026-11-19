@@ -1,0 +1,140 @@
+{
+  "sha": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+  "source_hashes": {
+    "src/shared/tools.py": "16951d255fed78f751c0b318b650993da6460d0c5855b9ce1d9e753d1bcf8d8a",
+    "src/mcp/src/mcp_server/astronomy_shop_mcp_server.py": "202ac4a4f8df377efe1ad83696cf5391f1f8a8b247557d5d0a1200161194abaf"
+  },
+  "versions": {
+    "fastmcp": "3.4.7",
+    "mcp": "1.30.0",
+    "langchain": "1.4.3",
+    "langchain-core": "1.6.6",
+    "httpx": "0.28.1",
+    "uvicorn": "0.54.0"
+  },
+  "scope": "Original MCP registration and shared tool source; real loopback Streamable HTTP. LangChain tool() wrapper matches Agent construction, not full Agent loop. Backend is synthetic; no model inference.",
+  "observations": {
+    "checkout_500": {
+      "langchain": {
+        "message": {
+          "content": "Checkout failed with HTTP 500 for user synthetic-user: {\"reason\": \"synthetic-shipping-timeout-after-payment\"}. Note: the user's cart must contain at least one item before calling checkout; call add_to_cart first.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "checkout",
+          "id": null,
+          "tool_call_id": "synthetic-tool-call",
+          "artifact": null,
+          "status": "success"
+        }
+      },
+      "mcp": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Checkout failed with HTTP 500 for user synthetic-user: {\"reason\": \"synthetic-shipping-timeout-after-payment\"}. Note: the user's cart must contain at least one item before calling checkout; call add_to_cart first.",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "backend_requests": 2,
+      "synthetic_commits": 0
+    },
+    "missing_arguments": {
+      "langchain": {
+        "exception": "ValidationError",
+        "errors": [
+          {
+            "type": "missing",
+            "loc": [
+              "checkout_person"
+            ]
+          }
+        ]
+      },
+      "mcp": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "1 validation error for call[checkout]\ncheckout_person\n  Missing required argument [type=missing_argument, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing_argument",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      },
+      "backend_requests": 0,
+      "synthetic_commits": 0
+    },
+    "drop_after_accept": {
+      "langchain": {
+        "message": {
+          "content": "Error while performing checkout: Server disconnected without sending a response.",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "checkout",
+          "id": null,
+          "tool_call_id": "synthetic-tool-call",
+          "artifact": null,
+          "status": "success"
+        }
+      },
+      "mcp": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Error while performing checkout: Server disconnected without sending a response.",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "backend_requests": 2,
+      "synthetic_commits": 2
+    },
+    "checkout_success": {
+      "langchain": {
+        "message": {
+          "content": "{\"order\": {\"orderId\": \"synthetic-order-1\"}}",
+          "additional_kwargs": {},
+          "response_metadata": {},
+          "type": "tool",
+          "name": "checkout",
+          "id": null,
+          "tool_call_id": "synthetic-tool-call",
+          "artifact": null,
+          "status": "success"
+        }
+      },
+      "mcp": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"order\":{\"orderId\":\"synthetic-order-1\"}}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "order": {
+            "orderId": "synthetic-order-1"
+          }
+        },
+        "isError": false
+      },
+      "backend_requests": 2,
+      "synthetic_commits": 0
+    }
+  }
+}

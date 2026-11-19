@@ -1,0 +1,70 @@
+diff --git a/agent/pom.xml b/agent/pom.xml
+index 25a08d4..b859129 100644
+--- a/agent/pom.xml
++++ b/agent/pom.xml
+@@ -47,6 +47,18 @@
+         </dependency>
+     </dependencies>
+ 
++    <profiles>
++        <profile>
++            <id>local-research</id>
++            <dependencies>
++                <dependency>
++                    <groupId>org.springframework.ai</groupId>
++                    <artifactId>spring-ai-starter-model-ollama</artifactId>
++                </dependency>
++            </dependencies>
++        </profile>
++    </profiles>
++
+     <build>
+         <plugins>
+             <plugin>
+diff --git a/agent/src/main/resources/application-local-research.yml b/agent/src/main/resources/application-local-research.yml
+new file mode 100644
+index 0000000..afd5dcc
+--- /dev/null
++++ b/agent/src/main/resources/application-local-research.yml
+@@ -0,0 +1,22 @@
++# Opt-in local execution; keeps the upstream MCP and MongoDB Atlas memory path.
++spring:
++  docker:
++    compose:
++      enabled: false
++  ai:
++    retry:
++      max-attempts: 1
++    model:
++      chat: ollama
++      embedding: ollama
++    ollama:
++      base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11435}
++      chat:
++        options:
++          model: qwen3-vl:8b-instruct
++          temperature: 0
++          num-ctx: 16384
++          num-predict: 4096
++      embedding:
++        options:
++          model: nomic-embed-text
+--- a/agent/src/main/java/com/dominikcebula/spring/ai/agent/memory/MemoryRetrievalAdvisor.java
++++ b/agent/src/main/java/com/dominikcebula/spring/ai/agent/memory/MemoryRetrievalAdvisor.java
+@@ -43,7 +43,7 @@
+                     ------------------
+                     """;
+ 
+-            chatClientRequest.prompt().augmentSystemMessage(message -> {
++            var augmentedPrompt = chatClientRequest.prompt().augmentSystemMessage(message -> {
+                 String currentPrompt = message.getText();
+ 
+                 String promptWithMemory = new StringBuilder()
+@@ -56,6 +56,7 @@
+                         .text(promptWithMemory)
+                         .build();
+             });
++            chatClientRequest = chatClientRequest.mutate().prompt(augmentedPrompt).build();
+         }
+ 
+         return callAdvisorChain.nextCall(chatClientRequest);

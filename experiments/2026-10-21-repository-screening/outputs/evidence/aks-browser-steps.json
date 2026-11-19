@@ -1,0 +1,24 @@
+{
+  "scope": "CUA real browser, original Vite frontend, native real services",
+  "product_id": 11,
+  "order_id": "8999",
+  "steps": [
+    "商店页显示真实模型生成的 Research Rope；点击 Add to Cart",
+    "购物车确认商品 11、数量 1、单价 12.50；点击 Proceed to Checkout",
+    "页面提示 Order submitted successfully，购物车清空",
+    "管理端找到订单 8999，客户 9380455991，Pending，12.50",
+    "订单详情核对 Research Rope 后点击 Complete Order",
+    "管理端列表显示订单 8999 Completed；首项订单 35577 消失",
+    "独立 GET /order/8999 返回 status=1；后端定义 1=Processing、2=Complete"
+  ],
+  "acceptance": "failed",
+  "source_root_cause": [
+    "OrderDetailView.vue writes foundOrder.status=1 and labels nonzero as Completed",
+    "stores/index.ts compares o.id === order.id although orders have orderId"
+  ],
+  "evidence": [
+    "aks-browser-completed.png",
+    "aks-browser-acceptance-results.json",
+    "aks-browser-acceptance-test.log"
+  ]
+}

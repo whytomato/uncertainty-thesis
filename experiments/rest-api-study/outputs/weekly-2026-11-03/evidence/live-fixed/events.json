@@ -1,0 +1,101 @@
+[
+  {
+    "kind": "start",
+    "time": 1793705984.9295812,
+    "service": "config-server",
+    "pid": 70690,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-config-server/target/spring-petclinic-config-server-4.0.1.jar",
+      "--server.port=29188",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/",
+      "--spring.profiles.active=native",
+      "--spring.cloud.config.server.native.search-locations=file:/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic-config/"
+    ],
+    "jar_sha256": "31b83d048c032e5602d1c9eae69919c5150d0a876f879977b219d7f933f6a4ab"
+  },
+  {
+    "kind": "start",
+    "time": 1793705986.067971,
+    "service": "customers-service",
+    "pid": 70692,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar",
+      "--server.port=29182",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/"
+    ],
+    "jar_sha256": "1aa058683ea4447e1adc38130a3018abb583ebda3045ee156b46c95f2e66635b"
+  },
+  {
+    "kind": "start",
+    "time": 1793705990.742196,
+    "service": "visits-service",
+    "pid": 70717,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar",
+      "--server.port=29183",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/"
+    ],
+    "jar_sha256": "9dbaea49f853da11a84c3c7c6b9b43ddd0a7cecfddc7f4aaca6f27e8e2f64547"
+  },
+  {
+    "kind": "start",
+    "time": 1793705994.912383,
+    "service": "api-gateway",
+    "pid": 70777,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-api-gateway/target/spring-petclinic-api-gateway-4.0.1.jar",
+      "--server.port=29180",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/",
+      "--spring.cloud.discovery.client.simple.instances.customers-service[0].uri=http://127.0.0.1:29181",
+      "--spring.cloud.discovery.client.simple.instances.visits-service[0].uri=http://127.0.0.1:29183",
+      "--spring.cloud.gateway.server.webflux.default-filters[1].args.methods=GET"
+    ],
+    "jar_sha256": "e8244c2db2d4620128852bc4f4d6d1322cb1a2c9e9d6ed63320aa67f894b23a5"
+  },
+  {
+    "kind": "stop",
+    "time": 1793705998.336643,
+    "service": "visits-service",
+    "code": 143
+  },
+  {
+    "kind": "stop",
+    "time": 1793705999.111653,
+    "service": "customers-service",
+    "code": 143
+  },
+  {
+    "kind": "stop",
+    "time": 1793705999.188458,
+    "service": "config-server",
+    "code": 143
+  }
+]

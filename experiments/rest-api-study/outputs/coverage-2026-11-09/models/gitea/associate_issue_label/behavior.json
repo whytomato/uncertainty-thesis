@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "associate_issue_label",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/coverage-2026-11-09/evidence/gitea-20261109-144458-306238/events.json",
+  "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/labels",
+      "status": 201,
+      "evidence_pointer": "/18",
+      "request_sha256": "b913480041d4404682bdeb784c093e5d955a572f94e05ada5e22175693062eb4",
+      "response_sha256": "c91b714c2b7e052d9e964345f2e7a77bce963d09e587b8690b157efa1979bfed",
+      "start": 1794206703.040684,
+      "end": 1794206703.0509188
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/labels",
+      "status": 200,
+      "evidence_pointer": "/19",
+      "request_sha256": "8a0f87097151547f468fc8db0cc3ae6b6161e053d3a9dfa6d4db253a244663f8",
+      "response_sha256": "eac240ff1b86a63a1e4fc852c44910b0a3ad683a02893390ea0eae18931e5e69",
+      "start": 1794206703.0510552,
+      "end": 1794206703.061172
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

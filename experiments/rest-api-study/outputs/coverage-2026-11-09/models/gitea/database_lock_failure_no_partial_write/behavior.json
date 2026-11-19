@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "database_lock_failure_no_partial_write",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/coverage-2026-11-09/evidence/gitea-20261109-144458-306238/events.json",
+  "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues",
+      "status": 500,
+      "evidence_pointer": "/32",
+      "request_sha256": "87796733cb9c4612b5bc7269f631edeec52a44f269c47010247d84e1130596fb",
+      "response_sha256": "0b0399f15ee8f212d4c93c9bf2668bc9ac494da16bf341fcdd320b2ecb99b548",
+      "start": 1794206703.0769868,
+      "end": 1794206703.63785
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

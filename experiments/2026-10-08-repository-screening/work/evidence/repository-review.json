@@ -1,0 +1,792 @@
+{
+  "date": "2026-10-13",
+  "source_snapshot_date": "2026-10-08",
+  "purpose": "候选工程资料目录，服务于从材料中发现不确定性并建模；不预设类别、性质、传播结论或标准答案。",
+  "selection_criteria": [
+    "功能与真实业务流程",
+    "REST API／AI／微服务技术特征",
+    "源码、接口、配置和数据／日志是否可获得",
+    "固定版本、许可与可追溯性"
+  ],
+  "paper_role": "本地论文用于界定研究概念和后续建模表达，不作为选库前的分类配额；类别是否适用应由发现过程及证据决定。",
+  "evaluation_boundary": "先前源码分析与 smoke 已暴露部分行为，不能把这些材料重新包装为完全未知的评价真值；评价时应区分原始工程输入、既有人工分析和方法输出。",
+  "rows": [
+    {
+      "id": "petclinic",
+      "name": "Spring Petclinic",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices",
+      "function": "宠物诊所管理",
+      "architecture": "Spring Cloud 网关＋客户、兽医、就诊、GenAI 微服务",
+      "rest_api": "有",
+      "ai": "有，Spring AI",
+      "evidence": [
+        {
+          "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java",
+          "start": 55,
+          "end": 83,
+          "claim": "异常经 circuit breaker 变成空 visits",
+          "revision": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#L55-L83"
+        },
+        {
+          "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java",
+          "start": 71,
+          "end": 97,
+          "claim": "既有测试要求错误情况下 HTTP 200 和空 visits",
+          "revision": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java#L71-L97"
+        }
+      ],
+      "group": "candidate",
+      "materials": "网关聚合、客户／就诊服务、熔断配置与 AI 工具调用。",
+      "inspection_status": "已查源码及部分组件记录；非端到端验证",
+      "boundary": "已有网关组件记录；AI 调用路径未完整验证。"
+    },
+    {
+      "id": "otel",
+      "name": "Astronomy Shop",
+      "url": "https://github.com/open-telemetry/opentelemetry-demo",
+      "function": "电商与可观测性演示",
+      "architecture": "多语言微服务；HTTP、gRPC、Kafka＋Agent/MCP",
+      "rest_api": "有，内部混合协议",
+      "ai": "有；部分默认录制回放",
+      "evidence": [
+        {
+          "file": "src/shared/tools.py",
+          "start": 99,
+          "end": 123,
+          "claim": "保留 HTTP 失败正文、附加通用建议；连接异常返回错误字符串",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/shared/tools.py#L99-L123"
+        },
+        {
+          "file": "src/mcp/src/mcp_server/astronomy_shop_mcp_server.py",
+          "start": 27,
+          "end": 30,
+          "claim": "MCP 注册原 checkout 工具",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/mcp/src/mcp_server/astronomy_shop_mcp_server.py#L27-L30"
+        },
+        {
+          "file": "src/agent/src/agents/llm.py",
+          "start": 19,
+          "end": 26,
+          "claim": "默认使用录制回放",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/agent/src/agents/llm.py#L19-L26"
+        }
+      ],
+      "group": "candidate",
+      "materials": "购物车、结算、支付、配送链；HTTP／gRPC／Kafka、Agent 与 MCP 工具。",
+      "inspection_status": "已查源码及部分组件记录；非端到端验证",
+      "boundary": "部分模型路径使用录制回放；既有工具测试使用合成后端。"
+    },
+    {
+      "id": "eshop",
+      "name": "eShop",
+      "url": "https://github.com/dotnet/eShop",
+      "function": "商品、订单与库存管理",
+      "architecture": "ASP.NET 微服务；Aspire、PostgreSQL、Redis、RabbitMQ",
+      "rest_api": "有，另有消息通信",
+      "ai": "有，可选聊天与向量模型",
+      "evidence": [
+        {
+          "file": "src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToAwaitingValidationIntegrationEventHandler.cs",
+          "start": 15,
+          "end": 33,
+          "claim": "仅校验找到的商品，空结果集合也发出确认事件",
+          "revision": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToAwaitingValidationIntegrationEventHandler.cs#L15-L33"
+        },
+        {
+          "file": "src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToPaidIntegrationEventHandler.cs",
+          "start": 12,
+          "end": 21,
+          "claim": "付款后扣减，未使用 RemoveStock 返回的实际数量",
+          "revision": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToPaidIntegrationEventHandler.cs#L12-L21"
+        },
+        {
+          "file": "src/Catalog.API/Model/CatalogItem.cs",
+          "start": 62,
+          "end": 80,
+          "claim": "不足时仅扣剩余量并返回实际数量",
+          "revision": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/Catalog.API/Model/CatalogItem.cs#L62-L80"
+        },
+        {
+          "claim": "可选 AI 聊天与向量模型",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/README.md#L94-L111"
+        }
+      ],
+      "group": "candidate",
+      "materials": "库存校验、付款后扣减、订单事件处理与可选 AI 配置。",
+      "inspection_status": "已查源码及部分组件记录；非端到端验证",
+      "boundary": "既有测试采用 EF InMemory 与受控顺序；AI 路径未测。"
+    },
+    {
+      "id": "medplum",
+      "name": "Medplum Transfer Center",
+      "url": "https://github.com/medplum/medplum-transfer-center-demo",
+      "function": "转院与床位分配",
+      "architecture": "应用＋FHIR 服务＋订阅 Bot；未证明独立业务微服务",
+      "rest_api": "有，FHIR REST",
+      "ai": "未确认；Bot 为事件处理器",
+      "evidence": [
+        {
+          "file": "src/bots/patient-bed-assignment-bot.ts",
+          "start": 72,
+          "end": 107,
+          "claim": "三次独立写入：Communication、Encounter、Location",
+          "revision": "328137be5246ba7af83cf50967b90aeee01200b1",
+          "url": "https://github.com/medplum/medplum-transfer-center-demo/blob/328137be5246ba7af83cf50967b90aeee01200b1/src/bots/patient-bed-assignment-bot.ts#L72-L107"
+        },
+        {
+          "file": "src/bots/patient-intake-bot.ts",
+          "start": 47,
+          "end": 53,
+          "claim": "入院另一路径明确使用 transaction Bundle，可作同项目对照",
+          "revision": "328137be5246ba7af83cf50967b90aeee01200b1",
+          "url": "https://github.com/medplum/medplum-transfer-center-demo/blob/328137be5246ba7af83cf50967b90aeee01200b1/src/bots/patient-intake-bot.ts#L47-L53"
+        }
+      ],
+      "group": "candidate",
+      "materials": "FHIR 资源、床位分配 Bot、事务 Bundle 与订阅处理。",
+      "inspection_status": "已查源码及部分组件记录；非端到端验证",
+      "boundary": "服务器／SDK 版本分别固定；队列为替身，订阅投递未测；许可待确认。"
+    },
+    {
+      "id": "ragflow",
+      "name": "RAGFlow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "function": "文档知识库、RAG 与 Agent",
+      "architecture": "统一 Go 程序的 API、Admin、Ingestor、Syncer 模式＋检索存储",
+      "rest_api": "有",
+      "ai": "有",
+      "evidence": [
+        {
+          "claim": "官方架构资料；仅支持研究方向",
+          "url": "https://github.com/infiniflow/ragflow/blob/a110027d0e24c750bec48ac800c800a1cfb6c2ba/README.md#L131"
+        }
+      ],
+      "group": "candidate",
+      "materials": "文档摄取、同步、检索、模型调用与 Agent 工作流文档。",
+      "inspection_status": "源码／官方资料初筛；未运行系统",
+      "boundary": "当前只核查官方资料，未建立完整源码调用链。"
+    },
+    {
+      "id": "conductor",
+      "name": "Conductor OSS",
+      "url": "https://github.com/conductor-oss/conductor",
+      "function": "分布式任务与工作流编排",
+      "architecture": "持久化编排服务＋独立 Worker＋存储／消息组件",
+      "rest_api": "有",
+      "ai": "支持 AI／LLM／MCP 任务",
+      "evidence": [
+        {
+          "claim": "官方架构资料；仅支持研究方向",
+          "url": "https://github.com/conductor-oss/conductor/blob/755e7536ab501e86fe59407fc5b5907426435324/README.md#L306"
+        }
+      ],
+      "group": "candidate",
+      "materials": "工作流定义、任务状态、Worker、超时与重试配置。",
+      "inspection_status": "源码／官方资料初筛；未运行系统",
+      "boundary": "平台需要具体工作流和 Worker 才构成完整业务案例。"
+    },
+    {
+      "id": "eventuate",
+      "name": "Eventuate Saga",
+      "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders",
+      "function": "订单与客户信用预留",
+      "architecture": "Spring Boot 订单／客户服务＋Saga＋数据库、CDC、消息",
+      "rest_api": "有，内部异步消息",
+      "ai": "已查示例无",
+      "evidence": [
+        {
+          "file": "order-service/order-service-sagas/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/orders/sagas/CreateOrderSaga.java",
+          "start": 31,
+          "end": 41,
+          "claim": "创建、信用预留、批准与拒绝补偿",
+          "revision": "7f0ab8445fea5720d21fa3500d28e7e05d12cb7f",
+          "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders/blob/7f0ab8445fea5720d21fa3500d28e7e05d12cb7f/order-service/order-service-sagas/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/orders/sagas/CreateOrderSaga.java#L31-L41"
+        },
+        {
+          "file": "end-to-end-tests/src/endToEndTest/java/io/eventuate/examples/tram/sagas/customersandorders/endtoendtests/CustomersAndOrdersEndToEndTest.java",
+          "start": 77,
+          "end": 86,
+          "claim": "端到端测试通过 REST 创建客户和订单后检查状态",
+          "revision": "7f0ab8445fea5720d21fa3500d28e7e05d12cb7f",
+          "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders/blob/7f0ab8445fea5720d21fa3500d28e7e05d12cb7f/end-to-end-tests/src/endToEndTest/java/io/eventuate/examples/tram/sagas/customersandorders/endtoendtests/CustomersAndOrdersEndToEndTest.java#L77-L86"
+        }
+      ],
+      "group": "candidate",
+      "materials": "创建订单、信用预留、批准／拒绝、Saga 补偿与端到端测试源码。",
+      "inspection_status": "源码／官方资料初筛；未运行系统",
+      "boundary": "未部署数据库、CDC 与消息系统。"
+    },
+    {
+      "id": "edgex",
+      "name": "EdgeX Foundry",
+      "url": "https://github.com/edgexfoundry/edgex-go",
+      "function": "设备接入、采集与控制",
+      "architecture": "Go 核心／支持微服务＋设备服务、REST、消息总线",
+      "rest_api": "有",
+      "ai": "已查核心无 LLM Agent",
+      "evidence": [
+        {
+          "claim": "官方架构资料；仅支持研究方向",
+          "url": "https://github.com/edgexfoundry/edgex-go/blob/e2a681eafcfdec2a9582db82a442c5d2743648ae/README.md#L10"
+        }
+      ],
+      "group": "candidate",
+      "materials": "设备接入、数据采集、命令处理、REST 与消息总线文档。",
+      "inspection_status": "源码／官方资料初筛；未运行系统",
+      "boundary": "需要具体设备与上层业务；目前仅平台资料。"
+    },
+    {
+      "id": "dify",
+      "name": "Dify",
+      "url": "https://github.com/langgenius/dify",
+      "function": "AI 应用、RAG、Agent 工作流",
+      "architecture": "平台后端＋工作流与工具组件；微服务边界未完整核查",
+      "rest_api": "有",
+      "ai": "有",
+      "evidence": [
+        {
+          "claim": "官方架构资料；仅支持研究方向",
+          "url": "https://github.com/langgenius/dify/blob/c27ede8f5bebf51d2833f8d66593509b876611ec/README.md#L114"
+        }
+      ],
+      "group": "candidate",
+      "materials": "知识检索、模型接入、工作流节点和工具调用文档。",
+      "inspection_status": "源码／官方资料初筛；未运行系统",
+      "boundary": "自定义许可附加条件；服务边界未完整核查。"
+    },
+    {
+      "id": "trainticket",
+      "name": "Train Ticket",
+      "url": "https://github.com/FudanSELab/train-ticket-fault-replicate",
+      "function": "订票、取消与退款故障案例",
+      "architecture": "多业务微服务＋HTTP、异步任务与状态存储",
+      "rest_api": "有",
+      "ai": "已查案例无",
+      "evidence": [
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/async/AsyncTask.java",
+          "start": 21,
+          "end": 40,
+          "claim": "更新订单延迟 4 秒；退款的延迟条件恒成立，延迟 8 秒",
+          "revision": "4d660725abdc138eba1e94ea81c45d91baaa04a6",
+          "url": "https://github.com/FudanSELab/train-ticket-fault-replicate/blob/4d660725abdc138eba1e94ea81c45d91baaa04a6/ts-cancel-service/src/main/java/cancel/async/AsyncTask.java#L21-L40"
+        },
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "start": 117,
+          "end": 145,
+          "claim": "启动两个异步任务后等待；并未约束状态更新顺序",
+          "revision": "4d660725abdc138eba1e94ea81c45d91baaa04a6",
+          "url": "https://github.com/FudanSELab/train-ticket-fault-replicate/blob/4d660725abdc138eba1e94ea81c45d91baaa04a6/ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java#L117-L145"
+        }
+      ],
+      "group": "candidate",
+      "materials": "取消与退款服务、异步任务、故障分支及作者归档轨迹。",
+      "inspection_status": "源码／官方资料初筛；未运行系统",
+      "boundary": "归档轨迹生成版本不明，不能直接对应固定源码；许可待确认。"
+    },
+    {
+      "id": "tau",
+      "name": "τ²-bench",
+      "url": "https://github.com/sierra-research/tau2-bench",
+      "function": "客服 Agent 任务评测",
+      "architecture": "Python Agent／用户模拟器＋工具函数＋模拟数据库",
+      "rest_api": "核心业务工具非 REST",
+      "ai": "有",
+      "evidence": [
+        {
+          "file": "src/tau2/domains/retail/environment.py",
+          "start": 24,
+          "end": 35,
+          "claim": "从本地数据库构造零售工具环境",
+          "revision": "4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699",
+          "url": "https://github.com/sierra-research/tau2-bench/blob/4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699/src/tau2/domains/retail/environment.py#L24-L35"
+        },
+        {
+          "file": "src/tau2/domains/retail/tools.py",
+          "start": 159,
+          "end": 206,
+          "claim": "取消订单的约束与确定性状态修改",
+          "revision": "4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699",
+          "url": "https://github.com/sierra-research/tau2-bench/blob/4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699/src/tau2/domains/retail/tools.py#L159-L206"
+        }
+      ],
+      "group": "candidate",
+      "materials": "零售任务、用户／Agent 交互、工具契约和模拟业务数据。",
+      "inspection_status": "源码／官方资料初筛；未运行系统",
+      "boundary": "本地模拟工具不等于真实分布式业务；固定版本 README 已提及 τ³。"
+    },
+    {
+      "id": "healthcare",
+      "name": "本地 healthcare",
+      "url": "",
+      "path": "/Users/whytomato/Desktop/healthcare",
+      "function": "医疗分诊与角色交接",
+      "architecture": "Spring Boot 服务＋Kafka＋集中式 Python 多角色 Agent",
+      "rest_api": "有",
+      "ai": "有",
+      "evidence": [
+        {
+          "file": "app/agents/emergency.py",
+          "start": 180,
+          "end": 192,
+          "claim": "急诊 decisions 无条件 confirmed"
+        },
+        {
+          "file": "app/agents/base.py",
+          "start": 91,
+          "end": 103,
+          "claim": "提示词只包含 summary 与 decisions"
+        },
+        {
+          "file": "app/agents/handoff_contracts.py",
+          "start": 102,
+          "end": 114,
+          "claim": "交接理由按角色固定为 confirmed"
+        },
+        {
+          "file": "app/workflows/hospital.py",
+          "start": 679,
+          "end": 691,
+          "claim": "timeline 决策事件固定 confirmed"
+        },
+        {
+          "file": "app/workflows/hospital.py",
+          "start": 873,
+          "end": 885,
+          "claim": "原始工具状态同时保留在工具事件"
+        },
+        {
+          "file": "app/agents/gp.py",
+          "start": 29,
+          "end": 41,
+          "claim": "GP 原调用路径使用上述提示词"
+        }
+      ],
+      "group": "reference",
+      "materials": "医疗资源工具、角色交接、提示词、事件记录与 Agent 编排代码。",
+      "inspection_status": "已查源码及部分组件记录；非端到端验证",
+      "boundary": "已用于研究设计和传播分析；固定模型响应不代表真实模型行为。"
+    },
+    {
+      "id": "uncermaster",
+      "name": "Zhang Man 论文电商",
+      "url": "https://github.com/man-zhang/microservices-projects",
+      "function": "结算、风控、订单与物流",
+      "architecture": "Kotlin／Spring Boot 微服务；REST、gRPC、Kafka、共享数据库",
+      "rest_api": "有，内部混合协议",
+      "ai": "模拟风控评分；无 LLM Agent",
+      "evidence": [
+        {
+          "file": "ecommerce/checkout-service/src/main/kotlin/com/example/ecommerce/checkout/ExchangeRateService.kt",
+          "start": 56,
+          "end": 65,
+          "claim": "实时汇率失败后固定 fallback，缺少币种时返回 1",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/ecommerce/checkout-service/src/main/kotlin/com/example/ecommerce/checkout/ExchangeRateService.kt#L56-L65"
+        },
+        {
+          "file": "ecommerce/order-confirmation-service/src/main/kotlin/com/example/ecommerce/orderconfirmation/OrderConfirmationService.kt",
+          "start": 21,
+          "end": 70,
+          "claim": "先存在性检查再写确认；RPC 在写入之后",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/ecommerce/order-confirmation-service/src/main/kotlin/com/example/ecommerce/orderconfirmation/OrderConfirmationService.kt#L21-L70"
+        },
+        {
+          "file": "ecommerce/fraud-service/src/main/kotlin/com/example/ecommerce/fraud/FraudScoringEngine.kt",
+          "start": 17,
+          "end": 26,
+          "claim": "固定 ensemble 种子和手设权重；不代表训练或校准证据",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/ecommerce/fraud-service/src/main/kotlin/com/example/ecommerce/fraud/FraudScoringEngine.kt#L17-L26"
+        }
+      ],
+      "group": "reference",
+      "materials": "汇率、风控、付款、订单确认与发货服务；论文配套说明。",
+      "inspection_status": "已查源码及部分组件记录；非端到端验证",
+      "boundary": "已知论文示例，未实现完整 UncerMaster；既有测试未覆盖 Kafka／PostgreSQL；许可待确认。"
+    },
+    {
+      "id": "online-boutique",
+      "name": "Online Boutique",
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "function": "电商",
+      "architecture": "电商；多语言微服务，内部主要 gRPC",
+      "rest_api": "前端 HTTP；业务 REST 覆盖未核定",
+      "ai": "核心未确认",
+      "evidence": [],
+      "group": "screened_only",
+      "materials": "商品、购物车、结算等微服务的官方 README；尚未逐条分析调用链。",
+      "inspection_status": "仅初筛",
+      "boundary": "与 Astronomy Shop 的同源性需考虑；未部署。"
+    },
+    {
+      "id": "hapi-fhir",
+      "name": "HAPI FHIR JPA Starter",
+      "url": "https://github.com/hapifhir/hapi-fhir-jpaserver-starter",
+      "function": "医疗数据服务",
+      "architecture": "医疗数据服务；Spring Boot／JPA 单服务脚手架",
+      "rest_api": "有，FHIR REST",
+      "ai": "核心不依赖 AI",
+      "evidence": [],
+      "group": "screened_only",
+      "materials": "FHIR 资源接口、持久化配置与版本更新流程；尚未细查。",
+      "inspection_status": "仅初筛",
+      "boundary": "服务脚手架，不自带完整医疗业务流程；未实测。"
+    },
+    {
+      "id": "sock-shop",
+      "name": "Sock Shop",
+      "url": "https://github.com/microservices-demo/microservices-demo",
+      "function": "经典电商微服务",
+      "architecture": "经典电商微服务",
+      "rest_api": "有",
+      "ai": "核心未确认",
+      "evidence": [],
+      "group": "screened_only",
+      "materials": "订单、商品、支付等微服务资料；保留为旧项目备选。",
+      "inspection_status": "仅初筛",
+      "boundary": "初筛记录为已归档项目；未运行。"
+    },
+    {
+      "id": "openmeteo",
+      "repo": "open-meteo/open-meteo",
+      "name": "Open-Meteo",
+      "url": "https://github.com/open-meteo/open-meteo",
+      "sha": "735f488affdb3d8332df878ac7508d12bc51a42c",
+      "retrieved_date": "2026-10-13",
+      "function": "天气预报与集合预报 API",
+      "architecture": "Swift／Vapor；模型下载／同步节点与 API 节点可分开部署，非典型业务微服务",
+      "rest_api": "有，GET /v1/ensemble",
+      "ai": "本次选用集合预报，不以 LLM 为前提",
+      "license": "AGPL-3.0；托管 API 使用条款与天气数据许可另计",
+      "evidence": [
+        {
+          "file": "openapi/ensemble.yml",
+          "start": 16,
+          "end": 35,
+          "claim": "集合预报 REST 路径与模型成员接口",
+          "revision": "735f488affdb3d8332df878ac7508d12bc51a42c",
+          "url": "https://github.com/open-meteo/open-meteo/blob/735f488affdb3d8332df878ac7508d12bc51a42c/openapi/ensemble.yml#L16-L35"
+        },
+        {
+          "file": "docs/sync-command.md",
+          "start": 3,
+          "end": 9,
+          "claim": "下载节点与 API 节点的分布式部署",
+          "revision": "735f488affdb3d8332df878ac7508d12bc51a42c",
+          "url": "https://github.com/open-meteo/open-meteo/blob/735f488affdb3d8332df878ac7508d12bc51a42c/docs/sync-command.md#L3-L9"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/ensemble-api",
+          "claim": "环境不确定性依据：扰动初始条件／参数，保留成员预报和 spread",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        }
+      ],
+      "group": "candidate",
+      "materials": "集合预报 OpenAPI、模型成员／spread、数据下载与多节点同步文档。",
+      "inspection_status": "固定版本源码与官方资料；未运行",
+      "boundary": "未运行模型或业务决策；源码许可、数据许可与托管 API 条款分别看待。"
+    },
+    {
+      "id": "homeassistant",
+      "repo": "home-assistant/core",
+      "name": "Home Assistant",
+      "url": "https://github.com/home-assistant/core",
+      "sha": "451a9426a7c46bd8c35e7c5f7e663ee86d5719b4",
+      "retrieved_date": "2026-10-13",
+      "function": "家庭自动化、天气与位置集成",
+      "architecture": "Python 模块化核心、实体／事件／自动化引擎；集成平台，不按业务拆微服务",
+      "rest_api": "有，/api/states；/api/services/weather/get_forecasts?return_response",
+      "ai": "本轮天气与定位链不依赖 LLM",
+      "license": "Apache-2.0",
+      "evidence": [
+        {
+          "url": "https://www.home-assistant.io/actions/weather.get_forecasts/",
+          "claim": "降雨概率字段及基于降雨概率的自动化入口",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        },
+        {
+          "url": "https://developers.home-assistant.io/docs/api/rest/",
+          "claim": "REST 获取预报、返回 service_response 的官方示例",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        },
+        {
+          "file": "homeassistant/components/device_tracker/entity.py",
+          "start": 386,
+          "end": 391,
+          "claim": "将位置精度传入区域判断",
+          "revision": "451a9426a7c46bd8c35e7c5f7e663ee86d5719b4",
+          "url": "https://github.com/home-assistant/core/blob/451a9426a7c46bd8c35e7c5f7e663ee86d5719b4/homeassistant/components/device_tracker/entity.py#L386-L391"
+        },
+        {
+          "file": "homeassistant/components/zone/__init__.py",
+          "start": 169,
+          "end": 174,
+          "claim": "区域判定使用距离、区域半径和输入精度半径",
+          "revision": "451a9426a7c46bd8c35e7c5f7e663ee86d5719b4",
+          "url": "https://github.com/home-assistant/core/blob/451a9426a7c46bd8c35e7c5f7e663ee86d5719b4/homeassistant/components/zone/__init__.py#L169-L174"
+        },
+        {
+          "file": "homeassistant/components/weather/__init__.py",
+          "start": 180,
+          "end": 182,
+          "claim": "预报类型允许概率缺失",
+          "revision": "451a9426a7c46bd8c35e7c5f7e663ee86d5719b4",
+          "url": "https://github.com/home-assistant/core/blob/451a9426a7c46bd8c35e7c5f7e663ee86d5719b4/homeassistant/components/weather/__init__.py#L180-L182"
+        }
+      ],
+      "group": "candidate",
+      "materials": "天气接口、定位实体、区域判断和自动化执行入口。",
+      "inspection_status": "固定版本源码与官方资料；未运行",
+      "boundary": "天气依赖提供商，自动化依赖配置；未接入设备。"
+    },
+    {
+      "id": "traccar",
+      "repo": "traccar/traccar",
+      "name": "Traccar",
+      "url": "https://github.com/traccar/traccar",
+      "sha": "fafb4c103f2cfce161aca8f6802948d3efccc24b",
+      "retrieved_date": "2026-10-13",
+      "function": "GPS 车辆／设备追踪与围栏事件",
+      "architecture": "Java；Netty 接设备、Jetty／Jersey 提供 REST，共享数据库；可多实例，非独立业务微服务",
+      "rest_api": "有，/api/positions、/api/geofences",
+      "ai": "所查定位链不依赖 LLM；可选 MCP 不等于模型推理",
+      "license": "Apache-2.0",
+      "evidence": [
+        {
+          "file": "openapi.yaml",
+          "start": 3874,
+          "end": 3877,
+          "claim": "REST 位置对象携带估计精度（米）",
+          "revision": "fafb4c103f2cfce161aca8f6802948d3efccc24b",
+          "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/openapi.yaml#L3874-L3877"
+        },
+        {
+          "file": "src/main/java/org/traccar/handler/FilterHandler.java",
+          "start": 89,
+          "end": 93,
+          "claim": "源码实际比较 accuracy > filterAccuracy",
+          "revision": "fafb4c103f2cfce161aca8f6802948d3efccc24b",
+          "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/src/main/java/org/traccar/handler/FilterHandler.java#L89-L93"
+        },
+        {
+          "file": "src/main/java/org/traccar/handler/events/GeofenceEventHandler.java",
+          "start": 78,
+          "end": 86,
+          "claim": "根据围栏归属变化产生进入／离开事件",
+          "revision": "fafb4c103f2cfce161aca8f6802948d3efccc24b",
+          "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/src/main/java/org/traccar/handler/events/GeofenceEventHandler.java#L78-L86"
+        },
+        {
+          "url": "https://www.traccar.org/architecture/",
+          "claim": "设备接入、过滤、围栏、通知及 REST 的处理顺序与架构",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        }
+      ],
+      "group": "candidate",
+      "materials": "设备协议、位置 accuracy、位置过滤、围栏事件与 REST schema。",
+      "inspection_status": "固定版本源码与官方资料；未运行",
+      "boundary": "字段可用性与含义依赖设备协议；未接入 GPS 设备。"
+    },
+    {
+      "id": "owntracks",
+      "repo": "owntracks/recorder",
+      "name": "OwnTracks Recorder",
+      "url": "https://github.com/owntracks/recorder",
+      "sha": "f202b5be11fc98097d69ef460c1753cffe8300be",
+      "retrieved_date": "2026-10-13",
+      "function": "个人位置记录、轨迹与地址查询",
+      "architecture": "C Recorder＋文件存储／LMDB 缓存；移动端经 HTTP 或 MQTT 上报，单服务提供 REST",
+      "rest_api": "有，/api/0/locations、/api/0/last",
+      "ai": "所查位置记录链无 LLM",
+      "license": "GPL-2.0-or-later",
+      "evidence": [
+        {
+          "url": "https://owntracks.org/booklet/tech/json/",
+          "claim": "location.acc 表示上报位置的米制精度，且为可选字段",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        },
+        {
+          "file": "API.md",
+          "start": 32,
+          "end": 44,
+          "claim": "位置历史 REST 接口与返回格式",
+          "revision": "f202b5be11fc98097d69ef460c1753cffe8300be",
+          "url": "https://github.com/owntracks/recorder/blob/f202b5be11fc98097d69ef460c1753cffe8300be/API.md#L32-L44"
+        },
+        {
+          "file": "README.md",
+          "start": 689,
+          "end": 705,
+          "claim": "geohash 截断、缓存命中与地址复用",
+          "revision": "f202b5be11fc98097d69ef460c1753cffe8300be",
+          "url": "https://github.com/owntracks/recorder/blob/f202b5be11fc98097d69ef460c1753cffe8300be/README.md#L689-L705"
+        },
+        {
+          "file": "README.md",
+          "start": 458,
+          "end": 467,
+          "claim": "位置数据例子保留精度",
+          "revision": "f202b5be11fc98097d69ef460c1753cffe8300be",
+          "url": "https://github.com/owntracks/recorder/blob/f202b5be11fc98097d69ef460c1753cffe8300be/README.md#L458-L467"
+        }
+      ],
+      "group": "candidate",
+      "materials": "位置上报 JSON、轨迹查询 API、acc 字段、geohash 与地址缓存。",
+      "inspection_status": "固定版本源码与官方资料；未运行",
+      "boundary": "未实测设备；地址缓存精度与原始定位坐标要分别分析。"
+    }
+  ],
+  "initial_selection": {
+    "date": "2026-10-13",
+    "basis": "这四个项目的业务流程清楚，接口能追到实现，代码和文档也便于对照。选择依据是是否适合起步，尚未判断其中有哪些不确定性。",
+    "recommendation": "先做 Petclinic，再看 Eventuate Saga。Astronomy Shop 用于研究 AI／Agent 与微服务的交互，Traccar 用于研究设备数据处理。只选三个时，取前三个。",
+    "deferred": "eShop 与两个订单案例的业务重合较多，留作后续比较。RAGFlow、Conductor 等通用平台需要先选定具体应用流程。本地 healthcare 和论文电商保留为已有参照。",
+    "items": [
+      {
+        "id": "petclinic",
+        "reason": "建议从这里开始。宠物、主人和就诊记录的关系容易理解，一次详情查询就涉及网关和两个业务服务。之后可单独分析 Spring AI 工具。",
+        "scope": "先限定 GET /api/gateway/owners/{ownerId}：读取主人信息、查询宠物就诊记录、合并响应。",
+        "reading_focus": "对照下游响应、网关返回值和空记录处理，梳理调用与数据依赖。AI 部分从 PetclinicTools 读到 AIDataProvider。",
+        "boundary": "已核查固定版本源码，也做过网关组件分析。可用于开发研究方法，不能当作完全未知的评价样本。",
+        "sources": [
+          {
+            "label": "聚合入口",
+            "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java",
+            "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java"
+          },
+          {
+            "label": "就诊服务调用",
+            "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java",
+            "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java"
+          },
+          {
+            "label": "AI 工具",
+            "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicTools.java",
+            "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicTools.java"
+          },
+          {
+            "label": "AI 数据访问",
+            "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java",
+            "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java"
+          }
+        ],
+        "order": 1,
+        "sha": "1d76b00d683e86b62867a6bf59530f8ab301244f"
+      },
+      {
+        "id": "eventuate",
+        "reason": "订单和客户服务通过 Saga 协作。创建订单、预留信用、批准和拒绝都有明确代码，适合追踪跨服务状态变化，并核对流程模型。",
+        "scope": "先限定 POST /orders → 预留客户信用 → 批准或拒绝订单，再对照 GET /orders/{orderId}。",
+        "reading_focus": "把订单 API、Saga 步骤、客户命令回复和订单状态连起来读，比较创建接口返回的信息与后续查询到的状态。",
+        "boundary": "有 REST API 和微服务，所选流程无 AI。示例的业务状态定义清楚，但 PENDING 或拒绝分支本身不能直接当作不确定性；未部署。",
+        "sources": [
+          {
+            "label": "订单 API",
+            "file": "order-service/order-service-restapi/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/orders/restapi/OrderController.java",
+            "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders/blob/7f0ab8445fea5720d21fa3500d28e7e05d12cb7f/order-service/order-service-restapi/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/orders/restapi/OrderController.java"
+          },
+          {
+            "label": "Saga 流程",
+            "file": "order-service/order-service-sagas/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/orders/sagas/CreateOrderSaga.java",
+            "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders/blob/7f0ab8445fea5720d21fa3500d28e7e05d12cb7f/order-service/order-service-sagas/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/orders/sagas/CreateOrderSaga.java"
+          },
+          {
+            "label": "客户命令与回复",
+            "file": "customer-service/customer-service-credit-reservation-api/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/customers/creditreservationapi/CustomerCommandHandler.java",
+            "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders/blob/7f0ab8445fea5720d21fa3500d28e7e05d12cb7f/customer-service/customer-service-credit-reservation-api/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/customers/creditreservationapi/CustomerCommandHandler.java"
+          }
+        ],
+        "order": 2,
+        "sha": "7f0ab8445fea5720d21fa3500d28e7e05d12cb7f"
+      },
+      {
+        "id": "otel",
+        "reason": "四项中最适合研究 AI／Agent 与微服务的交互。下单经过工具包装、HTTP API 和 gRPC 服务；结合追踪埋点，可以比较各层如何记录同一次操作。",
+        "scope": "先限定 checkout 工具 → POST /api/checkout → PlaceOrder → 支付和发货；暂不展开推荐、广告等流程。",
+        "reading_focus": "看工具输入输出、HTTP 到 gRPC 的转换、结算调用顺序和错误返回。Agent 如何组织工具见 agents.py，接口字段见 demo.proto。",
+        "boundary": "比前两项复杂，USE_VCR 默认开启录制回放。已有工具和组件分析，尚未验证真实模型或完整下单流程，不能当作完全未知的评价样本。",
+        "sources": [
+          {
+            "label": "Agent 下单工具",
+            "file": "src/shared/tools.py",
+            "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/shared/tools.py"
+          },
+          {
+            "label": "HTTP 入口",
+            "file": "src/frontend/pages/api/checkout.ts",
+            "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/frontend/pages/api/checkout.ts"
+          },
+          {
+            "label": "结算流程",
+            "file": "src/checkout/main.go",
+            "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/checkout/main.go"
+          },
+          {
+            "label": "gRPC 契约",
+            "file": "pb/demo.proto",
+            "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/pb/demo.proto"
+          },
+          {
+            "label": "Agent 工具装配",
+            "file": "src/agent/src/agents/agents.py",
+            "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/agent/src/agents/agents.py"
+          },
+          {
+            "label": "模型与回放配置",
+            "file": "src/agent/src/agents/llm.py",
+            "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/agent/src/agents/llm.py"
+          }
+        ],
+        "order": 3,
+        "sha": "572e6503869b5d483821b6e38821fc5fc98cdf8d"
+      },
+      {
+        "id": "traccar",
+        "reason": "适合增加设备数据处理的案例。位置字段、过滤规则和围栏事件都有明确代码入口，可先跟踪一条位置数据的处理过程。",
+        "scope": "先限定位置数据 → 过滤 → 围栏事件；用 /api/positions 和 /api/geofences 对照接口定义。",
+        "reading_focus": "先读 Position 的坐标、时间和 accuracy 字段，再看 FilterHandler 的配置条件、GeofenceEventHandler 对前后围栏集合的比较。",
+        "boundary": "有 REST API；核心为模块化 Java 服务，不能按业务微服务介绍。所选流程无 AI；仅查源码和文档，没有设备实测，accuracy 字段不证明误差分布。",
+        "sources": [
+          {
+            "label": "OpenAPI",
+            "file": "openapi.yaml",
+            "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/openapi.yaml"
+          },
+          {
+            "label": "位置对象",
+            "file": "src/main/java/org/traccar/model/Position.java",
+            "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/src/main/java/org/traccar/model/Position.java"
+          },
+          {
+            "label": "过滤规则",
+            "file": "src/main/java/org/traccar/handler/FilterHandler.java",
+            "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/src/main/java/org/traccar/handler/FilterHandler.java"
+          },
+          {
+            "label": "围栏事件",
+            "file": "src/main/java/org/traccar/handler/events/GeofenceEventHandler.java",
+            "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/src/main/java/org/traccar/handler/events/GeofenceEventHandler.java"
+          }
+        ],
+        "order": 4,
+        "sha": "fafb4c103f2cfce161aca8f6802948d3efccc24b"
+      }
+    ]
+  }
+}

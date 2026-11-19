@@ -1,0 +1,1165 @@
+{
+  "date": "2026-11-17",
+  "scope": "UML 2.x, not SysML v2",
+  "systems": [
+    {
+      "system": "petclinic",
+      "business_scope": "当前选中主人/宠物的创建、修改、就诊、聚合读取及无效顺序。可创建多个真实对象，但没有任意切回历史对象的输入。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/petclinic/20261109-182732-e2cce/test-182732-1bae/events.json",
+          "sha256": "7496feb1704bca32b2c6ec530b29bf04e3cdd2e7e324aaf10ada18f717041b29",
+          "event_count": 3,
+          "run_passed": null,
+          "cases": []
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json",
+          "sha256": "0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba",
+          "event_count": 18,
+          "run_passed": true,
+          "cases": [
+            "deepseek_tool_write_direct_sql",
+            "provider_failure_no_write_and_recovery",
+            "customers_restart_direct_sql_persistence"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/README.md",
+          "exists": true,
+          "sha256": "6feaa85318f41a362354e9307cfe42e8eaa42d2552f0aff7b626c1802a0ad695"
+        }
+      ],
+      "next_required_work": "先增加“选择已有主人／宠物”，保持对象 ID 关联并采集新的训练数据。验收时用未参与学习的跨对象序列检查就诊归属。再单独安排写入超时后的查询实验，记录响应时刻和最终数据；这部分不确定性实验尚未完成。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/petclinic/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/petclinic-behavior/evidence/learn-20261116-182437",
+      "current_validation": {
+        "states": 18,
+        "transitions": 144,
+        "validation_sequences": 250,
+        "validation_steps": 2458,
+        "covered_transitions": 144,
+        "model_sha256": "4f6e7c5acc9d45941ae6add29d095cc51b7c5a5970b2209bcdeaf66bfb61ffc9"
+      },
+      "business_novel_validation": {
+        "model_sha256": "4f6e7c5acc9d45941ae6add29d095cc51b7c5a5970b2209bcdeaf66bfb61ffc9",
+        "ignored_read_actions": [
+          "aggregate",
+          "read_visits"
+        ],
+        "validation_sequences_total": 250,
+        "business_novel_sequences": 106,
+        "business_novel_steps": 1553,
+        "business_novel_covered_transitions": 140,
+        "all_model_transitions": 144,
+        "uncovered_by_business_novel_subset": [
+          [
+            "s12",
+            "add_pet"
+          ],
+          [
+            "s14",
+            "invalid_owner"
+          ],
+          [
+            "s17",
+            "invalid_owner"
+          ],
+          [
+            "s17",
+            "invalid_pet"
+          ]
+        ],
+        "rule": "Non-empty business action projection must differ from all training and all preceding accepted validation projections; reads never establish novelty."
+      },
+      "verified_coverage": 144,
+      "whole_activity": {
+        "artifact": "systems/petclinic/workflow/viewer.html",
+        "model_sha256": "4f6e7c5acc9d45941ae6add29d095cc51b7c5a5970b2209bcdeaf66bfb61ffc9",
+        "business_view_states": 18,
+        "business_view_transitions": 108,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "aggregate",
+            "read_visits"
+          ],
+          "possible_in_model": 648,
+          "training": 648,
+          "validation": 395,
+          "observed_either": 648,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/petclinic/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "quarkus",
+      "business_scope": "真实创建并选中两角色，读取原场景，战斗落 MongoDB、Kafka 发布、统计消费、真实模型叙述。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/quarkus/20261109-183248-3e34c/test-183313-4df8/events.json",
+          "sha256": "d19419f27f4f9fd0cf25fdf8c1f3d703a2e113c920e809464a4e43b9942eb62c",
+          "event_count": 9,
+          "run_passed": null,
+          "cases": []
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/quarkus/20261109-183505-8481d/test-183514-8227/events.json",
+          "sha256": "1d46ca2ad269e03e2f4b34fa411fe45d6077b9e65142225f8d43d217fc35fba1",
+          "event_count": 14,
+          "run_passed": null,
+          "cases": [
+            "fight_mongo_kafka_statistics"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/quarkus/20261109-183714-bef27/test-183724-07e7/events.json",
+          "sha256": "0c253ab56da9405f54d28228fcb270b0b49bd707b9491fc4a277aa92271cf4f8",
+          "event_count": 32,
+          "run_passed": true,
+          "cases": [
+            "fight_mongo_kafka_statistics",
+            "deepseek_narration_original_contract",
+            "narration_outage_visible_and_recovery"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/README.md",
+          "exists": true,
+          "sha256": "6496dcbbee980d6c9b5308db8c8271787efa204874132436b34f4a633ceb74dc"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+          "exists": true,
+          "sha256": "eddc953e669eb66eee0feb9885487cd85df908d8bfc46ca94a95a25c494d6197"
+        }
+      ],
+      "next_required_work": "先保留现有战斗流程作基线。后续固定角色输入，重复记录胜负、原始叙述和统计完成耗时，区分结果波动与消息可见性延迟。若加入失败分支，需采集独立训练和验证批次，并停用会伪造正常叙述的 fallback。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/quarkus/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/quarkus/evidence/20261117-185100",
+      "current_validation": {
+        "revision": 1,
+        "passed": true,
+        "model_sha256": "1dd3016a2055108f96de83f1d558a767093e0d754bd4a64f0f4c1ed1074f000c",
+        "states": 7,
+        "transitions": 9,
+        "validation_sequences": 8,
+        "validation_steps": 136,
+        "covered_transitions": 9,
+        "failures": []
+      },
+      "verified_coverage": 9,
+      "whole_activity": {
+        "artifact": "systems/quarkus/workflow/viewer.html",
+        "model_sha256": "1dd3016a2055108f96de83f1d558a767093e0d754bd4a64f0f4c1ed1074f000c",
+        "business_view_states": 3,
+        "business_view_transitions": 4,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "observe"
+          ],
+          "possible_in_model": 6,
+          "training": 5,
+          "validation": 6,
+          "observed_either": 6,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/quarkus/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "banking",
+      "business_scope": "每个序列真实注册并新建两账户，初始 A=25、B=0；双向转账 25、自转账、余额读取。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/banking/20261109-191946-00c75/test-191951-b500/events.json",
+          "sha256": "ac9cc060b4552d170bdc347308d8974f2ff07618e03149888cc2598b2718b960",
+          "event_count": 4,
+          "run_passed": null,
+          "cases": []
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/banking/20261109-191946-00c75/test-192009-fda2/events.json",
+          "sha256": "14963768c84e4784f5dba5ede29276515d8a170eccdf16f802888cbd625e0cca",
+          "event_count": 4,
+          "run_passed": null,
+          "cases": []
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json",
+          "sha256": "8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b",
+          "event_count": 25,
+          "run_passed": true,
+          "cases": [
+            "transfer_cosmos_balances_and_redis",
+            "invalid_transfer_no_balance_change",
+            "account_outage_recovery_cosmos_unchanged",
+            "foundry_missing_is_503_not_zero_risk"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/README.md",
+          "exists": true,
+          "sha256": "7415b1b1a6ab132334e39c0a0dba00260c551ebbf24acfcb7ab81138178ac356"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/docs/architecture.md",
+          "exists": true,
+          "sha256": "23502ea879edf19d5b7aa825ffdbe70ba18cf4e93b4e8ce09d7dcda5a4b3d51d"
+        }
+      ],
+      "next_required_work": "优先扩展金额和余额类别，用实际结果学习新的状态区分。随后使用明确的请求标识测重复提交和延迟响应，核对账户、转账表与事件是否对应同一笔业务；不以 HTTP 状态码单独判定资金结果。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/banking/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422",
+      "current_validation": {
+        "passed": true,
+        "model_sha256": "9bdf143384864b59a6291741f7a925e82afa23618973f5f0d39840753f352cdc",
+        "states": 2,
+        "transitions": 8,
+        "validation_sequences": 50,
+        "validation_steps": 450,
+        "covered_transitions": 8,
+        "failures": [],
+        "redis_stream_records": 713,
+        "queries": 92,
+        "http_cosmos_and_stream_live": true
+      },
+      "business_novel_validation": {
+        "model_sha256": "9bdf143384864b59a6291741f7a925e82afa23618973f5f0d39840753f352cdc",
+        "ignored_read_actions": [
+          "read_balances"
+        ],
+        "validation_sequences_total": 50,
+        "business_novel_sequences": 41,
+        "business_novel_steps": 410,
+        "business_novel_covered_transitions": 8,
+        "all_model_transitions": 8,
+        "uncovered_by_business_novel_subset": [],
+        "rule": "Non-empty business action projection must differ from all training and all preceding accepted validation projections; reads never establish novelty."
+      },
+      "verified_coverage": 8,
+      "whole_activity": {
+        "artifact": "systems/banking/workflow/viewer.html",
+        "model_sha256": "9bdf143384864b59a6291741f7a925e82afa23618973f5f0d39840753f352cdc",
+        "business_view_states": 2,
+        "business_view_transitions": 6,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "read_balances"
+          ],
+          "possible_in_model": 18,
+          "training": 18,
+          "validation": 18,
+          "observed_either": 18,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "eshop",
+      "business_scope": "原 Order 领域方法学习，另有新数据库上的取消、发货、库存不足、模拟支付失败四条整链。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192302-f7a9/events.json",
+          "sha256": "8d85d7e56e8c4d07c7e0b2f66db311f0a6a4aa94405b4c5c16196fdaa2e951c2",
+          "event_count": 9,
+          "run_passed": null,
+          "cases": [
+            "eshop_identity_and_grpc_basket"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192337-a05f/events.json",
+          "sha256": "cacd143d027f8a1fbb2deb0a75f440811bf5b1c54f2b5c6652e1894fa1d94280",
+          "event_count": 45,
+          "run_passed": true,
+          "cases": [
+            "eshop_identity_and_grpc_basket",
+            "eshop_order_processors_sql_and_basket_clear"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192512-6d15/events.json",
+          "sha256": "aae18eb0aa207560eb78d0ac539d428896973e2a5b53f522a257907b8463e80f",
+          "event_count": 3,
+          "run_passed": null,
+          "cases": []
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192627-4d4c/events.json",
+          "sha256": "9ac836195fd8d5a0ce969c580d066734cddeb2c3330beca96190172641d10a5d",
+          "event_count": 14,
+          "run_passed": true,
+          "cases": [
+            "catalog_real_384_vectors_and_semantic_search",
+            "postgres_outage_recovery_vectors_unchanged"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192754-a031/events.json",
+          "sha256": "b775d0837db3510d98684d59f673d037de30194e87019921d5fd6211ebdf5d4a",
+          "event_count": 15,
+          "run_passed": true,
+          "cases": [
+            "native_chat_provider_error_no_basket_write",
+            "native_chat_real_search_and_grpc_cart_write"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192833-38d5/events.json",
+          "sha256": "e349698baa0fa3044ca40f2802a7e12e6b1857a5dd3f650b72f44cf8be0d1da9",
+          "event_count": 5,
+          "run_passed": true,
+          "cases": [
+            "mobile_yarp_catalog_same_data"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop/README.md",
+          "exists": true,
+          "sha256": "bd49f22f60c16142e697c0e40a55ca48fe248e83756f23e42a2d12e8e9fe6a19"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop/src/eShop.AppHost/AppHost.cs",
+          "exists": true,
+          "sha256": "980e6ef635653cacf6b1c9dd8eab873c32507d1cde3502847038d5e432752217"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop/src/WebApp/Components/Chatbot/ChatState.cs",
+          "exists": true,
+          "sha256": "6841102822b058e87642ab5c09b57818109f728fa8a99d60978e703c81c9a8cd"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop/src/Catalog.API/Infrastructure/CatalogContextSeed.cs",
+          "exists": true,
+          "sha256": "0dec362e3984eb8622dfca6d2702f586d07af653e613a22b0342366bc36023b0"
+        }
+      ],
+      "next_required_work": "先以订单 ID 为主线补齐购物车、库存和订单的统一事件记录，再单独学习跨服务模型，并用新订单验证。优先补库存拒绝、支付拒绝、重复消息与取消交叉出现的情况。原领域模型继续保留作对照。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "../eshop-uml-behavior/report.html",
+      "new_domain_validation": {
+        "sequences": 250,
+        "steps": 4263,
+        "covered_transitions": 42
+      },
+      "full_stack_validation": "pending",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343",
+      "current_validation": {
+        "passed": true,
+        "states": 6,
+        "transitions": 42,
+        "validation_sequences": 250,
+        "validation_steps": 4263,
+        "covered_transitions": 42,
+        "model_sha256": "d973fb7f4292cd0381a81c176d544aa3a10995665fb54d5e6f64eb995222742b",
+        "failures": [],
+        "fresh_process_domain_execution": true,
+        "full_stack_rerun": false
+      },
+      "business_novel_validation": {
+        "model_sha256": "d973fb7f4292cd0381a81c176d544aa3a10995665fb54d5e6f64eb995222742b",
+        "ignored_read_actions": [
+          "Read"
+        ],
+        "validation_sequences_total": 250,
+        "business_novel_sequences": 208,
+        "business_novel_steps": 4050,
+        "business_novel_covered_transitions": 42,
+        "all_model_transitions": 42,
+        "uncovered_by_business_novel_subset": [],
+        "rule": "Non-empty business action projection must differ from all training and all preceding accepted validation projections; reads never establish novelty."
+      },
+      "verified_coverage": 42,
+      "whole_activity": {
+        "artifact": "systems/eshop/workflow/viewer.html",
+        "model_sha256": "d973fb7f4292cd0381a81c176d544aa3a10995665fb54d5e6f64eb995222742b",
+        "business_view_states": 6,
+        "business_view_transitions": 36,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "Read"
+          ],
+          "possible_in_model": 216,
+          "training": 216,
+          "validation": 196,
+          "observed_either": 216,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/eshop/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "otel",
+      "business_scope": "一个随机新用户的固定商品购物车、反复清空/加购/结算；Valkey 和 PostgreSQL 独立回读。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-185338-9fd5/events.json",
+          "sha256": "679853266ec327fa02592aae87d53affd339bf8088cf479c3b564a6782af80cb",
+          "event_count": 8,
+          "run_passed": null,
+          "cases": [
+            "agent_tool_cart_write_valkey"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-185504-7482/events.json",
+          "sha256": "21e6fddd00c14f67ffd0f89aba404a59b37ea893eda1d25b7f5c637bdb518c37",
+          "event_count": 5,
+          "run_passed": true,
+          "cases": [
+            "get_cart_contract_same_data_recovery"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-185636-6989/events.json",
+          "sha256": "d21eaa9efe19814278d7330900013c53025c4491c797c5c26357398fc23d7668",
+          "event_count": 17,
+          "run_passed": null,
+          "cases": [
+            "agent_tool_cart_write_valkey",
+            "agent_cart_read_matches_database"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-190220-38ca/events.json",
+          "sha256": "1ff66de44a602d7b80a2091ba7675fc883c1dbc1f412640eca3183fafdbf1f83",
+          "event_count": 16,
+          "run_passed": null,
+          "cases": [
+            "agent_tool_cart_write_valkey",
+            "agent_cart_read_matches_database"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-190338-8e1c/events.json",
+          "sha256": "df4c5ae7bc1fd69580cfd4cfaef97ad12e2e80355c0b382aaaebc8445a95c261",
+          "event_count": 24,
+          "run_passed": null,
+          "cases": [
+            "agent_tool_cart_write_valkey",
+            "agent_cart_read_matches_database",
+            "observed_timeout_late_commit_without_retry"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-190518-d15b/events.json",
+          "sha256": "07246fceaf56d25c0bf6e0cc1474b115157a0d9814e141e6b2f370aa0e18cae7",
+          "event_count": 23,
+          "run_passed": null,
+          "cases": [
+            "agent_tool_cart_write_valkey",
+            "agent_cart_read_matches_database",
+            "observed_timeout_late_commit_without_retry"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-190732-2866/events.json",
+          "sha256": "a60191db970944e0f6cf79dd17587cfe4772bb2b5b74bce51eec6fa3e1e9930b",
+          "event_count": 21,
+          "run_passed": null,
+          "cases": [
+            "agent_tool_cart_write_valkey",
+            "agent_cart_read_matches_database",
+            "observed_timeout_late_commit_without_retry"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-190909-0302/events.json",
+          "sha256": "2aa3380121afbb785f798f138c43cda556af2ca31114f7ec961e68c65595abf4",
+          "event_count": 45,
+          "run_passed": null,
+          "cases": [
+            "agent_tool_cart_write_valkey",
+            "agent_cart_read_matches_database"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-191155-0ce5/events.json",
+          "sha256": "d728038bd1bd87396c433c313ee1a6bac78a651f236b339bce5c74fb8354e9fd",
+          "event_count": 25,
+          "run_passed": true,
+          "cases": [
+            "agent_tool_cart_write_valkey",
+            "agent_cart_read_matches_database",
+            "agent_downstream_failure_no_write_and_recovery",
+            "ai_cart_checkout_accounting_and_clear"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/README.md",
+          "exists": true,
+          "sha256": "972e8beb283b5cf7a38d89ca228fee6fcd7e14761922a1878c8da7d65dd9ee51"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/shared/tools.py",
+          "exists": true,
+          "sha256": "4d7451cb40750f5109a0449bcec5b281f2f2b36821cf4e1c38adfaaa24cdf7b4"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/frontend/gateways/rpc/Cart.gateway.ts",
+          "exists": true,
+          "sha256": "2101c570b545ef3015938ce8309269112bd9ce7ddf13aea9d0a6494d4a0e103e"
+        }
+      ],
+      "next_required_work": "把提交结算与查询入账分成可观察步骤，同时保存请求时间、span 和订单 ID。用新序列验证拆分后的模型，再比较固定轮询与待研究方法的发现时间、请求数和漏检。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/otel/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511",
+      "current_validation": {
+        "revision": 1,
+        "passed": true,
+        "model_sha256": "6819fa283e4fe5e131befcda8ca7cfa1430b1b257fc95a7df339b5cba561503b",
+        "states": 9,
+        "transitions": 18,
+        "validation_sequences": 12,
+        "validation_steps": 99,
+        "covered_transitions": 18,
+        "failures": []
+      },
+      "verified_coverage": 18,
+      "whole_activity": {
+        "artifact": "systems/otel/workflow/viewer.html",
+        "model_sha256": "6819fa283e4fe5e131befcda8ca7cfa1430b1b257fc95a7df339b5cba561503b",
+        "business_view_states": 8,
+        "business_view_transitions": 10,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "observe"
+          ],
+          "possible_in_model": 11,
+          "training": 9,
+          "validation": 11,
+          "observed_either": 11,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "aks-store",
+      "business_scope": "提交经 RabbitMQ 进入 DocumentDB，再读取/设置状态 0、1、2、99；当前选中订单。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/aks-store/20261109-184140-e3e78/test-184436-de43/events.json",
+          "sha256": "0623e3ff950de1a1ff6f06e994146103699ee8c741eadd6888ec5b013fd48126",
+          "event_count": 4,
+          "run_passed": null,
+          "cases": []
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/aks-store/20261109-184544-5e122/test-184548-8a27/events.json",
+          "sha256": "da6276e744b1249bb450cff2719a8e4575a852ba2c5b9035cc96c6e001eddf4d",
+          "event_count": 31,
+          "run_passed": null,
+          "cases": [
+            "deepseek_description_and_product_readback",
+            "queue_consumption_real_documentdb",
+            "order_status_1",
+            "order_status_2",
+            "ai_outage_visible_recovery_orders_unchanged"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json",
+          "sha256": "a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b",
+          "event_count": 38,
+          "run_passed": true,
+          "cases": [
+            "previous_failed_restart_data_recovered",
+            "deepseek_description_and_product_readback",
+            "queue_consumption_real_documentdb",
+            "order_status_1",
+            "order_status_2",
+            "ai_outage_visible_recovery_orders_unchanged",
+            "documentdb_restart_persistence"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store/README.md",
+          "exists": true,
+          "sha256": "4418352bc6c4ebd4e7c5b8fed25ef9034cd16fa776b9b4fc02cc9dd502cbb63f"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store/docker-compose.yml",
+          "exists": true,
+          "sha256": "ced7348b256ab97829d5affe3a376fdfa4468ffeeb1f2374f193a208967ccad9"
+        }
+      ],
+      "next_required_work": "先拆分提交与查询，并按同一订单 ID 保存发布、消费、入库三个阶段。再测延迟消费和重复投递，验证是否出现重复订单。新模型和原来的最终状态模型分版本保留。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/aks-store/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/aks-store/evidence/20261117-172037",
+      "current_validation": {
+        "passed": true,
+        "model_sha256": "b99e6103a9135667cbcb6e7a77e9de17385daef9b776644cd5742542d6a76bb1",
+        "states": 5,
+        "transitions": 30,
+        "validation_sequences": 50,
+        "validation_steps": 340,
+        "covered_transitions": 30,
+        "failures": [],
+        "rabbit_trace_records": 640,
+        "queries": 255,
+        "http_database_and_queue_live": true
+      },
+      "business_novel_validation": {
+        "model_sha256": "b99e6103a9135667cbcb6e7a77e9de17385daef9b776644cd5742542d6a76bb1",
+        "ignored_read_actions": [
+          "read_order"
+        ],
+        "validation_sequences_total": 50,
+        "business_novel_sequences": 20,
+        "business_novel_steps": 200,
+        "business_novel_covered_transitions": 28,
+        "all_model_transitions": 30,
+        "uncovered_by_business_novel_subset": [
+          [
+            "s3",
+            "submit_order"
+          ],
+          [
+            "s4",
+            "read_order"
+          ]
+        ],
+        "rule": "Non-empty business action projection must differ from all training and all preceding accepted validation projections; reads never establish novelty."
+      },
+      "verified_coverage": 30,
+      "whole_activity": {
+        "artifact": "systems/aks-store/workflow/viewer.html",
+        "model_sha256": "b99e6103a9135667cbcb6e7a77e9de17385daef9b776644cd5742542d6a76bb1",
+        "business_view_states": 5,
+        "business_view_transitions": 25,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "read_order"
+          ],
+          "possible_in_model": 125,
+          "training": 125,
+          "validation": 70,
+          "observed_either": 125,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/aks-store/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "onyx",
+      "business_scope": "新项目中上传文件并索引、回答项目事实、尝试删除有关联文件、解除关联、异步删除。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/onyx/20261109-172744-903bd/test-174633-ba1e/events.json",
+          "sha256": "2ce1c72f8be3ccf8a4c8db6a62c89e97c951abad8b83f6c0e7e7e1f12bc64111",
+          "event_count": 37,
+          "run_passed": true,
+          "cases": [
+            "account_persistence",
+            "project_database_write",
+            "document_real_embedding_and_index",
+            "rag_answer_and_persisted_message",
+            "database_outage_write_and_recovery",
+            "restart_preserves_project_and_chat"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/onyx/20261109-172744-903bd/test-174927-4995/events.json",
+          "sha256": "69e8afc2373d99be1e71926a4c769774ca0edf93760d1b92a859faa519c60c71",
+          "event_count": 13,
+          "run_passed": true,
+          "cases": [
+            "provider_failure_is_not_default_success",
+            "provider_recovery_citation_and_message"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/README.zh-CN.md",
+          "exists": true,
+          "sha256": "eb73ece07ec797f06c30bd61c5bc5e1ce3c48015759ec53fa7cbe6e16072cb46"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/deployment/docker_compose/docker-compose.yml",
+          "exists": true,
+          "sha256": "5e482c3b6712a614c3fb3540cf4c9902d070e60af62db91102be8eaa13f1857f"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/backend/onyx/server/query_and_chat/chat_backend.py",
+          "exists": true,
+          "sha256": "900666d7f24ac50a710d745c1de52594d896c5b506d8d1c18f1c61d7ebc8f56f"
+        }
+      ],
+      "next_required_work": "使用必须检索的长文档，并记录每次工具调用、引用分块及文档 ID。再固定问题重复运行，区分检索缺失、生成偏差和消息保存失败。解除关联与后台删除的耗时另作过程实验。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/onyx/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327",
+      "current_validation": {
+        "revision": 1,
+        "passed": true,
+        "model_sha256": "1d115cd08313d2857fd1134e559f1697afa58b398a294795a772ac6284bb0198",
+        "states": 7,
+        "transitions": 11,
+        "validation_sequences": 8,
+        "validation_steps": 113,
+        "covered_transitions": 11,
+        "failures": []
+      },
+      "verified_coverage": 11,
+      "whole_activity": {
+        "artifact": "systems/onyx/workflow/viewer.html",
+        "model_sha256": "1d115cd08313d2857fd1134e559f1697afa58b398a294795a772ac6284bb0198",
+        "business_view_states": 3,
+        "business_view_transitions": 5,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "observe"
+          ],
+          "possible_in_model": 11,
+          "training": 8,
+          "validation": 11,
+          "observed_either": 11,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "weknora",
+      "business_scope": "每次新用户/知识库；上传随机事实文档、等待解析、真实向量检索、问答保存、删除，再上传。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/weknora/20261109-175141-cacac/test-175536-c40d/events.json",
+          "sha256": "17f374643f57b0125e077fc880b6897e7e57163d70d0e4ca54d819c10495db7b",
+          "event_count": 36,
+          "run_passed": true,
+          "cases": [
+            "account_persistence",
+            "knowledge_base_database_write",
+            "document_real_vector_retrieval",
+            "rag_answer_and_persisted_message",
+            "database_outage_write_and_recovery",
+            "restart_preserves_knowledge_and_session"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/weknora/20261109-175141-cacac/test-175713-8d7a/events.json",
+          "sha256": "78d5e5572ad61bd7b5de3d8b99f7f7cdd9fe08c62f19801449a93d9cda896ead",
+          "event_count": 90,
+          "run_passed": true,
+          "cases": [
+            "docreader_outage_is_visible",
+            "docreader_reparse_vectors_and_retrieval"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/weknora/20261109-175141-cacac/test-180936-6b79/events.json",
+          "sha256": "13f6842610c1e961d91f3437cadc658aa911dcc716d64fff3f6950f6b37f9840",
+          "event_count": 2,
+          "run_passed": null,
+          "cases": []
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/weknora/20261109-175141-cacac/test-180956-69e5/events.json",
+          "sha256": "500ad09cdd7ce30a2ef27bea0e45f6199f62a5a560ee592ce2f551cec430f084",
+          "event_count": 14,
+          "run_passed": true,
+          "cases": [
+            "restart_direct_sql_hashes_unchanged"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/README_CN.md",
+          "exists": true,
+          "sha256": "e82e9733e6864df14d0c7c5c678c8a594601967bc4d37f4c9be2a17d7d892324"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/docker-compose.yml",
+          "exists": true,
+          "sha256": "715d5e3f0e9daca1b3d8ceec7fcd7c63f711a97773df33b9c9a35d681794c4e4"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/internal/router/routes_knowledge.go",
+          "exists": true,
+          "sha256": "b419b1dfe11e8f934f1763c84bceac049af0536bbd43032ff62177948dc9529c"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/internal/router/routes_chat.go",
+          "exists": true,
+          "sha256": "8fdea8e7a65694623a42ea367604178505ec4cc6354261da2b366dc4f5428cfb"
+        }
+      ],
+      "next_required_work": "先保留每次解析任务和检索分块的标识，拆分上传与解析查询。然后安排删除后检索和多文档冲突实验，分别核对文档、索引和回答，不把一次成功当作准确率。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/weknora/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804",
+      "current_validation": {
+        "revision": 1,
+        "passed": true,
+        "model_sha256": "a2d31f6fe1b8a8451c807a87a90cfe62846347c6579fdb81719d71fb9122283f",
+        "states": 5,
+        "transitions": 8,
+        "validation_sequences": 8,
+        "validation_steps": 140,
+        "covered_transitions": 8,
+        "failures": []
+      },
+      "verified_coverage": 8,
+      "whole_activity": {
+        "artifact": "systems/weknora/workflow/viewer.html",
+        "model_sha256": "a2d31f6fe1b8a8451c807a87a90cfe62846347c6579fdb81719d71fb9122283f",
+        "business_view_states": 2,
+        "business_view_transitions": 4,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "observe"
+          ],
+          "possible_in_model": 10,
+          "training": 8,
+          "validation": 10,
+          "observed_either": 10,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "wrenai",
+      "business_scope": "真实 PostgreSQL 三行订单与语义模型；固定已付款订单合计问题，生成 SQL、实际执行、独立核对、保存线程。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/wrenai/20261109-181206-cc0d9/test-182003-16a1/events.json",
+          "sha256": "306d548274dadd8e1ae1e51b1085a62aa0badb6c7359ae9ed2add3c074430cbf",
+          "event_count": 11,
+          "run_passed": null,
+          "cases": [
+            "datasource_persisted_in_sqlite",
+            "semantic_model_persisted"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/wrenai/20261109-181206-cc0d9/test-182043-74ec/events.json",
+          "sha256": "2480ffc60ddec2de708905dc9f485057f129b9090f84c1c56a8fdf83a63f1c90",
+          "event_count": 11,
+          "run_passed": null,
+          "cases": [
+            "datasource_persisted_in_sqlite",
+            "semantic_model_persisted"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/wrenai/20261109-181206-cc0d9/test-182200-101d/events.json",
+          "sha256": "a1ea138043bd48e21a8c3e8d77fb917ac829f6ae08f2699f595adb7e124a7979",
+          "event_count": 11,
+          "run_passed": null,
+          "cases": [
+            "datasource_persisted_in_sqlite",
+            "semantic_model_persisted"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/wrenai/20261109-181206-cc0d9/test-182346-6c9e/events.json",
+          "sha256": "2ab13db74f7d34e78ccde3b7e6e19c0dbd481bf92e76af90b1dca4ea78bc8efd",
+          "event_count": 5,
+          "run_passed": null,
+          "cases": [
+            "datasource_persisted_in_sqlite"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json",
+          "sha256": "a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea",
+          "event_count": 39,
+          "run_passed": true,
+          "cases": [
+            "datasource_persisted_in_sqlite",
+            "semantic_model_persisted",
+            "real_text_to_sql_and_execution",
+            "question_thread_persistence",
+            "database_read_outage_and_recovery",
+            "ai_restart_retry_and_sqlite_persistence"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/README.md",
+          "exists": true,
+          "sha256": "728d9c1872fb905dcae379151c5d48267389b2b3ae818406e984317f039e1a60"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/docker/docker-compose.yaml",
+          "exists": true,
+          "sha256": "8051265b7030515b16ca36bd5f3b7003bf46200960ecf8acf254610b1bb633be"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ui/src/apollo/server/schema.ts",
+          "exists": true,
+          "sha256": "132a2c781e36d8f8db4e9a6f3280326ebad995835acabbd44359a2acb4039290"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ai-service/src/web/v1/services/ask.py",
+          "exists": true,
+          "sha256": "e2fd5149a35d48fab0da090c5b77ebcf4748f02d897dab5162933df38191d4d5"
+        }
+      ],
+      "next_required_work": "扩展表关系、数据分布和问题类型，按问题类别保留独立测试。再记录 SQL 候选差异、执行结果与任务耗时，区分生成不确定性、数据变化和执行故障。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/wrenai/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640",
+      "current_validation": {
+        "revision": 1,
+        "passed": true,
+        "model_sha256": "c3c6a6d2a1f564bb014290275a6604eebe3217ac2860f345db030b880a5ff152",
+        "states": 8,
+        "transitions": 12,
+        "validation_sequences": 8,
+        "validation_steps": 109,
+        "covered_transitions": 12,
+        "failures": []
+      },
+      "verified_coverage": 12,
+      "whole_activity": {
+        "artifact": "systems/wrenai/workflow/viewer.html",
+        "model_sha256": "c3c6a6d2a1f564bb014290275a6604eebe3217ac2860f345db030b880a5ff152",
+        "business_view_states": 3,
+        "business_view_transitions": 6,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "observe"
+          ],
+          "possible_in_model": 16,
+          "training": 8,
+          "validation": 15,
+          "observed_either": 16,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    },
+    {
+      "system": "immich",
+      "business_scope": "每次新用户/相册与带随机标记的合成图片；上传去重、真实 ML 向量、关联/解除相册、搜索、回收站/恢复、原图下载。",
+      "evidence_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-163807-2db614/events.json",
+          "sha256": "42e64a2d028b49a865055db4f0d6417eeb52df7f44dbd1b05a2ea391674277e5",
+          "event_count": 25,
+          "run_passed": null,
+          "cases": [
+            "upload_asset_sql_readback",
+            "duplicate_upload_no_extra_row"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-165241-8c419f/events.json",
+          "sha256": "cebe68b8ae7d628747b81f80541b2f6f3681e634dedb6926e83d9729a4ac097b",
+          "event_count": 27,
+          "run_passed": null,
+          "cases": [
+            "upload_asset_sql_readback",
+            "duplicate_upload_no_extra_row"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-165307-d3f782/events.json",
+          "sha256": "714a975c3155c5cf12d5f295fa2c32ab02d0d32dbbf01d3dea1de399bf4b9a25",
+          "event_count": 10,
+          "run_passed": null,
+          "cases": []
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-170046-4d0057/events.json",
+          "sha256": "c21c81aab613cb6d88aa31064cca9c2e2a9a7b8e5696abd2ad6ff4c36bab2fe6",
+          "event_count": 47,
+          "run_passed": null,
+          "cases": [
+            "upload_asset_sql_readback",
+            "duplicate_upload_no_extra_row",
+            "album_membership_sql_readback",
+            "original_file_integrity"
+          ]
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-170339-6f9307/events.json",
+          "sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+          "event_count": 67,
+          "run_passed": true,
+          "cases": [
+            "upload_asset_sql_readback",
+            "duplicate_upload_no_extra_row",
+            "album_membership_sql_readback",
+            "original_file_integrity",
+            "real_ml_vector_and_semantic_search",
+            "database_failure_no_phantom_album_and_recovery",
+            "restart_preserves_asset_album"
+          ]
+        }
+      ],
+      "source_inventory": [
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/README.md",
+          "exists": true,
+          "sha256": "27b511ae6ee3be2295c4c1e0674dd0ac5b0c6023d9fdd9187869b1605ff56fad"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/docker/docker-compose.yml",
+          "exists": true,
+          "sha256": "2601c893aa3217d3c0c7284c23aaa1699aac75b533c84c0315fd16b7889fd552"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/services/smart-info.service.ts",
+          "exists": true,
+          "sha256": "e95aa5c081644ff9b995f2e841c108ffe1b91714e0c9f29a803e37bb3e91c454"
+        },
+        {
+          "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/services/search.service.ts",
+          "exists": true,
+          "sha256": "73979e4b40570b6e74a1705bec9d738b4de94f460f7e40f3ffbd79dd6406dc87"
+        }
+      ],
+      "next_required_work": "优先分开上传与任务查询，并按资产 ID 记录媒体任务、向量写入和搜索可见性。随后扩大图片集合和用户权限组合。保留当前模型作为最终状态基线，单独学习新流程并验证。",
+      "complete": true,
+      "uml_activity_verified": true,
+      "uml_state_machine_verified": true,
+      "uml_sequence_verified": true,
+      "fresh_business_validation": true,
+      "stage": "bounded_scope_verified",
+      "artifact": "systems/immich/report.html",
+      "accepted_evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204",
+      "current_validation": {
+        "revision": 1,
+        "passed": true,
+        "model_sha256": "c57995f6f28274782ddaf68c89eeff8e77c47bd8d2fb99c4893a98bcb896e1ea",
+        "states": 11,
+        "transitions": 23,
+        "validation_sequences": 8,
+        "validation_steps": 115,
+        "covered_transitions": 21,
+        "failures": []
+      },
+      "verified_coverage": 23,
+      "supplemental_conformance": {
+        "kind": "read_transition_conformance",
+        "model_sha256": "c57995f6f28274782ddaf68c89eeff8e77c47bd8d2fb99c4893a98bcb896e1ea",
+        "sequences": 2,
+        "steps": 9,
+        "new_business_sequences": 0,
+        "newly_covered_edges": [
+          [
+            "s4",
+            "observe"
+          ],
+          [
+            "s9",
+            "observe"
+          ]
+        ],
+        "combined_covered_transitions": 23,
+        "total_transitions": 23,
+        "evidence": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/conformance-20261117-192652",
+        "passed": true
+      },
+      "whole_activity": {
+        "artifact": "systems/immich/workflow/viewer.html",
+        "model_sha256": "c57995f6f28274782ddaf68c89eeff8e77c47bd8d2fb99c4893a98bcb896e1ea",
+        "business_view_states": 5,
+        "business_view_transitions": 12,
+        "business_pair_coverage": {
+          "ignored_reads": [
+            "observe"
+          ],
+          "possible_in_model": 41,
+          "training": 15,
+          "validation": 28,
+          "observed_either": 30,
+          "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+        },
+        "internal_workflow_complete": false,
+        "audit": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/workflow/audit.json"
+      },
+      "completion_scope": "previously validated frozen operation abstraction; not all internal workflow phases"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py",
+  "test_sha256_at_run": "bf292ac3aeb0a7f7aae7fabadbc483ca7d32eb0fec729a4ad8466fcd7b87e7c3",
+  "cases": [
+    "datasource_persisted_in_sqlite",
+    "semantic_model_persisted",
+    "real_text_to_sql_and_execution",
+    "question_thread_persistence",
+    "database_read_outage_and_recovery",
+    "ai_restart_retry_and_sqlite_persistence"
+  ],
+  "real_embeddings": true,
+  "real_deepseek": true,
+  "generated_sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')"
+}

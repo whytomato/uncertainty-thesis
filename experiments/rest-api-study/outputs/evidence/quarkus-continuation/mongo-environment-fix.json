@@ -1,0 +1,19 @@
+{
+  "initial_image": "mongo@sha256:e16e606f792ea89d2b4907b54e5e31eb86a7a23e27231dce3a982cc8f2d73cd2",
+  "failure": "MongoDB startup guard rejects uname 7.0.0-38-generic",
+  "uname": "7.0.0-38-generic",
+  "version_signature": "Ubuntu 7.0.0-38.38-generic 7.0.14",
+  "root_cause": "Ubuntu keeps release X.Y.0 while carrying upstream 7.0.14; SERVER-136848 documents false rejection by Mongo kernel guard",
+  "official_sources": [
+    "https://jira.mongodb.org/browse/SERVER-121912",
+    "https://jira.mongodb.org/browse/SERVER-136848"
+  ],
+  "resolution": "Use already downloaded official MongoDB Atlas Local 8.0.14 image, run its real mongod only as separate standalone container. No Atlas Search process. No fake database. No business code changes.",
+  "replacement_digest": "mongodb/mongodb-atlas-local@sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+  "version": "8.0.14",
+  "database": "fights_live_research",
+  "port": 38417,
+  "ping_succeeded": true,
+  "data_event_smoke_passed": true,
+  "scope": "Local research compatibility workaround, not production version recommendation"
+}

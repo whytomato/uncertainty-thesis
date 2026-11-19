@@ -1,0 +1,31 @@
+test_01_real_model_http_narration (__main__.QuarkusLiveTests.test_01_real_model_http_narration) ... ERROR
+test_02_real_provider_unavailable_fallback (__main__.QuarkusLiveTests.test_02_real_provider_unavailable_fallback) ... ERROR
+test_03_default_disabled_integration (__main__.QuarkusLiveTests.test_03_default_disabled_integration) ... ok
+test_04_fallback_does_not_fabricate_hero_victory (__main__.QuarkusLiveTests.test_04_fallback_does_not_fabricate_hero_victory) ... expected failure
+
+======================================================================
+ERROR: test_01_real_model_http_narration (__main__.QuarkusLiveTests.test_01_real_model_http_narration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_quarkus_live.py", line 91, in test_01_real_model_http_narration
+    with Application('real-model', {'quarkus.langchain4j.openai.enable-integration':'true'}):
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_quarkus_live.py", line 69, in __enter__
+    raise RuntimeError(f'{self.name} exited {self.p.returncode}; see log')
+RuntimeError: real-model exited 1; see log
+
+======================================================================
+ERROR: test_02_real_provider_unavailable_fallback (__main__.QuarkusLiveTests.test_02_real_provider_unavailable_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_quarkus_live.py", line 108, in test_02_real_provider_unavailable_fallback
+    with Application('provider-unavailable',{'quarkus.langchain4j.openai.enable-integration':'true','quarkus.langchain4j.openai.base-url':f'http://127.0.0.1:{closed_port}/v1/','quarkus.langchain4j.openai.timeout':'2s'}):
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_quarkus_live.py", line 69, in __enter__
+    raise RuntimeError(f'{self.name} exited {self.p.returncode}; see log')
+RuntimeError: provider-unavailable exited 1; see log
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.377s
+
+FAILED (errors=2, expected failures=1)

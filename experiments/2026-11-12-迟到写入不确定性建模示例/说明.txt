@@ -1,0 +1,33 @@
+迟到状态变化：普通观测模型与不确定性标注示例
+2026-11-12
+
+本示例只读取归档证据，不启动服务，不改原始日志，不学习或手工补写内部状态机。
+
+文件：
+early-prefix-model.json：第一例只看到 /13 时的记录，后续变化仍未观测。
+later-evidence-model.json：第一例看到 /17 时的记录，API 数量变化和存储字节变化分别有证据。
+three-run-observation-models.json：三次已有执行的自动提取结果。
+extract_example.py：提取程序。
+tests/test_evidence_limits.py：4 项使用真实归档记录的回归检查。
+
+关键区别：ordinary_observation_model 保存发生过的可观测事件，节点为日志记录，顺序边不是因果边；uncertainty_annotations 记录这些证据能否回答指定问题。unknown 是观察者缺少依据，不是凭空发现的服务内部状态。
+
+人工设计的是观察字段、提取适配器及待验证的问题。add_to_cart 名称、cart 的 productId/quantity 字段和错误正文前缀均为显式的项目适配规则，不是自动学出来的知识。输出保留原文，允许核查；没有手工添加业务状态、转移或概率。日志中的 verified、case、acceptance、mutation_retry_count 不用于推导结果。
+
+精确证据边界：
+1. 外层 HTTP 200；工具消息 status=success；正文为 Error while adding product to cart: 。三者分别保留。
+2. 本事件流没有给出具体异常类型；不能仅由测试名称断言 TimeoutError。
+3. 同实体后续 API 数量变化、Valkey 字节变化可证；底层尝试与数据库写入没有端到端唯一关联，因此唯一因果归属、内部重试次数仍未知。
+4. 使用事件记录/响应结束的墙上时间；数据库回读没有完整起止区间。不能给出精确提交时间，也不能把两个响应结束时间当成严格提交区间。
+5. 这三例是相关现象的重复记录，不是三个缺陷，也不能用于估计总体概率。来源整轮执行 source_run_passed=false，不因完成局部断言而改成成功。
+6. 原始日志中的“停止/启动”是测试控制动作记录，不代表已经观测到内部生命周期每个阶段。
+7. 如果在观察窗口结束前没看到变化，只标记“截至目前未观察到”；不变成永久无副作用、失败吸收态或零概率。
+
+复核命令（在本目录执行）：
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+本次结果：4 passed。
+测试使用 tests/test_evidence_limits.py 中指向原始研究目录的只读路径。
+
+论文关系：借鉴 UncerTum 对模型元素附加 belief、evidence 和 uncertainty 的思想。
+https://link.springer.com/article/10.1007/s10270-017-0609-6
+本示例不是 UUP 完整实现，也不是新的自动机学习算法。

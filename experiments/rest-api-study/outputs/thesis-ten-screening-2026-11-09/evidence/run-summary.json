@@ -1,0 +1,77 @@
+[
+  {
+    "run": "evidence/immich/20261109-163807-2db614",
+    "strict_business_and_ml_pass": false,
+    "verified_cases": [
+      "upload_asset_sql_readback",
+      "duplicate_upload_no_extra_row"
+    ],
+    "execution_test_sha256": null,
+    "result": null,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 37, in <module>\n    s,b=l.http('GET','/api/albums/'+album);assert s==200 and any(a['id']==aid for a in b['assets']),(s,b)\n                                                                                       ~^^^^^^^^^^\nKeyError: 'assets'\n"
+  },
+  {
+    "run": "evidence/immich/20261109-165241-8c419f",
+    "strict_business_and_ml_pass": false,
+    "verified_cases": [
+      "upload_asset_sql_readback",
+      "duplicate_upload_no_extra_row"
+    ],
+    "execution_test_sha256": "e089bffcfe10bd934c66917a2beba1e9e0463342d2c83a2445e91e3a0893ac2f",
+    "result": null,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 40, in <module>\n    assert sql('SELECT count(*) FROM album_asset WHERE \"albumId\"=''+album+'' AND \"assetId\"=''+aid+'';')=='1'\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 19, in sql\n    r=pg.exec_run(['psql','-U','postgres','-d','immich','-t','-A','-c',query]);assert r.exit_code==0,r.output.decode()\n                                                                                      ^^^^^^^^^^^^^^\nAssertionError: ERROR:  syntax error at or near \"AND\"\nLINE 1: ...count(*) FROM album_asset WHERE \"albumId\"=+album+ AND \"asset...\n                                                             ^\n\n"
+  },
+  {
+    "run": "evidence/immich/20261109-165307-d3f782",
+    "strict_business_and_ml_pass": false,
+    "verified_cases": [],
+    "execution_test_sha256": "16a938b006d42f404f831cb8d8a902ac3f2d0ac41afd24db5fdbe91073b13944",
+    "result": null,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 17, in <module>\n    l.ready('/api/server/ping',timeout=300)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tools/lab_support.py\", line 81, in ready\n    if container.status in {'exited','dead'}:raise RuntimeError(self.system+' application exited; see retained error logs')\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: immich application exited; see retained error logs\n"
+  },
+  {
+    "run": "evidence/immich/20261109-170046-4d0057",
+    "strict_business_and_ml_pass": false,
+    "verified_cases": [
+      "upload_asset_sql_readback",
+      "duplicate_upload_no_extra_row",
+      "album_membership_sql_readback",
+      "original_file_integrity"
+    ],
+    "execution_test_sha256": "16a938b006d42f404f831cb8d8a902ac3f2d0ac41afd24db5fdbe91073b13944",
+    "result": null,
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 48, in <module>\n    time.sleep(10)\n    ~~~~~~~~~~^^^^\nKeyboardInterrupt\n"
+  },
+  {
+    "run": "evidence/immich/20261109-170339-6f9307",
+    "strict_business_and_ml_pass": true,
+    "verified_cases": [
+      "upload_asset_sql_readback",
+      "duplicate_upload_no_extra_row",
+      "album_membership_sql_readback",
+      "original_file_integrity",
+      "real_ml_vector_and_semantic_search",
+      "database_failure_no_phantom_album_and_recovery",
+      "restart_preserves_asset_album"
+    ],
+    "execution_test_sha256": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d",
+    "result": {
+      "passed": true,
+      "system": "immich",
+      "cases": [
+        "upload_asset_sql_readback",
+        "duplicate_upload_no_extra_row",
+        "album_membership_sql_readback",
+        "original_file_integrity",
+        "real_ml_vector_and_semantic_search",
+        "database_failure_no_phantom_album_and_recovery",
+        "restart_preserves_asset_album"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py",
+      "test_sha256": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d",
+      "ml_verified": true,
+      "limitations": "Synthetic square tests actual inference and persistence, not semantic accuracy; face recognition/OAuth/external integrations untested."
+    },
+    "failure": null
+  }
+]

@@ -1,0 +1,34 @@
+diff --git a/mcp-annotations/src/main/java/org/springaicommunity/mcp/method/tool/AbstractAsyncMcpToolMethodCallback.java b/mcp-annotations/src/main/java/org/springaicommunity/mcp/method/tool/AbstractAsyncMcpToolMethodCallback.java
+index 43cec0a..82714be 100644
+--- a/mcp-annotations/src/main/java/org/springaicommunity/mcp/method/tool/AbstractAsyncMcpToolMethodCallback.java
++++ b/mcp-annotations/src/main/java/org/springaicommunity/mcp/method/tool/AbstractAsyncMcpToolMethodCallback.java
+@@ -149,7 +149,11 @@ public abstract class AbstractAsyncMcpToolMethodCallback<T, RC extends McpReques
+ 	 */
+ 	protected Mono<CallToolResult> createAsyncErrorResult(Exception e) {
+ 		Throwable rootCause = findCauseUsingPlainJava(e);
+-		return Mono.just(CallToolResult.builder().isError(true).addTextContent(rootCause.getMessage()).build());
++		String message = rootCause.getMessage();
++		if (message == null || message.isBlank()) {
++			message = rootCause.getClass().getName();
++		}
++		return Mono.just(CallToolResult.builder().isError(true).addTextContent(message).build());
+ 	}
+ 
+ 	/**
+diff --git a/mcp-annotations/src/main/java/org/springaicommunity/mcp/method/tool/AbstractSyncMcpToolMethodCallback.java b/mcp-annotations/src/main/java/org/springaicommunity/mcp/method/tool/AbstractSyncMcpToolMethodCallback.java
+index 0ad552f..9cafff2 100644
+--- a/mcp-annotations/src/main/java/org/springaicommunity/mcp/method/tool/AbstractSyncMcpToolMethodCallback.java
++++ b/mcp-annotations/src/main/java/org/springaicommunity/mcp/method/tool/AbstractSyncMcpToolMethodCallback.java
+@@ -60,7 +60,11 @@ public abstract class AbstractSyncMcpToolMethodCallback<T, RC extends McpRequest
+ 	 */
+ 	protected CallToolResult createSyncErrorResult(Exception e) {
+ 		Throwable rootCause = findCauseUsingPlainJava(e);
+-		return CallToolResult.builder().isError(true).addTextContent(rootCause.getMessage()).build();
++		String message = rootCause.getMessage();
++		if (message == null || message.isBlank()) {
++			message = rootCause.getClass().getName();
++		}
++		return CallToolResult.builder().isError(true).addTextContent(message).build();
+ 	}
+ 
+ 	/**

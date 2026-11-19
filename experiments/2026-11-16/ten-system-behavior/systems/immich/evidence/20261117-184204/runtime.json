@@ -1,0 +1,56 @@
+{
+  "run": "uml-immich-20261117-184204-cce8c",
+  "system": "immich",
+  "roles": {
+    "db": "c56a6b665864aa210b2f22bfb44cf1ba93166e00e5929f2af734abfec961de7a",
+    "redis": "5fc63b31a37e1c40dd06d30a6e181879e60b041ba5441d3f50721817488e1aaa",
+    "model-cache-seed": "b2fa3e32c13c0ef949c638b5b60c99dc0195624af934e566464ed6bffa810795",
+    "ml": "ed94118f6e5f1c0e3e569caa9396fdab7716f5b1c016da01249415c735813d09",
+    "app": "0291936a873a1faa89819c6479914e00bce69680adfb48a861b99208eca9975d"
+  },
+  "volumes": [
+    "uml-immich-20261117-184204-cce8c-db-0",
+    "uml-immich-20261117-184204-cce8c-redis-0",
+    "uml-immich-20261117-184204-cce8c-model-cache",
+    "uml-immich-20261117-184204-cce8c-app-0"
+  ],
+  "ports": [
+    48001
+  ],
+  "network": "81fba9a0f814cca30abe528062d5480768a38d30ac46c84068a5cafbfebd4697",
+  "events": [
+    {
+      "role": "db",
+      "image": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "image_id": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "ports": null
+    },
+    {
+      "role": "redis",
+      "image": "valkey/valkey:9",
+      "image_id": "sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7",
+      "ports": null
+    },
+    {
+      "model_cache_source": "rt-immich-20261109-170339-6f9307-model-cache",
+      "source_mount": "read-only",
+      "new_cache": "uml-immich-20261117-184204-cce8c-model-cache",
+      "business_database_reused": false
+    },
+    {
+      "role": "ml",
+      "image": "ghcr.io/immich-app/immich-machine-learning:v3.3.6",
+      "image_id": "sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2",
+      "ports": null
+    },
+    {
+      "role": "app",
+      "image": "ghcr.io/immich-app/immich-server:v3.3.6",
+      "image_id": "sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a",
+      "ports": [
+        48001,
+        2283
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "kind": "http",
+    "time": 1793782014.6673942,
+    "seconds": 0.047118186950683594,
+    "method": "POST",
+    "url": "http://127.0.0.1:45707/llm/generate",
+    "status": 503,
+    "request": {
+      "question": "Which manual should I consult before a scheduled inspection?",
+      "model": "codellama:7b"
+    },
+    "response": {
+      "detail": "Requested model unavailable; no diagnosis generated."
+    }
+  },
+  {
+    "kind": "verified",
+    "case": "smartfix_missing_diagnostic_model",
+    "time": 1793782014.667556,
+    "facts": {
+      "expected_status": 503
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1793782014.686095,
+    "seconds": 0.01847696304321289,
+    "method": "POST",
+    "url": "http://127.0.0.1:45703/safety/evaluate",
+    "status": 503,
+    "request": {
+      "equipment_id": "EQ-1023",
+      "question": "Which manual should I consult before a scheduled inspection?"
+    },
+    "response": {
+      "detail": "Safety model unavailable; evaluation not performed."
+    }
+  },
+  {
+    "kind": "verified",
+    "case": "smartfix_missing_safety_model",
+    "time": 1793782014.686232,
+    "facts": {
+      "expected_status": 503
+    }
+  }
+]

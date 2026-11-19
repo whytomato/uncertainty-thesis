@@ -1,0 +1,601 @@
+[
+  {
+    "kind": "image",
+    "time": 1794221144.2521029,
+    "ref": "ghcr.io/documentdb/documentdb/documentdb-local:pg17-0.112.0",
+    "id": "sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8",
+    "digests": [
+      "ghcr.io/documentdb/documentdb/documentdb-local@sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794221144.4069078,
+    "role": "db",
+    "id": "ccb3186ee30feb28284746227e1d3394b66179543c63a7128c3d5a7fc3b89386",
+    "ref": "ghcr.io/documentdb/documentdb/documentdb-local:pg17-0.112.0",
+    "image_id": "sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8",
+    "environment": {},
+    "command": [
+      "--username",
+      "username",
+      "--password",
+      "password"
+    ],
+    "port": [
+      45300,
+      10260
+    ],
+    "volumes": {
+      "ai-aks-store-20261109-184544-5e122-document-data": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794221144.4296699,
+    "ref": "rabbitmq:4.3.2-management-alpine",
+    "id": "sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33",
+    "digests": [
+      "rabbitmq@sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794221144.560547,
+    "role": "queue",
+    "id": "4075c5b0da03dd89d5468fb80abfbb2dc478a14076fbae995a674604fd413054",
+    "ref": "rabbitmq:4.3.2-management-alpine",
+    "image_id": "sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33",
+    "environment": {
+      "RABBITMQ_DEFAULT_USER": "username",
+      "RABBITMQ_DEFAULT_PASS": "password"
+    },
+    "command": null,
+    "port": [
+      45303,
+      15672
+    ],
+    "volumes": {
+      "ai-aks-store-20261109-184544-5e122-rabbit-data": {
+        "bind": "/var/lib/rabbitmq",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794221147.337779,
+    "role": "queue",
+    "command": [
+      "rabbitmq-diagnostics",
+      "-q",
+      "ping"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794221147.347787,
+    "ref": "research-aks-ai-service",
+    "id": "sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a",
+    "digests": [
+      "research-aks-ai-service@sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "ai-service",
+      "com.docker.compose.version": "5.7.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221147.46868,
+    "role": "ai-service",
+    "id": "728c803556580f302f0532bd1ef1ec0089052a0b2d9f910d5983520bc00170c8",
+    "ref": "research-aks-ai-service",
+    "image_id": "sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a",
+    "environment": {
+      "USE_AZURE_OPENAI": "False",
+      "USE_LOCAL_LLM": "True",
+      "LOCAL_LLM_ENDPOINT": "http://192.168.5.2:47192/v1",
+      "LOCAL_LLM_MODEL": "deepseek-flash"
+    },
+    "command": null,
+    "port": [
+      45327,
+      5001
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221147.48095,
+    "ref": "research-aks-product-service",
+    "id": "sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05",
+    "digests": [
+      "research-aks-product-service@sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "product-service",
+      "com.docker.compose.version": "5.7.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221147.601393,
+    "role": "product-service",
+    "id": "3d6ec64119bf8bf9456a127a127dffd9740ac32605544f3cee3e0f87cefbcfdb",
+    "ref": "research-aks-product-service",
+    "image_id": "sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05",
+    "environment": {
+      "AI_SERVICE_URL": "http://ai-service:5001/"
+    },
+    "command": null,
+    "port": [
+      45312,
+      3002
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221147.613107,
+    "ref": "research-aks-order-service",
+    "id": "sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639",
+    "digests": [
+      "research-aks-order-service@sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "order-service",
+      "com.docker.compose.version": "5.7.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221147.750352,
+    "role": "order-service",
+    "id": "9bd7e0d1e42b91d50f4dc1aac8e63f7f4f696bcec35b668d4780382c2c76a072",
+    "ref": "research-aks-order-service",
+    "image_id": "sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639",
+    "environment": {
+      "ORDER_QUEUE_HOSTNAME": "rabbitmq",
+      "ORDER_QUEUE_PORT": "5672",
+      "ORDER_QUEUE_USERNAME": "username",
+      "ORDER_QUEUE_PASSWORD": "[REDACTED]",
+      "ORDER_QUEUE_NAME": "orders"
+    },
+    "command": null,
+    "port": [
+      45306,
+      3000
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221147.7587688,
+    "ref": "research-aks-makeline-service",
+    "id": "sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7",
+    "digests": [
+      "research-aks-makeline-service@sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "makeline-service",
+      "com.docker.compose.version": "5.7.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221147.9038458,
+    "role": "makeline-service",
+    "id": "eb293c967eb80ceb385529932d7ba74f9a001f89623a67eaf88333940fb3fe5b",
+    "ref": "research-aks-makeline-service",
+    "image_id": "sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7",
+    "environment": {
+      "ORDER_QUEUE_URI": "amqp://rabbitmq:5672",
+      "ORDER_QUEUE_USERNAME": "username",
+      "ORDER_QUEUE_PASSWORD": "[REDACTED]",
+      "ORDER_QUEUE_NAME": "orders",
+      "ORDER_DB_URI": "mongodb://documentdb:10260/?tls=true&tlsAllowInvalidCertificates=true",
+      "ORDER_DB_NAME": "orderdb",
+      "ORDER_DB_COLLECTION_NAME": "orders",
+      "ORDER_DB_USERNAME": "username",
+      "ORDER_DB_PASSWORD": "[REDACTED]"
+    },
+    "command": null,
+    "port": [
+      45309,
+      3001
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221147.9153988,
+    "ref": "research-aks-store-front",
+    "id": "sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7",
+    "digests": [
+      "research-aks-store-front@sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "store-front",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221148.064515,
+    "role": "store-front",
+    "id": "404d1f505d8c5767a7245fcc321727f6d71fbedd694e205a6eef173da68d89a2",
+    "ref": "research-aks-store-front",
+    "image_id": "sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7",
+    "environment": {},
+    "command": null,
+    "port": [
+      45380,
+      8080
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221148.073605,
+    "ref": "research-aks-store-admin",
+    "id": "sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb",
+    "digests": [
+      "research-aks-store-admin@sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "store-admin",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221148.181321,
+    "role": "store-admin",
+    "id": "50dc6dc9830b0226c4af8c1fb00192120abadabfe534bdfd73d007e33f3b7c52",
+    "ref": "research-aks-store-admin",
+    "image_id": "sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb",
+    "environment": {},
+    "command": null,
+    "port": [
+      45381,
+      8081
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "deployed",
+    "time": 1794221148.1983411,
+    "scope": "8 original roles: storefront/admin/product/order/makeline/AI, DocumentDB and RabbitMQ; virtual load generators excluded"
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794221382.878876,
+    "errors": [],
+    "preserved_volumes": [
+      "ai-aks-store-20261109-184544-5e122-document-data",
+      "ai-aks-store-20261109-184544-5e122-rabbit-data"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794221422.992189,
+    "ref": "ghcr.io/documentdb/documentdb/documentdb-local:pg17-0.112.0",
+    "id": "sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8",
+    "digests": [
+      "ghcr.io/documentdb/documentdb/documentdb-local@sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794221423.107338,
+    "role": "db",
+    "id": "312f748c7aadb792aa633c1f11132b5a43b32ca94fb35c7ae2b4ce03c10f174c",
+    "ref": "ghcr.io/documentdb/documentdb/documentdb-local:pg17-0.112.0",
+    "image_id": "sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8",
+    "environment": {},
+    "command": [
+      "--username",
+      "username",
+      "--password",
+      "password",
+      "--skip-init-data"
+    ],
+    "port": [
+      45300,
+      10260
+    ],
+    "volumes": {
+      "ai-aks-store-20261109-184544-5e122-document-data": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794221423.1239219,
+    "ref": "rabbitmq:4.3.2-management-alpine",
+    "id": "sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33",
+    "digests": [
+      "rabbitmq@sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794221423.2553542,
+    "role": "queue",
+    "id": "ce25ac47f5b65e0e1018ffe62cba3d7b7c8c3bcacc940e0b67772a1584378390",
+    "ref": "rabbitmq:4.3.2-management-alpine",
+    "image_id": "sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33",
+    "environment": {
+      "RABBITMQ_DEFAULT_USER": "username",
+      "RABBITMQ_DEFAULT_PASS": "password"
+    },
+    "command": null,
+    "port": [
+      45303,
+      15672
+    ],
+    "volumes": {
+      "ai-aks-store-20261109-184544-5e122-rabbit-data": {
+        "bind": "/var/lib/rabbitmq",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794221425.983628,
+    "role": "queue",
+    "command": [
+      "rabbitmq-diagnostics",
+      "-q",
+      "ping"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794221425.996514,
+    "ref": "research-aks-ai-service",
+    "id": "sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a",
+    "digests": [
+      "research-aks-ai-service@sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "ai-service",
+      "com.docker.compose.version": "5.7.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221426.1069639,
+    "role": "ai-service",
+    "id": "d15564041360d8437a29a941040d6f95c9d0922333c759ff1133bcbb3f2753b4",
+    "ref": "research-aks-ai-service",
+    "image_id": "sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a",
+    "environment": {
+      "USE_AZURE_OPENAI": "False",
+      "USE_LOCAL_LLM": "True",
+      "LOCAL_LLM_ENDPOINT": "http://192.168.5.2:47192/v1",
+      "LOCAL_LLM_MODEL": "deepseek-flash"
+    },
+    "command": null,
+    "port": [
+      45327,
+      5001
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221426.1163578,
+    "ref": "research-aks-product-service",
+    "id": "sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05",
+    "digests": [
+      "research-aks-product-service@sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "product-service",
+      "com.docker.compose.version": "5.7.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221426.224452,
+    "role": "product-service",
+    "id": "02e3c46ca069cfe4233b61e813369b5851b520276a29dfccc69c04389135df7b",
+    "ref": "research-aks-product-service",
+    "image_id": "sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05",
+    "environment": {
+      "AI_SERVICE_URL": "http://ai-service:5001/"
+    },
+    "command": null,
+    "port": [
+      45312,
+      3002
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221426.2321348,
+    "ref": "research-aks-order-service",
+    "id": "sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639",
+    "digests": [
+      "research-aks-order-service@sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "order-service",
+      "com.docker.compose.version": "5.7.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221426.345294,
+    "role": "order-service",
+    "id": "66b59cea50542a033ae0124e7c27b2d95cee9223dde5d5345a5000a94479b655",
+    "ref": "research-aks-order-service",
+    "image_id": "sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639",
+    "environment": {
+      "ORDER_QUEUE_HOSTNAME": "rabbitmq",
+      "ORDER_QUEUE_PORT": "5672",
+      "ORDER_QUEUE_USERNAME": "username",
+      "ORDER_QUEUE_PASSWORD": "[REDACTED]",
+      "ORDER_QUEUE_NAME": "orders"
+    },
+    "command": null,
+    "port": [
+      45306,
+      3000
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221426.355556,
+    "ref": "research-aks-makeline-service",
+    "id": "sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7",
+    "digests": [
+      "research-aks-makeline-service@sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "makeline-service",
+      "com.docker.compose.version": "5.7.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221426.4798238,
+    "role": "makeline-service",
+    "id": "826f15adee2c0197607135e442de6c1d136c1f252327adb6fe77a71ac967d477",
+    "ref": "research-aks-makeline-service",
+    "image_id": "sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7",
+    "environment": {
+      "ORDER_QUEUE_URI": "amqp://rabbitmq:5672",
+      "ORDER_QUEUE_USERNAME": "username",
+      "ORDER_QUEUE_PASSWORD": "[REDACTED]",
+      "ORDER_QUEUE_NAME": "orders",
+      "ORDER_DB_URI": "mongodb://documentdb:10260/?tls=true&tlsAllowInvalidCertificates=true",
+      "ORDER_DB_NAME": "orderdb",
+      "ORDER_DB_COLLECTION_NAME": "orders",
+      "ORDER_DB_USERNAME": "username",
+      "ORDER_DB_PASSWORD": "[REDACTED]"
+    },
+    "command": null,
+    "port": [
+      45309,
+      3001
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221426.503443,
+    "ref": "research-aks-store-front",
+    "id": "sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7",
+    "digests": [
+      "research-aks-store-front@sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "store-front",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221426.647873,
+    "role": "store-front",
+    "id": "0c14cb411084f44f56004a94a701d24f992d96b18ee08c47e3f19b5080478f85",
+    "ref": "research-aks-store-front",
+    "image_id": "sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7",
+    "environment": {},
+    "command": null,
+    "port": [
+      45380,
+      8080
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794221426.664921,
+    "ref": "research-aks-store-admin",
+    "id": "sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb",
+    "digests": [
+      "research-aks-store-admin@sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.compose.project": "research-aks",
+      "com.docker.compose.service": "store-admin",
+      "com.docker.compose.version": "5.7.0",
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221426.779566,
+    "role": "store-admin",
+    "id": "355d1c876107011e14905bf8703d6a9badaf492307d4b45e2e17e1c71dc716fe",
+    "ref": "research-aks-store-admin",
+    "image_id": "sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb",
+    "environment": {},
+    "command": null,
+    "port": [
+      45381,
+      8081
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "deployed",
+    "time": 1794221426.790902,
+    "scope": "8 original roles: storefront/admin/product/order/makeline/AI, DocumentDB and RabbitMQ; virtual load generators excluded"
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794221448.824679,
+    "errors": [],
+    "preserved_volumes": [
+      "ai-aks-store-20261109-184544-5e122-document-data",
+      "ai-aks-store-20261109-184544-5e122-rabbit-data"
+    ]
+  }
+]

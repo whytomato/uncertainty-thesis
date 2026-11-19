@@ -1,0 +1,54 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title aks-store｜设为待处理（0）（单次操作）
+start
+note right
+适用范围：仅包含下列已验证的模型状态。
+未列出的状态与操作组合不在本图范围内。
+条件表示操作前的观测，不代表源码内部判断。
+end note
+switch (操作前的状态)
+case (s0)
+:设为待处理（0）;
+note right
+前置观测（模型状态 s0）：
+当前订单存在 = 否
+处理状态值 = 无
+操作结果：
+当前订单存在 = 否
+处理状态值 = 无
+HTTP 状态 = 200
+后继模型状态：s0
+end note
+case (s1 / s2 / s3 / s4)
+:设为待处理（0）;
+note right
+前置观测（模型状态 s1 / s2 / s3 / s4）：
+当前订单存在 = 是
+处理状态值 = 0
+当前订单存在 = 是
+处理状态值 = 1
+当前订单存在 = 是
+处理状态值 = 2
+当前订单存在 = 是
+处理状态值 = 99
+操作结果：
+当前订单存在 = 是
+处理状态值 = 0
+HTTP 状态 = 200
+后继模型状态：s1
+end note
+endswitch
+stop
+note right
+结束节点表示这一次操作结束，
+不表示订单、照片或其他业务对象进入终态。
+分支及结果均有训练记录和独立验证记录。
+end note
+@enduml

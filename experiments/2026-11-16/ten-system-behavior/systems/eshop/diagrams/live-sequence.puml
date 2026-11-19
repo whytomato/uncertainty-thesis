@@ -1,0 +1,26 @@
+@startuml
+skinparam defaultFontName PingFang SC
+skinparam shadowing false
+title eShop 订单 2｜真实跨服务事件交互
+queue RabbitMQ
+participant "OrderProcessor" as OrderProcessor
+participant "Ordering.API" as Ordering_API
+participant "Catalog.API" as Catalog_API
+participant "PaymentProcessor" as PaymentProcessor
+note over OrderProcessor,PaymentProcessor
+2026-11-17 新数据库、新服务进程。发布与处理按事件 UUID 连接。
+图中总次序是各服务日志偏序的一种拓扑排列，不宣称精确的跨服务时间。
+end note
+OrderProcessor ->> RabbitMQ : GracePeriodConfirmedIntegrationEvent\n0637f6d6
+RabbitMQ ->> Ordering_API : 相同事件 UUID / OrderId=2
+Ordering_API ->> RabbitMQ : OrderStatusChangedToAwaitingValidationIntegrationEvent\nff095ddb
+RabbitMQ ->> Catalog_API : 相同事件 UUID / OrderId=2
+Catalog_API ->> RabbitMQ : OrderStockConfirmedIntegrationEvent\na588f5f2
+RabbitMQ ->> Ordering_API : 相同事件 UUID / OrderId=2
+Ordering_API ->> RabbitMQ : OrderStatusChangedToStockConfirmedIntegrationEvent\nf66043f3
+RabbitMQ ->> PaymentProcessor : 相同事件 UUID / OrderId=2
+PaymentProcessor ->> RabbitMQ : OrderPaymentSucceededIntegrationEvent\na8887198
+RabbitMQ ->> Ordering_API : 相同事件 UUID / OrderId=2
+Ordering_API ->> RabbitMQ : OrderStatusChangedToPaidIntegrationEvent\n7f7b7c5d
+RabbitMQ ->> Catalog_API : 相同事件 UUID / OrderId=2
+@enduml

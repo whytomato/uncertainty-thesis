@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title banking｜一次验证的操作记录
+start
+:A 向 B 转账 25\nA 余额 = 0\nB 余额 = 25;
+:A 向 B 转账 25\nA 余额 = 0\nB 余额 = 25;
+:查询余额\nA 余额 = 0\nB 余额 = 25;
+:A 向 B 转账 25\nA 余额 = 0\nB 余额 = 25;
+:向自身转账 25\nA 余额 = 0\nB 余额 = 25;
+:B 向 A 转账 25\nA 余额 = 25\nB 余额 = 0;
+:A 向 B 转账 25\nA 余额 = 0\nB 余额 = 25;
+:B 向 A 转账 25\nA 余额 = 25\nB 余额 = 0;
+:向自身转账 25\nA 余额 = 25\nB 余额 = 0;
+:查询余额\nA 余额 = 25\nB 余额 = 0;
+stop
+note right
+按顺序记录一次测试，重复动作来自测试输入。
+此图不是业务规定的流程；操作条件与结果见各操作活动图。
+end note
+@enduml

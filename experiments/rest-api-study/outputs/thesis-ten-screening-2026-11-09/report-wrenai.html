@@ -1,0 +1,2123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WrenAI GenBI 应用｜微服务与 AI 行为实测报告</title><link rel="stylesheet" href="assets/report.css"></head><body><a class="skip" href="#main">跳到正文</a><div class="layout"><nav class="contents" aria-label="报告目录"><p class="contents-title">报告目录</p><ol><li><a href="report.html"><span class="num">1</span><span>概览与取舍</span></a></li><li><a href="report-statistics.html"><span class="num">2</span><span>规模与接口统计</span></a></li><li><a href="report-petclinic.html"><span class="num">3</span><span>Spring Petclinic Microservices</span></a></li><li><a href="report-quarkus.html"><span class="num">4</span><span>Quarkus Super Heroes</span></a></li><li><a href="report-banking.html"><span class="num">5</span><span>Online Banking</span></a></li><li><a href="report-eshop.html"><span class="num">6</span><span>eShop</span></a></li><li><a href="report-otel.html"><span class="num">7</span><span>Astronomy Shop</span></a></li><li><a href="report-aks-store.html"><span class="num">8</span><span>AKS Store</span></a></li><li><a href="report-onyx.html"><span class="num">9</span><span>Onyx</span></a></li><li><a href="report-weknora.html"><span class="num">10</span><span>WeKnora</span></a></li><li><a href="report-wrenai.html" aria-current="page"><span class="num">11</span><span>WrenAI</span></a></li><li><a href="report-immich.html"><span class="num">12</span><span>Immich</span></a></li><li><a href="report-findings.html"><span class="num">13</span><span>问题与未验收部分</span></a></li><li><a href="report-reproduce.html"><span class="num">14</span><span>清理与复现</span></a></li></ol><a class="utility" href="report-print.html">连续阅读 / 打印版</a></nav><main id="main" class="sheet"><div class="folio"><span>微服务与 AI 行为实测</span><span>第 11 / 14 页</span></div><section id="wrenai"><p class="eyebrow">独立业务产品应用</p><h1 class="page-title">WrenAI GenBI 应用</h1><div class="guide" data-guide="wrenai"><p class="subtitle">把自然语言问题转成可执行的数据查询</p><nav class="section-links" aria-label="本页内容"><a href="#wrenai-purpose">业务用途</a><a href="#wrenai-implementation">实现方式</a><a href="#wrenai-tested">实测结论</a><a href="#wrenai-behavior">行为模型</a></nav><h3 id="wrenai-purpose">这个仓库做什么</h3><p>WrenAI 面向数据库分析。用户接入数据源、定义表与业务字段，再用自然语言提问，系统生成 SQL 并返回查询结果。本次固定的是应用版 0.29.2，对应版本的 UI、AI、Engine 和 Ibis 作为一套应用使用。</p><h3 id="wrenai-implementation">业务怎样完成</h3><ol><li>UI 通过 GraphQL 管理项目、数据源、语义模型和问答线程，元数据保存到 SQLite。语义模型描述数据库结构及业务定义，Qdrant 保存检索所需的向量。</li><li>AI Service 根据问题和语义信息生成 SQL，由 Engine/Ibis 参与查询处理，再到实际数据源执行。本轮接入 PostgreSQL，生成查询的结果为 200.75，独立 SQL 查询得到相同结果。</li><li>问题任务的结果存在 TTLCache。AI 服务重启后，旧任务返回 failed/not found，而 SQLite 线程仍在；新建任务可以重新执行。项目持久化不代表任务结果也持久化。</li></ol><div class="table"><table><thead><tr><th>组件</th><th>负责的工作</th><th>状态与依赖</th></tr></thead><tbody><tr><td>UI / GraphQL</td><td>项目、数据源、语义模型与线程</td><td>SQLite</td></tr><tr><td>AI Service</td><td>检索相关信息、生成与处理 SQL</td><td>外部语言模型、临时任务结果</td></tr><tr><td>Qdrant</td><td>保存语义检索向量</td><td>本轮实际 768 维向量</td></tr><tr><td>Engine / Ibis / 数据源</td><td>查询处理与实际执行</td><td>本轮外接 PostgreSQL 测试数据</td></tr></tbody></table></div><h3 id="wrenai-tested">本轮测到了哪里</h3><p>本轮完成 6 个场景。DeepSeek 不支持原请求使用的 json_schema 格式，运行中采用显式兼容补丁，并按原 schema 在本地校验。核心查询、线程持久化与恢复通过；后台推荐问题仍有 JSON 解析错误。数据源建立等早期操作的失败尝试也保留，不能都归为最终那次运行创建。</p><h3>用于论文实验的理由</h3><p>适合区分 SQL 看起来正确、能够执行和业务结果正确这几种情况，也适合观察模型格式不兼容、任务丢失及重试。返回一段 SQL 不能替代真实查询结果的核验。</p><details class="guide-sources"><summary>介绍依据：固定源码与原始说明</summary><p>实现方式来自以下本地固定版本。实际通过项见本页测试记录；这段职责说明不增加 behavior 模型中的执行分支。</p><ul><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/README.md">README.md</a></li><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/docker/docker-compose.yaml">docker/docker-compose.yaml</a></li><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ui/src/apollo/server/schema.ts">wren-ui/src/apollo/server/schema.ts</a></li><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ai-service/src/web/v1/services/ask.py">wren-ai-service/src/web/v1/services/ask.py</a></li></ul></details></div><details><summary>固定版本、架构与统计依据</summary><p>补入固定应用版 0.29.2。UI/GraphQL、AI Service、Wren Engine/Ibis 与 Qdrant 分工明确，SQL 生成、校验、纠错和实际查询构成研究链。当前最新仓库产品方向不同，不能把新 CLI/SDK 版本混入本次应用源码。</p><div class="table"><table><thead><tr><th>项目</th><th>核实内容</th></tr></thead><tbody><tr><td>架构</td><td>新增产品 / 多服务 AI 数据应用</td></tr><tr><td>服务边界</td><td>Wren UI、Wren AI Service、Wren Engine、Ibis server；bootstrap 是初始化任务</td></tr><tr><td>数据库与中间件</td><td>应用版 .env：UI 0.32.3、AI 0.29.3、Engine/Ibis 0.22.0、Qdrant 1.15.0、SQLite 元数据；分析数据源另接。</td></tr><tr><td>状态、AI 与限制</td><td>本轮核心 SQL 问答、数据库故障恢复、SQLite 线程与 AI 重启重试已实测通过；使用明示的 JSON Schema 兼容补丁。后台推荐问题仍失败，不能标成整个 AI 功能全部通过。</td></tr><tr><td>固定源码</td><td><a href="https://github.com/Canner/WrenAI/tree/c900cd8180c9d9d36515300df9efc810c0a1e937">Canner/WrenAI</a><br>0.29.2<br><code>c900cd8180c9d9d36515300df9efc810c0a1e937</code></td></tr><tr><td>Star</td><td><a href="https://api.github.com/repos/Canner/WrenAI">18112</a> · 2026-11-09T08:17:11Z</td></tr><tr><td>本机源码</td><td><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai">/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai</a></td></tr><tr><td>接口与依赖清单</td><td><a href="evidence/interfaces/wrenai.json">evidence/interfaces/wrenai.json</a></td></tr><tr><td>本报告历史模型内的 HTTP 观测</td><td>0 条记录；0 个具体方法+URL。动态 ID 未归并；不是接口覆盖率。</td></tr></tbody></table></div><details><summary>实现代码分项与主要目录</summary><pre>{
+  &quot;implementation_split&quot;: {
+    &quot;server_or_other_implementation&quot;: 16306,
+    &quot;client_or_web&quot;: 52868
+  },
+  &quot;categories&quot;: {
+    &quot;non_test_source&quot;: 69174,
+    &quot;tools&quot;: 4859,
+    &quot;test&quot;: 9423,
+    &quot;schema_migrations&quot;: 1577
+  },
+  &quot;top_directories&quot;: [
+    [
+      &quot;wren-ui/src&quot;,
+      51931
+    ],
+    [
+      &quot;wren-ai-service/src&quot;,
+      12969
+    ],
+    [
+      &quot;wren-launcher/commands&quot;,
+      2495
+    ],
+    [
+      &quot;wren-ui/.yarn&quot;,
+      824
+    ],
+    [
+      &quot;wren-launcher/utils&quot;,
+      656
+    ],
+    [
+      &quot;wren-launcher/config&quot;,
+      65
+    ],
+    [
+      &quot;wren-ai-service/entrypoint.sh&quot;,
+      48
+    ],
+    [
+      &quot;wren-launcher/main.go&quot;,
+      47
+    ],
+    [
+      &quot;wren-ui/playwright.config.ts&quot;,
+      44
+    ],
+    [
+      &quot;wren-ui/next.config.js&quot;,
+      42
+    ],
+    [
+      &quot;docker/bootstrap&quot;,
+      26
+    ],
+    [
+      &quot;wren-ui/knexfile.js&quot;,
+      18
+    ],
+    [
+      &quot;wren-ui/jest.config.js&quot;,
+      9
+    ]
+  ]
+}</pre></details><p>源码证据：<a href="https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/wren-ai-service/src/web/v1/services/ask.py">wren-ai-service/src/web/v1/services/ask.py</a> · <a href="https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/docker/docker-compose.yaml">docker/docker-compose.yaml</a> · <a href="https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/docker/.env.example">docker/.env.example</a> · <a href="https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/wren-ui/src/apollo/server/schema.ts">wren-ui/src/apollo/server/schema.ts</a> · <a href="https://github.com/Canner/WrenAI/blob/c900cd8180c9d9d36515300df9efc810c0a1e937/wren-ai-service/src/pipelines/generation/utils/sql.py">wren-ai-service/src/pipelines/generation/utils/sql.py</a></p></details><h3>本轮 AI 与业务实测</h3><div class="table"><table><thead><tr><th>项目</th><th>本轮结果</th></tr></thead><tbody><tr><td>完整通过运行中的场景数</td><td>6</td></tr><tr><td>具体方法+URL 数</td><td>2（含动态 ID，不是覆盖率）</td></tr><tr><td>已验证用例</td><td>datasource_persisted_in_sqlite<br>语义模型持久化<br>自然语言生成 SQL 并实际执行<br>问答线程持久化<br>数据源读取失败与恢复<br>AI 重启后重新提问与 SQLite 状态保留</td></tr><tr><td>边界与发现</td><td>实际自然语言生成 SQL，经 Ibis 查询 PostgreSQL，与独立 SQL 合计 200.75 一致；SQLite 线程与 Qdrant 768 维向量分别回读。<br>原版 json_schema 不兼容 DeepSeek；运行了显式适配补丁，仅转换结构化请求，并在本地按原 schema 校验。普通文本步骤不改。<br>推荐问题后台任务仍有 JSON 解析错误，未计入通过。<br>AI 重启后旧 task 返回 HTTP 200 + failed/not found；SQLite 线程仍保留，新任务重试成功。任务缓存不是持久化工作流。<br>allow_dry_plan_fallback 的全部降级分支尚未覆盖；本轮 SQL 通过实际执行和独立数据库结果校验。</td></tr></tbody></table></div><details><summary>运行、接口与数据库完整数据</summary><pre>{
+  &quot;system&quot;: &quot;wrenai&quot;,
+  &quot;accepted_runs&quot;: [
+    &quot;evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/result.json&quot;
+  ],
+  &quot;verified_cases&quot;: [
+    &quot;datasource_persisted_in_sqlite&quot;,
+    &quot;semantic_model_persisted&quot;,
+    &quot;real_text_to_sql_and_execution&quot;,
+    &quot;question_thread_persistence&quot;,
+    &quot;database_read_outage_and_recovery&quot;,
+    &quot;ai_restart_retry_and_sqlite_persistence&quot;
+  ],
+  &quot;case_count&quot;: 6,
+  &quot;observed_unique_concrete_method_urls&quot;: 2,
+  &quot;observed_methods_urls&quot;: [
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:47301/v1/asks/da8870df-7501-4144-8101-44fe94b2ca93/result&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:47302/api/graphql&quot;
+    }
+  ],
+  &quot;runtime_contract&quot;: null,
+  &quot;deployment&quot;: &quot;evidence/wrenai/20261109-181206-cc0d9/deployment-events.json&quot;,
+  &quot;details&quot;: &quot;evidence/wrenai/20261109-181206-cc0d9/runtime-details.json&quot;,
+  &quot;database&quot;: {
+    &quot;version&quot;: {
+      &quot;query&quot;: &quot;SELECT version() AS version,current_database() AS database,pg_database_size(current_database()) AS bytes&quot;,
+      &quot;rows&quot;: [
+        {
+          &quot;version&quot;: &quot;PostgreSQL 15.2 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 12.2.1_git20220924-r4) 12.2.1 20220924, 64-bit&quot;,
+          &quot;database&quot;: &quot;research&quot;,
+          &quot;bytes&quot;: 7844655
+        }
+      ]
+    },
+    &quot;extensions&quot;: {
+      &quot;query&quot;: &quot;SELECT extname,extversion FROM pg_extension ORDER BY extname&quot;,
+      &quot;rows&quot;: [
+        {
+          &quot;extname&quot;: &quot;plpgsql&quot;,
+          &quot;extversion&quot;: &quot;1.0&quot;
+        }
+      ]
+    },
+    &quot;tables&quot;: {
+      &quot;query&quot;: &quot;SELECT schemaname,relname,n_live_tup AS estimated_live_rows,pg_total_relation_size(relid) AS bytes FROM pg_stat_user_tables ORDER BY relname&quot;,
+      &quot;rows&quot;: [
+        {
+          &quot;schemaname&quot;: &quot;public&quot;,
+          &quot;relname&quot;: &quot;orders&quot;,
+          &quot;estimated_live_rows&quot;: 3,
+          &quot;bytes&quot;: 32768
+        }
+      ]
+    },
+    &quot;schema&quot;: {
+      &quot;query&quot;: &quot;SELECT table_name,column_name,data_type,is_nullable FROM information_schema.columns WHERE table_schema=&#x27;public&#x27; ORDER BY table_name,ordinal_position&quot;,
+      &quot;rows&quot;: [
+        {
+          &quot;table_name&quot;: &quot;orders&quot;,
+          &quot;column_name&quot;: &quot;id&quot;,
+          &quot;data_type&quot;: &quot;integer&quot;,
+          &quot;is_nullable&quot;: &quot;NO&quot;
+        },
+        {
+          &quot;table_name&quot;: &quot;orders&quot;,
+          &quot;column_name&quot;: &quot;customer&quot;,
+          &quot;data_type&quot;: &quot;text&quot;,
+          &quot;is_nullable&quot;: &quot;NO&quot;
+        },
+        {
+          &quot;table_name&quot;: &quot;orders&quot;,
+          &quot;column_name&quot;: &quot;amount&quot;,
+          &quot;data_type&quot;: &quot;numeric&quot;,
+          &quot;is_nullable&quot;: &quot;NO&quot;
+        },
+        {
+          &quot;table_name&quot;: &quot;orders&quot;,
+          &quot;column_name&quot;: &quot;status&quot;,
+          &quot;data_type&quot;: &quot;text&quot;,
+          &quot;is_nullable&quot;: &quot;NO&quot;
+        }
+      ]
+    }
+  },
+  &quot;services&quot;: [
+    {
+      &quot;role&quot;: &quot;db&quot;,
+      &quot;container_id&quot;: &quot;b7bc3ee41711f5b6e731746aa92a3c028addf897389f9dfd0b63fd1bd4aba261&quot;,
+      &quot;image_id&quot;: &quot;sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c&quot;,
+      &quot;digests&quot;: [
+        &quot;postgres@sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: null,
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:24:50.975930603Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:24:50.487451978Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;5432/tcp&quot;: null
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;ai-wrenai-20261109-181206-cc0d9-business-postgres&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-business-postgres/_data&quot;,
+          &quot;Destination&quot;: &quot;/var/lib/postgresql/data&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;bootstrap&quot;,
+      &quot;container_id&quot;: &quot;7882a87dbb623b3e0abc9d784483596b641f1505009e1385f21e4ebc906f3dff&quot;,
+      &quot;image_id&quot;: &quot;sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada&quot;,
+      &quot;digests&quot;: [
+        &quot;ghcr.io/canner/wren-bootstrap@sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: null,
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;exited&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:12:08.522719406Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:12:08.613355781Z&quot;
+      },
+      &quot;ports&quot;: {},
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;ai-wrenai-20261109-181206-cc0d9-application-data&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-application-data/_data&quot;,
+          &quot;Destination&quot;: &quot;/app/data&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;engine&quot;,
+      &quot;container_id&quot;: &quot;3a5acbf323456873be91dee08d74fad04043ff74206a137226d5998914f97785&quot;,
+      &quot;image_id&quot;: &quot;sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91&quot;,
+      &quot;digests&quot;: [
+        &quot;ghcr.io/canner/wren-engine@sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;maintainer&quot;: &quot;https://www.canner.io/&quot;,
+        &quot;org.opencontainers.image.ref.name&quot;: &quot;ubuntu&quot;,
+        &quot;org.opencontainers.image.version&quot;: &quot;24.04&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:12:08.708506365Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {},
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;ai-wrenai-20261109-181206-cc0d9-application-data&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-application-data/_data&quot;,
+          &quot;Destination&quot;: &quot;/usr/src/app/etc&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;ibis&quot;,
+      &quot;container_id&quot;: &quot;d1f8807fc441ab5dd2bfc030d97f5322d4bf764ac4c84486b6e21840faf51c42&quot;,
+      &quot;image_id&quot;: &quot;sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940&quot;,
+      &quot;digests&quot;: [
+        &quot;ghcr.io/canner/wren-engine-ibis@sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;org.opencontainers.image.created&quot;: &quot;2025-11-19T08:34:25.962Z&quot;,
+        &quot;org.opencontainers.image.description&quot;: &quot;🤖 The Semantic Engine for Model Context Protocol(MCP) Clients and AI Agents 🔥&quot;,
+        &quot;org.opencontainers.image.licenses&quot;: &quot;Apache-2.0&quot;,
+        &quot;org.opencontainers.image.revision&quot;: &quot;d759d810d24be4a75667243d7b7662b5e23e3934&quot;,
+        &quot;org.opencontainers.image.source&quot;: &quot;https://github.com/Canner/wren-engine&quot;,
+        &quot;org.opencontainers.image.title&quot;: &quot;wren-engine&quot;,
+        &quot;org.opencontainers.image.url&quot;: &quot;https://github.com/Canner/wren-engine&quot;,
+        &quot;org.opencontainers.image.version&quot;: &quot;main&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:12:08.862650573Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8000/tcp&quot;: null,
+        &quot;8888/tcp&quot;: null
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;vectors&quot;,
+      &quot;container_id&quot;: &quot;02936e117bc88f5131678a8851b1e3063f0ca0c4b75cede9b4c86fc90d2d840c&quot;,
+      &quot;image_id&quot;: &quot;sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974&quot;,
+      &quot;digests&quot;: [
+        &quot;qdrant/qdrant@sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;org.opencontainers.image.description&quot;: &quot;Official Qdrant image&quot;,
+        &quot;org.opencontainers.image.documentation&quot;: &quot;https://qdrant.com/docs&quot;,
+        &quot;org.opencontainers.image.source&quot;: &quot;https://github.com/qdrant/qdrant&quot;,
+        &quot;org.opencontainers.image.title&quot;: &quot;Qdrant&quot;,
+        &quot;org.opencontainers.image.url&quot;: &quot;https://qdrant.com/&quot;,
+        &quot;org.opencontainers.image.vendor&quot;: &quot;Qdrant&quot;,
+        &quot;org.opencontainers.image.version&quot;: &quot;v1.15.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:12:09.395590448Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;6333/tcp&quot;: null,
+        &quot;6334/tcp&quot;: null
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;ai-wrenai-20261109-181206-cc0d9-vectors&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-vectors/_data&quot;,
+          &quot;Destination&quot;: &quot;/qdrant/storage&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;api&quot;,
+      &quot;container_id&quot;: &quot;a59c061e6afe9516371888279c94b1cfe4bea5666d3b9b14f413d3cc31d99334&quot;,
+      &quot;image_id&quot;: &quot;sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f&quot;,
+      &quot;digests&quot;: [
+        &quot;ghcr.io/canner/wren-ai-service@sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;ghcr.io/canner/wren-ai-service&quot;: &quot;&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:25:13.316547155Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:25:13.24131328Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;5555/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;47301&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;web&quot;,
+      &quot;container_id&quot;: &quot;d1fb60418ea7ca977965049f43c0a56aa4f3c495369846da7351c905a0f63bb0&quot;,
+      &quot;image_id&quot;: &quot;sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3&quot;,
+      &quot;digests&quot;: [
+        &quot;ghcr.io/canner/wren-ui@sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;ghcr.io/canner/wren-ui&quot;: &quot;&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:12:10.215883907Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;3000/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;47302&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;ai-wrenai-20261109-181206-cc0d9-application-data&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-application-data/_data&quot;,
+          &quot;Destination&quot;: &quot;/app/data&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    }
+  ],
+  &quot;cleanup&quot;: {
+    &quot;kind&quot;: &quot;cleanup&quot;,
+    &quot;time&quot;: 1794220052.063971,
+    &quot;errors&quot;: [],
+    &quot;preserved_volumes&quot;: [
+      &quot;ai-wrenai-20261109-181206-cc0d9-application-data&quot;,
+      &quot;ai-wrenai-20261109-181206-cc0d9-vectors&quot;,
+      &quot;ai-wrenai-20261109-181206-cc0d9-business-postgres&quot;
+    ]
+  },
+  &quot;limits&quot;: [
+    &quot;实际自然语言生成 SQL，经 Ibis 查询 PostgreSQL，与独立 SQL 合计 200.75 一致；SQLite 线程与 Qdrant 768 维向量分别回读。&quot;,
+    &quot;原版 json_schema 不兼容 DeepSeek；运行了显式适配补丁，仅转换结构化请求，并在本地按原 schema 校验。普通文本步骤不改。&quot;,
+    &quot;推荐问题后台任务仍有 JSON 解析错误，未计入通过。&quot;,
+    &quot;AI 重启后旧 task 返回 HTTP 200 + failed/not found；SQLite 线程仍保留，新任务重试成功。任务缓存不是持久化工作流。&quot;,
+    &quot;allow_dry_plan_fallback 的全部降级分支尚未覆盖；本轮 SQL 通过实际执行和独立数据库结果校验。&quot;
+  ],
+  &quot;real_deepseek_executed&quot;: true,
+  &quot;defect_reproduction_cases&quot;: [],
+  &quot;positive_or_recovery_case_count&quot;: 6
+}</pre></details><p><a href="evidence/wrenai/20261109-181206-cc0d9/runtime-details.json">实际数据库、表结构与容器明细</a></p><details><summary>实测服务、镜像、架构、端口与内存</summary><div class="table"><table><thead><tr><th>运行角色</th><th>镜像 ID</th><th>架构</th><th>绑定端口</th><th>容器内存上限（字节）</th></tr></thead><tbody><tr><td>db</td><td>sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c</td><td>arm64</td><td><pre>{
+  &quot;5432/tcp&quot;: null
+}</pre></td><td>0</td></tr><tr><td>bootstrap</td><td>sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada</td><td>arm64</td><td><pre>{}</pre></td><td>0</td></tr><tr><td>engine</td><td>sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91</td><td>arm64</td><td><pre>{}</pre></td><td>0</td></tr><tr><td>ibis</td><td>sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940</td><td>arm64</td><td><pre>{
+  &quot;8000/tcp&quot;: null,
+  &quot;8888/tcp&quot;: null
+}</pre></td><td>0</td></tr><tr><td>vectors</td><td>sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974</td><td>arm64</td><td><pre>{
+  &quot;6333/tcp&quot;: null,
+  &quot;6334/tcp&quot;: null
+}</pre></td><td>0</td></tr><tr><td>api</td><td>sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f</td><td>arm64</td><td><pre>{
+  &quot;5555/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;47301&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>web</td><td>sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3</td><td>arm64</td><td><pre>{
+  &quot;3000/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;47302&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr></tbody></table></div></details><details><summary>本轮实际环境与版本</summary><pre>{
+  &quot;system&quot;: &quot;wrenai&quot;,
+  &quot;prefix&quot;: &quot;ai-wrenai-20261109-181206-cc0d9&quot;,
+  &quot;network&quot;: &quot;1969b1d24d88a6fccf3f5bdb537c30496e4b15af3a0a93a8b559312d19519aee&quot;,
+  &quot;roles&quot;: {
+    &quot;db&quot;: &quot;b7bc3ee41711f5b6e731746aa92a3c028addf897389f9dfd0b63fd1bd4aba261&quot;,
+    &quot;bootstrap&quot;: &quot;7882a87dbb623b3e0abc9d784483596b641f1505009e1385f21e4ebc906f3dff&quot;,
+    &quot;engine&quot;: &quot;3a5acbf323456873be91dee08d74fad04043ff74206a137226d5998914f97785&quot;,
+    &quot;ibis&quot;: &quot;d1f8807fc441ab5dd2bfc030d97f5322d4bf764ac4c84486b6e21840faf51c42&quot;,
+    &quot;vectors&quot;: &quot;02936e117bc88f5131678a8851b1e3063f0ca0c4b75cede9b4c86fc90d2d840c&quot;,
+    &quot;api&quot;: &quot;a59c061e6afe9516371888279c94b1cfe4bea5666d3b9b14f413d3cc31d99334&quot;,
+    &quot;web&quot;: &quot;d1fb60418ea7ca977965049f43c0a56aa4f3c495369846da7351c905a0f63bb0&quot;
+  },
+  &quot;volumes&quot;: [
+    &quot;ai-wrenai-20261109-181206-cc0d9-application-data&quot;,
+    &quot;ai-wrenai-20261109-181206-cc0d9-vectors&quot;,
+    &quot;ai-wrenai-20261109-181206-cc0d9-business-postgres&quot;
+  ],
+  &quot;ports&quot;: [
+    47301,
+    47302,
+    47301,
+    47301,
+    47301,
+    47301
+  ],
+  &quot;evidence_dir&quot;: &quot;evidence/wrenai/20261109-181206-cc0d9&quot;,
+  &quot;started&quot;: 1794219126.0324569
+}</pre><p><a href="evidence/wrenai/20261109-181206-cc0d9/deployment-events.json">镜像摘要、配置与启动记录</a></p></details><p><a href="evidence/wrenai/20261109-181206-cc0d9/application-runtime-details.json">application-runtime-details.json</a></p><p><a href="evidence/wrenai/20261109-181206-cc0d9/deepseek-json-schema-compat.patch">deepseek-json-schema-compat.patch</a></p><details><summary>本轮数据库版本、容量、表与中间件实际读数</summary><pre>{
+  &quot;sqlite&quot;: {
+    &quot;version&quot;: {
+      &quot;version&quot;: &quot;3.45.1&quot;
+    },
+    &quot;schema&quot;: [
+      {
+        &quot;name&quot;: &quot;api_history&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `api_history` (`id` varchar(255), `project_id` integer not null, `thread_id` varchar(255), `api_type` varchar(255) not null, `headers` json, `request_payload` json, `response_payload` json, `status_code` integer not null, `duration_ms` integer not null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP, foreign key(`project_id`) references `project`(`id`) on delete CASCADE, primary key (`id`))&quot;
+      },
+      {
+        &quot;name&quot;: &quot;asking_task&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `asking_task` (`id` integer not null primary key autoincrement, `query_id` varchar(255) not null, `question` text, `detail` json default &#x27;{}&#x27;, `thread_id` integer, `thread_response_id` integer, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP, foreign key(`thread_id`) references `thread`(`id`) on delete CASCADE, foreign key(`thread_response_id`) references `thread_response`(`id`) on delete CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;dashboard&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `dashboard` (`id` integer not null primary key autoincrement, `project_id` integer not null, `name` varchar(255) not null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP, `cache_enabled` boolean default &#x27;1&#x27;, `schedule_frequency` varchar(255) null default &#x27;NEVER&#x27;, `schedule_cron` varchar(255) null default null, `schedule_timezone` varchar(255) null default null, `next_scheduled_at` datetime null default null, foreign key(`project_id`) references `project`(`id`) on delete CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;dashboard_item&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `dashboard_item` (`id` integer not null primary key autoincrement, `dashboard_id` integer not null, `type` varchar(255) not null, `layout` json not null, `detail` json not null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP, `display_name` varchar(255) null, foreign key(`dashboard_id`) references `dashboard`(`id`) on delete CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;dashboard_item_refresh_job&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `dashboard_item_refresh_job` (`id` integer not null primary key autoincrement, `hash` varchar(255) not null, `dashboard_id` integer not null, `dashboard_item_id` integer not null, `started_at` datetime not null, `finished_at` datetime, `status` varchar(255) not null, `error_message` text, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP, foreign key(`dashboard_id`) references `dashboard`(`id`) on delete CASCADE, foreign key(`dashboard_item_id`) references `dashboard_item`(`id`) on delete CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;deploy_log&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `deploy_log` (`id` integer not null primary key autoincrement, `project_id` integer, `manifest` json, `hash` varchar(255), `status` varchar(255) null, `error` varchar(255) null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;instruction&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `instruction` (`id` integer not null primary key autoincrement, `project_id` integer not null, `instruction` text not null, `questions` json not null, `is_default` boolean not null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP, foreign key(`project_id`) references `project`(`id`) on delete CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;knex_migrations&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `knex_migrations` (`id` integer not null primary key autoincrement, `name` varchar(255), `batch` integer, `migration_time` datetime)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;knex_migrations_lock&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `knex_migrations_lock` (`index` integer not null primary key autoincrement, `is_locked` integer)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;learning&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `learning` (`id` integer not null primary key autoincrement, `user_id` varchar(255), `paths` text)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;metric&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `metric` (`id` integer not null primary key autoincrement, `project_id` integer, `name` varchar(255), `type` varchar(255), `cached` boolean, `refresh_time` varchar(255) null, `model_id` integer null, `metric_id` integer null, `properties` text null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;metric_measure&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE \&quot;metric_measure\&quot; (`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL, `metric_id` integer, `name` varchar(255), `expression` text, `granularity` varchar(255) NULL, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (`metric_id`) REFERENCES `metric` (`id`) ON DELETE CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;model&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `model` (`id` integer not null primary key autoincrement, `project_id` integer, `display_name` varchar(255), `source_table_name` varchar(255), `reference_name` varchar(255), `ref_sql` text, `cached` boolean, `refresh_time` varchar(255) null, `properties` text null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;model_column&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE \&quot;model_column\&quot; (`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL, `model_id` integer, `is_calculated` boolean, `display_name` varchar(255), `source_column_name` varchar(255), `reference_name` varchar(255), `aggregation` text NULL, `lineage` text NULL, `type` varchar(255) NULL, `not_null` boolean, `is_pk` boolean, `properties` text NULL, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (`model_id`) REFERENCES `model` (`id`) ON DELETE CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;model_nested_column&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `model_nested_column` (`id` integer not null primary key autoincrement, `model_id` integer, `column_id` integer, `column_path` varchar(255), `display_name` varchar(255), `source_column_name` varchar(255), `reference_name` varchar(255), `type` varchar(255) null, `properties` text null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP, foreign key(`column_id`) references `model_column`(`id`) on delete CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;project&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE \&quot;project\&quot; (`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL, `type` varchar(255), `display_name` varchar(255), `catalog` varchar(255), `schema` varchar(255), `sample_dataset` varchar(255) NULL, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `connection_info` json NULL, `language` varchar(255) default &#x27;EN&#x27;, `questions` json null, `query_id` varchar(255) null, `questions_status` varchar(255) null, `questions_error` json null, `version` varchar(255) null)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;relation&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE \&quot;relation\&quot; (`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL, `project_id` integer, `name` varchar(255), `join_type` varchar(255), `from_column_id` integer, `to_column_id` integer, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `properties` text null, FOREIGN KEY (`from_column_id`) REFERENCES `model_column` (`id`) ON DELETE CASCADE, FOREIGN KEY (`to_column_id`) REFERENCES `model_column` (`id`) ON DELETE CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;schema_change&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `schema_change` (`id` integer not null primary key autoincrement, `project_id` integer, `change` json null, `resolve` json null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;sql_pair&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE \&quot;sql_pair\&quot; (`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL, `project_id` integer NOT NULL, `sql` text NOT NULL, `question` varchar(1000) NOT NULL, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (`project_id`) REFERENCES `project` (`id`) ON DELETE CASCADE)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;sqlite_sequence&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE sqlite_sequence(name,seq)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;thread&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE \&quot;thread\&quot; (`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL, `project_id` integer, `summary` text, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `questions` json NULL, `query_id` varchar(255) NULL, `questions_status` varchar(255) NULL, `questions_error` json NULL)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;thread_response&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE \&quot;thread_response\&quot; (`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL, `thread_id` integer, `question` text, `breakdown_detail` json NULL, `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP, `sql` text NULL, `answer_detail` json DEFAULT &#x27;{}&#x27;, `view_id` integer NULL, `chart_detail` json NULL, `asking_task_id` integer NULL, `adjustment` json null, FOREIGN KEY (`thread_id`) REFERENCES `thread` (`id`) ON DELETE CASCADE, FOREIGN KEY (`asking_task_id`) REFERENCES `asking_task` (`id`) ON DELETE SET NULL)&quot;
+      },
+      {
+        &quot;name&quot;: &quot;view&quot;,
+        &quot;sql&quot;: &quot;CREATE TABLE `view` (`id` integer not null primary key autoincrement, `project_id` integer, `name` varchar(255), `statement` text, `cached` boolean, `refresh_time` varchar(255) null, `properties` text null, `created_at` datetime not null default CURRENT_TIMESTAMP, `updated_at` datetime not null default CURRENT_TIMESTAMP)&quot;
+      }
+    ],
+    &quot;counts&quot;: [
+      {
+        &quot;table&quot;: &quot;knex_migrations&quot;,
+        &quot;rows&quot;: 44
+      },
+      {
+        &quot;table&quot;: &quot;sqlite_sequence&quot;,
+        &quot;rows&quot;: 13
+      },
+      {
+        &quot;table&quot;: &quot;knex_migrations_lock&quot;,
+        &quot;rows&quot;: 1
+      },
+      {
+        &quot;table&quot;: &quot;model&quot;,
+        &quot;rows&quot;: 1
+      },
+      {
+        &quot;table&quot;: &quot;metric&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;view&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;deploy_log&quot;,
+        &quot;rows&quot;: 9
+      },
+      {
+        &quot;table&quot;: &quot;metric_measure&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;model_column&quot;,
+        &quot;rows&quot;: 4
+      },
+      {
+        &quot;table&quot;: &quot;relation&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;project&quot;,
+        &quot;rows&quot;: 1
+      },
+      {
+        &quot;table&quot;: &quot;schema_change&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;model_nested_column&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;learning&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;thread&quot;,
+        &quot;rows&quot;: 1
+      },
+      {
+        &quot;table&quot;: &quot;dashboard&quot;,
+        &quot;rows&quot;: 1
+      },
+      {
+        &quot;table&quot;: &quot;dashboard_item&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;instruction&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;sql_pair&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;dashboard_item_refresh_job&quot;,
+        &quot;rows&quot;: 0
+      },
+      {
+        &quot;table&quot;: &quot;asking_task&quot;,
+        &quot;rows&quot;: 5
+      },
+      {
+        &quot;table&quot;: &quot;thread_response&quot;,
+        &quot;rows&quot;: 1
+      },
+      {
+        &quot;table&quot;: &quot;api_history&quot;,
+        &quot;rows&quot;: 0
+      }
+    ]
+  },
+  &quot;qdrant&quot;: {
+    &quot;version&quot;: {
+      &quot;title&quot;: &quot;qdrant - vector search engine&quot;,
+      &quot;version&quot;: &quot;1.15.0&quot;,
+      &quot;commit&quot;: &quot;137b6c1e4a91320e4658987d47f235078fb0ab11&quot;
+    },
+    &quot;collections&quot;: [
+      {
+        &quot;name&quot;: &quot;view_questions&quot;,
+        &quot;info&quot;: {
+          &quot;result&quot;: {
+            &quot;status&quot;: &quot;green&quot;,
+            &quot;optimizer_status&quot;: &quot;ok&quot;,
+            &quot;indexed_vectors_count&quot;: 0,
+            &quot;points_count&quot;: 0,
+            &quot;segments_count&quot;: 2,
+            &quot;config&quot;: {
+              &quot;params&quot;: {
+                &quot;vectors&quot;: {
+                  &quot;size&quot;: 768,
+                  &quot;distance&quot;: &quot;Cosine&quot;,
+                  &quot;on_disk&quot;: true
+                },
+                &quot;shard_number&quot;: 1,
+                &quot;replication_factor&quot;: 1,
+                &quot;write_consistency_factor&quot;: 1,
+                &quot;on_disk_payload&quot;: true
+              },
+              &quot;hnsw_config&quot;: {
+                &quot;m&quot;: 0,
+                &quot;ef_construct&quot;: 100,
+                &quot;full_scan_threshold&quot;: 10000,
+                &quot;max_indexing_threads&quot;: 0,
+                &quot;on_disk&quot;: false,
+                &quot;payload_m&quot;: 16
+              },
+              &quot;optimizer_config&quot;: {
+                &quot;deleted_threshold&quot;: 0.2,
+                &quot;vacuum_min_vector_number&quot;: 1000,
+                &quot;default_segment_number&quot;: 0,
+                &quot;max_segment_size&quot;: null,
+                &quot;memmap_threshold&quot;: null,
+                &quot;indexing_threshold&quot;: 10000,
+                &quot;flush_interval_sec&quot;: 5,
+                &quot;max_optimization_threads&quot;: null
+              },
+              &quot;wal_config&quot;: {
+                &quot;wal_capacity_mb&quot;: 32,
+                &quot;wal_segments_ahead&quot;: 0
+              },
+              &quot;quantization_config&quot;: null,
+              &quot;strict_mode_config&quot;: {
+                &quot;enabled&quot;: false
+              }
+            },
+            &quot;payload_schema&quot;: {
+              &quot;project_id&quot;: {
+                &quot;data_type&quot;: &quot;keyword&quot;,
+                &quot;points&quot;: 0
+              }
+            }
+          },
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;time&quot;: 3.475e-05
+        },
+        &quot;vector_samples&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;table_descriptions&quot;,
+        &quot;info&quot;: {
+          &quot;result&quot;: {
+            &quot;status&quot;: &quot;green&quot;,
+            &quot;optimizer_status&quot;: &quot;ok&quot;,
+            &quot;indexed_vectors_count&quot;: 0,
+            &quot;points_count&quot;: 1,
+            &quot;segments_count&quot;: 2,
+            &quot;config&quot;: {
+              &quot;params&quot;: {
+                &quot;vectors&quot;: {
+                  &quot;size&quot;: 768,
+                  &quot;distance&quot;: &quot;Cosine&quot;,
+                  &quot;on_disk&quot;: true
+                },
+                &quot;shard_number&quot;: 1,
+                &quot;replication_factor&quot;: 1,
+                &quot;write_consistency_factor&quot;: 1,
+                &quot;on_disk_payload&quot;: true
+              },
+              &quot;hnsw_config&quot;: {
+                &quot;m&quot;: 0,
+                &quot;ef_construct&quot;: 100,
+                &quot;full_scan_threshold&quot;: 10000,
+                &quot;max_indexing_threads&quot;: 0,
+                &quot;on_disk&quot;: false,
+                &quot;payload_m&quot;: 16
+              },
+              &quot;optimizer_config&quot;: {
+                &quot;deleted_threshold&quot;: 0.2,
+                &quot;vacuum_min_vector_number&quot;: 1000,
+                &quot;default_segment_number&quot;: 0,
+                &quot;max_segment_size&quot;: null,
+                &quot;memmap_threshold&quot;: null,
+                &quot;indexing_threshold&quot;: 10000,
+                &quot;flush_interval_sec&quot;: 5,
+                &quot;max_optimization_threads&quot;: null
+              },
+              &quot;wal_config&quot;: {
+                &quot;wal_capacity_mb&quot;: 32,
+                &quot;wal_segments_ahead&quot;: 0
+              },
+              &quot;quantization_config&quot;: null,
+              &quot;strict_mode_config&quot;: {
+                &quot;enabled&quot;: false
+              }
+            },
+            &quot;payload_schema&quot;: {
+              &quot;project_id&quot;: {
+                &quot;data_type&quot;: &quot;keyword&quot;,
+                &quot;points&quot;: 0
+              }
+            }
+          },
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;time&quot;: 1.8125e-05
+        },
+        &quot;vector_samples&quot;: [
+          {
+            &quot;id&quot;: &quot;712ee85a-5c63-561b-8b43-627edc29d928&quot;,
+            &quot;dimension&quot;: 768
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;instructions&quot;,
+        &quot;info&quot;: {
+          &quot;result&quot;: {
+            &quot;status&quot;: &quot;green&quot;,
+            &quot;optimizer_status&quot;: &quot;ok&quot;,
+            &quot;indexed_vectors_count&quot;: 0,
+            &quot;points_count&quot;: 0,
+            &quot;segments_count&quot;: 2,
+            &quot;config&quot;: {
+              &quot;params&quot;: {
+                &quot;vectors&quot;: {
+                  &quot;size&quot;: 768,
+                  &quot;distance&quot;: &quot;Cosine&quot;,
+                  &quot;on_disk&quot;: true
+                },
+                &quot;shard_number&quot;: 1,
+                &quot;replication_factor&quot;: 1,
+                &quot;write_consistency_factor&quot;: 1,
+                &quot;on_disk_payload&quot;: true
+              },
+              &quot;hnsw_config&quot;: {
+                &quot;m&quot;: 0,
+                &quot;ef_construct&quot;: 100,
+                &quot;full_scan_threshold&quot;: 10000,
+                &quot;max_indexing_threads&quot;: 0,
+                &quot;on_disk&quot;: false,
+                &quot;payload_m&quot;: 16
+              },
+              &quot;optimizer_config&quot;: {
+                &quot;deleted_threshold&quot;: 0.2,
+                &quot;vacuum_min_vector_number&quot;: 1000,
+                &quot;default_segment_number&quot;: 0,
+                &quot;max_segment_size&quot;: null,
+                &quot;memmap_threshold&quot;: null,
+                &quot;indexing_threshold&quot;: 10000,
+                &quot;flush_interval_sec&quot;: 5,
+                &quot;max_optimization_threads&quot;: null
+              },
+              &quot;wal_config&quot;: {
+                &quot;wal_capacity_mb&quot;: 32,
+                &quot;wal_segments_ahead&quot;: 0
+              },
+              &quot;quantization_config&quot;: null,
+              &quot;strict_mode_config&quot;: {
+                &quot;enabled&quot;: false
+              }
+            },
+            &quot;payload_schema&quot;: {
+              &quot;project_id&quot;: {
+                &quot;data_type&quot;: &quot;keyword&quot;,
+                &quot;points&quot;: 0
+              }
+            }
+          },
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;time&quot;: 3.3458e-05
+        },
+        &quot;vector_samples&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;sql_pairs&quot;,
+        &quot;info&quot;: {
+          &quot;result&quot;: {
+            &quot;status&quot;: &quot;green&quot;,
+            &quot;optimizer_status&quot;: &quot;ok&quot;,
+            &quot;indexed_vectors_count&quot;: 0,
+            &quot;points_count&quot;: 0,
+            &quot;segments_count&quot;: 2,
+            &quot;config&quot;: {
+              &quot;params&quot;: {
+                &quot;vectors&quot;: {
+                  &quot;size&quot;: 768,
+                  &quot;distance&quot;: &quot;Cosine&quot;,
+                  &quot;on_disk&quot;: true
+                },
+                &quot;shard_number&quot;: 1,
+                &quot;replication_factor&quot;: 1,
+                &quot;write_consistency_factor&quot;: 1,
+                &quot;on_disk_payload&quot;: true
+              },
+              &quot;hnsw_config&quot;: {
+                &quot;m&quot;: 0,
+                &quot;ef_construct&quot;: 100,
+                &quot;full_scan_threshold&quot;: 10000,
+                &quot;max_indexing_threads&quot;: 0,
+                &quot;on_disk&quot;: false,
+                &quot;payload_m&quot;: 16
+              },
+              &quot;optimizer_config&quot;: {
+                &quot;deleted_threshold&quot;: 0.2,
+                &quot;vacuum_min_vector_number&quot;: 1000,
+                &quot;default_segment_number&quot;: 0,
+                &quot;max_segment_size&quot;: null,
+                &quot;memmap_threshold&quot;: null,
+                &quot;indexing_threshold&quot;: 10000,
+                &quot;flush_interval_sec&quot;: 5,
+                &quot;max_optimization_threads&quot;: null
+              },
+              &quot;wal_config&quot;: {
+                &quot;wal_capacity_mb&quot;: 32,
+                &quot;wal_segments_ahead&quot;: 0
+              },
+              &quot;quantization_config&quot;: null,
+              &quot;strict_mode_config&quot;: {
+                &quot;enabled&quot;: false
+              }
+            },
+            &quot;payload_schema&quot;: {
+              &quot;project_id&quot;: {
+                &quot;data_type&quot;: &quot;keyword&quot;,
+                &quot;points&quot;: 0
+              }
+            }
+          },
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;time&quot;: 1.2667e-05
+        },
+        &quot;vector_samples&quot;: []
+      },
+      {
+        &quot;name&quot;: &quot;project_meta&quot;,
+        &quot;info&quot;: {
+          &quot;result&quot;: {
+            &quot;status&quot;: &quot;green&quot;,
+            &quot;optimizer_status&quot;: &quot;ok&quot;,
+            &quot;indexed_vectors_count&quot;: 0,
+            &quot;points_count&quot;: 1,
+            &quot;segments_count&quot;: 2,
+            &quot;config&quot;: {
+              &quot;params&quot;: {
+                &quot;vectors&quot;: {
+                  &quot;size&quot;: 768,
+                  &quot;distance&quot;: &quot;Cosine&quot;,
+                  &quot;on_disk&quot;: true
+                },
+                &quot;shard_number&quot;: 1,
+                &quot;replication_factor&quot;: 1,
+                &quot;write_consistency_factor&quot;: 1,
+                &quot;on_disk_payload&quot;: true
+              },
+              &quot;hnsw_config&quot;: {
+                &quot;m&quot;: 0,
+                &quot;ef_construct&quot;: 100,
+                &quot;full_scan_threshold&quot;: 10000,
+                &quot;max_indexing_threads&quot;: 0,
+                &quot;on_disk&quot;: false,
+                &quot;payload_m&quot;: 16
+              },
+              &quot;optimizer_config&quot;: {
+                &quot;deleted_threshold&quot;: 0.2,
+                &quot;vacuum_min_vector_number&quot;: 1000,
+                &quot;default_segment_number&quot;: 0,
+                &quot;max_segment_size&quot;: null,
+                &quot;memmap_threshold&quot;: null,
+                &quot;indexing_threshold&quot;: 10000,
+                &quot;flush_interval_sec&quot;: 5,
+                &quot;max_optimization_threads&quot;: null
+              },
+              &quot;wal_config&quot;: {
+                &quot;wal_capacity_mb&quot;: 32,
+                &quot;wal_segments_ahead&quot;: 0
+              },
+              &quot;quantization_config&quot;: null,
+              &quot;strict_mode_config&quot;: {
+                &quot;enabled&quot;: false
+              }
+            },
+            &quot;payload_schema&quot;: {
+              &quot;project_id&quot;: {
+                &quot;data_type&quot;: &quot;keyword&quot;,
+                &quot;points&quot;: 0
+              }
+            }
+          },
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;time&quot;: 2.8666e-05
+        },
+        &quot;vector_samples&quot;: [
+          {
+            &quot;id&quot;: &quot;b8bab8c7-17dc-5466-993c-562aa92bc4e2&quot;,
+            &quot;dimension&quot;: 0
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Document&quot;,
+        &quot;info&quot;: {
+          &quot;result&quot;: {
+            &quot;status&quot;: &quot;green&quot;,
+            &quot;optimizer_status&quot;: &quot;ok&quot;,
+            &quot;indexed_vectors_count&quot;: 0,
+            &quot;points_count&quot;: 2,
+            &quot;segments_count&quot;: 2,
+            &quot;config&quot;: {
+              &quot;params&quot;: {
+                &quot;vectors&quot;: {
+                  &quot;size&quot;: 768,
+                  &quot;distance&quot;: &quot;Cosine&quot;,
+                  &quot;on_disk&quot;: true
+                },
+                &quot;shard_number&quot;: 1,
+                &quot;replication_factor&quot;: 1,
+                &quot;write_consistency_factor&quot;: 1,
+                &quot;on_disk_payload&quot;: true
+              },
+              &quot;hnsw_config&quot;: {
+                &quot;m&quot;: 0,
+                &quot;ef_construct&quot;: 100,
+                &quot;full_scan_threshold&quot;: 10000,
+                &quot;max_indexing_threads&quot;: 0,
+                &quot;on_disk&quot;: false,
+                &quot;payload_m&quot;: 16
+              },
+              &quot;optimizer_config&quot;: {
+                &quot;deleted_threshold&quot;: 0.2,
+                &quot;vacuum_min_vector_number&quot;: 1000,
+                &quot;default_segment_number&quot;: 0,
+                &quot;max_segment_size&quot;: null,
+                &quot;memmap_threshold&quot;: null,
+                &quot;indexing_threshold&quot;: 10000,
+                &quot;flush_interval_sec&quot;: 5,
+                &quot;max_optimization_threads&quot;: null
+              },
+              &quot;wal_config&quot;: {
+                &quot;wal_capacity_mb&quot;: 32,
+                &quot;wal_segments_ahead&quot;: 0
+              },
+              &quot;quantization_config&quot;: null,
+              &quot;strict_mode_config&quot;: {
+                &quot;enabled&quot;: false
+              }
+            },
+            &quot;payload_schema&quot;: {
+              &quot;project_id&quot;: {
+                &quot;data_type&quot;: &quot;keyword&quot;,
+                &quot;points&quot;: 0
+              }
+            }
+          },
+          &quot;status&quot;: &quot;ok&quot;,
+          &quot;time&quot;: 2.625e-05
+        },
+        &quot;vector_samples&quot;: [
+          {
+            &quot;id&quot;: &quot;72685ac4-1710-5dc4-8418-0224797568e8&quot;,
+            &quot;dimension&quot;: 768
+          },
+          {
+            &quot;id&quot;: &quot;eb675189-964e-5497-a411-dedaa9040d5c&quot;,
+            &quot;dimension&quot;: 768
+          }
+        ]
+      }
+    ]
+  },
+  &quot;api_image&quot;: {
+    &quot;id&quot;: &quot;sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f&quot;,
+    &quot;labels&quot;: {
+      &quot;ghcr.io/canner/wren-ai-service&quot;: &quot;&quot;
+    }
+  },
+  &quot;web_image&quot;: {
+    &quot;id&quot;: &quot;sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3&quot;,
+    &quot;labels&quot;: {
+      &quot;ghcr.io/canner/wren-ui&quot;: &quot;&quot;
+    }
+  },
+  &quot;engine_image&quot;: {
+    &quot;id&quot;: &quot;sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91&quot;,
+    &quot;labels&quot;: {
+      &quot;maintainer&quot;: &quot;https://www.canner.io/&quot;,
+      &quot;org.opencontainers.image.ref.name&quot;: &quot;ubuntu&quot;,
+      &quot;org.opencontainers.image.version&quot;: &quot;24.04&quot;
+    }
+  },
+  &quot;ibis_image&quot;: {
+    &quot;id&quot;: &quot;sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940&quot;,
+    &quot;labels&quot;: {
+      &quot;org.opencontainers.image.created&quot;: &quot;2025-11-19T08:34:25.962Z&quot;,
+      &quot;org.opencontainers.image.description&quot;: &quot;🤖 The Semantic Engine for Model Context Protocol(MCP) Clients and AI Agents 🔥&quot;,
+      &quot;org.opencontainers.image.licenses&quot;: &quot;Apache-2.0&quot;,
+      &quot;org.opencontainers.image.revision&quot;: &quot;d759d810d24be4a75667243d7b7662b5e23e3934&quot;,
+      &quot;org.opencontainers.image.source&quot;: &quot;https://github.com/Canner/wren-engine&quot;,
+      &quot;org.opencontainers.image.title&quot;: &quot;wren-engine&quot;,
+      &quot;org.opencontainers.image.url&quot;: &quot;https://github.com/Canner/wren-engine&quot;,
+      &quot;org.opencontainers.image.version&quot;: &quot;main&quot;
+    }
+  },
+  &quot;web&quot;: {
+    &quot;status&quot;: 200,
+    &quot;bytes&quot;: 3073,
+    &quot;sha256&quot;: &quot;bb7c0311a2526d42e0a2915a15799b5812b72eed5a35cc63d6c15ad35f1f00b8&quot;
+  }
+}</pre></details><p>WrenAI 的 <code>_ask_results</code> 是 TTLCache；<code>allow_dry_plan_fallback</code> 默认开启。它们是已定位的源码行为，尚不能直接定性为 bug。本轮已验证：AI 服务重启后旧任务返回 failed/not found，SQLite 线程仍在，新任务可重试成功。SQL 降级的全部分支仍未覆盖；本轮正例必须通过实际 SQL 执行和独立数据库结果比对。</p><details><summary>本轮原始执行记录（含失败尝试）</summary><details><summary>test-182003-16a1</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/wrenai/20261109-181206-cc0d9/test-182003-16a1/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219603.825025,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM project&quot;,
+    &quot;rows&quot;: [],
+    &quot;label&quot;: &quot;projects before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219604.052516,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id,type FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;type&quot;: &quot;POSTGRES&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;project after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219604.052706,
+    &quot;case&quot;: &quot;datasource_persisted_in_sqlite&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;type&quot;: &quot;POSTGRES&quot;
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219604.086711,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [],
+    &quot;label&quot;: &quot;models before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219605.4835489,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;models after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219605.483791,
+    &quot;case&quot;: &quot;semantic_model_persisted&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ]
+    }
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py\&quot;, line 33, in &lt;module&gt;\n    task,sql,result=ask(&#x27;What is the total amount of paid orders? Exclude cancelled orders.&#x27;)\n                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py\&quot;, line 21, in ask\n    if result[&#x27;status&#x27;] in [&#x27;FINISHED&#x27;,&#x27;FAILED&#x27;,&#x27;STOPPED&#x27;]:break\n       ~~~~~~^^^^^^^^^^\nTypeError: &#x27;NoneType&#x27; object is not subscriptable\n&quot;</pre></details><details><summary>test-182043-74ec</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/wrenai/20261109-181206-cc0d9/test-182043-74ec/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219643.4694881,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;projects before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219643.505729,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id,type FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;type&quot;: &quot;POSTGRES&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;project after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219643.505905,
+    &quot;case&quot;: &quot;datasource_persisted_in_sqlite&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;type&quot;: &quot;POSTGRES&quot;
+        }
+      ],
+      &quot;created_this_attempt&quot;: false
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219643.5372841,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;models before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219644.623426,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;models after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219644.623641,
+    &quot;case&quot;: &quot;semantic_model_persisted&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;created_this_attempt&quot;: false
+    }
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py\&quot;, line 35, in &lt;module&gt;\n    task,sql,result=ask(&#x27;What is the total amount of paid orders? Exclude cancelled orders.&#x27;)\n                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py\&quot;, line 23, in ask\n    assert result[&#x27;status&#x27;]==&#x27;FINISHED&#x27; and result[&#x27;candidates&#x27;],result\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {&#x27;status&#x27;: &#x27;FAILED&#x27;, &#x27;candidates&#x27;: [], &#x27;error&#x27;: {&#x27;code&#x27;: &#x27;OTHERS&#x27;, &#x27;message&#x27;: &#x27;litellm.BadRequestError: OpenAIException - This response_format type is unavailable now (request_id: 227d125e-cdbf-4e3b-ae99-90baf296eb2c)&#x27;}, &#x27;retrievedTables&#x27;: None, &#x27;queryId&#x27;: &#x27;0be1c641-15c5-43aa-b81d-204e3279909f&#x27;}\n&quot;</pre></details><details><summary>test-182200-101d</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/wrenai/20261109-181206-cc0d9/test-182200-101d/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219720.1019,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;projects before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219720.136812,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id,type FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;type&quot;: &quot;POSTGRES&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;project after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219720.137017,
+    &quot;case&quot;: &quot;datasource_persisted_in_sqlite&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;type&quot;: &quot;POSTGRES&quot;
+        }
+      ],
+      &quot;created_this_attempt&quot;: false
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219720.185175,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;models before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219721.2890408,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;models after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219721.289241,
+    &quot;case&quot;: &quot;semantic_model_persisted&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;created_this_attempt&quot;: false
+    }
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py\&quot;, line 35, in &lt;module&gt;\n    task,sql,result=ask(&#x27;What is the total amount of paid orders? Exclude cancelled orders.&#x27;)\n                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py\&quot;, line 23, in ask\n    assert result[&#x27;status&#x27;]==&#x27;FINISHED&#x27; and result[&#x27;candidates&#x27;],result\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {&#x27;status&#x27;: &#x27;FAILED&#x27;, &#x27;candidates&#x27;: [], &#x27;error&#x27;: {&#x27;code&#x27;: &#x27;OTHERS&#x27;, &#x27;message&#x27;: \&quot;litellm.BadRequestError: OpenAIException - Prompt must contain the word &#x27;json&#x27; in some form to use &#x27;response_format&#x27; of type &#x27;json_object&#x27;. (request_id: aaabe08b-75a0-47fa-98bb-3d9fdb3df442)\&quot;}, &#x27;retrievedTables&#x27;: None, &#x27;queryId&#x27;: &#x27;c8aa8b27-5b98-4594-8017-7f28886f8fdb&#x27;}\n&quot;</pre></details><details><summary>test-182346-6c9e</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/wrenai/20261109-181206-cc0d9/test-182346-6c9e/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219826.948823,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;projects before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219826.985458,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id,type FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;type&quot;: &quot;POSTGRES&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;project after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219826.9856598,
+    &quot;case&quot;: &quot;datasource_persisted_in_sqlite&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;type&quot;: &quot;POSTGRES&quot;
+        }
+      ],
+      &quot;created_this_attempt&quot;: false
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219827.017591,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;models before&quot;
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py\&quot;, line 33, in &lt;module&gt;\n    else:gql(&#x27;mutation{deploy(force:true)}&#x27;)\n         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py\&quot;, line 10, in gql\n    if not allow_error:assert not body.get(&#x27;errors&#x27;),body\n                              ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {&#x27;errors&#x27;: [{&#x27;locations&#x27;: [{&#x27;line&#x27;: 1, &#x27;column&#x27;: 10}], &#x27;path&#x27;: [&#x27;deploy&#x27;], &#x27;message&#x27;: &#x27;getaddrinfo EAI_AGAIN wren-ai-service&#x27;, &#x27;extensions&#x27;: {&#x27;code&#x27;: &#x27;INTERNAL_SERVER_ERROR&#x27;, &#x27;message&#x27;: &#x27;getaddrinfo EAI_AGAIN wren-ai-service&#x27;, &#x27;shortMessage&#x27;: &#x27;Internal server error&#x27;}}], &#x27;data&#x27;: None}\n&quot;</pre></details><details><summary>test-182437-ae63</summary><pre>{
+  &quot;passed&quot;: true,
+  &quot;test&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py&quot;,
+  &quot;test_sha256_at_run&quot;: &quot;bf292ac3aeb0a7f7aae7fabadbc483ca7d32eb0fec729a4ad8466fcd7b87e7c3&quot;,
+  &quot;cases&quot;: [
+    &quot;datasource_persisted_in_sqlite&quot;,
+    &quot;semantic_model_persisted&quot;,
+    &quot;real_text_to_sql_and_execution&quot;,
+    &quot;question_thread_persistence&quot;,
+    &quot;database_read_outage_and_recovery&quot;,
+    &quot;ai_restart_retry_and_sqlite_persistence&quot;
+  ],
+  &quot;real_embeddings&quot;: true,
+  &quot;real_deepseek&quot;: true,
+  &quot;generated_sql&quot;: &quot;SELECT\n  SUM(\&quot;public_orders\&quot;.\&quot;amount\&quot;) AS \&quot;total_amount\&quot;\nFROM\n  \&quot;public_orders\&quot;\nWHERE\n  lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) = lower(&#x27;paid&#x27;)\n  AND lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) &lt;&gt; lower(&#x27;cancelled&#x27;)&quot;
+}</pre><p><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219877.114788,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;projects before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219877.148724,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id,type FROM project&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;type&quot;: &quot;POSTGRES&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;project after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219877.148934,
+    &quot;case&quot;: &quot;datasource_persisted_in_sqlite&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;type&quot;: &quot;POSTGRES&quot;
+        }
+      ],
+      &quot;created_this_attempt&quot;: false
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219877.181537,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;models before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219878.244357,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;models after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219878.2446132,
+    &quot;case&quot;: &quot;semantic_model_persisted&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;created_this_attempt&quot;: false
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219890.379096,
+    &quot;query&quot;: &quot;SELECT sum(amount) AS total FROM orders WHERE status=&#x27;paid&#x27;&quot;,
+    &quot;database&quot;: &quot;research&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;total&quot;: 200.75
+      }
+    ],
+    &quot;label&quot;: &quot;independent business SQL oracle&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219890.379349,
+    &quot;case&quot;: &quot;real_text_to_sql_and_execution&quot;,
+    &quot;facts&quot;: {
+      &quot;generated_sql&quot;: &quot;SELECT\n  SUM(\&quot;public_orders\&quot;.\&quot;amount\&quot;) AS \&quot;total_amount\&quot;\nFROM\n  \&quot;public_orders\&quot;\nWHERE\n  lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) = lower(&#x27;paid&#x27;)\n  AND lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) &lt;&gt; lower(&#x27;cancelled&#x27;)&quot;,
+      &quot;application_result&quot;: {
+        &quot;correlationId&quot;: &quot;cf6be589-d72e-401b-bda5-144883f87dc4&quot;,
+        &quot;cacheHit&quot;: false,
+        &quot;override&quot;: false,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;total_amount&quot;,
+            &quot;type&quot;: &quot;decimal128(38, 9)&quot;
+          }
+        ],
+        &quot;data&quot;: [
+          [
+            &quot;200.75&quot;
+          ]
+        ]
+      },
+      &quot;independent_database_result&quot;: [
+        {
+          &quot;total&quot;: 200.75
+        }
+      ],
+      &quot;model_result&quot;: {
+        &quot;status&quot;: &quot;FINISHED&quot;,
+        &quot;candidates&quot;: [
+          {
+            &quot;sql&quot;: &quot;SELECT\n  SUM(\&quot;public_orders\&quot;.\&quot;amount\&quot;) AS \&quot;total_amount\&quot;\nFROM\n  \&quot;public_orders\&quot;\nWHERE\n  lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) = lower(&#x27;paid&#x27;)\n  AND lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) &lt;&gt; lower(&#x27;cancelled&#x27;)&quot;,
+            &quot;type&quot;: &quot;LLM&quot;
+          }
+        ],
+        &quot;error&quot;: null,
+        &quot;retrievedTables&quot;: [
+          &quot;public_orders&quot;
+        ],
+        &quot;queryId&quot;: &quot;da8870df-7501-4144-8101-44fe94b2ca93&quot;
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219890.412964,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM thread&quot;,
+    &quot;rows&quot;: [],
+    &quot;label&quot;: &quot;thread before&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219890.472268,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM thread&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;thread after&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219890.506059,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id,thread_id FROM thread_response&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;thread_id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;persisted thread response&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219890.506328,
+    &quot;case&quot;: &quot;question_thread_persistence&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ],
+      &quot;responses&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;thread_id&quot;: 1
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;fault_injection&quot;,
+    &quot;time&quot;: 1794219890.506454,
+    &quot;service&quot;: &quot;business-postgres&quot;,
+    &quot;action&quot;: &quot;stop&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;recovery&quot;,
+    &quot;time&quot;: 1794219893.1641731,
+    &quot;service&quot;: &quot;business-postgres&quot;,
+    &quot;action&quot;: &quot;start&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219893.227802,
+    &quot;query&quot;: &quot;SELECT id,customer,amount,status FROM orders ORDER BY id&quot;,
+    &quot;database&quot;: &quot;research&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;customer&quot;: &quot;Alice&quot;,
+        &quot;amount&quot;: 120.5,
+        &quot;status&quot;: &quot;paid&quot;
+      },
+      {
+        &quot;id&quot;: 2,
+        &quot;customer&quot;: &quot;Bob&quot;,
+        &quot;amount&quot;: 80.25,
+        &quot;status&quot;: &quot;paid&quot;
+      },
+      {
+        &quot;id&quot;: 3,
+        &quot;customer&quot;: &quot;Chris&quot;,
+        &quot;amount&quot;: 99.0,
+        &quot;status&quot;: &quot;cancelled&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;orders unchanged by failed read&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219893.228157,
+    &quot;case&quot;: &quot;database_read_outage_and_recovery&quot;,
+    &quot;facts&quot;: {
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;customer&quot;: &quot;Alice&quot;,
+          &quot;amount&quot;: 120.5,
+          &quot;status&quot;: &quot;paid&quot;
+        },
+        {
+          &quot;id&quot;: 2,
+          &quot;customer&quot;: &quot;Bob&quot;,
+          &quot;amount&quot;: 80.25,
+          &quot;status&quot;: &quot;paid&quot;
+        },
+        {
+          &quot;id&quot;: 3,
+          &quot;customer&quot;: &quot;Chris&quot;,
+          &quot;amount&quot;: 99.0,
+          &quot;status&quot;: &quot;cancelled&quot;
+        }
+      ],
+      &quot;recovered_result&quot;: {
+        &quot;correlationId&quot;: &quot;782b2f6c-600b-4ad6-a586-631186be2d4f&quot;,
+        &quot;cacheHit&quot;: false,
+        &quot;override&quot;: false,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;total_amount&quot;,
+            &quot;type&quot;: &quot;decimal128(38, 9)&quot;
+          }
+        ],
+        &quot;data&quot;: [
+          [
+            &quot;200.75&quot;
+          ]
+        ]
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;restart&quot;,
+    &quot;time&quot;: 1794219893.22833,
+    &quot;service&quot;: &quot;ai&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794219917.489079,
+    &quot;description&quot;: &quot;old in-memory task after AI restart&quot;,
+    &quot;status&quot;: 200,
+    &quot;result&quot;: {
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;rephrased_question&quot;: null,
+      &quot;intent_reasoning&quot;: null,
+      &quot;sql_generation_reasoning&quot;: null,
+      &quot;type&quot;: &quot;TEXT_TO_SQL&quot;,
+      &quot;retrieved_tables&quot;: null,
+      &quot;response&quot;: null,
+      &quot;invalid_sql&quot;: null,
+      &quot;error&quot;: {
+        &quot;code&quot;: &quot;OTHERS&quot;,
+        &quot;message&quot;: &quot;da8870df-7501-4144-8101-44fe94b2ca93 is not found&quot;
+      },
+      &quot;trace_id&quot;: null
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794219929.6691442,
+    &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+    &quot;query&quot;: &quot;SELECT id FROM thread&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;thread after AI restart&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794219929.669448,
+    &quot;case&quot;: &quot;ai_restart_retry_and_sqlite_persistence&quot;,
+    &quot;facts&quot;: {
+      &quot;old_task_status&quot;: 200,
+      &quot;old_task_result&quot;: {
+        &quot;status&quot;: &quot;failed&quot;,
+        &quot;rephrased_question&quot;: null,
+        &quot;intent_reasoning&quot;: null,
+        &quot;sql_generation_reasoning&quot;: null,
+        &quot;type&quot;: &quot;TEXT_TO_SQL&quot;,
+        &quot;retrieved_tables&quot;: null,
+        &quot;response&quot;: null,
+        &quot;invalid_sql&quot;: null,
+        &quot;error&quot;: {
+          &quot;code&quot;: &quot;OTHERS&quot;,
+          &quot;message&quot;: &quot;da8870df-7501-4144-8101-44fe94b2ca93 is not found&quot;
+        },
+        &quot;trace_id&quot;: null
+      },
+      &quot;retry_result&quot;: {
+        &quot;correlationId&quot;: &quot;d30f5e99-8aad-4797-ae51-861f40aabd29&quot;,
+        &quot;cacheHit&quot;: false,
+        &quot;override&quot;: false,
+        &quot;columns&quot;: [
+          {
+            &quot;name&quot;: &quot;total_amount&quot;,
+            &quot;type&quot;: &quot;decimal128(38, 9)&quot;
+          }
+        ],
+        &quot;data&quot;: [
+          [
+            &quot;200.75&quot;
+          ]
+        ]
+      },
+      &quot;persisted_threads&quot;: [
+        {
+          &quot;id&quot;: 1
+        }
+      ]
+    }
+  }
+]</pre></details></details></details><h3 id="wrenai-behavior">本轮 behavior 与状态证据</h3><p class="reading-note">展开一个场景，即可查看图、实际接口、数据库前后状态和测试代码。图中的箭头只表示客户端记录的请求顺序。</p><details class="case" data-model-source="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea"><summary>本轮 behavior：语义模型持久化</summary><p class="reading-note">场景 ID：<code>semantic_model_persisted</code>；来源：evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63</p><p><a href="models/ai-wrenai-semantic_model_persisted-test-182437-ae63-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea" loading="lazy" title="semantic_model_persisted" src="models/ai-wrenai-semantic_model_persisted-test-182437-ae63-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/4</a></td></tr></tbody></table></div><p><a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/semantic_model_persisted/behavior.sysml">SysML 模型</a> · <a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/semantic_model_persisted/behavior.json">模型 JSON</a> · <a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>bf292ac3aeb0a7f7aae7fabadbc483ca7d32eb0fec729a4ad8466fcd7b87e7c3</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/6&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;created_this_attempt&quot;: false
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/3&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794219877.181537,
+        &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+        &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: 1
+          }
+        ],
+        &quot;label&quot;: &quot;models before&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/5&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794219878.244357,
+        &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+        &quot;query&quot;: &quot;SELECT id FROM model&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: 1
+          }
+        ],
+        &quot;label&quot;: &quot;models after&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea"><summary>本轮 behavior：自然语言生成 SQL 并实际执行</summary><p class="reading-note">场景 ID：<code>real_text_to_sql_and_execution</code>；来源：evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63</p><p><a href="models/ai-wrenai-real_text_to_sql_and_execution-test-182437-ae63-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea" loading="lazy" title="real_text_to_sql_and_execution" src="models/ai-wrenai-real_text_to_sql_and_execution-test-182437-ae63-p1.html"></iframe><p><a href="models/ai-wrenai-real_text_to_sql_and_execution-test-182437-ae63-p2.html">打开完整行为图</a></p><iframe data-source-sha256="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea" loading="lazy" title="real_text_to_sql_and_execution" src="models/ai-wrenai-real_text_to_sql_and_execution-test-182437-ae63-p2.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/7</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/8</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/9</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/10</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/11</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/12</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/13</a></td></tr></tbody></table></div><p><a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/real_text_to_sql_and_execution/behavior.sysml">SysML 模型</a> · <a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/real_text_to_sql_and_execution/behavior.json">模型 JSON</a> · <a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>bf292ac3aeb0a7f7aae7fabadbc483ca7d32eb0fec729a4ad8466fcd7b87e7c3</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/15&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;generated_sql&quot;: &quot;SELECT\n  SUM(\&quot;public_orders\&quot;.\&quot;amount\&quot;) AS \&quot;total_amount\&quot;\nFROM\n  \&quot;public_orders\&quot;\nWHERE\n  lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) = lower(&#x27;paid&#x27;)\n  AND lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) &lt;&gt; lower(&#x27;cancelled&#x27;)&quot;,
+    &quot;application_result&quot;: {
+      &quot;correlationId&quot;: &quot;cf6be589-d72e-401b-bda5-144883f87dc4&quot;,
+      &quot;cacheHit&quot;: false,
+      &quot;override&quot;: false,
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;total_amount&quot;,
+          &quot;type&quot;: &quot;decimal128(38, 9)&quot;
+        }
+      ],
+      &quot;data&quot;: [
+        [
+          &quot;200.75&quot;
+        ]
+      ]
+    },
+    &quot;independent_database_result&quot;: [
+      {
+        &quot;total&quot;: 200.75
+      }
+    ],
+    &quot;model_result&quot;: {
+      &quot;status&quot;: &quot;FINISHED&quot;,
+      &quot;candidates&quot;: [
+        {
+          &quot;sql&quot;: &quot;SELECT\n  SUM(\&quot;public_orders\&quot;.\&quot;amount\&quot;) AS \&quot;total_amount\&quot;\nFROM\n  \&quot;public_orders\&quot;\nWHERE\n  lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) = lower(&#x27;paid&#x27;)\n  AND lower(\&quot;public_orders\&quot;.\&quot;status\&quot;) &lt;&gt; lower(&#x27;cancelled&#x27;)&quot;,
+          &quot;type&quot;: &quot;LLM&quot;
+        }
+      ],
+      &quot;error&quot;: null,
+      &quot;retrievedTables&quot;: [
+        &quot;public_orders&quot;
+      ],
+      &quot;queryId&quot;: &quot;da8870df-7501-4144-8101-44fe94b2ca93&quot;
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/14&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794219890.379096,
+        &quot;query&quot;: &quot;SELECT sum(amount) AS total FROM orders WHERE status=&#x27;paid&#x27;&quot;,
+        &quot;database&quot;: &quot;research&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;total&quot;: 200.75
+          }
+        ],
+        &quot;label&quot;: &quot;independent business SQL oracle&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea"><summary>本轮 behavior：问答线程持久化</summary><p class="reading-note">场景 ID：<code>question_thread_persistence</code>；来源：evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63</p><p><a href="models/ai-wrenai-question_thread_persistence-test-182437-ae63-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea" loading="lazy" title="question_thread_persistence" src="models/ai-wrenai-question_thread_persistence-test-182437-ae63-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/17</a></td></tr></tbody></table></div><p><a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/question_thread_persistence/behavior.sysml">SysML 模型</a> · <a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/question_thread_persistence/behavior.json">模型 JSON</a> · <a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>bf292ac3aeb0a7f7aae7fabadbc483ca7d32eb0fec729a4ad8466fcd7b87e7c3</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/20&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [],
+    &quot;after&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ],
+    &quot;responses&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;thread_id&quot;: 1
+      }
+    ]
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/16&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794219890.412964,
+        &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+        &quot;query&quot;: &quot;SELECT id FROM thread&quot;,
+        &quot;rows&quot;: [],
+        &quot;label&quot;: &quot;thread before&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/18&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794219890.472268,
+        &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+        &quot;query&quot;: &quot;SELECT id FROM thread&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: 1
+          }
+        ],
+        &quot;label&quot;: &quot;thread after&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/19&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794219890.506059,
+        &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+        &quot;query&quot;: &quot;SELECT id,thread_id FROM thread_response&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: 1,
+            &quot;thread_id&quot;: 1
+          }
+        ],
+        &quot;label&quot;: &quot;persisted thread response&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea"><summary>本轮 behavior：数据源读取失败与恢复</summary><p class="reading-note">场景 ID：<code>database_read_outage_and_recovery</code>；来源：evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63</p><p><a href="models/ai-wrenai-database_read_outage_and_recovery-test-182437-ae63-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea" loading="lazy" title="database_read_outage_and_recovery" src="models/ai-wrenai-database_read_outage_and_recovery-test-182437-ae63-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/22</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/24</a></td></tr></tbody></table></div><p><a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/database_read_outage_and_recovery/behavior.sysml">SysML 模型</a> · <a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/database_read_outage_and_recovery/behavior.json">模型 JSON</a> · <a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>bf292ac3aeb0a7f7aae7fabadbc483ca7d32eb0fec729a4ad8466fcd7b87e7c3</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/26&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;after&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;customer&quot;: &quot;Alice&quot;,
+        &quot;amount&quot;: 120.5,
+        &quot;status&quot;: &quot;paid&quot;
+      },
+      {
+        &quot;id&quot;: 2,
+        &quot;customer&quot;: &quot;Bob&quot;,
+        &quot;amount&quot;: 80.25,
+        &quot;status&quot;: &quot;paid&quot;
+      },
+      {
+        &quot;id&quot;: 3,
+        &quot;customer&quot;: &quot;Chris&quot;,
+        &quot;amount&quot;: 99.0,
+        &quot;status&quot;: &quot;cancelled&quot;
+      }
+    ],
+    &quot;recovered_result&quot;: {
+      &quot;correlationId&quot;: &quot;782b2f6c-600b-4ad6-a586-631186be2d4f&quot;,
+      &quot;cacheHit&quot;: false,
+      &quot;override&quot;: false,
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;total_amount&quot;,
+          &quot;type&quot;: &quot;decimal128(38, 9)&quot;
+        }
+      ],
+      &quot;data&quot;: [
+        [
+          &quot;200.75&quot;
+        ]
+      ]
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/21&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;fault_injection&quot;,
+        &quot;time&quot;: 1794219890.506454,
+        &quot;service&quot;: &quot;business-postgres&quot;,
+        &quot;action&quot;: &quot;stop&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/23&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;recovery&quot;,
+        &quot;time&quot;: 1794219893.1641731,
+        &quot;service&quot;: &quot;business-postgres&quot;,
+        &quot;action&quot;: &quot;start&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/25&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794219893.227802,
+        &quot;query&quot;: &quot;SELECT id,customer,amount,status FROM orders ORDER BY id&quot;,
+        &quot;database&quot;: &quot;research&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: 1,
+            &quot;customer&quot;: &quot;Alice&quot;,
+            &quot;amount&quot;: 120.5,
+            &quot;status&quot;: &quot;paid&quot;
+          },
+          {
+            &quot;id&quot;: 2,
+            &quot;customer&quot;: &quot;Bob&quot;,
+            &quot;amount&quot;: 80.25,
+            &quot;status&quot;: &quot;paid&quot;
+          },
+          {
+            &quot;id&quot;: 3,
+            &quot;customer&quot;: &quot;Chris&quot;,
+            &quot;amount&quot;: 99.0,
+            &quot;status&quot;: &quot;cancelled&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;orders unchanged by failed read&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea"><summary>本轮 behavior：AI 重启后重新提问与 SQLite 状态保留</summary><p class="reading-note">场景 ID：<code>ai_restart_retry_and_sqlite_persistence</code>；来源：evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63</p><p><a href="models/ai-wrenai-ai_restart_retry_and_sqlite_persistence-test-182437-ae63-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea" loading="lazy" title="ai_restart_retry_and_sqlite_persistence" src="models/ai-wrenai-ai_restart_retry_and_sqlite_persistence-test-182437-ae63-p1.html"></iframe><p><a href="models/ai-wrenai-ai_restart_retry_and_sqlite_persistence-test-182437-ae63-p2.html">打开完整行为图</a></p><iframe data-source-sha256="a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea" loading="lazy" title="ai_restart_retry_and_sqlite_persistence" src="models/ai-wrenai-ai_restart_retry_and_sqlite_persistence-test-182437-ae63-p2.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:47301/v1/asks/da8870df-7501-4144-8101-44fe94b2ca93/result</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/28</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/30</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/31</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/32</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/33</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/34</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/35</a></td></tr><tr><td>POST http://127.0.0.1:47302/api/graphql</td><td>200</td><td><a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json">/36</a></td></tr></tbody></table></div><p><a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/ai_restart_retry_and_sqlite_persistence/behavior.sysml">SysML 模型</a> · <a href="models/wrenai/20261109-181206-cc0d9/test-182437-ae63/ai_restart_retry_and_sqlite_persistence/behavior.json">模型 JSON</a> · <a href="evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>bf292ac3aeb0a7f7aae7fabadbc483ca7d32eb0fec729a4ad8466fcd7b87e7c3</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/38&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;old_task_status&quot;: 200,
+    &quot;old_task_result&quot;: {
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;rephrased_question&quot;: null,
+      &quot;intent_reasoning&quot;: null,
+      &quot;sql_generation_reasoning&quot;: null,
+      &quot;type&quot;: &quot;TEXT_TO_SQL&quot;,
+      &quot;retrieved_tables&quot;: null,
+      &quot;response&quot;: null,
+      &quot;invalid_sql&quot;: null,
+      &quot;error&quot;: {
+        &quot;code&quot;: &quot;OTHERS&quot;,
+        &quot;message&quot;: &quot;da8870df-7501-4144-8101-44fe94b2ca93 is not found&quot;
+      },
+      &quot;trace_id&quot;: null
+    },
+    &quot;retry_result&quot;: {
+      &quot;correlationId&quot;: &quot;d30f5e99-8aad-4797-ae51-861f40aabd29&quot;,
+      &quot;cacheHit&quot;: false,
+      &quot;override&quot;: false,
+      &quot;columns&quot;: [
+        {
+          &quot;name&quot;: &quot;total_amount&quot;,
+          &quot;type&quot;: &quot;decimal128(38, 9)&quot;
+        }
+      ],
+      &quot;data&quot;: [
+        [
+          &quot;200.75&quot;
+        ]
+      ]
+    },
+    &quot;persisted_threads&quot;: [
+      {
+        &quot;id&quot;: 1
+      }
+    ]
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/27&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;restart&quot;,
+        &quot;time&quot;: 1794219893.22833,
+        &quot;service&quot;: &quot;ai&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/29&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;state_snapshot&quot;,
+        &quot;time&quot;: 1794219917.489079,
+        &quot;description&quot;: &quot;old in-memory task after AI restart&quot;,
+        &quot;status&quot;: 200,
+        &quot;result&quot;: {
+          &quot;status&quot;: &quot;failed&quot;,
+          &quot;rephrased_question&quot;: null,
+          &quot;intent_reasoning&quot;: null,
+          &quot;sql_generation_reasoning&quot;: null,
+          &quot;type&quot;: &quot;TEXT_TO_SQL&quot;,
+          &quot;retrieved_tables&quot;: null,
+          &quot;response&quot;: null,
+          &quot;invalid_sql&quot;: null,
+          &quot;error&quot;: {
+            &quot;code&quot;: &quot;OTHERS&quot;,
+            &quot;message&quot;: &quot;da8870df-7501-4144-8101-44fe94b2ca93 is not found&quot;
+          },
+          &quot;trace_id&quot;: null
+        }
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/37&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794219929.6691442,
+        &quot;database&quot;: &quot;SQLite /app/data/db.sqlite3&quot;,
+        &quot;query&quot;: &quot;SELECT id FROM thread&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: 1
+          }
+        ],
+        &quot;label&quot;: &quot;thread after AI restart&quot;
+      }
+    }
+  ]
+}</pre></details></section><nav class="pager" aria-label="翻页"><a rel="prev" href="report-weknora.html">上一页：WeKnora</a><span class="page-count">11 / 14</span><a class="next" rel="next" href="report-immich.html">下一页：Immich</a></nav><nav class="page-numbers" aria-label="按页码跳转"><a href="report.html" aria-label="第 1 页：概览与取舍">1</a><a href="report-statistics.html" aria-label="第 2 页：规模与接口统计">2</a><a href="report-petclinic.html" aria-label="第 3 页：Spring Petclinic Microservices">3</a><a href="report-quarkus.html" aria-label="第 4 页：Quarkus Super Heroes">4</a><a href="report-banking.html" aria-label="第 5 页：Online Banking">5</a><a href="report-eshop.html" aria-label="第 6 页：eShop">6</a><a href="report-otel.html" aria-label="第 7 页：Astronomy Shop">7</a><a href="report-aks-store.html" aria-label="第 8 页：AKS Store">8</a><a href="report-onyx.html" aria-label="第 9 页：Onyx">9</a><a href="report-weknora.html" aria-label="第 10 页：WeKnora">10</a><a href="report-wrenai.html" aria-label="第 11 页：WrenAI" aria-current="page">11</a><a href="report-immich.html" aria-label="第 12 页：Immich">12</a><a href="report-findings.html" aria-label="第 13 页：问题与未验收部分">13</a><a href="report-reproduce.html" aria-label="第 14 页：清理与复现">14</a></nav><footer>实测截至 2026-11-09。排版更新：2026-11-09 19:56 CST。结论仅适用于记录中的版本和场景。</footer></main></div></body></html>

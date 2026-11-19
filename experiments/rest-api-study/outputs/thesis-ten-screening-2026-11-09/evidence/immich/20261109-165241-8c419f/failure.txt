@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py", line 40, in <module>
+    assert sql('SELECT count(*) FROM album_asset WHERE "albumId"=''+album+'' AND "assetId"=''+aid+'';')=='1'
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py", line 19, in sql
+    r=pg.exec_run(['psql','-U','postgres','-d','immich','-t','-A','-c',query]);assert r.exit_code==0,r.output.decode()
+                                                                                      ^^^^^^^^^^^^^^
+AssertionError: ERROR:  syntax error at or near "AND"
+LINE 1: ...count(*) FROM album_asset WHERE "albumId"=+album+ AND "asset...
+                                                             ^
+

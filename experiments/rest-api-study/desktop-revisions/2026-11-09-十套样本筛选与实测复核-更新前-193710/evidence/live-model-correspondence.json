@@ -1,0 +1,660 @@
+[
+  {
+    "system": "immich",
+    "case": "upload_asset_sql_readback",
+    "source": "evidence/immich/20261109-170339-6f9307/events.json",
+    "source_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+    "verification_pointer": "/19",
+    "facts": {
+      "asset_id": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "sha256": "a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa",
+      "state_labels": [
+        "before_upload",
+        "after_upload"
+      ]
+    },
+    "side_evidence": [
+      {
+        "pointer": "/13",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215023.946285,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+          "result": "{\"assets\" : 0, \"albums\" : 0, \"vectors\" : 0}"
+        }
+      },
+      {
+        "pointer": "/14",
+        "event": {
+          "kind": "state_snapshot",
+          "time": 1794215023.947202,
+          "label": "before_upload",
+          "value": {
+            "assets": 0,
+            "albums": 0,
+            "vectors": 0
+          }
+        }
+      },
+      {
+        "pointer": "/17",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215024.011234,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+          "result": "{\"assets\" : 1, \"albums\" : 0, \"vectors\" : 0}"
+        }
+      },
+      {
+        "pointer": "/18",
+        "event": {
+          "kind": "state_snapshot",
+          "time": 1794215024.011523,
+          "label": "after_upload",
+          "value": {
+            "assets": 1,
+            "albums": 0,
+            "vectors": 0
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:47001/api/auth/admin-sign-up",
+        "status": 201,
+        "evidence_pointer": "/10",
+        "request_sha256": "a059678e75ed629fe123395e17f2b972aa54f35bf12c33d89e89054b10860cfc",
+        "response_sha256": "fc1d2e1762751469fbd94cf04555944d8cae858767005e72ce1853f41583e7d5",
+        "start": 1794215023.695253,
+        "end": 1794215023.7971241
+      },
+      {
+        "id": "request_2",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:47001/api/auth/login",
+        "status": 201,
+        "evidence_pointer": "/11",
+        "request_sha256": "48ae41a81446318dba13076e6fe300791b7f6a8012be791d244f4bbb32aef688",
+        "response_sha256": "fc1d2e1762751469fbd94cf04555944d8cae858767005e72ce1853f41583e7d5",
+        "start": 1794215023.797413,
+        "end": 1794215023.8732202
+      },
+      {
+        "id": "request_3",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:47001/api/users/me",
+        "status": 200,
+        "evidence_pointer": "/12",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "35344882da6cbd31e734d5b20a3d5774dbb26b886d542485b68ff69ad04f2160",
+        "start": 1794215023.873479,
+        "end": 1794215023.888126
+      },
+      {
+        "id": "request_4",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:47001/api/assets",
+        "status": 201,
+        "evidence_pointer": "/15",
+        "request_sha256": "57974dade7fc5dd9c03edc4030fd9edd3397d4181bfa55198eef185166b5fb31",
+        "response_sha256": "4a1ca37a45f5372c7ce772d58f68fcb1f7fe2e8f57c2fe46bf34b954255fd03a",
+        "start": 1794215023.94875,
+        "end": 1794215023.968576
+      },
+      {
+        "id": "request_5",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:47001/api/assets/0aad5211-8084-4db6-9add-dab384e3f4d1",
+        "status": 200,
+        "evidence_pointer": "/16",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "1f9aa1ee989dd4f825155c6b4a3ca6205b7350177f8ee1ce6935e20daa219719",
+        "start": 1794215023.9688718,
+        "end": 1794215023.975979
+      }
+    ],
+    "model": "models/immich/20261109-170339-6f9307/upload_asset_sql_readback/behavior.json",
+    "sysml": "models/immich/20261109-170339-6f9307/upload_asset_sql_readback/behavior.sysml",
+    "test": "tests/test_immich_live.py",
+    "test_sha256_at_run": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d"
+  },
+  {
+    "system": "immich",
+    "case": "duplicate_upload_no_extra_row",
+    "source": "evidence/immich/20261109-170339-6f9307/events.json",
+    "source_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+    "verification_pointer": "/23",
+    "facts": {
+      "asset_id": "0aad5211-8084-4db6-9add-dab384e3f4d1"
+    },
+    "side_evidence": [
+      {
+        "pointer": "/21",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215024.0671349,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+          "result": "{\"assets\" : 1, \"albums\" : 0, \"vectors\" : 0}"
+        }
+      },
+      {
+        "pointer": "/22",
+        "event": {
+          "kind": "state_snapshot",
+          "time": 1794215024.067439,
+          "label": "after_duplicate",
+          "value": {
+            "assets": 1,
+            "albums": 0,
+            "vectors": 0
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:47001/api/assets",
+        "status": 200,
+        "evidence_pointer": "/20",
+        "request_sha256": "e0de5efe053a1acaba3455f5e132284850ff41488b9d05df03a588f40e482b2e",
+        "response_sha256": "d6986b25311fb5681d912d6d801b15df0223193af46eabe6dcf835c441a01c9f",
+        "start": 1794215024.01181,
+        "end": 1794215024.022305
+      }
+    ],
+    "model": "models/immich/20261109-170339-6f9307/duplicate_upload_no_extra_row/behavior.json",
+    "sysml": "models/immich/20261109-170339-6f9307/duplicate_upload_no_extra_row/behavior.sysml",
+    "test": "tests/test_immich_live.py",
+    "test_sha256_at_run": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d"
+  },
+  {
+    "system": "immich",
+    "case": "album_membership_sql_readback",
+    "source": "evidence/immich/20261109-170339-6f9307/events.json",
+    "source_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+    "verification_pointer": "/30",
+    "facts": {
+      "album_id": "87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "asset_id": "0aad5211-8084-4db6-9add-dab384e3f4d1"
+    },
+    "side_evidence": [
+      {
+        "pointer": "/24",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215024.1044438,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM album_asset;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/27",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215024.225572,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM album_asset WHERE \"albumId\"='87392bd2-55b4-482c-9dd0-f77a51307f2a' AND \"assetId\"='0aad5211-8084-4db6-9add-dab384e3f4d1';",
+          "result": "1"
+        }
+      },
+      {
+        "pointer": "/28",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215024.270627,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+          "result": "{\"assets\" : 1, \"albums\" : 1, \"vectors\" : 0}"
+        }
+      },
+      {
+        "pointer": "/29",
+        "event": {
+          "kind": "state_snapshot",
+          "time": 1794215024.271266,
+          "label": "after_album",
+          "value": {
+            "assets": 1,
+            "albums": 1,
+            "vectors": 0
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:47001/api/albums",
+        "status": 201,
+        "evidence_pointer": "/25",
+        "request_sha256": "aa8fedf1e867f3ab53bab68700b3334bbc7f6f9ce44293b6afaff229711bc970",
+        "response_sha256": "655feefbd67f613205a4b9699fb30b9303744aadb8bccfc93bad17074805e90f",
+        "start": 1794215024.104845,
+        "end": 1794215024.122761
+      },
+      {
+        "id": "request_2",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+        "status": 200,
+        "evidence_pointer": "/26",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "824a8044dd789d8803b27d8bf405985d6857ba92cff2405e19d311aa7e4f2bf6",
+        "start": 1794215024.123241,
+        "end": 1794215024.1414669
+      }
+    ],
+    "model": "models/immich/20261109-170339-6f9307/album_membership_sql_readback/behavior.json",
+    "sysml": "models/immich/20261109-170339-6f9307/album_membership_sql_readback/behavior.sysml",
+    "test": "tests/test_immich_live.py",
+    "test_sha256_at_run": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d"
+  },
+  {
+    "system": "immich",
+    "case": "original_file_integrity",
+    "source": "evidence/immich/20261109-170339-6f9307/events.json",
+    "source_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+    "verification_pointer": "/32",
+    "facts": {},
+    "side_evidence": [],
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:47001/api/assets/0aad5211-8084-4db6-9add-dab384e3f4d1/original",
+        "status": 200,
+        "evidence_pointer": "/31",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "d80784c701b204c0238fc22a538493315b31a1d28a9bea30eee4ba30906dfe41",
+        "start": 1794215024.2718751,
+        "end": 1794215024.279361
+      }
+    ],
+    "model": "models/immich/20261109-170339-6f9307/original_file_integrity/behavior.json",
+    "sysml": "models/immich/20261109-170339-6f9307/original_file_integrity/behavior.sysml",
+    "test": "tests/test_immich_live.py",
+    "test_sha256_at_run": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d"
+  },
+  {
+    "system": "immich",
+    "case": "real_ml_vector_and_semantic_search",
+    "source": "evidence/immich/20261109-170339-6f9307/events.json",
+    "source_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+    "verification_pointer": "/52",
+    "facts": {
+      "asset_id": "0aad5211-8084-4db6-9add-dab384e3f4d1"
+    },
+    "side_evidence": [
+      {
+        "pointer": "/36",
+        "event": {
+          "kind": "recovery",
+          "time": 1794215030.355027,
+          "dependency": "ML worker queue",
+          "action": "original run-jobs endpoint requeues unprocessed assets; failed jobs retained",
+          "initial_queue": {
+            "name": "smartSearch",
+            "isPaused": false,
+            "statistics": {
+              "active": 0,
+              "completed": 0,
+              "failed": 0,
+              "delayed": 0,
+              "waiting": 0,
+              "paused": 0
+            }
+          }
+        }
+      },
+      {
+        "pointer": "/37",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215030.387102,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/38",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215040.4527,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/39",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215050.526337,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/40",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215060.6043332,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/41",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215070.680495,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/42",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215080.77139,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/43",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215090.833073,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/44",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215100.900023,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/45",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215110.941532,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/46",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215121.0121942,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/47",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215131.052115,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/48",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215141.090538,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/49",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215151.1333911,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "0"
+        }
+      },
+      {
+        "pointer": "/50",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215161.198221,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM smart_search;",
+          "result": "1"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:47001/api/queues/smartSearch",
+        "status": 200,
+        "evidence_pointer": "/33",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "09f038f80461b38f5c69c49e4a7317312fc651daad8e42c75b966d42cb9245a9",
+        "start": 1794215024.280152,
+        "end": 1794215024.2861178
+      },
+      {
+        "id": "request_2",
+        "method": "PUT",
+        "endpoint": "http://127.0.0.1:47001/api/jobs/smartSearch",
+        "status": 200,
+        "evidence_pointer": "/35",
+        "request_sha256": "a3b92c828a9051c1d8068a036062f001e18bba0464d4d858f1875c2364dca7ec",
+        "response_sha256": "1b93fa12fd73f462fe36c6ed29e6ce8613f6d926f467150d17087667b15b1212",
+        "start": 1794215030.348635,
+        "end": 1794215030.3545759
+      },
+      {
+        "id": "request_3",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:47001/api/search/smart",
+        "status": 200,
+        "evidence_pointer": "/51",
+        "request_sha256": "e9c296e3d938e5e8a269282bb4e23d8af72bfe7d4615da61abee0eea0f3a25c0",
+        "response_sha256": "da2fe5d8cc9f42ff4896506d48fdfda2ed8a88747b9608b427a520515b983d4c",
+        "start": 1794215161.1986408,
+        "end": 1794215162.3601458
+      }
+    ],
+    "model": "models/immich/20261109-170339-6f9307/real_ml_vector_and_semantic_search/behavior.json",
+    "sysml": "models/immich/20261109-170339-6f9307/real_ml_vector_and_semantic_search/behavior.sysml",
+    "test": "tests/test_immich_live.py",
+    "test_sha256_at_run": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d"
+  },
+  {
+    "system": "immich",
+    "case": "database_failure_no_phantom_album_and_recovery",
+    "source": "evidence/immich/20261109-170339-6f9307/events.json",
+    "source_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+    "verification_pointer": "/60",
+    "facts": {
+      "album_id": "87392bd2-55b4-482c-9dd0-f77a51307f2a"
+    },
+    "side_evidence": [
+      {
+        "pointer": "/53",
+        "event": {
+          "kind": "fault_injection",
+          "time": 1794215162.653174,
+          "dependency": "PostgreSQL",
+          "action": "stop owned database container"
+        }
+      },
+      {
+        "pointer": "/55",
+        "event": {
+          "kind": "recovery",
+          "time": 1794215162.742219,
+          "dependency": "PostgreSQL",
+          "action": "start same database with preserved volume"
+        }
+      },
+      {
+        "pointer": "/58",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215164.829618,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+          "result": "{\"assets\" : 1, \"albums\" : 1, \"vectors\" : 1}"
+        }
+      },
+      {
+        "pointer": "/59",
+        "event": {
+          "kind": "state_snapshot",
+          "time": 1794215164.8301282,
+          "label": "after_database_recovery",
+          "value": {
+            "assets": 1,
+            "albums": 1,
+            "vectors": 1
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:47001/api/albums",
+        "status": 500,
+        "evidence_pointer": "/54",
+        "request_sha256": "11611bbd674b96c4a96dbde3f7e1caec3f4d24965c2c32060c8f12ea5b7eaf13",
+        "response_sha256": "660f19c09a36ca1620054261590b73df388b95892469ff17c1caf4e50376aa02",
+        "start": 1794215162.653443,
+        "end": 1794215162.66348
+      },
+      {
+        "id": "request_2",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+        "status": 500,
+        "evidence_pointer": "/56",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "660f19c09a36ca1620054261590b73df388b95892469ff17c1caf4e50376aa02",
+        "start": 1794215162.7472372,
+        "end": 1794215162.753773
+      },
+      {
+        "id": "request_3",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+        "status": 200,
+        "evidence_pointer": "/57",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "379267d1aa7d2d8fdf0838c3a604caece94ecfa765ed8378258e9bb1f442c4f8",
+        "start": 1794215164.759244,
+        "end": 1794215164.7870789
+      }
+    ],
+    "model": "models/immich/20261109-170339-6f9307/database_failure_no_phantom_album_and_recovery/behavior.json",
+    "sysml": "models/immich/20261109-170339-6f9307/database_failure_no_phantom_album_and_recovery/behavior.sysml",
+    "test": "tests/test_immich_live.py",
+    "test_sha256_at_run": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d"
+  },
+  {
+    "system": "immich",
+    "case": "restart_preserves_asset_album",
+    "source": "evidence/immich/20261109-170339-6f9307/events.json",
+    "source_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+    "verification_pointer": "/66",
+    "facts": {},
+    "side_evidence": [
+      {
+        "pointer": "/61",
+        "event": {
+          "kind": "restart",
+          "time": 1794215165.0221179,
+          "component": "original Immich server"
+        }
+      },
+      {
+        "pointer": "/63",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215168.151846,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT count(*) FROM album_asset WHERE \"albumId\"='87392bd2-55b4-482c-9dd0-f77a51307f2a' AND \"assetId\"='0aad5211-8084-4db6-9add-dab384e3f4d1';",
+          "result": "1"
+        }
+      },
+      {
+        "pointer": "/64",
+        "event": {
+          "kind": "database_read",
+          "time": 1794215168.179445,
+          "engine": "PostgreSQL14+VectorChord",
+          "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+          "result": "{\"assets\" : 1, \"albums\" : 1, \"vectors\" : 1}"
+        }
+      },
+      {
+        "pointer": "/65",
+        "event": {
+          "kind": "state_snapshot",
+          "time": 1794215168.179751,
+          "label": "after_app_restart",
+          "value": {
+            "assets": 1,
+            "albums": 1,
+            "vectors": 1
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+        "status": 200,
+        "evidence_pointer": "/62",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "379267d1aa7d2d8fdf0838c3a604caece94ecfa765ed8378258e9bb1f442c4f8",
+        "start": 1794215168.089077,
+        "end": 1794215168.118002
+      }
+    ],
+    "model": "models/immich/20261109-170339-6f9307/restart_preserves_asset_album/behavior.json",
+    "sysml": "models/immich/20261109-170339-6f9307/restart_preserves_asset_album/behavior.sysml",
+    "test": "tests/test_immich_live.py",
+    "test_sha256_at_run": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d"
+  }
+]

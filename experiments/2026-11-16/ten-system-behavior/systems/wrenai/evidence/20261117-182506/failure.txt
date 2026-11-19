@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/run.py", line 89, in main
+    model,result=learn_and_validate(sul,dest,[['ask_sql','execute_sql','save_thread'],['ask_sql','save_thread','execute_sql'],['ask_sql','execute_sql','execute_sql'],['ask_sql','save_thread','ask_sql','execute_sql','save_thread']],validation_count=8)
+                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/tools/passive.py", line 21, in learn_and_validate
+    train_sample(expanded,execute(expanded,'training'))
+                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/tools/passive.py", line 14, in execute
+    for action in word:outputs.append(sul.step(action))
+                                      ~~~~~~~~^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/run.py", line 68, in step
+    self.question='What is the total amount of paid orders? Exclude cancelled orders.';self.task=self.gql('mutation($d:AskingTaskInput!){createAskingTask(data:$d){id}}',{'d':{'question':self.question}})['createAskingTask']['id'];deadline=time.monotonic()+240
+                                                                                                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/run.py", line 53, in gql
+    if b.get('errors'):raise ValueError('GraphQL errors: '+str(b['errors']))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: GraphQL errors: [{'locations': [{'line': 1, 'column': 31}], 'path': ['createAskingTask'], 'message': "Cannot read properties of null (reading 'hash')", 'extensions': {'code': 'INTERNAL_SERVER_ERROR', 'message': "Cannot read properties of null (reading 'hash')", 'shortMessage': 'Internal server error'}}]

@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title wrenai｜业务状态机
+hide empty description
+state "当前问题任务状态 = 无\n当前保存线程存在 = 否\n(s0)" as s0
+state "当前问题任务状态 = FINISHED\n当前保存线程存在 = 否\n上次操作输出：\n生成 SQL 候选 = 是\n(s1)" as s1
+state "当前问题任务状态 = FINISHED\n当前保存线程存在 = 否\n(s2)" as s2
+state "当前问题任务状态 = FINISHED\n当前保存线程存在 = 否\n上次操作输出：\n独立业务查询结果一致 = 是\n(s3)" as s3
+state "当前问题任务状态 = FINISHED\n当前保存线程存在 = 是\n上次操作输出：\n线程回答已保存 = 是\n(s4)" as s4
+state "当前问题任务状态 = FINISHED\n当前保存线程存在 = 是\n(s5)" as s5
+state "当前问题任务状态 = FINISHED\n当前保存线程存在 = 是\n上次操作输出：\n独立业务查询结果一致 = 是\n(s6)" as s6
+state "当前问题任务状态 = FINISHED\n当前保存线程存在 = 是\n上次操作输出：\n生成 SQL 候选 = 是\n(s7)" as s7
+[*] --> s0
+s0 --> s1 : 生成 SQL 并等待任务结束
+s1 --> s2 : 独立状态回读
+s2 --> s3 : 执行生成 SQL 并核对业务结果
+s2 --> s4 : 保存问题线程
+s3 --> s2 : 独立状态回读
+s4 --> s5 : 独立状态回读
+s5 --> s6 : 执行生成 SQL 并核对业务结果
+s5 --> s7 : 生成 SQL 并等待任务结束
+s5 --> s4 : 保存问题线程
+s6 --> s5 : 独立状态回读
+s7 --> s5 : 独立状态回读
+legend bottom
+图中显示 11 条改变状态的转移；全部 12 条转移见表。
+状态与转移来自冻结模型。Moore 节点含上次输出，不等同于内部实体状态。
+缺少边表示未知；没有补边或默认成功。
+endlegend
+@enduml

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "aks_original_frontend_queue_database",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/aks-store/events.json",
+  "evidence_sha256": "70cbd4807d01ad148fd2e6f92d389e50d51bfca9688d7a9fea3debffcad131bb",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45380",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "24efe4401101889b463717e633dd659f8ab37f38556c6944455613ce50d9758d",
+      "start": 1793786966.21313,
+      "end": 1793786966.233665
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45380/api/products",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "20d008649ec2d3cb2105a35892c0413ddccf7c7642bb19f1ba7c2163856662a0",
+      "start": 1793786966.233836,
+      "end": 1793786966.2419379
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45380/api/orders",
+      "status": 201,
+      "evidence_pointer": "/2",
+      "request_sha256": "e06658674fb42b50b181632c7767348e6dbd04dc11c2c2e612c585e77080c328",
+      "response_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "start": 1793786966.242113,
+      "end": 1793786966.255199
+    },
+    {
+      "id": "request_4",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45309/order/fetch",
+      "status": 200,
+      "evidence_pointer": "/3",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "start": 1793786966.2555141,
+      "end": 1793786966.272921
+    },
+    {
+      "id": "request_5",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45309/order/fetch",
+      "status": 200,
+      "evidence_pointer": "/4",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "ceea4f68349679b4c0a973d439c1a3edd6c3c4ab3788fa505f407544bae3cade",
+      "start": 1793786967.278581,
+      "end": 1793786967.282345
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

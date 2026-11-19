@@ -1,0 +1,223 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title immich｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "API_48001" as API_48001
+participant "DatabaseObserver" as DatabaseObserver
+note over Client
+验证查询 8；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> API_48001 : POST /api/admin/users [证据 379]
+API_48001 --> Client : 201
+Client -> API_48001 : POST /api/auth/login [证据 380]
+API_48001 --> Client : 201
+Client -> API_48001 : POST /api/albums [证据 381]
+API_48001 --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 382]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/assets [证据 383]
+API_48001 --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 384]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 385]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 386]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 387]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 388]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 389]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 390]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 391]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 392]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/search/smart [证据 393]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 394]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 395]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 396]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 397]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 398]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 399]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/search/smart [证据 400]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 401]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 402]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 403]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 404]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 405]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 406]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/assets [证据 407]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 408]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 409]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 410]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 411]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 412]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 413]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 414]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 415]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 416]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/assets [证据 417]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 418]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 419]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 420]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 421]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 422]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 423]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 424]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 425]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 426]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/assets [证据 427]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 428]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 429]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 430]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 431]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 432]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 433]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 434]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 435]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 436]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : PUT /api/albums/{id}/assets [证据 437]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 438]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 439]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 440]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/search/smart [证据 441]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 442]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 443]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 444]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 445]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 446]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 447]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/search/smart [证据 448]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 449]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 450]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 451]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 452]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 453]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 454]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/search/smart [证据 455]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 456]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 457]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 458]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 459]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 460]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 461]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : DELETE /api/albums/{id}/assets [证据 462]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 463]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 464]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 465]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : PUT /api/albums/{id}/assets [证据 466]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 467]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 468]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 469]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : DELETE /api/assets [证据 470]
+API_48001 --> Client : 204
+Client -> DatabaseObserver : 独立数据库回读 [证据 471]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 472]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 473]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : POST /api/trash/restore/assets [证据 474]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 475]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 476]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 477]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48001 : GET /api/assets/{id}/original [证据 478]
+API_48001 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 479]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 480]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 481]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+@enduml

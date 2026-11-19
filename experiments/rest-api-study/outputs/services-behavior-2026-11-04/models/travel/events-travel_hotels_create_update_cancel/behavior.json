@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "travel_hotels_create_update_cancel",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/travel/events.json",
+  "evidence_sha256": "4d674d70cc00ac97173a1e06b0bc225f9a404525a6c7ed7fc44f34d37aac6664",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41300/api/v1/hotels",
+      "status": 200,
+      "evidence_pointer": "/8",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "355875924b343eb545316ffec06d6310d2b2133b079b55be429ea71ae63a43d6",
+      "start": 1793785370.551693,
+      "end": 1793785370.5536268
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41300/api/v1/hotels/HTL-JFK-001/rooms",
+      "status": 200,
+      "evidence_pointer": "/9",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "a41c2966ce9a475f9c3a01caca1c1469cc69de3d942bb5d263a43f6912ee01b3",
+      "start": 1793785370.554153,
+      "end": 1793785370.580537
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:41300/api/v1/bookings",
+      "status": 201,
+      "evidence_pointer": "/10",
+      "request_sha256": "cd9a32ab530019a7f451b70f6a9c5ea3a0abfebe44d0e0a12124bfb83a346571",
+      "response_sha256": "262920c1fa792c6c4837d7d9a9a3d7326b5fa206fad47fda49989df4710a2d6b",
+      "start": 1793785370.5811799,
+      "end": 1793785370.6371279
+    },
+    {
+      "id": "request_4",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41300/api/v1/bookings/40B40C1D",
+      "status": 200,
+      "evidence_pointer": "/11",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "262920c1fa792c6c4837d7d9a9a3d7326b5fa206fad47fda49989df4710a2d6b",
+      "start": 1793785370.6376069,
+      "end": 1793785370.6396968
+    },
+    {
+      "id": "request_5",
+      "method": "PUT",
+      "endpoint": "http://127.0.0.1:41300/api/v1/bookings/40B40C1D",
+      "status": 200,
+      "evidence_pointer": "/12",
+      "request_sha256": "f75a03c1456e2ae7e91a34fcfdb971a6d76f5c585a3e8b4a2c6fed89de35942e",
+      "response_sha256": "12a53a92366561d3c956c5b64ea97fea77b7dd575a9c0af69555b7ad2c61813a",
+      "start": 1793785370.6401012,
+      "end": 1793785370.643308
+    },
+    {
+      "id": "request_6",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41300/api/v1/bookings/40B40C1D",
+      "status": 200,
+      "evidence_pointer": "/13",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "12a53a92366561d3c956c5b64ea97fea77b7dd575a9c0af69555b7ad2c61813a",
+      "start": 1793785370.6437151,
+      "end": 1793785370.6450272
+    },
+    {
+      "id": "request_7",
+      "method": "DELETE",
+      "endpoint": "http://127.0.0.1:41300/api/v1/bookings/40B40C1D",
+      "status": 200,
+      "evidence_pointer": "/14",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "8fc34185e30f805af740c4c81ffb9b723303a4b69c23c72b7cb23b62f1298f6e",
+      "start": 1793785370.645372,
+      "end": 1793785370.6467578
+    },
+    {
+      "id": "request_8",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41300/api/v1/bookings/40B40C1D",
+      "status": 200,
+      "evidence_pointer": "/15",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "8fc34185e30f805af740c4c81ffb9b723303a4b69c23c72b7cb23b62f1298f6e",
+      "start": 1793785370.647101,
+      "end": 1793785370.648129
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

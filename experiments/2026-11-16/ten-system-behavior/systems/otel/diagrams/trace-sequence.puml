@@ -1,0 +1,34 @@
+@startuml
+skinparam defaultFontName PingFang SC
+title OTel｜实际 trace 的跨服务父子关系
+participant "cart" as p0
+participant "checkout" as p1
+participant "currency" as p2
+participant "email" as p3
+participant "flagd" as p4
+participant "frontend" as p5
+participant "payment" as p6
+participant "product-catalog" as p7
+participant "quote" as p8
+participant "shipping" as p9
+note over p0,p9
+消息箭头仅由同一 traceId 的 parentSpanId 连接。
+展示顺序按记录时间排列；不从时间先后推断缺失调用。
+end note
+p5 -> p1 : oteldemo.CheckoutService/PlaceOrder\nspan 2da33a02
+p1 -> p0 : POST /oteldemo.CartService/GetCart\nspan b705cfb1
+p0 -> p4 : flagd.evaluation.v2.Service/ResolveBoolean\nspan eaf6ee1c
+p1 -> p7 : oteldemo.ProductCatalogService/GetProduct\nspan 9a25edc5
+p1 -> p2 : Currency/Convert\nspan ee1a9056
+p1 -> p9 : POST /get-quote\nspan 2a4f5f77
+p1 -> p2 : Currency/Convert\nspan 41bed08d
+p9 -> p8 : POST /getquote\nspan 1390a629
+p1 -> p6 : grpc.oteldemo.PaymentService/Charge\nspan 4575b2d2
+p6 -> p4 : flagd.evaluation.v2.Service/ResolveFloat\nspan 0188e3b2
+p6 -> p4 : flagd.evaluation.v2.Service/ResolveBoolean\nspan 59b437b3
+p1 -> p9 : POST /ship-order\nspan 7b4dcc4f
+p1 -> p0 : POST /oteldemo.CartService/EmptyCart\nspan dbee74f5
+p0 -> p4 : flagd.evaluation.v2.Service/ResolveFloat\nspan cb0d67fd
+p1 -> p3 : POST /send_order_confirmation\nspan e099b4f8
+p5 -> p7 : oteldemo.ProductCatalogService/GetProduct\nspan 2e606ab9
+@enduml

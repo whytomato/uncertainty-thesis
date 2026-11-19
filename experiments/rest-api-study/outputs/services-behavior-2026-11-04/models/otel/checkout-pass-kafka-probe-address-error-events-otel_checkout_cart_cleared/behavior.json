@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "otel_checkout_cart_cleared",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/otel/checkout-pass-kafka-probe-address-error-events.json",
+  "evidence_sha256": "e0d9a0b2165be65d5efcef6da509a869922092a0506ba9f015104e99f30477c1",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45200/api/checkout?currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "90ff43a91b8290572ffb50450a2fdca116d2936abdb675460a75981b6df1ee22",
+      "response_sha256": "d075179415d90bc6a64b7afe24da75b3e91dbf1e96afb8366361f2f27f03a040",
+      "start": 1793788681.829698,
+      "end": 1793788685.602002
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200/api/cart?sessionId=research-09b08e8fdf6641a8adb05b0ab8fd1692&currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/6",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "ba123564701c1baa29b7109b7880d33c6b760b73da6ae7ee909211cc75b5d70d",
+      "start": 1793788685.602404,
+      "end": 1793788685.623499
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

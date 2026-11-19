@@ -1,0 +1,77 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title banking｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "DatabaseObserver" as DatabaseObserver
+participant "account" as account
+participant "transfer" as transfer
+participant "user" as user
+note over Client
+验证查询 51；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> user : POST /api/auth/register [证据 660]
+user --> Client : 201
+Client -> user : POST /api/auth/login [证据 661]
+user --> Client : 200
+Client -> account : POST /api/accounts [证据 662]
+account --> Client : 200
+Client -> account : POST /api/accounts [证据 663]
+account --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 664]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> transfer : POST /api/transfers [证据 665]
+transfer --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 666]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 667]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> transfer : POST /api/transfers [证据 668]
+transfer --> Client : 400
+Client -> DatabaseObserver : 独立数据库回读 [证据 669]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> account : GET /api/accounts/{id} [证据 670]
+account --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 671]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> transfer : POST /api/transfers [证据 672]
+transfer --> Client : 400
+Client -> DatabaseObserver : 独立数据库回读 [证据 673]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> transfer : POST /api/transfers [证据 674]
+transfer --> Client : 400
+Client -> DatabaseObserver : 独立数据库回读 [证据 675]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> transfer : POST /api/transfers [证据 676]
+transfer --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 677]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 678]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> transfer : POST /api/transfers [证据 679]
+transfer --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 680]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 681]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> transfer : POST /api/transfers [证据 682]
+transfer --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 683]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 684]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> transfer : POST /api/transfers [证据 685]
+transfer --> Client : 400
+Client -> DatabaseObserver : 独立数据库回读 [证据 686]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> account : GET /api/accounts/{id} [证据 687]
+account --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 688]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+@enduml

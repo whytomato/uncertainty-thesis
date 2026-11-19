@@ -1,0 +1,80 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title otel｜添加一件商品（单次操作）
+start
+note right
+适用范围：仅包含下列已验证的模型状态。
+未列出的状态与操作组合不在本图范围内。
+条件表示操作前的观测，不代表源码内部判断。
+end note
+switch (操作前的状态)
+case (s0)
+:添加一件商品;
+note right
+前置观测（模型状态 s0）：
+购物车商品数 = 0
+购物车内用户标识 = empty
+已入账订单数 = 0
+操作结果：
+购物车商品数 = 1
+购物车内用户标识 = selected
+已入账订单数 = 0
+HTTP 状态 = 200
+后继模型状态：s1
+end note
+case (s1)
+:添加一件商品;
+note right
+前置观测（模型状态 s1）：
+购物车商品数 = 1
+购物车内用户标识 = selected
+已入账订单数 = 0
+操作结果：
+购物车商品数 = 2+
+购物车内用户标识 = selected
+已入账订单数 = 0
+HTTP 状态 = 200
+后继模型状态：s5
+end note
+case (s3)
+:添加一件商品;
+note right
+前置观测（模型状态 s3）：
+购物车商品数 = 0
+购物车内用户标识 = empty
+已入账订单数 = 0
+操作结果：
+购物车商品数 = 1
+购物车内用户标识 = empty
+已入账订单数 = 0
+HTTP 状态 = 200
+后继模型状态：s6
+end note
+case (s4)
+:添加一件商品;
+note right
+前置观测（模型状态 s4）：
+购物车商品数 = 0
+购物车内用户标识 = empty
+已入账订单数 = 1
+操作结果：
+购物车商品数 = 1
+购物车内用户标识 = empty
+已入账订单数 = 1
+HTTP 状态 = 200
+后继模型状态：s7
+end note
+endswitch
+stop
+note right
+结束节点表示这一次操作结束，
+不表示订单、照片或其他业务对象进入终态。
+分支及结果均有训练记录和独立验证记录。
+end note
+@enduml

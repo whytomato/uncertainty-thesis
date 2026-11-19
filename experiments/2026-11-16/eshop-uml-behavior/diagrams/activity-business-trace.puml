@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam stateBorderColor #2457A7
+skinparam activityBackgroundColor #EFF6FF
+skinparam activityBorderColor #2457A7
+title eShop｜一次验证的操作记录
+start
+:开始库存校验\n状态：待库存校验\n结果：正常返回;
+:发货\n状态：待库存校验\n结果：OrderingDomainException;
+:确认库存\n状态：库存已确认\n结果：正常返回;
+:确认库存\n状态：库存已确认\n结果：正常返回;
+:因库存不足取消\n状态：库存已确认\n结果：正常返回;
+:确认库存\n状态：库存已确认\n结果：正常返回;
+:确认支付\n状态：已支付\n结果：正常返回;
+:因库存不足取消\n状态：已支付\n结果：正常返回;
+:确认库存\n状态：已支付\n结果：正常返回;
+:因库存不足取消\n状态：已支付\n结果：正常返回;
+:因库存不足取消\n状态：已支付\n结果：正常返回;
+:确认库存\n状态：已支付\n结果：正常返回;
+:因库存不足取消\n状态：已支付\n结果：正常返回;
+:发货\n状态：已发货\n结果：正常返回;
+:因库存不足取消\n状态：已发货\n结果：正常返回;
+:开始库存校验\n状态：已发货\n结果：正常返回;
+:确认库存\n状态：已发货\n结果：正常返回;
+stop
+note right
+独立验证 queries.jsonl 第 625 行，按实际动作与结果绘制。
+本图是测试的执行顺序，不是业务规定的完整流程。
+end note
+@enduml

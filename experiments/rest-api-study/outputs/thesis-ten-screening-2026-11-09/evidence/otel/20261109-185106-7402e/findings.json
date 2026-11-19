@@ -1,0 +1,95 @@
+{
+  "conclusions": [
+    "get_cart originally used wrong query parameter; corrected sessionId/currencyCode, same-data regression passed.",
+    "Timeout late commit reproduced without retry; another run showed no commit within 90s. No exactly-once or retry-safety claim.",
+    "Source Cart gateway omits deadline; client-side timeout does not establish server-side cancellation. This is source-supported explanation, not proof of each internal RPC timeline.",
+    "Final strict 2 -> failure/no write -> recovery/add 1 -> 3 -> PostgreSQL order 3 and cart clear passed.",
+    "OOM recorded in Kafka620MiB and checkout/shipping/currency20MiB. Final configured limits 2GiB/256MiB, no data reset."
+  ],
+  "attempts": [
+    {
+      "run": "test-185338-9fd5",
+      "whole_run_passed": false,
+      "completed_assertions": [
+        "agent_tool_cart_write_valkey"
+      ],
+      "failure": "AssertionError: {'userId': '', 'items': []}"
+    },
+    {
+      "run": "test-185504-7482",
+      "whole_run_passed": true,
+      "completed_assertions": [
+        "get_cart_contract_same_data_recovery"
+      ],
+      "failure": null
+    },
+    {
+      "run": "test-185636-6989",
+      "whole_run_passed": false,
+      "completed_assertions": [
+        "agent_tool_cart_write_valkey",
+        "agent_cart_read_matches_database"
+      ],
+      "failure": "AssertionError: {'userId': 'agent-cefb92c5acd144689325e0de2ef79382', 'items': [{'productId': '0PUK6V6EV0', 'quantity': 4, 'product': {'id': '0PUK6V6EV0', 'name': 'Solar System Color Imager', 'description': \"You have your new telescope and have observed Saturn and Jupiter. Now you're ready to take the next step and start imaging them. But where do you begin? The NexImage 10 Solar System Imager is the perfect solution.\", 'picture': 'SolarSystemColorImager.jpg', 'priceUsd': {'currencyCode': 'USD', 'units': 175, 'nanos': 0}, 'categories': ['accessories', 'telescopes']}}]}"
+    },
+    {
+      "run": "test-190220-38ca",
+      "whole_run_passed": false,
+      "completed_assertions": [
+        "agent_tool_cart_write_valkey",
+        "agent_cart_read_matches_database"
+      ],
+      "failure": "AssertionError: {'userId': 'agent-b5a4e3943d824f1baada28955e4b61ab', 'items': [{'productId': '0PUK6V6EV0', 'quantity': 2, 'product': {'id': '0PUK6V6EV0', 'name': 'Solar System Color Imager', 'description': \"You have your new telescope and have observed Saturn and Jupiter. Now you're ready to take the next step and start imaging them. But where do you begin? The NexImage 10 Solar System Imager is the perfect solution.\", 'picture': 'SolarSystemColorImager.jpg', 'priceUsd': {'currencyCode': 'USD', 'units': 175, 'nanos': 0}, 'categories': ['accessories', 'telescopes']}}]}"
+    },
+    {
+      "run": "test-190338-8e1c",
+      "whole_run_passed": false,
+      "completed_assertions": [
+        "agent_tool_cart_write_valkey",
+        "agent_cart_read_matches_database",
+        "observed_timeout_late_commit_without_retry"
+      ],
+      "failure": "AssertionError"
+    },
+    {
+      "run": "test-190518-d15b",
+      "whole_run_passed": false,
+      "completed_assertions": [
+        "agent_tool_cart_write_valkey",
+        "agent_cart_read_matches_database",
+        "observed_timeout_late_commit_without_retry"
+      ],
+      "failure": "AssertionError"
+    },
+    {
+      "run": "test-190732-2866",
+      "whole_run_passed": false,
+      "completed_assertions": [
+        "agent_tool_cart_write_valkey",
+        "agent_cart_read_matches_database",
+        "observed_timeout_late_commit_without_retry"
+      ],
+      "failure": "AssertionError"
+    },
+    {
+      "run": "test-190909-0302",
+      "whole_run_passed": false,
+      "completed_assertions": [
+        "agent_tool_cart_write_valkey",
+        "agent_cart_read_matches_database"
+      ],
+      "failure": "AssertionError: Late commit not reproduced within 90 seconds: {'userId': 'agent-b128ed16b6f245658d51027b8cc9e5e8', 'items': [{'productId': '0PUK6V6EV0', 'quantity': 2, 'product': {'id': '0PUK6V6EV0', 'name': 'Solar System Color Imager', 'description': \"You have your new telescope and have observed Saturn and Jupiter. Now you're ready to take the next step and start imaging them. But where do you begin? The NexImage 10 Solar System Imager is the perfect solution.\", 'picture': 'SolarSystemColorImager.jpg', 'priceUsd': {'currencyCode': 'USD', 'units': 175, 'nanos': 0}, 'categories': ['accessories', 'telescopes']}}]}"
+    },
+    {
+      "run": "test-191155-0ce5",
+      "whole_run_passed": true,
+      "completed_assertions": [
+        "agent_tool_cart_write_valkey",
+        "agent_cart_read_matches_database",
+        "agent_downstream_failure_no_write_and_recovery",
+        "ai_cart_checkout_accounting_and_clear"
+      ],
+      "failure": null
+    }
+  ]
+}

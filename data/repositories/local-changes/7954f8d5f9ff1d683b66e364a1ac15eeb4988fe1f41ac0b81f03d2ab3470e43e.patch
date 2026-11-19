@@ -1,0 +1,246 @@
+diff --git a/infra/local/gateway.nginx.conf b/infra/local/gateway.nginx.conf
+index c0f4007..a935839 100644
+--- a/infra/local/gateway.nginx.conf
++++ b/infra/local/gateway.nginx.conf
+@@ -71,7 +71,7 @@ http {
+         }
+ 
+         # Transactions endpoints → transaction-service
+-        location /api/transactions/ {
++        location ~ ^/api/transactions(?:/|$) {
+             set $upstream_transaction_service transaction-service:8080;
+             proxy_pass http://$upstream_transaction_service;
+             proxy_set_header Host $host;
+@@ -81,7 +81,7 @@ http {
+         }
+ 
+         # Transfers endpoints → transfer-service
+-        location /api/transfers/ {
++        location ~ ^/api/transfers(?:/|$) {
+             set $upstream_transfer_service transfer-service:8080;
+             proxy_pass http://$upstream_transfer_service;
+             proxy_set_header Host $host;
+diff --git a/src/account-service/Program.cs b/src/account-service/Program.cs
+index 52218ec..2f06523 100644
+--- a/src/account-service/Program.cs
++++ b/src/account-service/Program.cs
+@@ -84,6 +84,7 @@ else
+         
+         var clientOptions = new CosmosClientOptions
+         {
++            ConnectionMode = configuration.GetValue<bool>("CosmosDb:UseGateway") ? ConnectionMode.Gateway : ConnectionMode.Direct,
+             SerializerOptions = new CosmosSerializationOptions
+             {
+                 PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase,
+diff --git a/src/ai-service/app/routes/api.py b/src/ai-service/app/routes/api.py
+index e480641..37d8e6c 100644
+--- a/src/ai-service/app/routes/api.py
++++ b/src/ai-service/app/routes/api.py
+@@ -96,7 +96,10 @@ async def detect(
+     """Score a single transaction synchronously (for on-demand assessment)."""
+     if not state.analyzer_pipeline:
+         raise HTTPException(status_code=503, detail="Analyzer pipeline not initialized")
+-    return await state.analyzer_pipeline.assess(body.model_dump(), state.redis_client)
++    try:
++        return await state.analyzer_pipeline.assess(body.model_dump(), state.redis_client)
++    except anomaly_service.RiskAssessmentUnavailable as exc:
++        raise HTTPException(status_code=503, detail="Risk assessment unavailable") from exc
+ 
+ 
+ @router.get("/api/admin/foundry-status")
+diff --git a/src/ai-service/app/services/anomaly_service.py b/src/ai-service/app/services/anomaly_service.py
+index 2ef8694..12c244a 100644
+--- a/src/ai-service/app/services/anomaly_service.py
++++ b/src/ai-service/app/services/anomaly_service.py
+@@ -422,11 +422,7 @@ Respond with ONLY a JSON object (no markdown, no text outside JSON):
+                     transaction_id=transaction.get("transactionId"),
+                 ).error("foundry.agent_run.failed", **diag)
+                 span.record_exception(e)
+-                return RiskAssessment(
+-                    riskScore=0.5,
+-                    explanation="AI scoring unavailable — assigned default moderate risk",
+-                    flags=["ai_unavailable"]
+-                )
++                raise RiskAssessmentUnavailable("Risk provider did not produce a valid assessment") from e
+ 
+     def _parse_response(self, response: str) -> RiskAssessment:
+         """Parse the AI response into a RiskAssessment."""
+@@ -439,18 +435,10 @@ Respond with ONLY a JSON object (no markdown, no text outside JSON):
+                 text = text.strip()
+ 
+             data = json.loads(text)
+-            return RiskAssessment(
+-                riskScore=max(0.0, min(1.0, float(data.get("riskScore", 0.5)))),
+-                explanation=data.get("explanation", "No explanation provided"),
+-                flags=data.get("flags", [])
+-            )
++            return RiskAssessment.model_validate(data)
+         except (json.JSONDecodeError, ValueError, KeyError) as e:
+             logger.warning(f"Failed to parse AI response: {e}, raw: {response[:200]}")
+-            return RiskAssessment(
+-                riskScore=0.5,
+-                explanation="Failed to parse AI risk assessment",
+-                flags=["parse_error"]
+-            )
++            raise RiskAssessmentUnavailable("Risk provider returned an invalid assessment") from e
+ 
+ 
+ class BaseCategorizer(abc.ABC):
+@@ -621,6 +609,10 @@ Respond with ONLY a JSON object (no markdown, no text outside JSON):
+             )
+ 
+ 
++class RiskAssessmentUnavailable(ValueError):
++    """No trustworthy risk result is available; never represent this as a score."""
++
++
+ class AnalyzerPipeline:
+     """Pipeline for combining multiple analyzers."""
+ 
+@@ -658,13 +650,10 @@ class AnalyzerPipeline:
+                 results.append(result)
+             except Exception as e:
+                 logger.error(f"Analyzer {analyzer.name} failed: {e}")
++                raise RiskAssessmentUnavailable("An enabled risk analyzer failed") from e
+ 
+         if not results:
+-            return RiskAssessment(
+-                riskScore=0.0,
+-                explanation="No analyzers available",
+-                flags=["no_analyzers"]
+-            )
++            raise RiskAssessmentUnavailable("No risk analyzers available")
+ 
+         # Return highest risk score (conservative approach)
+         return max(results, key=lambda r: r.riskScore)
+@@ -1106,7 +1095,7 @@ async def lifespan(app: FastAPI):
+         except Exception as e:
+             logger.error(f"❌ Foundry initialization failed: {e}")
+     else:
+-        logger.warning("⚠️ Foundry not available — using fallback scoring")
++        logger.warning("Foundry not available — risk scoring is unavailable")
+ 
+     state.analyzer_pipeline.register(foundry_analyzer)
+     state.analyzer_pipeline.register_categorizer(foundry_categorizer)
+diff --git a/src/ai-service/tests/test_detection.py b/src/ai-service/tests/test_detection.py
+index 71f794a..3ba0b5f 100644
+--- a/src/ai-service/tests/test_detection.py
++++ b/src/ai-service/tests/test_detection.py
+@@ -4,7 +4,7 @@ import pytest
+ from unittest.mock import AsyncMock, MagicMock, patch
+ 
+ from app.models import AdminStats, CategoryResult, FlaggedTransaction, RiskAssessment, ScoredTransaction
+-from app.services.anomaly_service import AnalyzerPipeline, FoundryRiskAnalyzer, FLAGGING_THRESHOLD
++from app.services.anomaly_service import AnalyzerPipeline, FoundryRiskAnalyzer, FLAGGING_THRESHOLD, RiskAssessmentUnavailable
+ from tests.conftest import FakeAnalyzer
+ 
+ 
+@@ -28,11 +28,10 @@ class TestAnalyzerPipeline:
+     """Test the extensible analyzer pipeline."""
+ 
+     @pytest.mark.asyncio
+-    async def test_pipeline_no_analyzers_returns_zero_score(self):
++    async def test_pipeline_no_analyzers_is_unavailable(self):
+         pipeline = AnalyzerPipeline()
+-        result = await pipeline.assess({"amount": 100})
+-        assert result.riskScore == 0.0
+-        assert "no_analyzers" in result.flags
++        with pytest.raises(RiskAssessmentUnavailable):
++            await pipeline.assess({"amount": 100})
+ 
+     @pytest.mark.asyncio
+     async def test_pipeline_single_analyzer(self, sample_transaction):
+@@ -62,7 +61,7 @@ class TestAnalyzerPipeline:
+ 
+     @pytest.mark.asyncio
+     async def test_pipeline_handles_analyzer_exception(self, sample_transaction):
+-        """If one analyzer throws, others still run."""
++        """A failed enabled analyzer cannot be hidden behind a lower partial score."""
+         pipeline = AnalyzerPipeline()
+ 
+         class BrokenAnalyzer(FakeAnalyzer):
+@@ -71,8 +70,8 @@ class TestAnalyzerPipeline:
+ 
+         pipeline.register(BrokenAnalyzer("broken", 0.9))
+         pipeline.register(FakeAnalyzer("fallback", 0.2, "Fallback"))
+-        result = await pipeline.assess(sample_transaction)
+-        assert result.riskScore == 0.2
++        with pytest.raises(RiskAssessmentUnavailable):
++            await pipeline.assess(sample_transaction)
+ 
+     @pytest.mark.asyncio
+     async def test_pipeline_register_adds_analyzer(self):
+@@ -155,18 +154,16 @@ class TestFoundryRiskAnalyzer:
+         result = analyzer._parse_response(response)
+         assert result.riskScore == 0.4
+ 
+-    def test_parse_invalid_json_returns_fallback(self):
++    def test_parse_invalid_json_is_unavailable(self):
+         analyzer = FoundryRiskAnalyzer()
+-        result = analyzer._parse_response("not json at all")
+-        assert result.riskScore == 0.5
+-        assert "parse_error" in result.flags
++        with pytest.raises(RiskAssessmentUnavailable):
++            analyzer._parse_response("not json at all")
+ 
+-    def test_parse_clamps_risk_score(self):
++    def test_parse_rejects_out_of_range_score(self):
+         analyzer = FoundryRiskAnalyzer()
+-        result = analyzer._parse_response('{"riskScore": 1.5, "explanation": "Over", "flags": []}')
+-        assert result.riskScore == 1.0
+-        result = analyzer._parse_response('{"riskScore": -0.5, "explanation": "Under", "flags": []}')
+-        assert result.riskScore == 0.0
++        for score in [1.5, -0.5]:
++            with pytest.raises(RiskAssessmentUnavailable):
++                analyzer._parse_response(json.dumps({'riskScore': score, 'explanation': 'Invalid'}))
+ 
+ 
+ class TestRiskAssessmentModel:
+diff --git a/src/authority-service/Program.cs b/src/authority-service/Program.cs
+index fbbc7a8..0012938 100644
+--- a/src/authority-service/Program.cs
++++ b/src/authority-service/Program.cs
+@@ -101,6 +101,7 @@ else
+         // attributes and drop null fields, both of which change field paths invisibly.
+         var clientOptions = new CosmosClientOptions
+         {
++            ConnectionMode = configuration.GetValue<bool>("CosmosDb:UseGateway") ? ConnectionMode.Gateway : ConnectionMode.Direct,
+             Serializer = new AuthorityService.Models.ApprovalCosmosSerializer()
+         };
+ 
+diff --git a/src/transaction-service/Program.cs b/src/transaction-service/Program.cs
+index 5e73d30..930fa2a 100644
+--- a/src/transaction-service/Program.cs
++++ b/src/transaction-service/Program.cs
+@@ -97,6 +97,7 @@ else
+         
+         var clientOptions = new CosmosClientOptions
+         {
++            ConnectionMode = configuration.GetValue<bool>("CosmosDb:UseGateway") ? ConnectionMode.Gateway : ConnectionMode.Direct,
+             SerializerOptions = new CosmosSerializationOptions
+             {
+                 PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase,
+diff --git a/src/transfer-service/Program.cs b/src/transfer-service/Program.cs
+index 3ad6411..2416322 100644
+--- a/src/transfer-service/Program.cs
++++ b/src/transfer-service/Program.cs
+@@ -100,6 +100,7 @@ else
+         
+         var clientOptions = new CosmosClientOptions
+         {
++            ConnectionMode = configuration.GetValue<bool>("CosmosDb:UseGateway") ? ConnectionMode.Gateway : ConnectionMode.Direct,
+             SerializerOptions = new CosmosSerializationOptions
+             {
+                 PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase,
+diff --git a/src/user-service/Program.cs b/src/user-service/Program.cs
+index 6e2a1b6..a83febc 100644
+--- a/src/user-service/Program.cs
++++ b/src/user-service/Program.cs
+@@ -108,6 +108,7 @@ if (useInMemory)
+         
+         var clientOptions = new CosmosClientOptions
+         {
++            ConnectionMode = configuration.GetValue<bool>("CosmosDb:UseGateway") ? ConnectionMode.Gateway : ConnectionMode.Direct,
+             SerializerOptions = new CosmosSerializationOptions
+             {
+                 PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase,

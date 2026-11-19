@@ -1,0 +1,615 @@
+[
+  {
+    "kind": "image",
+    "time": 1794216517.1262028,
+    "ref": "postgres:15.2-alpine",
+    "id": "sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c",
+    "digests": [
+      "postgres@sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794216517.268356,
+    "role": "db",
+    "id": "2243f896f236c5b24b05d882c5fd81073d04e0332a673f31adddee6f85418c6a",
+    "ref": "postgres:15.2-alpine",
+    "image_id": "sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c",
+    "environment": {
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_USER": "postgres"
+    },
+    "command": [
+      "postgres",
+      "-c",
+      "max_connections=250"
+    ],
+    "port": null,
+    "volumes": {
+      "ai-onyx-20261109-172744-903bd-postgres": {
+        "bind": "/var/lib/postgresql/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794216519.337389,
+    "role": "db",
+    "command": [
+      "pg_isready",
+      "-U",
+      "postgres"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794216530.929028,
+    "ref": "redis:7.4-alpine",
+    "id": "sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b",
+    "digests": [
+      "redis@sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794216531.0311942,
+    "role": "cache",
+    "id": "78464d0b1c1ad2d920c806e48b63eaa9f82581efcd4a4942457310ed8c386e01",
+    "ref": "redis:7.4-alpine",
+    "image_id": "sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b",
+    "environment": {},
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-onyx-20261109-172744-903bd-redis": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794217086.845582,
+    "ref": "opensearchproject/opensearch:3.6.0",
+    "id": "sha256:b5dd1512af2a99748c942cfbbd7f32162623336b210667d0fc6333c6321f171d",
+    "digests": [
+      "opensearchproject/opensearch@sha256:b5dd1512af2a99748c942cfbbd7f32162623336b210667d0fc6333c6321f171d"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "DOCKERFILE": "https://github.com/opensearch-project/opensearch-build/blob/main/docker/release/dockerfiles/opensearch.al2.dockerfile",
+      "org.label-schema.build-date": "2026-05-15T19:35:26Z",
+      "org.label-schema.description": "11832",
+      "org.label-schema.license": "Apache-2.0",
+      "org.label-schema.name": "opensearch",
+      "org.label-schema.schema-version": "1.0",
+      "org.label-schema.url": "https://opensearch.org",
+      "org.label-schema.vcs-url": "https://github.com/opensearch-project/OpenSearch",
+      "org.label-schema.vendor": "OpenSearch",
+      "org.label-schema.version": "3.6.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794217086.976203,
+    "role": "search",
+    "id": "e4959307916e3c54230d8929786f0b36d5b959c7f7164597d3bac759679b35fc",
+    "ref": "opensearchproject/opensearch:3.6.0",
+    "image_id": "sha256:b5dd1512af2a99748c942cfbbd7f32162623336b210667d0fc6333c6321f171d",
+    "environment": {
+      "discovery.type": "single-node",
+      "OPENSEARCH_INITIAL_ADMIN_PASSWORD": "[REDACTED]",
+      "OPENSEARCH_JAVA_OPTS": "-Xms1g -Xmx1g",
+      "bootstrap.memory_lock": "false"
+    },
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-onyx-20261109-172744-903bd-opensearch": {
+        "bind": "/usr/share/opensearch/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794217097.593788,
+    "role": "search",
+    "command": [
+      "bash",
+      "-c",
+      "curl -ksf -u admin:ResearchSearch2026!Local https://localhost:9200/_cluster/health"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794217451.888034,
+    "ref": "onyxdotapp/minio:RELEASE.2025-07-23T15-54-02Z-cpuv1",
+    "id": "sha256:7330be2e7320a7a699b36f72bd06a94d8a21ec9f6f397345d9c38fc6751141f5",
+    "digests": [
+      "onyxdotapp/minio@sha256:7330be2e7320a7a699b36f72bd06a94d8a21ec9f6f397345d9c38fc6751141f5"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "architecture": "aarch64",
+      "build-date": "2025-07-15T10:26:18",
+      "com.redhat.component": "ubi8-micro-container",
+      "com.redhat.license_terms": "https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI",
+      "description": "MinIO object storage is fundamentally different. Designed for performance and the S3 API, it is 100% open-source. MinIO is ideal for large, private cloud environments with stringent security requirements and delivers mission-critical availability across a diverse range of workloads.",
+      "distribution-scope": "public",
+      "io.buildah.version": "1.41.0-dev",
+      "io.k8s.description": "Very small image which doesn't install the package manager.",
+      "io.k8s.display-name": "Red Hat Universal Base Image 8 Micro",
+      "io.openshift.expose-services": "",
+      "maintainer": "MinIO Inc <dev@min.io>",
+      "name": "MinIO",
+      "release": "RELEASE.2025-07-23T15-54-02Z",
+      "summary": "MinIO is a High Performance Object Storage, API compatible with Amazon S3 cloud storage service.",
+      "url": "https://www.redhat.com",
+      "vcs-ref": "fe3a1471fda9d8adf275791a8dd3c50091750d0b",
+      "vcs-type": "git",
+      "vendor": "MinIO Inc <dev@min.io>",
+      "version": "RELEASE.2025-07-23T15-54-02Z"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794217452.0041542,
+    "role": "store",
+    "id": "45a10cda93183c73f380ed48a858b7b35624c5672002ecb2432fdde41fdb4b01",
+    "ref": "onyxdotapp/minio:RELEASE.2025-07-23T15-54-02Z-cpuv1",
+    "image_id": "sha256:7330be2e7320a7a699b36f72bd06a94d8a21ec9f6f397345d9c38fc6751141f5",
+    "environment": {
+      "MINIO_ROOT_USER": "researchstore",
+      "MINIO_ROOT_PASSWORD": "[REDACTED]"
+    },
+    "command": [
+      "server",
+      "/data"
+    ],
+    "port": null,
+    "volumes": {
+      "ai-onyx-20261109-172744-903bd-objects": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794217452.023721,
+    "ref": "onyxdotapp/onyx-model-server:v5.1.0",
+    "id": "sha256:e1fdd00ce38e06300d616901d443d9a525d98ff03846f07d5bd3dd1e7b37719f",
+    "digests": [
+      "onyxdotapp/onyx-model-server@sha256:e1fdd00ce38e06300d616901d443d9a525d98ff03846f07d5bd3dd1e7b37719f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.danswer.description": "This image is for the Onyx model server which runs all of the AI models for Onyx. This container and all the code is MIT Licensed and free for all to use. You can find it at https://hub.docker.com/r/onyx/onyx-model-server. For more details, visit https://github.com/onyx-dot-app/onyx.",
+      "com.danswer.maintainer": "founders@onyx.app",
+      "com.docker.dhi.chain-id": "sha256:6d68fc0f1090706d44ad9f7b298a728db1da12069d7e39c43d43b71146a7bfb3",
+      "com.docker.dhi.compliance": "cis",
+      "com.docker.dhi.created": "2026-10-21T20:00:42Z",
+      "com.docker.dhi.date.end-of-life": "2029-10-31",
+      "com.docker.dhi.date.release": "2024-10-07",
+      "com.docker.dhi.definition": "image/python/debian-13/3.13",
+      "com.docker.dhi.distro": "debian-13",
+      "com.docker.dhi.entitlement": "public",
+      "com.docker.dhi.flavor": "",
+      "com.docker.dhi.name": "dhi/python",
+      "com.docker.dhi.package-manager": "",
+      "com.docker.dhi.shell": "",
+      "com.docker.dhi.title": "Python 3.13.x",
+      "com.docker.dhi.url": "https://dhi.io/catalog/python",
+      "com.docker.dhi.variant": "runtime",
+      "com.docker.dhi.version": "3.13.16-debian13",
+      "org.opencontainers.image.created": "2026-11-03T16:11:32.782Z",
+      "org.opencontainers.image.description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "5341a9f6592554e2ea882a48ab8d184752633cea",
+      "org.opencontainers.image.source": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.title": "onyx",
+      "org.opencontainers.image.url": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.version": "v5.1.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794217452.13495,
+    "role": "inference",
+    "id": "c6ebacc9102526e32c4d91b7a2b059af9b9d4f3d8ba22cac76a78436b2c0010c",
+    "ref": "onyxdotapp/onyx-model-server:v5.1.0",
+    "image_id": "sha256:e1fdd00ce38e06300d616901d443d9a525d98ff03846f07d5bd3dd1e7b37719f",
+    "environment": {},
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-onyx-20261109-172744-903bd-inference-models": {
+        "bind": "/app/.cache/huggingface",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794217456.68022,
+    "role": "inference",
+    "command": [
+      "python",
+      "-c",
+      "import urllib.request;urllib.request.urlopen(\"http://localhost:9000/api/health\")"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794217456.702487,
+    "ref": "onyxdotapp/onyx-model-server:v5.1.0",
+    "id": "sha256:e1fdd00ce38e06300d616901d443d9a525d98ff03846f07d5bd3dd1e7b37719f",
+    "digests": [
+      "onyxdotapp/onyx-model-server@sha256:e1fdd00ce38e06300d616901d443d9a525d98ff03846f07d5bd3dd1e7b37719f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.danswer.description": "This image is for the Onyx model server which runs all of the AI models for Onyx. This container and all the code is MIT Licensed and free for all to use. You can find it at https://hub.docker.com/r/onyx/onyx-model-server. For more details, visit https://github.com/onyx-dot-app/onyx.",
+      "com.danswer.maintainer": "founders@onyx.app",
+      "com.docker.dhi.chain-id": "sha256:6d68fc0f1090706d44ad9f7b298a728db1da12069d7e39c43d43b71146a7bfb3",
+      "com.docker.dhi.compliance": "cis",
+      "com.docker.dhi.created": "2026-10-21T20:00:42Z",
+      "com.docker.dhi.date.end-of-life": "2029-10-31",
+      "com.docker.dhi.date.release": "2024-10-07",
+      "com.docker.dhi.definition": "image/python/debian-13/3.13",
+      "com.docker.dhi.distro": "debian-13",
+      "com.docker.dhi.entitlement": "public",
+      "com.docker.dhi.flavor": "",
+      "com.docker.dhi.name": "dhi/python",
+      "com.docker.dhi.package-manager": "",
+      "com.docker.dhi.shell": "",
+      "com.docker.dhi.title": "Python 3.13.x",
+      "com.docker.dhi.url": "https://dhi.io/catalog/python",
+      "com.docker.dhi.variant": "runtime",
+      "com.docker.dhi.version": "3.13.16-debian13",
+      "org.opencontainers.image.created": "2026-11-03T16:11:32.782Z",
+      "org.opencontainers.image.description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "5341a9f6592554e2ea882a48ab8d184752633cea",
+      "org.opencontainers.image.source": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.title": "onyx",
+      "org.opencontainers.image.url": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.version": "v5.1.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794217456.926698,
+    "role": "indexing",
+    "id": "518c6315fb7f231c5f1c6ea28c28608effee6b03be08d085bbb28002e6524a4f",
+    "ref": "onyxdotapp/onyx-model-server:v5.1.0",
+    "image_id": "sha256:e1fdd00ce38e06300d616901d443d9a525d98ff03846f07d5bd3dd1e7b37719f",
+    "environment": {
+      "INDEXING_ONLY": "True"
+    },
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-onyx-20261109-172744-903bd-indexing-models": {
+        "bind": "/app/.cache/huggingface",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794217461.487274,
+    "role": "indexing",
+    "command": [
+      "python",
+      "-c",
+      "import urllib.request;urllib.request.urlopen(\"http://localhost:9000/api/health\")"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794217461.513959,
+    "ref": "onyxdotapp/onyx-backend:v5.1.0",
+    "id": "sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f",
+    "digests": [
+      "onyxdotapp/onyx-backend@sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.danswer.description": "This image is the web/frontend container of Onyx which contains code for both the Community and Enterprise editions of Onyx. If you do not have a contract or agreement with DanswerAI, you are not permitted to use the Enterprise Edition features outside of personal development or testing purposes. Please reach out to founders@onyx.app for more information. Please visit https://github.com/onyx-dot-app/onyx",
+      "com.danswer.maintainer": "founders@onyx.app",
+      "org.opencontainers.image.created": "2026-11-03T16:11:27.788Z",
+      "org.opencontainers.image.description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "5341a9f6592554e2ea882a48ab8d184752633cea",
+      "org.opencontainers.image.source": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.title": "onyx",
+      "org.opencontainers.image.url": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.version": "v5.1.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794217461.785813,
+    "role": "api",
+    "id": "132539b4e4ce2a74dcfb4f92cdcfd37d20c15de3d31d2023fe471ea22173efc8",
+    "ref": "onyxdotapp/onyx-backend:v5.1.0",
+    "image_id": "sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f",
+    "environment": {
+      "AUTH_TYPE": "basic",
+      "POSTGRES_HOST": "relational_db",
+      "POSTGRES_USER": "postgres",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "postgres",
+      "OPENSEARCH_HOST": "opensearch",
+      "OPENSEARCH_ADMIN_PASSWORD": "[REDACTED]",
+      "REDIS_HOST": "cache",
+      "MODEL_SERVER_HOST": "inference_model_server",
+      "INDEXING_MODEL_SERVER_HOST": "indexing_model_server",
+      "S3_ENDPOINT_URL": "http://minio:9000",
+      "S3_AWS_ACCESS_KEY_ID": "researchstore",
+      "S3_AWS_SECRET_ACCESS_KEY": "[REDACTED]",
+      "FILE_STORE_BACKEND": "s3",
+      "ENABLE_CRAFT": "false",
+      "DISABLE_TELEMETRY": "true",
+      "DISABLE_MODEL_AUTO_UPDATE": "true"
+    },
+    "command": [
+      "/bin/sh",
+      "-c",
+      "alembic upgrade head && uvicorn onyx.main:app --host 0.0.0.0 --port 8080"
+    ],
+    "port": [
+      47101,
+      8080
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "deployment_repair",
+    "time": 1794217527.8919199,
+    "reason": "Onyx basic auth requires nonempty USER_AUTH_SECRET; isolated random signing secret configured",
+    "original_container": "132539b4e4ce2a74dcfb4f92cdcfd37d20c15de3d31d2023fe471ea22173efc8"
+  },
+  {
+    "kind": "image",
+    "time": 1794217528.048161,
+    "ref": "onyxdotapp/onyx-backend:v5.1.0",
+    "id": "sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f",
+    "digests": [
+      "onyxdotapp/onyx-backend@sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.danswer.description": "This image is the web/frontend container of Onyx which contains code for both the Community and Enterprise editions of Onyx. If you do not have a contract or agreement with DanswerAI, you are not permitted to use the Enterprise Edition features outside of personal development or testing purposes. Please reach out to founders@onyx.app for more information. Please visit https://github.com/onyx-dot-app/onyx",
+      "com.danswer.maintainer": "founders@onyx.app",
+      "org.opencontainers.image.created": "2026-11-03T16:11:27.788Z",
+      "org.opencontainers.image.description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "5341a9f6592554e2ea882a48ab8d184752633cea",
+      "org.opencontainers.image.source": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.title": "onyx",
+      "org.opencontainers.image.url": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.version": "v5.1.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794217528.192904,
+    "role": "api",
+    "id": "3e0d5c7f8139048f2ad394279ff04a62dc34fdf3e7d939365f9193ad80971d7d",
+    "ref": "onyxdotapp/onyx-backend:v5.1.0",
+    "image_id": "sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f",
+    "environment": {
+      "AUTH_TYPE": "basic",
+      "POSTGRES_HOST": "relational_db",
+      "POSTGRES_USER": "postgres",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "postgres",
+      "OPENSEARCH_HOST": "opensearch",
+      "OPENSEARCH_ADMIN_PASSWORD": "[REDACTED]",
+      "REDIS_HOST": "cache",
+      "MODEL_SERVER_HOST": "inference_model_server",
+      "INDEXING_MODEL_SERVER_HOST": "indexing_model_server",
+      "S3_ENDPOINT_URL": "http://minio:9000",
+      "S3_AWS_ACCESS_KEY_ID": "researchstore",
+      "S3_AWS_SECRET_ACCESS_KEY": "[REDACTED]",
+      "FILE_STORE_BACKEND": "s3",
+      "ENABLE_CRAFT": "false",
+      "DISABLE_TELEMETRY": "true",
+      "DISABLE_MODEL_AUTO_UPDATE": "true",
+      "PATH": "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "GPG_KEY": "7169605F62C751356D054A26A821E680E5FA6305",
+      "PYTHON_VERSION": "3.13.17",
+      "PYTHON_SHA256": "6020bd10aff3bf4821be16f088ebb1591beb7b811dcd8fab1da8f7c22a7b27e7",
+      "ONYX_RUNNING_IN_DOCKER": "true",
+      "DO_NOT_TRACK": "true",
+      "PLAYWRIGHT_BROWSERS_PATH": "/app/.cache/ms-playwright",
+      "PYTHONPATH": "/app",
+      "ONYX_VERSION": "v5.1.0",
+      "LD_PRELOAD": "libjemalloc.so.2",
+      "USER_AUTH_SECRET": "[REDACTED]"
+    },
+    "command": [
+      "/bin/sh",
+      "-c",
+      "alembic upgrade head && uvicorn onyx.main:app --host 0.0.0.0 --port 8080"
+    ],
+    "port": [
+      47101,
+      8080
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "readiness",
+    "time": 1794217551.294317,
+    "role": "api",
+    "command": [
+      "python",
+      "-c",
+      "import urllib.request;urllib.request.urlopen(\"http://localhost:8080/health\")"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794217551.315628,
+    "ref": "onyxdotapp/onyx-backend:v5.1.0",
+    "id": "sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f",
+    "digests": [
+      "onyxdotapp/onyx-backend@sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.danswer.description": "This image is the web/frontend container of Onyx which contains code for both the Community and Enterprise editions of Onyx. If you do not have a contract or agreement with DanswerAI, you are not permitted to use the Enterprise Edition features outside of personal development or testing purposes. Please reach out to founders@onyx.app for more information. Please visit https://github.com/onyx-dot-app/onyx",
+      "com.danswer.maintainer": "founders@onyx.app",
+      "org.opencontainers.image.created": "2026-11-03T16:11:27.788Z",
+      "org.opencontainers.image.description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "5341a9f6592554e2ea882a48ab8d184752633cea",
+      "org.opencontainers.image.source": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.title": "onyx",
+      "org.opencontainers.image.url": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.version": "v5.1.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794217551.472506,
+    "role": "background",
+    "id": "07dd5a7752bc641e0f1e68327fd73370f9397262020a1361f73d81ed3b931780",
+    "ref": "onyxdotapp/onyx-backend:v5.1.0",
+    "image_id": "sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f",
+    "environment": {
+      "AUTH_TYPE": "basic",
+      "POSTGRES_HOST": "relational_db",
+      "POSTGRES_USER": "postgres",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "postgres",
+      "OPENSEARCH_HOST": "opensearch",
+      "OPENSEARCH_ADMIN_PASSWORD": "[REDACTED]",
+      "REDIS_HOST": "cache",
+      "MODEL_SERVER_HOST": "inference_model_server",
+      "INDEXING_MODEL_SERVER_HOST": "indexing_model_server",
+      "S3_ENDPOINT_URL": "http://minio:9000",
+      "S3_AWS_ACCESS_KEY_ID": "researchstore",
+      "S3_AWS_SECRET_ACCESS_KEY": "[REDACTED]",
+      "FILE_STORE_BACKEND": "s3",
+      "ENABLE_CRAFT": "false",
+      "DISABLE_TELEMETRY": "true",
+      "DISABLE_MODEL_AUTO_UPDATE": "true",
+      "PATH": "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "GPG_KEY": "7169605F62C751356D054A26A821E680E5FA6305",
+      "PYTHON_VERSION": "3.13.17",
+      "PYTHON_SHA256": "6020bd10aff3bf4821be16f088ebb1591beb7b811dcd8fab1da8f7c22a7b27e7",
+      "ONYX_RUNNING_IN_DOCKER": "true",
+      "DO_NOT_TRACK": "true",
+      "PLAYWRIGHT_BROWSERS_PATH": "/app/.cache/ms-playwright",
+      "PYTHONPATH": "/app",
+      "ONYX_VERSION": "v5.1.0",
+      "LD_PRELOAD": "libjemalloc.so.2",
+      "USER_AUTH_SECRET": "[REDACTED]"
+    },
+    "command": [
+      "/bin/sh",
+      "/app/scripts/supervisord_entrypoint.sh"
+    ],
+    "port": null,
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794217654.381839,
+    "ref": "onyxdotapp/onyx-web-server:v5.1.0",
+    "id": "sha256:61bee8716606210614c6d51e0d1e1ee95f87799187435c74655dab2c9f9d8013",
+    "digests": [
+      "onyxdotapp/onyx-web-server@sha256:61bee8716606210614c6d51e0d1e1ee95f87799187435c74655dab2c9f9d8013"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "com.docker.dhi.chain-id": "sha256:6c7ed4e883624d63e1ea8be134fb912a4cd58691d8783a151ce6aa20ca6ff542",
+      "com.docker.dhi.compliance": "cis",
+      "com.docker.dhi.created": "2026-10-25T00:57:58Z",
+      "com.docker.dhi.date.end-of-life": "2028-04-30",
+      "com.docker.dhi.date.release": "2025-05-06",
+      "com.docker.dhi.definition": "image/node/debian-13/24",
+      "com.docker.dhi.distro": "debian-13",
+      "com.docker.dhi.entitlement": "public",
+      "com.docker.dhi.flavor": "",
+      "com.docker.dhi.name": "dhi/node",
+      "com.docker.dhi.package-manager": "",
+      "com.docker.dhi.shell": "",
+      "com.docker.dhi.title": "Node.js 24.x",
+      "com.docker.dhi.url": "https://dhi.io/catalog/node",
+      "com.docker.dhi.variant": "runtime",
+      "com.docker.dhi.version": "24.22.1-1-debian13",
+      "com.onyx.description": "This image is the web/frontend container of Onyx which contains code for both the Community and Enterprise editions of Onyx. If you do not have a contract or agreement with DanswerAI, you are not permitted to use the Enterprise Edition features outside of personal development or testing purposes. Please reach out to founders@onyx.app for more information. Please visit https://github.com/onyx-dot-app/onyx",
+      "com.onyx.maintainer": "founders@onyx.app",
+      "org.opencontainers.image.created": "2026-11-03T16:11:33.029Z",
+      "org.opencontainers.image.description": "Open Source AI Platform - AI Chat with advanced features that works with every LLM",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "5341a9f6592554e2ea882a48ab8d184752633cea",
+      "org.opencontainers.image.source": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.title": "onyx",
+      "org.opencontainers.image.url": "https://github.com/onyx-dot-app/onyx",
+      "org.opencontainers.image.version": "v5.1.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794217654.5137339,
+    "role": "web",
+    "id": "16c689c6564a70f936d51b26ffdfcccad3c90982de9999f66d684bacbbd7eb19",
+    "ref": "onyxdotapp/onyx-web-server:v5.1.0",
+    "image_id": "sha256:61bee8716606210614c6d51e0d1e1ee95f87799187435c74655dab2c9f9d8013",
+    "environment": {
+      "INTERNAL_URL": "http://api_server:8080",
+      "WEB_DOMAIN": "http://localhost:47102"
+    },
+    "command": null,
+    "port": [
+      47102,
+      3000
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "deployed",
+    "time": 1794217654.514165,
+    "scope": "native API, workers, web, two model servers, PostgreSQL, OpenSearch, Redis and MinIO"
+  },
+  {
+    "kind": "web_readback",
+    "time": 1794217720.438554,
+    "url": "http://127.0.0.1:47102/",
+    "status": 200,
+    "bytes": 491447,
+    "sha256": "b79648a182fdcb6b9a0be53cf2a81964bb81559f6af3fdefe5ba780aa04dff40"
+  },
+  {
+    "kind": "runtime_contract",
+    "time": 1794217844.463647,
+    "operations": 736,
+    "source": "same runtime image application factory, public docs disabled",
+    "sha256": "17c175c5db2d6ce4181b1a63a6312763c83ee6d8f0e2f14ca7f1ce9aba9bddf0"
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794217886.2098079,
+    "errors": [],
+    "preserved_volumes": [
+      "ai-onyx-20261109-172744-903bd-postgres",
+      "ai-onyx-20261109-172744-903bd-redis",
+      "ai-onyx-20261109-172744-903bd-opensearch",
+      "ai-onyx-20261109-172744-903bd-objects",
+      "ai-onyx-20261109-172744-903bd-inference-models",
+      "ai-onyx-20261109-172744-903bd-indexing-models"
+    ]
+  }
+]

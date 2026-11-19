@@ -1,0 +1,128 @@
+[
+  {
+    "time": 1793176450.946929,
+    "kind": "process_start",
+    "name": "fight-no-fallback-provider-failure",
+    "pid": 79677,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx512m",
+      "-Dquarkus.http.host=127.0.0.1",
+      "-Dquarkus.http.port=38487",
+      "-Dquarkus.otel.enabled=false",
+      "-Dquarkus.langchain4j.openai.api-key=local-only-unused",
+      "-Dquarkus.langchain4j.openai.base-url=http://127.0.0.1:61132/v1/",
+      "-Dquarkus.langchain4j.openai.chat-model.model-name=qwen3-vl:8b",
+      "-Dquarkus.langchain4j.openai.timeout=2s",
+      "-Dquarkus.langchain4j.openai.max-retries=1",
+      "-Dquarkus.langchain4j.openai.log-requests=true",
+      "-Dquarkus.langchain4j.openai.log-responses=true",
+      "-Dquarkus.langchain4j.openai.enable-integration=true",
+      "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.narration.service.NarrationService$$QuarkusImpl/narrate\".fallback.enabled=false",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-narration/target/quarkus-app/quarkus-run.jar"
+    ]
+  },
+  {
+    "time": 1793176452.02503,
+    "kind": "process_start",
+    "name": "fight-app",
+    "pid": 79680,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx512m",
+      "-Dquarkus.http.host=127.0.0.1",
+      "-Dquarkus.http.port=38482",
+      "-Dquarkus.mongodb.connection-string=mongodb://127.0.0.1:38417",
+      "-Dquarkus.mongodb.database=fights_live_research",
+      "-Dquarkus.otel.enabled=false",
+      "-Dkafka.bootstrap.servers=127.0.0.1:39092",
+      "-Dmp.messaging.connector.smallrye-kafka.apicurio.registry.url=http://127.0.0.1:38486/apis/registry/v2",
+      "-Dquarkus.rest-client.narration-client.url=http://127.0.0.1:38487",
+      "-Dquarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/narrateFight\".fallback.enabled=false",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-fights/target/quarkus-app/quarkus-run.jar"
+    ]
+  },
+  {
+    "time": 1793176458.880438,
+    "kind": "http",
+    "method": "POST",
+    "path": "/api/narration",
+    "request": {
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPowers": "Clever wordplay and harmless confetti",
+      "winnerTeam": "villains",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPowers": "Flying and making waffles",
+      "loserTeam": "heroes",
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly, nonviolent puzzle contest."
+      }
+    },
+    "status": 500,
+    "response": "{\"details\":\"Error id 2d133d8e-7bc1-45eb-92ac-69e46257b7fc-1\",\"stack\":\"\"}",
+    "seconds": 0.748
+  },
+  {
+    "time": 1793176461.727165,
+    "kind": "http",
+    "method": "POST",
+    "path": "/api/fights/narrate",
+    "request": {
+      "winnerName": "Doctor Moonpickle",
+      "winnerLevel": 100,
+      "winnerPowers": "Clever wordplay and harmless confetti",
+      "winnerTeam": "villains",
+      "loserName": "Captain Sunwaffle",
+      "loserLevel": 10,
+      "loserPowers": "Flying and making waffles",
+      "loserTeam": "heroes",
+      "location": {
+        "name": "Maple Park",
+        "description": "A cheerful park hosting a friendly, nonviolent puzzle contest."
+      }
+    },
+    "status": 500,
+    "response": {
+      "details": "Error id 502f0e81-1bad-40d9-a768-59cdce042a98-1",
+      "stack": ""
+    },
+    "seconds": 2.846
+  },
+  {
+    "time": 1793176461.727366,
+    "kind": "failure_transparency_verified",
+    "direct_http_status": 500,
+    "fight_http_status": 500,
+    "configuration": {
+      "narration": {
+        "quarkus.langchain4j.openai.enable-integration": "true",
+        "quarkus.langchain4j.openai.base-url": "http://127.0.0.1:61132/v1/",
+        "quarkus.langchain4j.openai.timeout": "2s",
+        "quarkus.fault-tolerance.\"io.quarkus.sample.superheroes.narration.service.NarrationService$$QuarkusImpl/narrate\".fallback.enabled": "false"
+      },
+      "fight": {
+        "quarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/narrateFight\".fallback.enabled": "false"
+      }
+    },
+    "boundary": "Real connection-refused provider, both original framework method fallbacks disabled; no replacement business response."
+  },
+  {
+    "time": 1793176461.7630038,
+    "kind": "process_stop",
+    "name": "fight-app",
+    "code": 143
+  },
+  {
+    "time": 1793176461.782101,
+    "kind": "process_stop",
+    "name": "fight-no-fallback-provider-failure",
+    "code": 143
+  }
+]

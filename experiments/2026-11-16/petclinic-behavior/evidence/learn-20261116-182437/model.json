@@ -1,0 +1,2587 @@
+{
+  "method": "AALpy L* active Mealy learning",
+  "aalpy_version": "2.0.0",
+  "alphabet": [
+    "new_owner",
+    "add_pet",
+    "add_visit",
+    "aggregate",
+    "read_visits",
+    "rename_pet",
+    "invalid_owner",
+    "invalid_pet"
+  ],
+  "initial_state": "s0",
+  "learning_info": {
+    "learning_rounds": 1,
+    "automaton_size": 18,
+    "queries_learning": 1149,
+    "steps_learning": 5943,
+    "queries_eq_oracle": 90,
+    "steps_eq_oracle": 1005,
+    "learning_time": 24.23,
+    "eq_oracle_time": 2.26,
+    "total_time": 26.49,
+    "characterization_set": [
+      [
+        "new_owner"
+      ],
+      [
+        "add_pet"
+      ],
+      [
+        "add_visit"
+      ],
+      [
+        "aggregate"
+      ],
+      [
+        "read_visits"
+      ],
+      [
+        "rename_pet"
+      ],
+      [
+        "invalid_owner"
+      ],
+      [
+        "invalid_pet"
+      ]
+    ],
+    "cache_saved": 11
+  },
+  "states": [
+    {
+      "id": "s0",
+      "access_sequence": []
+    },
+    {
+      "id": "s1",
+      "access_sequence": [
+        "new_owner"
+      ]
+    },
+    {
+      "id": "s2",
+      "access_sequence": [
+        "add_visit"
+      ]
+    },
+    {
+      "id": "s3",
+      "access_sequence": [
+        "new_owner",
+        "add_pet"
+      ]
+    },
+    {
+      "id": "s4",
+      "access_sequence": [
+        "new_owner",
+        "add_visit"
+      ]
+    },
+    {
+      "id": "s5",
+      "access_sequence": [
+        "add_visit",
+        "add_visit"
+      ]
+    },
+    {
+      "id": "s6",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_pet"
+      ]
+    },
+    {
+      "id": "s7",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_visit"
+      ]
+    },
+    {
+      "id": "s8",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "rename_pet"
+      ]
+    },
+    {
+      "id": "s9",
+      "access_sequence": [
+        "new_owner",
+        "add_visit",
+        "add_visit"
+      ]
+    },
+    {
+      "id": "s10",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_pet",
+        "add_visit"
+      ]
+    },
+    {
+      "id": "s11",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_pet",
+        "rename_pet"
+      ]
+    },
+    {
+      "id": "s12",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_visit",
+        "add_visit"
+      ]
+    },
+    {
+      "id": "s13",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_visit",
+        "rename_pet"
+      ]
+    },
+    {
+      "id": "s14",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_pet",
+        "add_visit",
+        "add_visit"
+      ]
+    },
+    {
+      "id": "s15",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_pet",
+        "add_visit",
+        "rename_pet"
+      ]
+    },
+    {
+      "id": "s16",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_visit",
+        "add_visit",
+        "rename_pet"
+      ]
+    },
+    {
+      "id": "s17",
+      "access_sequence": [
+        "new_owner",
+        "add_pet",
+        "add_pet",
+        "add_visit",
+        "add_visit",
+        "rename_pet"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s0",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 404
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s0",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 201
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s0",
+      "input": "aggregate",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s0",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s0",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 404
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s0",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s0",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s1",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s1",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 201
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s1",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "0",
+          "selected_pet_name": null,
+          "selected_pet_visits": null
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 404
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s2",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s2",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 404
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s2",
+      "input": "aggregate",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 404
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s3",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s3",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s3",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 201
+      },
+      "to": "s7"
+    },
+    {
+      "from": "s3",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "1",
+          "selected_pet_name": "ModelPet",
+          "selected_pet_visits": "0"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 204
+      },
+      "to": "s8"
+    },
+    {
+      "from": "s3",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s4",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s4",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s4",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s9"
+    },
+    {
+      "from": "s4",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "0",
+          "selected_pet_name": null,
+          "selected_pet_visits": null
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 404
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s5",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s5",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 404
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "input": "aggregate",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 404
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": false,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s6",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s6",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s6",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 201
+      },
+      "to": "s10"
+    },
+    {
+      "from": "s6",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "2+",
+          "selected_pet_name": "ModelPet",
+          "selected_pet_visits": "0"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s6",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s6",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 204
+      },
+      "to": "s11"
+    },
+    {
+      "from": "s6",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s6",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s7",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s7",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s7",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s12"
+    },
+    {
+      "from": "s7",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "1",
+          "selected_pet_name": "ModelPet",
+          "selected_pet_visits": "1"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s7"
+    },
+    {
+      "from": "s7",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s7"
+    },
+    {
+      "from": "s7",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 204
+      },
+      "to": "s13"
+    },
+    {
+      "from": "s7",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s7"
+    },
+    {
+      "from": "s7",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s7"
+    },
+    {
+      "from": "s8",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s8",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s8",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 201
+      },
+      "to": "s13"
+    },
+    {
+      "from": "s8",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "1",
+          "selected_pet_name": "EditedPet",
+          "selected_pet_visits": "0"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s8"
+    },
+    {
+      "from": "s8",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s8"
+    },
+    {
+      "from": "s8",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 204
+      },
+      "to": "s8"
+    },
+    {
+      "from": "s8",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s8"
+    },
+    {
+      "from": "s8",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s8"
+    },
+    {
+      "from": "s9",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s9",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s9",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s9"
+    },
+    {
+      "from": "s9",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "0",
+          "selected_pet_name": null,
+          "selected_pet_visits": null
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s9"
+    },
+    {
+      "from": "s9",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s9"
+    },
+    {
+      "from": "s9",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 404
+      },
+      "to": "s9"
+    },
+    {
+      "from": "s9",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s9"
+    },
+    {
+      "from": "s9",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s9"
+    },
+    {
+      "from": "s10",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s10",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s10",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s14"
+    },
+    {
+      "from": "s10",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "2+",
+          "selected_pet_name": "ModelPet",
+          "selected_pet_visits": "1"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s10"
+    },
+    {
+      "from": "s10",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s10"
+    },
+    {
+      "from": "s10",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 204
+      },
+      "to": "s15"
+    },
+    {
+      "from": "s10",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s10"
+    },
+    {
+      "from": "s10",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s10"
+    },
+    {
+      "from": "s11",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s11",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s11",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 201
+      },
+      "to": "s15"
+    },
+    {
+      "from": "s11",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "2+",
+          "selected_pet_name": "EditedPet",
+          "selected_pet_visits": "0"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s11"
+    },
+    {
+      "from": "s11",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 200
+      },
+      "to": "s11"
+    },
+    {
+      "from": "s11",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 204
+      },
+      "to": "s11"
+    },
+    {
+      "from": "s11",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s11"
+    },
+    {
+      "from": "s11",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 400
+      },
+      "to": "s11"
+    },
+    {
+      "from": "s12",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s12",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s12",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s12"
+    },
+    {
+      "from": "s12",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "1",
+          "selected_pet_name": "ModelPet",
+          "selected_pet_visits": "2+"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s12"
+    },
+    {
+      "from": "s12",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s12"
+    },
+    {
+      "from": "s12",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 204
+      },
+      "to": "s16"
+    },
+    {
+      "from": "s12",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s12"
+    },
+    {
+      "from": "s12",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s12"
+    },
+    {
+      "from": "s13",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s13",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s13",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s16"
+    },
+    {
+      "from": "s13",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "1",
+          "selected_pet_name": "EditedPet",
+          "selected_pet_visits": "1"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s13"
+    },
+    {
+      "from": "s13",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s13"
+    },
+    {
+      "from": "s13",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 204
+      },
+      "to": "s13"
+    },
+    {
+      "from": "s13",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s13"
+    },
+    {
+      "from": "s13",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s13"
+    },
+    {
+      "from": "s14",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s14",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s14",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s14"
+    },
+    {
+      "from": "s14",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "2+",
+          "selected_pet_name": "ModelPet",
+          "selected_pet_visits": "2+"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s14"
+    },
+    {
+      "from": "s14",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s14"
+    },
+    {
+      "from": "s14",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 204
+      },
+      "to": "s17"
+    },
+    {
+      "from": "s14",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s14"
+    },
+    {
+      "from": "s14",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s14"
+    },
+    {
+      "from": "s15",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s15",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s15",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s17"
+    },
+    {
+      "from": "s15",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "2+",
+          "selected_pet_name": "EditedPet",
+          "selected_pet_visits": "1"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s15"
+    },
+    {
+      "from": "s15",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 200
+      },
+      "to": "s15"
+    },
+    {
+      "from": "s15",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 204
+      },
+      "to": "s15"
+    },
+    {
+      "from": "s15",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s15"
+    },
+    {
+      "from": "s15",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "1"
+        },
+        "status": 400
+      },
+      "to": "s15"
+    },
+    {
+      "from": "s16",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s16",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s16",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s16"
+    },
+    {
+      "from": "s16",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "1",
+          "selected_pet_name": "EditedPet",
+          "selected_pet_visits": "2+"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s16"
+    },
+    {
+      "from": "s16",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s16"
+    },
+    {
+      "from": "s16",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 204
+      },
+      "to": "s16"
+    },
+    {
+      "from": "s16",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s16"
+    },
+    {
+      "from": "s16",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "1",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s16"
+    },
+    {
+      "from": "s17",
+      "input": "new_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "0",
+          "owner_present": true,
+          "selected_pet_name": null,
+          "selected_pet_present": false,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s17",
+      "input": "add_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "ModelPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "0"
+        },
+        "status": 201
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s17",
+      "input": "add_visit",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 201
+      },
+      "to": "s17"
+    },
+    {
+      "from": "s17",
+      "input": "aggregate",
+      "output": {
+        "aggregate": {
+          "pet_count": "2+",
+          "selected_pet_name": "EditedPet",
+          "selected_pet_visits": "2+"
+        },
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s17"
+    },
+    {
+      "from": "s17",
+      "input": "read_visits",
+      "output": {
+        "body_kind": "array",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 200
+      },
+      "to": "s17"
+    },
+    {
+      "from": "s17",
+      "input": "rename_pet",
+      "output": {
+        "body_kind": "empty",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 204
+      },
+      "to": "s17"
+    },
+    {
+      "from": "s17",
+      "input": "invalid_owner",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s17"
+    },
+    {
+      "from": "s17",
+      "input": "invalid_pet",
+      "output": {
+        "body_kind": "object",
+        "observed": {
+          "owner_pet_count": "2+",
+          "owner_present": true,
+          "selected_pet_name": "EditedPet",
+          "selected_pet_present": true,
+          "selected_pet_visit_count": "2+"
+        },
+        "status": 400
+      },
+      "to": "s17"
+    }
+  ],
+  "implementation_sha256": {
+    "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/petclinic-behavior/adapter.py": "4ba769237b920a6bd939cd6221f821a036c3f084286f5046920fdfa8e62857f3",
+    "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/petclinic-behavior/learn.py": "16f7fdcf346066e0807e9f23856730dda0dfe36765cc6f1e16888c83171639a0",
+    "/Users/whytomato/Documents/Codex/2026-11-16/jie/work/aalpy-venv/lib/python3.14/site-packages/aalpy/learning_algs/deterministic/LStar.py": "ee009df929bdfffbaf1ca0c44eeb11049b3efa2e88156a3b5ea71b9c67e570cd"
+  }
+}

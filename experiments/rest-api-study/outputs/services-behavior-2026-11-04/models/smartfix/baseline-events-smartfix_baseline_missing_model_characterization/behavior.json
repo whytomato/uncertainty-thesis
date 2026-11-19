@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "smartfix_baseline_missing_model_characterization",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/smartfix/baseline-events.json",
+  "evidence_sha256": "582a421da664d4301ac10bbefab62b4fe4b2c278f05914315024c54f2da4c3a1",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45707/llm/generate",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "37aa5283ea6877b9fe758448deffecca2dfd2d8a008cabbbbcd5c1232121d7e7",
+      "response_sha256": "3b4e2c44ad47401387712af7bd499b8999b1eff88a8ab860705e0672ec1a4195",
+      "start": 1793781633.829463,
+      "end": 1793781633.922545
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45703/safety/evaluate",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "e3824950a95d575bde5f610381df0d725037f3cb7c3055efd6e8876735f385f3",
+      "response_sha256": "72aaf9f7d19a2c6eeac59de6fe42c736b58d8811ce8f9c2ba67e858ec4072efc",
+      "start": 1793781633.922697,
+      "end": 1793781633.943788
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

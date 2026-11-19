@@ -1,0 +1,344 @@
+[
+  {
+    "time": 1794220163.907764,
+    "kind": "process_started",
+    "name": "hsql",
+    "pid": 80905,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xmx128m",
+      "-cp",
+      "/Users/whytomato/.m2/repository/org/hsqldb/hsqldb/2.7.3/hsqldb-2.7.3.jar",
+      "org.hsqldb.server.Server",
+      "--address",
+      "127.0.0.1",
+      "--port",
+      "29001",
+      "--database.0",
+      "file:/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/petclinic-db/ai-petclinic-20261109-182923-8ec0b/customers",
+      "--dbname.0",
+      "petclinic"
+    ]
+  },
+  {
+    "time": 1794220163.909162,
+    "kind": "process_started",
+    "name": "petclinic-config-server",
+    "pid": 80906,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-config-server/target/spring-petclinic-config-server-4.0.1.jar",
+      "--server.port=18888",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false",
+      "--spring.profiles.active=native",
+      "--spring.cloud.config.server.native.search-locations=file:/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic-config/"
+    ]
+  },
+  {
+    "time": 1794220164.990477,
+    "kind": "process_started",
+    "name": "petclinic-discovery-server",
+    "pid": 80907,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-discovery-server/target/spring-petclinic-discovery-server-4.0.1.jar",
+      "--server.port=18761",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false"
+    ]
+  },
+  {
+    "time": 1794220167.054545,
+    "kind": "process_started",
+    "name": "petclinic-customers-service",
+    "pid": 80920,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar",
+      "--server.port=28081",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false",
+      "--spring.datasource.url=jdbc:hsqldb:hsql://127.0.0.1:29001/petclinic",
+      "--spring.datasource.username=sa",
+      "--spring.datasource.password=",
+      "--spring.sql.init.mode=always"
+    ]
+  },
+  {
+    "time": 1794220171.165386,
+    "kind": "process_started",
+    "name": "petclinic-visits-service",
+    "pid": 80928,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar",
+      "--server.port=28082",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false"
+    ]
+  },
+  {
+    "time": 1794220171.16709,
+    "kind": "process_started",
+    "name": "petclinic-vets-service",
+    "pid": 80929,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-vets-service/target/spring-petclinic-vets-service-4.0.1.jar",
+      "--server.port=28083",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false"
+    ]
+  },
+  {
+    "time": 1794220171.1688268,
+    "kind": "process_started",
+    "name": "petclinic-api-gateway",
+    "pid": 80930,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-api-gateway/target/spring-petclinic-api-gateway-4.0.1.jar",
+      "--server.port=28080",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false"
+    ]
+  },
+  {
+    "time": 1794220176.3743172,
+    "kind": "process_started",
+    "name": "petclinic-genai-service",
+    "pid": 80941,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar",
+      "--server.port=28084",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false",
+      "--spring.ai.openai.base-url=http://127.0.0.1:47192",
+      "--spring.ai.openai.api-key=research-runtime",
+      "--spring.ai.openai.chat.options.model=deepseek-flash",
+      "--spring.ai.openai.chat.options.temperature=0",
+      "--spring.ai.retry.max-attempts=1"
+    ]
+  },
+  {
+    "time": 1794220213.99036,
+    "kind": "process_stopped",
+    "name": "petclinic-genai-service",
+    "code": 143
+  },
+  {
+    "time": 1794220213.99393,
+    "kind": "process_started",
+    "name": "petclinic-genai-service",
+    "pid": 81009,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar",
+      "--server.port=28084",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false",
+      "--spring.ai.openai.base-url=http://127.0.0.1:47192",
+      "--spring.ai.openai.api-key=deliberately-invalid",
+      "--spring.ai.openai.chat.options.model=deepseek-flash",
+      "--spring.ai.openai.chat.options.temperature=0",
+      "--spring.ai.retry.max-attempts=1"
+    ]
+  },
+  {
+    "time": 1794220226.1867368,
+    "kind": "process_stopped",
+    "name": "petclinic-genai-service",
+    "code": 143
+  },
+  {
+    "time": 1794220226.190502,
+    "kind": "process_started",
+    "name": "petclinic-genai-service",
+    "pid": 81037,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar",
+      "--server.port=28084",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false",
+      "--spring.ai.openai.base-url=http://127.0.0.1:47192",
+      "--spring.ai.openai.api-key=research-runtime",
+      "--spring.ai.openai.chat.options.model=deepseek-flash",
+      "--spring.ai.openai.chat.options.temperature=0",
+      "--spring.ai.retry.max-attempts=1"
+    ]
+  },
+  {
+    "time": 1794220237.764076,
+    "kind": "process_stopped",
+    "name": "petclinic-customers-service",
+    "code": 143
+  },
+  {
+    "time": 1794220237.766538,
+    "kind": "process_started",
+    "name": "petclinic-customers-service",
+    "pid": 81058,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar",
+      "--server.port=28081",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false",
+      "--spring.datasource.url=jdbc:hsqldb:hsql://127.0.0.1:29001/petclinic",
+      "--spring.datasource.username=sa",
+      "--spring.datasource.password=",
+      "--spring.sql.init.mode=never"
+    ]
+  },
+  {
+    "time": 1794220248.3214662,
+    "kind": "process_stopped",
+    "name": "petclinic-genai-service",
+    "code": 143
+  },
+  {
+    "time": 1794220254.141994,
+    "kind": "process_stopped",
+    "name": "petclinic-api-gateway",
+    "code": 143
+  },
+  {
+    "time": 1794220258.226408,
+    "kind": "process_stopped",
+    "name": "petclinic-vets-service",
+    "code": 143
+  },
+  {
+    "time": 1794220262.525121,
+    "kind": "process_stopped",
+    "name": "petclinic-visits-service",
+    "code": 143
+  },
+  {
+    "time": 1794220266.484888,
+    "kind": "process_stopped",
+    "name": "petclinic-customers-service",
+    "code": 143
+  },
+  {
+    "time": 1794220266.5217228,
+    "kind": "process_stopped",
+    "name": "petclinic-discovery-server",
+    "code": 143
+  },
+  {
+    "time": 1794220266.5409868,
+    "kind": "process_stopped",
+    "name": "petclinic-config-server",
+    "code": 143
+  },
+  {
+    "time": 1794220266.8850718,
+    "kind": "process_stopped",
+    "name": "hsql",
+    "code": 143
+  }
+]

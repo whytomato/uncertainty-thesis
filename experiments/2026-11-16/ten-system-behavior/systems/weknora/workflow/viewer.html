@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>weknora 整体业务活动</title><style>body{font:16px/1.6 -apple-system,'PingFang SC',sans-serif;margin:24px;color:#203746}header{max-width:1000px}button,a{margin-right:14px}button{padding:8px 16px}#canvas{height:75vh;overflow:auto;border:1px solid #bacbd5;margin-top:18px;background:#fff}#canvas svg{display:block;max-width:none}aside{padding:15px;background:#f5f8fa}button:focus-visible{outline:3px solid #bc792f}</style><header><h1>weknora：整体业务活动图</h1><p>从冻结模型的 8 条转移生成业务层视图，得到 2 个上下文和 4 条业务转移。只读查询经自动投影省略，原记录不变。接收请求后按当前上下文选择已验证分支，执行后回到真实后继状态。回路允许继续交互；没有人为添加业务终态。</p><p>这里展示业务操作层的整体行为。框内操作可能包含等待后台完成，尚未恢复的内部阶段见分页报告。组合路径由模型预测，不能把每条边有证据解释为所有路径都实测过。</p><button id="fit">适合窗口</button><button id="actual">实际大小</button><button id="plus">放大</button><button id="minus">缩小</button><a href="activity-overview.svg">操作层总览</a><a href="activity.uml">UML 源模型</a><a href="activity.json">节点与结果</a><a href="audit.json">证据审计</a><output id="scale"></output></header><div id="canvas"><svg width="320pt" height="670pt"
+ viewBox="0.00 0.00 320.00 670.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 666.08)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-666.08 316,-666.08 316,4 -4,4"/>
+<text xml:space="preserve" text-anchor="middle" x="156" y="-645.48" font-family="PingFang SC" font-size="14.00">weknora｜业务整体活动图（全部模型分支）</text>
+<!-- initial -->
+<g id="node1" class="node">
+<title>initial</title>
+<ellipse fill="#203746" stroke="#607887" cx="218.16" cy="-631.88" rx="5.4" ry="5.4"/>
+</g>
+<!-- merge_b0 -->
+<g id="node2" class="node">
+<title>merge_b0</title>
+<polygon fill="#f4f8fb" stroke="#607887" points="218.16,-593.48 213.84,-589.16 218.16,-584.84 222.48,-589.16 218.16,-593.48"/>
+</g>
+<!-- initial&#45;&gt;merge_b0 -->
+<g id="edge5" class="edge">
+<title>initial&#45;&gt;merge_b0</title>
+<path fill="none" stroke="#54748a" d="M218.16,-626.21C218.16,-620.2 218.16,-609.55 218.16,-601.38"/>
+<polygon fill="#54748a" stroke="#54748a" points="218.16,-595.04 221.09,-601.54 218.16,-597.07 218.16,-601.54 218.16,-601.54 218.16,-601.54 218.16,-597.07 215.24,-601.54 218.16,-595.04"/>
+</g>
+<!-- wait_b0 -->
+<g id="node3" class="node">
+<title>wait_b0</title>
+<path fill="#f4f8fb" stroke="#607887" d="M235.2,-551.84C235.2,-551.84 87.12,-551.84 87.12,-551.84 81.12,-551.84 75.12,-545.84 75.12,-539.84 75.12,-539.84 75.12,-483.84 75.12,-483.84 75.12,-477.84 81.12,-471.84 87.12,-471.84 87.12,-471.84 235.2,-471.84 235.2,-471.84 241.2,-471.84 247.2,-477.84 247.2,-483.84 247.2,-483.84 247.2,-539.84 247.2,-539.84 247.2,-545.84 241.2,-551.84 235.2,-551.84"/>
+<text xml:space="preserve" text-anchor="middle" x="161.16" y="-537.04" font-family="PingFang SC" font-size="12.00">«acceptEvent» 等待请求</text>
+<text xml:space="preserve" text-anchor="middle" x="161.16" y="-522.64" font-family="PingFang SC" font-size="12.00">b0</text>
+<text xml:space="preserve" text-anchor="middle" x="161.16" y="-508.24" font-family="PingFang SC" font-size="12.00">知识库文档数 = 0</text>
+<text xml:space="preserve" text-anchor="middle" x="161.16" y="-493.84" font-family="PingFang SC" font-size="12.00">解析状态 = 无</text>
+<text xml:space="preserve" text-anchor="middle" x="161.16" y="-479.44" font-family="PingFang SC" font-size="12.00">当前文档存在 = 否</text>
+</g>
+<!-- merge_b0&#45;&gt;wait_b0 -->
+<g id="edge1" class="edge">
+<title>merge_b0&#45;&gt;wait_b0</title>
+<path fill="none" stroke="#54748a" d="M216.52,-585.99C213.1,-581.47 204.77,-570.46 195.58,-558.32"/>
+<polygon fill="#54748a" stroke="#54748a" points="191.75,-553.27 198.01,-556.69 192.98,-554.89 195.68,-558.45 195.68,-558.45 195.68,-558.45 192.98,-554.89 193.34,-560.22 191.75,-553.27"/>
+</g>
+<!-- choose_b0 -->
+<g id="node4" class="node">
+<title>choose_b0</title>
+<polygon fill="#f4f8fb" stroke="#607887" points="151.16,-438.84 117.16,-416.44 151.16,-394.04 185.16,-416.44 151.16,-438.84"/>
+<text xml:space="preserve" text-anchor="middle" x="151.16" y="-412.84" font-family="PingFang SC" font-size="12.00">请求</text>
+</g>
+<!-- wait_b0&#45;&gt;choose_b0 -->
+<g id="edge2" class="edge">
+<title>wait_b0&#45;&gt;choose_b0</title>
+<path fill="none" stroke="#54748a" d="M156.95,-471.5C156.01,-462.74 155.03,-453.62 154.16,-445.42"/>
+<polygon fill="#54748a" stroke="#54748a" points="153.48,-439.09 157.08,-445.25 153.69,-441.11 154.17,-445.56 154.17,-445.56 154.17,-445.56 153.69,-441.11 151.26,-445.87 153.48,-439.09"/>
+</g>
+<!-- call_0 -->
+<g id="node8" class="node">
+<title>call_0</title>
+<g id="a_node8"><a xlink:href="../activity-evidence.json" xlink:title="{&quot;observed&quot;: {&quot;documents&quot;: &quot;1&quot;, &quot;parse_status&quot;: &quot;completed&quot;, &quot;selected_document_exists&quot;: true}, &quot;persisted_fact_in_chunks&quot;: true}" target="_blank">
+<path fill="#e9f3ef" stroke="#607887" d="M169.52,-350.04C169.52,-350.04 48.8,-350.04 48.8,-350.04 42.8,-350.04 36.8,-344.04 36.8,-338.04 36.8,-338.04 36.8,-325.24 36.8,-325.24 36.8,-319.24 42.8,-313.24 48.8,-313.24 48.8,-313.24 169.52,-313.24 169.52,-313.24 175.52,-313.24 181.52,-319.24 181.52,-325.24 181.52,-325.24 181.52,-338.04 181.52,-338.04 181.52,-344.04 175.52,-350.04 169.52,-350.04"/>
+<text xml:space="preserve" text-anchor="middle" x="109.16" y="-335.24" font-family="PingFang SC" font-size="12.00">上传并等待处理完成</text>
+<text xml:space="preserve" text-anchor="middle" x="109.16" y="-320.84" font-family="PingFang SC" font-size="12.00">b0 → b1</text>
+</a>
+</g>
+</g>
+<!-- choose_b0&#45;&gt;call_0 -->
+<g id="edge6" class="edge">
+<title>choose_b0&#45;&gt;call_0</title>
+<path fill="none" stroke="#54748a" d="M142.86,-399.08C136.8,-387.12 128.46,-370.7 121.6,-357.17"/>
+<polygon fill="#54748a" stroke="#54748a" points="118.72,-351.48 124.27,-355.96 119.64,-353.3 121.66,-357.28 121.66,-357.28 121.66,-357.28 119.64,-353.3 119.05,-358.6 118.72,-351.48"/>
+<text xml:space="preserve" text-anchor="middle" x="168.5" y="-369.04" font-family="PingFang SC" font-size="10.00">[上传并等待处理完成]</text>
+</g>
+<!-- merge_b1 -->
+<g id="node5" class="node">
+<title>merge_b1</title>
+<polygon fill="#f4f8fb" stroke="#607887" points="53.16,-280.24 48.84,-275.92 53.16,-271.6 57.48,-275.92 53.16,-280.24"/>
+</g>
+<!-- wait_b1 -->
+<g id="node6" class="node">
+<title>wait_b1</title>
+<path fill="#f4f8fb" stroke="#607887" d="M237.2,-238.6C237.2,-238.6 89.12,-238.6 89.12,-238.6 83.12,-238.6 77.12,-232.6 77.12,-226.6 77.12,-226.6 77.12,-170.6 77.12,-170.6 77.12,-164.6 83.12,-158.6 89.12,-158.6 89.12,-158.6 237.2,-158.6 237.2,-158.6 243.2,-158.6 249.2,-164.6 249.2,-170.6 249.2,-170.6 249.2,-226.6 249.2,-226.6 249.2,-232.6 243.2,-238.6 237.2,-238.6"/>
+<text xml:space="preserve" text-anchor="middle" x="163.16" y="-223.8" font-family="PingFang SC" font-size="12.00">«acceptEvent» 等待请求</text>
+<text xml:space="preserve" text-anchor="middle" x="163.16" y="-209.4" font-family="PingFang SC" font-size="12.00">b1</text>
+<text xml:space="preserve" text-anchor="middle" x="163.16" y="-195" font-family="PingFang SC" font-size="12.00">知识库文档数 = 1</text>
+<text xml:space="preserve" text-anchor="middle" x="163.16" y="-180.6" font-family="PingFang SC" font-size="12.00">解析状态 = completed</text>
+<text xml:space="preserve" text-anchor="middle" x="163.16" y="-166.2" font-family="PingFang SC" font-size="12.00">当前文档存在 = 是</text>
+</g>
+<!-- merge_b1&#45;&gt;wait_b1 -->
+<g id="edge3" class="edge">
+<title>merge_b1&#45;&gt;wait_b1</title>
+<path fill="none" stroke="#54748a" d="M55.46,-273.35C61.69,-269.08 79.79,-256.69 99.4,-243.26"/>
+<polygon fill="#54748a" stroke="#54748a" points="104.52,-239.75 100.81,-245.84 102.85,-240.9 99.16,-243.42 99.16,-243.42 99.16,-243.42 102.85,-240.9 97.51,-241.01 104.52,-239.75"/>
+</g>
+<!-- choose_b1 -->
+<g id="node7" class="node">
+<title>choose_b1</title>
+<polygon fill="#f4f8fb" stroke="#607887" points="151.16,-125.6 117.16,-103.2 151.16,-80.8 185.16,-103.2 151.16,-125.6"/>
+<text xml:space="preserve" text-anchor="middle" x="151.16" y="-99.6" font-family="PingFang SC" font-size="12.00">请求</text>
+</g>
+<!-- wait_b1&#45;&gt;choose_b1 -->
+<g id="edge4" class="edge">
+<title>wait_b1&#45;&gt;choose_b1</title>
+<path fill="none" stroke="#54748a" d="M158.11,-158.26C156.97,-149.42 155.79,-140.22 154.73,-131.97"/>
+<polygon fill="#54748a" stroke="#54748a" points="153.91,-125.6 157.64,-131.67 154.17,-127.61 154.74,-132.04 154.74,-132.04 154.74,-132.04 154.17,-127.61 151.84,-132.42 153.91,-125.6"/>
+</g>
+<!-- call_1 -->
+<g id="node9" class="node">
+<title>call_1</title>
+<g id="a_node9"><a xlink:href="../activity-evidence.json" xlink:title="{&quot;answer_contains_selected_fact&quot;: true, &quot;assistant_message_persisted&quot;: true, &quot;observed&quot;: {&quot;documents&quot;: &quot;1&quot;, &quot;parse_status&quot;: &quot;completed&quot;, &quot;selected_document_exists&quot;: true}}" target="_blank">
+<path fill="#e9f3ef" stroke="#607887" d="M64.32,-36.8C64.32,-36.8 12,-36.8 12,-36.8 6,-36.8 0,-30.8 0,-24.8 0,-24.8 0,-12 0,-12 0,-6 6,0 12,0 12,0 64.32,0 64.32,0 70.32,0 76.32,-6 76.32,-12 76.32,-12 76.32,-24.8 76.32,-24.8 76.32,-30.8 70.32,-36.8 64.32,-36.8"/>
+<text xml:space="preserve" text-anchor="middle" x="38.16" y="-22" font-family="PingFang SC" font-size="12.00">提交问题</text>
+<text xml:space="preserve" text-anchor="middle" x="38.16" y="-7.6" font-family="PingFang SC" font-size="12.00">b1 → b1</text>
+</a>
+</g>
+</g>
+<!-- choose_b1&#45;&gt;call_1 -->
+<g id="edge8" class="edge">
+<title>choose_b1&#45;&gt;call_1</title>
+<path fill="none" stroke="#54748a" d="M135.45,-90.69C118.23,-78.07 90.18,-57.52 68.62,-41.72"/>
+<polygon fill="#54748a" stroke="#54748a" points="63.42,-37.91 70.39,-39.39 65.06,-39.11 68.66,-41.75 68.66,-41.75 68.66,-41.75 65.06,-39.11 66.93,-44.11 63.42,-37.91"/>
+<text xml:space="preserve" text-anchor="middle" x="116.38" y="-55.8" font-family="PingFang SC" font-size="10.00">[提交问题]</text>
+</g>
+<!-- call_2 -->
+<g id="node10" class="node">
+<title>call_2</title>
+<g id="a_node10"><a xlink:href="../activity-evidence.json" xlink:title="{&quot;observed&quot;: {&quot;documents&quot;: &quot;0&quot;, &quot;parse_status&quot;: null, &quot;selected_document_exists&quot;: false}}" target="_blank">
+<path fill="#e9f3ef" stroke="#607887" d="M300,-36.8C300,-36.8 220.32,-36.8 220.32,-36.8 214.32,-36.8 208.32,-30.8 208.32,-24.8 208.32,-24.8 208.32,-12 208.32,-12 208.32,-6 214.32,0 220.32,0 220.32,0 300,0 300,0 306,0 312,-6 312,-12 312,-12 312,-24.8 312,-24.8 312,-30.8 306,-36.8 300,-36.8"/>
+<text xml:space="preserve" text-anchor="middle" x="260.16" y="-22" font-family="PingFang SC" font-size="12.00">删除当前文档</text>
+<text xml:space="preserve" text-anchor="middle" x="260.16" y="-7.6" font-family="PingFang SC" font-size="12.00">b1 → b0</text>
+</a>
+</g>
+</g>
+<!-- choose_b1&#45;&gt;call_2 -->
+<g id="edge10" class="edge">
+<title>choose_b1&#45;&gt;call_2</title>
+<path fill="none" stroke="#54748a" d="M165.15,-89.53C176.74,-79.24 193.78,-64.57 209.5,-52.8 214.59,-48.99 220.1,-45.12 225.54,-41.42"/>
+<polygon fill="#54748a" stroke="#54748a" points="230.86,-37.87 227.09,-43.91 229.17,-39 225.46,-41.48 225.46,-41.48 225.46,-41.48 229.17,-39 223.83,-39.05 230.86,-37.87"/>
+<text xml:space="preserve" text-anchor="middle" x="235.33" y="-55.8" font-family="PingFang SC" font-size="10.00">[删除当前文档]</text>
+</g>
+<!-- call_3 -->
+<g id="node11" class="node">
+<title>call_3</title>
+<g id="a_node11"><a xlink:href="../activity-evidence.json" xlink:title="{&quot;observed&quot;: {&quot;documents&quot;: &quot;1&quot;, &quot;parse_status&quot;: &quot;completed&quot;, &quot;selected_document_exists&quot;: true}, &quot;retrieved_selected_fact&quot;: true}" target="_blank">
+<path fill="#e9f3ef" stroke="#607887" d="M166.32,-36.8C166.32,-36.8 114,-36.8 114,-36.8 108,-36.8 102,-30.8 102,-24.8 102,-24.8 102,-12 102,-12 102,-6 108,0 114,0 114,0 166.32,0 166.32,0 172.32,0 178.32,-6 178.32,-12 178.32,-12 178.32,-24.8 178.32,-24.8 178.32,-30.8 172.32,-36.8 166.32,-36.8"/>
+<text xml:space="preserve" text-anchor="middle" x="140.16" y="-22" font-family="PingFang SC" font-size="12.00">向量检索</text>
+<text xml:space="preserve" text-anchor="middle" x="140.16" y="-7.6" font-family="PingFang SC" font-size="12.00">b1 → b1</text>
+</a>
+</g>
+</g>
+<!-- choose_b1&#45;&gt;call_3 -->
+<g id="edge12" class="edge">
+<title>choose_b1&#45;&gt;call_3</title>
+<path fill="none" stroke="#54748a" d="M148.5,-82.16C147.01,-70.93 145.13,-56.81 143.54,-44.81"/>
+<polygon fill="#54748a" stroke="#54748a" points="142.7,-38.49 146.45,-44.55 142.96,-40.51 143.55,-44.94 143.55,-44.94 143.55,-44.94 142.96,-40.51 140.65,-45.32 142.7,-38.49"/>
+<text xml:space="preserve" text-anchor="middle" x="164.32" y="-55.8" font-family="PingFang SC" font-size="10.00">[向量检索]</text>
+</g>
+<!-- call_0&#45;&gt;merge_b1 -->
+<g id="edge7" class="edge">
+<title>call_0&#45;&gt;merge_b1</title>
+<path fill="none" stroke="#54748a" d="M90.51,-312.75C80.17,-302.83 67.91,-291.07 60.33,-283.8"/>
+<polygon fill="#54748a" stroke="#54748a" points="56.09,-279.73 62.81,-282.12 57.56,-281.14 60.78,-284.23 60.78,-284.23 60.78,-284.23 57.56,-281.14 58.76,-286.34 56.09,-279.73"/>
+</g>
+<!-- call_1&#45;&gt;merge_b1 -->
+<g id="edge9" class="edge">
+<title>call_1&#45;&gt;merge_b1</title>
+<path fill="none" stroke="#54748a" d="M34.63,-37.17C27.41,-77.33 13.7,-177.64 39.16,-255.6 40.63,-260.09 43.56,-264.41 46.37,-267.82"/>
+<polygon fill="#54748a" stroke="#54748a" points="50.61,-272.42 44.05,-269.63 49.23,-270.93 46.2,-267.64 46.2,-267.64 46.2,-267.64 49.23,-270.93 48.35,-265.66 50.61,-272.42"/>
+</g>
+<!-- call_2&#45;&gt;merge_b0 -->
+<g id="edge11" class="edge">
+<title>call_2&#45;&gt;merge_b0</title>
+<path fill="none" stroke="#54748a" d="M264.9,-37.02C268.96,-53.69 274.16,-79.46 274.16,-102.2 274.16,-512.84 274.16,-512.84 274.16,-512.84 274.16,-544.21 242.5,-570.99 226.79,-582.35"/>
+<polygon fill="#54748a" stroke="#54748a" points="221.57,-585.94 225.26,-579.85 223.24,-584.79 226.92,-582.25 226.92,-582.25 226.92,-582.25 223.24,-584.79 228.58,-584.66 221.57,-585.94"/>
+</g>
+<!-- call_3&#45;&gt;merge_b1 -->
+<g id="edge13" class="edge">
+<title>call_3&#45;&gt;merge_b1</title>
+<path fill="none" stroke="#54748a" d="M101.62,-33.83C93.34,-38.66 85.48,-44.89 80.16,-52.8 33.8,-121.75 46.06,-230.54 51.35,-264.46"/>
+<polygon fill="#54748a" stroke="#54748a" points="52.35,-270.48 48.4,-264.55 52.02,-268.48 51.28,-264.07 51.28,-264.07 51.28,-264.07 52.02,-268.48 54.17,-263.59 52.35,-270.48"/>
+</g>
+</g>
+</svg>
+</div><aside>菱形用于合并或选择控制流；绿色框是业务操作；等待请求框标出模型上下文。箭头上的条件是收到的操作请求，不代表服务会自动执行下一业务。UML 源模型保留节点类型、守卫条件和所有转移。</aside><script>const svg=document.querySelector('svg'),box=document.querySelector('#canvas'),view=svg.viewBox.baseVal;let zoom=1;function draw(){svg.style.width=view.width*zoom+'px';svg.style.height=view.height*zoom+'px';document.querySelector('#scale').value=Math.round(zoom*100)+'%'}function fit(){zoom=Math.min(1,(box.clientWidth-16)/view.width);draw()}document.querySelector('#fit').onclick=fit;document.querySelector('#actual').onclick=()=>{zoom=1;draw()};document.querySelector('#plus').onclick=()=>{zoom=Math.min(4,zoom*1.4);draw()};document.querySelector('#minus').onclick=()=>{zoom=Math.max(.02,zoom/1.4);draw()};fit();</script></html>

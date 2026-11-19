@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title otel｜业务状态机
+hide empty description
+state "购物车商品数 = 0\n购物车内用户标识 = empty\n已入账订单数 = 0\n上次操作输出：\nhttp_status = 200\n(s0)" as s0
+state "购物车商品数 = 1\n购物车内用户标识 = selected\n已入账订单数 = 0\n上次操作输出：\nhttp_status = 200\n(s1)" as s1
+state "购物车商品数 = 0\n购物车内用户标识 = empty\n已入账订单数 = 0\n上次操作输出：\nhttp_status = 204\n(s2)" as s2
+state "购物车商品数 = 0\n购物车内用户标识 = empty\n已入账订单数 = 0\n上次操作输出：\nhttp_status = 200\n(s3)" as s3
+state "购物车商品数 = 0\n购物车内用户标识 = empty\n已入账订单数 = 1\n上次操作输出：\nhttp_status = 200\n(s4)" as s4
+state "购物车商品数 = 2+\n购物车内用户标识 = selected\n已入账订单数 = 0\n上次操作输出：\nhttp_status = 200\n(s5)" as s5
+state "购物车商品数 = 1\n购物车内用户标识 = empty\n已入账订单数 = 0\n上次操作输出：\nhttp_status = 200\n(s6)" as s6
+state "购物车商品数 = 1\n购物车内用户标识 = empty\n已入账订单数 = 1\n上次操作输出：\nhttp_status = 200\n(s7)" as s7
+state "购物车商品数 = 0\n购物车内用户标识 = empty\n已入账订单数 = 2+\n上次操作输出：\nhttp_status = 200\n(s8)" as s8
+[*] --> s0
+s0 --> s1 : 添加一件商品
+s0 --> s2 : 清空购物车
+s1 --> s4 : 结算并等待入账
+s1 --> s5 : 添加一件商品
+s1 --> s2 : 清空购物车
+s2 --> s3 : 独立状态回读
+s3 --> s6 : 添加一件商品
+s4 --> s7 : 添加一件商品
+s5 --> s2 : 清空购物车
+s6 --> s4 : 结算并等待入账
+s7 --> s8 : 结算并等待入账
+legend bottom
+图中显示 11 条改变状态的转移；全部 18 条转移见表。
+状态与转移来自冻结模型。Moore 节点含上次输出，不等同于内部实体状态。
+缺少边表示未知；没有补边或默认成功。
+endlegend
+@enduml

@@ -1,0 +1,410 @@
+[
+  {
+    "time": 1792569663.8210711,
+    "kind": "process_started",
+    "name": "aks-orders-rabbit",
+    "pid": 51827,
+    "command": [
+      "/opt/homebrew/opt/rabbitmq/sbin/rabbitmq-server"
+    ]
+  },
+  {
+    "time": 1792569663.822707,
+    "kind": "process_started",
+    "name": "aks-orders-mongo",
+    "pid": 51828,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/mongodb-macos-aarch64--8.0.14/bin/mongod",
+      "--dbpath",
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/aks-orders-1792569663/mongo",
+      "--bind_ip",
+      "127.0.0.1",
+      "--port",
+      "37017"
+    ]
+  },
+  {
+    "time": 1792569665.83349,
+    "kind": "process_started",
+    "name": "aks-orders-order",
+    "pid": 51867,
+    "command": [
+      "node",
+      "node_modules/fastify-cli/cli.js",
+      "start",
+      "-l",
+      "info",
+      "-a",
+      "127.0.0.1",
+      "-p",
+      "13000",
+      "app.js"
+    ]
+  },
+  {
+    "time": 1792569666.855519,
+    "kind": "process_started",
+    "name": "aks-orders-makeline",
+    "pid": 51870,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/makeline-service"
+    ]
+  },
+  {
+    "time": 1792569667.864692,
+    "kind": "process_started",
+    "name": "aks-orders-product",
+    "pid": 51880,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/repos/aks-store/src/product-service/target/debug/product-service"
+    ]
+  },
+  {
+    "time": 1792569667.867174,
+    "kind": "process_started",
+    "name": "aks-orders-ai",
+    "pid": 51881,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/ai-venv/bin/python",
+      "-m",
+      "uvicorn",
+      "main:app",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "15001"
+    ]
+  },
+  {
+    "time": 1792569667.869897,
+    "kind": "process_started",
+    "name": "aks-orders-store-front",
+    "pid": 51882,
+    "command": [
+      "node",
+      "node_modules/vite/bin/vite.js",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18080",
+      "--open",
+      "false"
+    ]
+  },
+  {
+    "time": 1792569667.872994,
+    "kind": "process_started",
+    "name": "aks-orders-store-admin",
+    "pid": 51883,
+    "command": [
+      "node",
+      "node_modules/vite/bin/vite.js",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18082",
+      "--open",
+      "false"
+    ]
+  },
+  {
+    "time": 1792569669.190026,
+    "kind": "process_stopped",
+    "name": "aks-orders-mongo",
+    "code": 0
+  },
+  {
+    "time": 1792569669.191496,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:3001/health",
+    "request": null,
+    "status": 200,
+    "seconds": 0.001,
+    "response": {
+      "status": "ok",
+      "version": ""
+    }
+  },
+  {
+    "time": 1792569669.191744,
+    "kind": "observed_defect",
+    "case": "Makeline health stays HTTP 200 after database stops",
+    "health": {
+      "status": "ok",
+      "version": ""
+    }
+  },
+  {
+    "time": 1792569669.443358,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/api/orders",
+    "request": {
+      "customerId": "database-outage-1792569669191850000",
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "price": 9.99
+        }
+      ]
+    },
+    "status": 201,
+    "seconds": 0.251,
+    "response": ""
+  },
+  {
+    "time": 1792569699.452016,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:3001/order/fetch",
+    "request": null,
+    "status": 500,
+    "seconds": 30.008,
+    "response": ""
+  },
+  {
+    "time": 1792569699.452797,
+    "kind": "observation",
+    "case": "business read fails while health reports OK",
+    "response": ""
+  },
+  {
+    "time": 1792569699.454897,
+    "kind": "process_started",
+    "name": "aks-orders-mongo",
+    "pid": 52065,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/mongodb-macos-aarch64--8.0.14/bin/mongod",
+      "--dbpath",
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/aks-orders-1792569663/mongo",
+      "--bind_ip",
+      "127.0.0.1",
+      "--port",
+      "37017"
+    ]
+  },
+  {
+    "time": 1792569700.199789,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:18082/api/makeline/order/fetch",
+    "request": null,
+    "status": 200,
+    "seconds": 0.012,
+    "response": null
+  },
+  {
+    "time": 1792569701.2066948,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:18082/api/makeline/order/fetch",
+    "request": null,
+    "status": 200,
+    "seconds": 0.005,
+    "response": [
+      {
+        "orderId": "80857",
+        "customerId": "database-outage-1792569669191850000",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 9.99
+          }
+        ],
+        "status": 0
+      }
+    ]
+  },
+  {
+    "time": 1792569701.207027,
+    "kind": "assertion_passed",
+    "case": "order accepted during DB outage persists after real DB restart",
+    "orders": [
+      {
+        "orderId": "80857",
+        "customerId": "database-outage-1792569669191850000",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 9.99
+          }
+        ],
+        "status": 0
+      }
+    ]
+  },
+  {
+    "time": 1792569701.2144299,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:13000/",
+    "request": {
+      "customerId": "malformed-1792569701207521000",
+      "items": "not-an-array"
+    },
+    "status": 201,
+    "seconds": 0.007,
+    "response": ""
+  },
+  {
+    "time": 1792569701.214679,
+    "kind": "observed_defect",
+    "case": "Order HTTP 201 precedes worker rejection of malformed items",
+    "worker_error": "cannot unmarshal string; message rejected"
+  },
+  {
+    "time": 1792569701.216188,
+    "kind": "process_stopped",
+    "name": "aks-orders-makeline",
+    "code": -15
+  },
+  {
+    "time": 1792569701.223454,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/api/orders",
+    "request": {
+      "customerId": "broker-restart-1792569701216374000",
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "price": 9.99
+        }
+      ]
+    },
+    "status": 201,
+    "seconds": 0.007,
+    "response": ""
+  },
+  {
+    "time": 1792569701.604774,
+    "kind": "broker_queue_before_restart",
+    "exit_code": 0,
+    "output": "[\n{\"name\":\"orders\",\"messages_ready\":1}\n]\n"
+  },
+  {
+    "time": 1792569702.9789388,
+    "kind": "process_stopped",
+    "name": "aks-orders-rabbit",
+    "code": 0
+  },
+  {
+    "time": 1792569702.9813771,
+    "kind": "process_started",
+    "name": "aks-orders-rabbit",
+    "pid": 52132,
+    "command": [
+      "/opt/homebrew/opt/rabbitmq/sbin/rabbitmq-server"
+    ]
+  },
+  {
+    "time": 1792569704.9934,
+    "kind": "process_started",
+    "name": "aks-orders-makeline",
+    "pid": 52162,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/makeline-service"
+    ]
+  },
+  {
+    "time": 1792569706.004638,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:18082/api/makeline/order/fetch",
+    "request": null,
+    "status": 200,
+    "seconds": 0.004,
+    "response": [
+      {
+        "orderId": "80857",
+        "customerId": "database-outage-1792569669191850000",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 9.99
+          }
+        ],
+        "status": 0
+      },
+      {
+        "orderId": "52015",
+        "customerId": "broker-restart-1792569701216374000",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 9.99
+          }
+        ],
+        "status": 0
+      }
+    ]
+  },
+  {
+    "time": 1792569706.0050292,
+    "kind": "assertion_passed",
+    "case": "broker restart retains accepted unconsumed order",
+    "orders": [
+      {
+        "orderId": "52015",
+        "customerId": "broker-restart-1792569701216374000",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 9.99
+          }
+        ],
+        "status": 0
+      }
+    ]
+  },
+  {
+    "time": 1792569706.4403589,
+    "kind": "process_stopped",
+    "name": "aks-orders-store-admin",
+    "code": 143
+  },
+  {
+    "time": 1792569706.475434,
+    "kind": "process_stopped",
+    "name": "aks-orders-store-front",
+    "code": 143
+  },
+  {
+    "time": 1792569706.649311,
+    "kind": "process_stopped",
+    "name": "aks-orders-ai",
+    "code": -15
+  },
+  {
+    "time": 1792569706.9780219,
+    "kind": "process_stopped",
+    "name": "aks-orders-product",
+    "code": 0
+  },
+  {
+    "time": 1792569706.9797492,
+    "kind": "process_stopped",
+    "name": "aks-orders-makeline",
+    "code": -15
+  },
+  {
+    "time": 1792569707.532544,
+    "kind": "process_stopped",
+    "name": "aks-orders-order",
+    "code": 1
+  },
+  {
+    "time": 1792569707.601556,
+    "kind": "process_stopped",
+    "name": "aks-orders-mongo",
+    "code": 0
+  }
+]

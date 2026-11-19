@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "database_failure_no_phantom_album_and_recovery",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-170339-6f9307/events.json",
+  "evidence_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47001/api/albums",
+      "status": 500,
+      "evidence_pointer": "/54",
+      "request_sha256": "11611bbd674b96c4a96dbde3f7e1caec3f4d24965c2c32060c8f12ea5b7eaf13",
+      "response_sha256": "660f19c09a36ca1620054261590b73df388b95892469ff17c1caf4e50376aa02",
+      "start": 1794215162.653443,
+      "end": 1794215162.66348
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "status": 500,
+      "evidence_pointer": "/56",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "660f19c09a36ca1620054261590b73df388b95892469ff17c1caf4e50376aa02",
+      "start": 1794215162.7472372,
+      "end": 1794215162.753773
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "status": 200,
+      "evidence_pointer": "/57",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "379267d1aa7d2d8fdf0838c3a604caece94ecfa765ed8378258e9bb1f442c4f8",
+      "start": 1794215164.759244,
+      "end": 1794215164.7870789
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

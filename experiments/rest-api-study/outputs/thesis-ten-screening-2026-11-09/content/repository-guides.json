@@ -1,0 +1,605 @@
+{
+  "petclinic": {
+    "subtitle": "宠物诊所的客户、宠物与就诊记录",
+    "purpose": [
+      "Petclinic 是宠物诊所管理的示例应用。诊所人员可以登记宠物主人和宠物、查看兽医信息、记录就诊情况。它把原来的诊所应用拆成几个业务服务，业务范围较小，适合作为这组实验的对照样本。"
+    ],
+    "steps": [
+      "Customers 保存主人和宠物资料，Visits 保存就诊记录，Vets 提供兽医信息。页面通过 Gateway 访问这些服务；Config 和 Eureka 分别提供配置与服务发现。",
+      "GenAI 服务把用户的自然语言请求交给模型，模型可以选择应用提供的工具。本轮测试要求模型新增一位合成宠物主人，再从 Gateway 和 HSQLDB 分别读取这条记录。",
+      "模型回复只说明它声称做了什么。是否真的新增成功，以数据库新增行、接口返回值及服务重启后的回读为准。"
+    ],
+    "components": [
+      [
+        "Customers",
+        "管理主人、宠物资料",
+        "本轮外置 HSQLDB 文件数据库"
+      ],
+      [
+        "Visits / Vets",
+        "就诊记录 / 兽医信息",
+        "本轮配置为内存库；历史 Visits 文件库另有记录"
+      ],
+      [
+        "Gateway / GenAI",
+        "聚合业务接口 / 模型工具调用",
+        "聊天失败可被转换成 HTTP 200 文本"
+      ],
+      [
+        "Config / Eureka",
+        "配置分发 / 服务发现",
+        "支撑组件，不计作诊所业务服务"
+      ]
+    ],
+    "tested": "本轮完成 3 个场景：真实 DeepSeek 工具写入、模型鉴权失败时无写入并恢复、Customers 重启后记录保留。Vets 使用原版预计算向量，本轮没有重新验证兽医向量检索。",
+    "research": "可用来比较模型回复、HTTP 状态和实际写入是否一致。它的规模不大，但工具调用能落到真实业务表，保留它有助于和复杂系统对照。",
+    "sources": [
+      "README.md"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/README.md",
+        "sha256": "6feaa85318f41a362354e9307cfe42e8eaa42d2552f0aff7b626c1802a0ad695",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "quarkus": {
+    "subtitle": "英雄对战、战斗记录与实时统计",
+    "purpose": [
+      "Quarkus Super Heroes 是一套完整的对战示例应用。用户选择英雄、反派和场景，发起战斗，查看历史战斗与统计。这里研究的是这套应用及其业务服务；Quarkus 本身是应用使用的 Java 框架。"
+    ],
+    "steps": [
+      "Heroes、Villains 提供角色数据，Locations 通过 gRPC 提供场景。Fights 组织一场战斗，并把战斗结果写入 MongoDB。",
+      "战斗事件通过 Kafka 传给 Statistics，事件格式由 Apicurio 管理。Statistics 消费事件后，通过 WebSocket 向客户端推送统计。MongoDB 中的战斗记录和统计服务的内存状态需要分别检查。",
+      "Narration 根据战斗信息生成叙述。本轮直接检查生成文本中的合成角色名，并确认生成叙述没有改写原来的战斗记录。图片生成是另一条依赖路径，本轮未验收。"
+    ],
+    "components": [
+      [
+        "Heroes / Villains",
+        "角色资料接口",
+        "各自使用 PostgreSQL"
+      ],
+      [
+        "Locations",
+        "场景查询，gRPC",
+        "MariaDB"
+      ],
+      [
+        "Fights",
+        "战斗编排、记录与事件发布",
+        "MongoDB、Kafka、Apicurio"
+      ],
+      [
+        "Statistics / Narration",
+        "实时统计 / 模型叙述",
+        "内存统计、WebSocket、外部模型"
+      ]
+    ],
+    "tested": "本轮完成 3 个场景：角色与战斗落库、Kafka 事件及双 WebSocket 统计回读；真实模型叙述；叙述服务停机后的失败与恢复。测试中发现，只订阅一个统计通道会受到另一个无订阅者通道的影响，最终按原版 UI 同时订阅两个通道。",
+    "research": "适合观察一次 REST 操作怎样留下数据库记录、消息和实时视图，也适合比较这些状态是否一致。模型叙述与战斗状态分开，能够单独研究生成内容的变化。",
+    "sources": [
+      "README.md",
+      "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/README.md",
+        "sha256": "6496dcbbee980d6c9b5308db8c8271787efa204874132436b34f4a633ceb74dc",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/heroes/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+        "sha256": "eddc953e669eb66eee0feb9885487cd85df908d8bfc46ca94a95a25c494d6197",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "banking": {
+    "subtitle": "账户、转账与交易事件",
+    "purpose": [
+      "Online Banking 提供注册登录、账户管理、转账和交易记录，也包含金融问答、风险分析和开户 Agent。官方明确把它定位为演示应用，不能把这些实验结果当成银行系统的生产验收。"
+    ],
+    "steps": [
+      "用户登录后拿到 JWT，通过 Gateway 调用账户和转账接口。Transfer 服务组织账户之间的操作，账户余额与转账单写入 Cosmos DB，交易事件写入 Redis Streams。",
+      "判断转账成功，需要同时检查转出余额、转入余额和转账单状态。本轮两个合成账户从 1000、100 转账 25 后，实际回读为 975、125，转账单为 Completed，并找到对应 Redis 事件。",
+      "原版 AI 服务依赖 Azure AI Foundry 的项目、部署和身份。通用 DeepSeek key 不能补齐这套协议，本轮保留该依赖缺失，实际检查风险接口是否返回 503，而非默认给出零风险。"
+    ],
+    "components": [
+      [
+        "User / Gateway",
+        "登录、JWT 与请求入口",
+        "用户数据、鉴权信息"
+      ],
+      [
+        "Account / Transfer / Transaction",
+        "账户、转账与交易记录",
+        "Cosmos DB 文档和分区键"
+      ],
+      [
+        "Event processor",
+        "处理交易事件",
+        "Redis Streams"
+      ],
+      [
+        "AI / 开户 worker / banker copilot",
+        "风险、开户与员工辅助",
+        "Foundry；云端流程未验收"
+      ]
+    ],
+    "tested": "本轮完成 4 个场景：真实转账和 Cosmos/Redis 回读、自转账拒绝且余额不变、账户服务故障恢复、缺少 Foundry 时明确返回 503。数据库使用本地 Cosmos 模拟器，结果不外推到云端高可用和生产交易安全。",
+    "research": "这套应用的重点是多份业务状态之间的一致性，以及失败后是否残留部分修改。跨账户事务与并发转账仍需专门实验，本轮不能凭一次成功转账证明原子性。",
+    "sources": [
+      "README.md",
+      "docs/architecture.md"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/README.md",
+        "sha256": "7415b1b1a6ab132334e39c0a0dba00260c551ebbf24acfcb7ab81138178ac356",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "docs/architecture.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/docs/architecture.md",
+        "sha256": "23502ea879edf19d5b7aa825ffdbe70ba18cf4e93b4e8ce09d7dcda5a4b3d51d",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "eshop": {
+    "subtitle": "商品目录、购物车、下单与异步订单处理",
+    "purpose": [
+      "eShop 的 AdventureWorks 是电商参考应用。用户浏览商品、加入购物车并提交订单，后台服务继续处理库存与支付状态。Aspire 负责启动和连接各服务，研究对象是电商业务代码。"
+    ],
+    "steps": [
+      "Identity 负责登录，Catalog 提供商品与语义检索，Basket 通过 gRPC 读写 Redis 购物车。WebApp 和移动端 YARP 网关提供访问入口。",
+      "Ordering 接收订单后写入 PostgreSQL，并通过 RabbitMQ 与后台处理器交换事件。本轮记录到 Submitted、AwaitingValidation、StockConfirmed、Paid，最终独立查询数据库，并确认购物车已清空。PaymentProcessor 使用原版模拟支付。",
+      "聊天组件可以调用搜索商品和加购工具。本轮用真实 all-minilm 生成 384 维向量，由 DeepSeek 驱动原版 ChatState、CatalogService 和 BasketState，再核对 Redis。该测试直接调用原版组件，没有把它记作浏览器操作验收。"
+    ],
+    "components": [
+      [
+        "Catalog",
+        "商品、库存、语义检索",
+        "catalogdb 与 pgvector"
+      ],
+      [
+        "Basket / Identity",
+        "购物车 / 登录",
+        "Redis / identitydb"
+      ],
+      [
+        "Ordering / 后台处理器",
+        "订单状态流转",
+        "orderingdb、RabbitMQ；支付为模拟"
+      ],
+      [
+        "WebApp / BFF / Webhooks",
+        "页面、移动网关、回调",
+        "webhooksdb；Aspire 为编排工具"
+      ]
+    ],
+    "tested": "本轮完成 7 个场景，覆盖登录与购物车、订单最终状态、真实向量、数据库恢复、模型鉴权失败和恢复、移动网关。新增商品时发现种子 ID 最大为 101，自增序列却停在 1；仅推进序列后接口恢复。初始化源码补丁已编译，当前运行进程的数据库由记录中的 SQL 事务修复。",
+    "research": "适合研究同步接口提交与异步业务完成之间的时间差，也能观察模型工具调用是否造成真实购物车修改。订单状态、消息和商品向量属于不同证据，不能只看一个成功响应。",
+    "sources": [
+      "README.md",
+      "src/eShop.AppHost/AppHost.cs",
+      "src/WebApp/Components/Chatbot/ChatState.cs",
+      "src/Catalog.API/Infrastructure/CatalogContextSeed.cs"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop/README.md",
+        "sha256": "bd49f22f60c16142e697c0e40a55ca48fe248e83756f23e42a2d12e8e9fe6a19",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "src/eShop.AppHost/AppHost.cs",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop/src/eShop.AppHost/AppHost.cs",
+        "sha256": "980e6ef635653cacf6b1c9dd8eab873c32507d1cde3502847038d5e432752217",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "src/WebApp/Components/Chatbot/ChatState.cs",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop/src/WebApp/Components/Chatbot/ChatState.cs",
+        "sha256": "6841102822b058e87642ab5c09b57818109f728fa8a99d60978e703c81c9a8cd",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "src/Catalog.API/Infrastructure/CatalogContextSeed.cs",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/eshop/src/Catalog.API/Infrastructure/CatalogContextSeed.cs",
+        "sha256": "0dec362e3984eb8622dfca6d2702f586d07af653e613a22b0342366bc36023b0",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "otel": {
+    "subtitle": "天文用品商店与分布式运行观测",
+    "purpose": [
+      "OpenTelemetry Astronomy Shop 是销售天文用品的示例商店。用户浏览商品、加购和结账，多个语言实现的服务协作完成订单。仓库同时提供日志、指标和追踪组件，便于查看业务请求跨服务运行的过程。"
+    ],
+    "steps": [
+      "前端调用商品、购物车等服务，购物车写入 Valkey。Checkout 协调结账，订单经 Kafka 进入 Accounting，再写入 PostgreSQL。支付由原版模拟服务完成。",
+      "Agent 提供 /prompt 接口，把自然语言转成商店工具调用。本轮关闭 VCR 录制回放，用真实 DeepSeek 调用加购和读取购物车工具，并在 Valkey 与 SQL 中核对结果。",
+      "超时返回和最终状态可能不同。停掉购物车服务后，工具已经报告失败，恢复后却出现延迟写入；也有运行在 90 秒内未出现这种写入。最终正常回归通过，不能抹掉前面的缺陷记录。"
+    ],
+    "components": [
+      [
+        "Frontend / Agent",
+        "页面与自然语言操作入口",
+        "HTTP 工具调用"
+      ],
+      [
+        "Cart / Checkout",
+        "购物车与结账",
+        "Valkey、下游 gRPC 服务"
+      ],
+      [
+        "Kafka / Accounting",
+        "订单事件与入账记录",
+        "PostgreSQL accounting 表"
+      ],
+      [
+        "Collector / Jaeger / Prometheus / OpenSearch",
+        "追踪、指标与日志",
+        "可观测支撑组件，不能按容器数算业务复杂度"
+      ]
+    ],
+    "tested": "本轮完成 5 个场景，包括同一购物车的参数修复回归、真实模型加购与读取、故障恢复、结账落库。另保留 3 个来自后续步骤失败运行的缺陷模型。Agent 来自固定源码构建；商店镜像与统计源码 SHA 不一致，版本差异仍明确标注。",
+    "research": "这套样本最有价值的观察是：接口或模型说“失败”时，业务是否真的没有发生。延迟写入与重试可能形成重复操作，行为模型应保留每次观测差异，不能手工补成统一成功路径。",
+    "sources": [
+      "README.md",
+      "src/shared/tools.py",
+      "src/frontend/gateways/rpc/Cart.gateway.ts"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/README.md",
+        "sha256": "972e8beb283b5cf7a38d89ca228fee6fcd7e14761922a1878c8da7d65dd9ee51",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "src/shared/tools.py",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/shared/tools.py",
+        "sha256": "4d7451cb40750f5109a0449bcec5b281f2f2b36821cf4e1c38adfaaa24cdf7b4",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "src/frontend/gateways/rpc/Cart.gateway.ts",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/frontend/gateways/rpc/Cart.gateway.ts",
+        "sha256": "2101c570b545ef3015938ce8309269112bd9ce7ddf13aea9d0a6494d4a0e103e",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "aks-store": {
+    "subtitle": "商品管理、订单队列与门店处理",
+    "purpose": [
+      "AKS Store 是一套门店示例应用。顾客通过 store-front 下单，店员通过 store-admin 管理商品和处理订单。它使用多种语言实现服务，可在本地 Compose 或 Kubernetes 中部署，本轮测试使用本地真实依赖。"
+    ],
+    "steps": [
+      "Product 提供商品读写，AI 服务可以生成商品描述。商品目录在原版实现中保存在内存，本轮只验证实际生成、保存和接口回读，不把它描述成持久化商品库。",
+      "Order 接收订单并写入 RabbitMQ 队列，MakeLine 消费队列，将订单保存到 DocumentDB，随后更新处理状态。测试直接读取 orderdb.orders，比对状态变化。",
+      "DocumentDB 首次启动会运行内置样例初始化脚本。重复启动时脚本发生重复键错误；采用镜像原生 --skip-init-data 选项后，同一数据卷中的旧订单恢复，随后再次重启也能回读。"
+    ],
+    "components": [
+      [
+        "Product / AI",
+        "商品目录与模型描述",
+        "商品目录内存；外部模型"
+      ],
+      [
+        "Order",
+        "接收顾客订单",
+        "RabbitMQ 队列"
+      ],
+      [
+        "MakeLine",
+        "消费订单与更新处理状态",
+        "DocumentDB 的订单集合"
+      ],
+      [
+        "Store Front / Store Admin",
+        "顾客端 / 店员端",
+        "前端界面，不另算数据库服务"
+      ]
+    ],
+    "tested": "本轮完成 7 个场景，覆盖原失败运行订单的恢复、真实商品描述、队列消费、两个状态更新、AI 服务故障恢复和 DocumentDB 重启。图片生成没有验收。",
+    "research": "适合观察队列中的订单怎样成为可查询状态，以及依赖重启后旧订单能否保留。商品内存状态和订单持久状态差异明显，可以作为状态分类的对照。",
+    "sources": [
+      "README.md",
+      "docker-compose.yml"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store/README.md",
+        "sha256": "4418352bc6c4ebd4e7c5b8fed25ef9034cd16fa776b9b4fc02cc9dd502cbb63f",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "docker-compose.yml",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store/docker-compose.yml",
+        "sha256": "ced7348b256ab97829d5affe3a376fdfa4468ffeeb1f2374f193a208967ccad9",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "onyx": {
+    "subtitle": "团队资料索引、搜索与带引用问答",
+    "purpose": [
+      "Onyx 把团队文档和连接器中的资料整理成可检索的知识，再供用户或 Agent 搜索、问答。这里采用带后台索引和模型服务的完整部署，研究文档进入系统、建立索引、生成回答和保存消息的过程。"
+    ],
+    "steps": [
+      "文件或连接器内容进入系统后，后台任务负责处理和索引，模型服务提供真实嵌入计算。PostgreSQL 保存业务元数据和会话，OpenSearch 保存搜索索引，Redis 支持后台任务，文件存储保存内容。",
+      "问答接口组织上下文并调用语言模型，随后保存会话消息。本轮既验证了文档索引，也验证了项目文件问答、引用和消息持久化。",
+      "这次短项目文件直接进入模型上下文，回答中的 tool_calls 为空。因此，索引建立成功和回答带引用是两项已观察事实，不能合并成“每次回答都调用了向量搜索工具”。"
+    ],
+    "components": [
+      [
+        "API / Web",
+        "项目、文件和会话交互",
+        "PostgreSQL 业务记录"
+      ],
+      [
+        "后台 worker / Redis",
+        "文档处理与索引任务",
+        "任务状态和队列"
+      ],
+      [
+        "Model server / OpenSearch",
+        "嵌入计算与搜索索引",
+        "真实向量、索引分片"
+      ],
+      [
+        "文件存储",
+        "保存项目文件",
+        "本轮使用官方支持的旧版 MinIO 方案"
+      ]
+    ],
+    "tested": "本轮完成 8 个场景：账户、项目、真实索引、问答持久化、数据库故障、重启、模型鉴权失败和恢复。OpenSearch 的一个副本未分配，状态为 yellow；Craft 清理任务仍报 Kubernetes 配置缺失，这些没有计入通过。",
+    "research": "适合区分“文档已经入库”“索引可用”“回答实际用了哪份上下文”三个状态。它还可以用于观察背景任务和会话请求在依赖故障后的不同表现。",
+    "sources": [
+      "README.zh-CN.md",
+      "deployment/docker_compose/docker-compose.yml",
+      "backend/onyx/server/query_and_chat/chat_backend.py"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.zh-CN.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/README.zh-CN.md",
+        "sha256": "eb73ece07ec797f06c30bd61c5bc5e1ce3c48015759ec53fa7cbe6e16072cb46",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "deployment/docker_compose/docker-compose.yml",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/deployment/docker_compose/docker-compose.yml",
+        "sha256": "5e482c3b6712a614c3fb3540cf4c9902d070e60af62db91102be8eaa13f1857f",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "backend/onyx/server/query_and_chat/chat_backend.py",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/onyx/backend/onyx/server/query_and_chat/chat_backend.py",
+        "sha256": "900666d7f24ac50a710d745c1de52594d896c5b506d8d1c18f1c61d7ebc8f56f",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "weknora": {
+    "subtitle": "知识库导入、文档解析与检索问答",
+    "purpose": [
+      "WeKnora 把团队文档放进知识库，提供资料检索和问答。官方 README 使用“知识管理框架”这一名称。本次选择和实测的对象是仓库自带的完整业务应用：前端、Go API、docreader、任务处理及持久化数据；这个官方定位在报告中保留。"
+    ],
+    "steps": [
+      "用户创建知识库并导入文件，应用保存知识记录与任务状态。PDF 由独立 docreader 通过 gRPC 解析，文本再被分块、计算嵌入并写入 PostgreSQL；Redis 支持任务处理。",
+      "聊天接口根据问题检索知识内容，再交给语言模型组织回答。本轮使用真实 768 维向量和 DeepSeek，分别检查文本片段、向量、检索命中和会话状态。",
+      "停止 docreader 后，PDF 解析任务失败。恢复服务并重试后，任务重新产生文本片段和向量。普通 TXT 导入没有经过 docreader，不能用 TXT 测试替代 PDF 解析依赖的验收。"
+    ],
+    "components": [
+      [
+        "Go API / Web",
+        "知识库、文件与会话操作",
+        "知识与会话业务状态"
+      ],
+      [
+        "docreader",
+        "PDF 等文档解析",
+        "独立 gRPC 服务"
+      ],
+      [
+        "PostgreSQL / pgvector",
+        "分块、向量与业务记录",
+        "本轮 ParadeDB PostgreSQL 部署"
+      ],
+      [
+        "Redis / 本地文件卷",
+        "任务处理 / 文件保存",
+        "可选图库和其他向量后端未全部启用"
+      ]
+    ],
+    "tested": "本轮完成 9 个场景，包含知识库与真实 RAG、数据库故障、API 重启、PDF 解析失败与恢复、重启后 SQL 哈希回读。独立 rerank 没有配置，接口实际返回 applied=false、no_model。",
+    "research": "适合研究异步解析任务、检索状态和聊天结果之间的关系。重点可以放在失败任务何时恢复、是否产生重复片段，以及依赖恢复后客户端多久才能再次成功。",
+    "sources": [
+      "README_CN.md",
+      "docker-compose.yml",
+      "internal/router/routes_knowledge.go",
+      "internal/router/routes_chat.go"
+    ],
+    "source_evidence": [
+      {
+        "file": "README_CN.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/README_CN.md",
+        "sha256": "e82e9733e6864df14d0c7c5c678c8a594601967bc4d37f4c9be2a17d7d892324",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "docker-compose.yml",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/docker-compose.yml",
+        "sha256": "715d5e3f0e9daca1b3d8ceec7fcd7c63f711a97773df33b9c9a35d681794c4e4",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "internal/router/routes_knowledge.go",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/internal/router/routes_knowledge.go",
+        "sha256": "b419b1dfe11e8f934f1763c84bceac049af0536bbd43032ff62177948dc9529c",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "internal/router/routes_chat.go",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/weknora/internal/router/routes_chat.go",
+        "sha256": "8fdea8e7a65694623a42ea367604178505ec4cc6354261da2b366dc4f5428cfb",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "wrenai": {
+    "subtitle": "把自然语言问题转成可执行的数据查询",
+    "purpose": [
+      "WrenAI 面向数据库分析。用户接入数据源、定义表与业务字段，再用自然语言提问，系统生成 SQL 并返回查询结果。本次固定的是应用版 0.29.2，对应版本的 UI、AI、Engine 和 Ibis 作为一套应用使用。"
+    ],
+    "steps": [
+      "UI 通过 GraphQL 管理项目、数据源、语义模型和问答线程，元数据保存到 SQLite。语义模型描述数据库结构及业务定义，Qdrant 保存检索所需的向量。",
+      "AI Service 根据问题和语义信息生成 SQL，由 Engine/Ibis 参与查询处理，再到实际数据源执行。本轮接入 PostgreSQL，生成查询的结果为 200.75，独立 SQL 查询得到相同结果。",
+      "问题任务的结果存在 TTLCache。AI 服务重启后，旧任务返回 failed/not found，而 SQLite 线程仍在；新建任务可以重新执行。项目持久化不代表任务结果也持久化。"
+    ],
+    "components": [
+      [
+        "UI / GraphQL",
+        "项目、数据源、语义模型与线程",
+        "SQLite"
+      ],
+      [
+        "AI Service",
+        "检索相关信息、生成与处理 SQL",
+        "外部语言模型、临时任务结果"
+      ],
+      [
+        "Qdrant",
+        "保存语义检索向量",
+        "本轮实际 768 维向量"
+      ],
+      [
+        "Engine / Ibis / 数据源",
+        "查询处理与实际执行",
+        "本轮外接 PostgreSQL 测试数据"
+      ]
+    ],
+    "tested": "本轮完成 6 个场景。DeepSeek 不支持原请求使用的 json_schema 格式，运行中采用显式兼容补丁，并按原 schema 在本地校验。核心查询、线程持久化与恢复通过；后台推荐问题仍有 JSON 解析错误。数据源建立等早期操作的失败尝试也保留，不能都归为最终那次运行创建。",
+    "research": "适合区分 SQL 看起来正确、能够执行和业务结果正确这几种情况，也适合观察模型格式不兼容、任务丢失及重试。返回一段 SQL 不能替代真实查询结果的核验。",
+    "sources": [
+      "README.md",
+      "docker/docker-compose.yaml",
+      "wren-ui/src/apollo/server/schema.ts",
+      "wren-ai-service/src/web/v1/services/ask.py"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/README.md",
+        "sha256": "728d9c1872fb905dcae379151c5d48267389b2b3ae818406e984317f039e1a60",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "docker/docker-compose.yaml",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/docker/docker-compose.yaml",
+        "sha256": "8051265b7030515b16ca36bd5f3b7003bf46200960ecf8acf254610b1bb633be",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "wren-ui/src/apollo/server/schema.ts",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ui/src/apollo/server/schema.ts",
+        "sha256": "132a2c781e36d8f8db4e9a6f3280326ebad995835acabbd44359a2acb4039290",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "wren-ai-service/src/web/v1/services/ask.py",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/wrenai/wren-ai-service/src/web/v1/services/ask.py",
+        "sha256": "e2fd5149a35d48fab0da090c5b77ebcf4748f02d897dab5162933df38191d4d5",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  },
+  "immich": {
+    "subtitle": "照片与视频管理、相册及语义搜索",
+    "purpose": [
+      "Immich 是可自行部署的照片和视频管理应用。用户上传媒体、管理相册并搜索内容。它以主应用和异步任务为中心，另有独立机器学习服务；本报告按这个结构描述，不把所有模块都称为独立业务微服务。"
+    ],
+    "steps": [
+      "上传接口保存媒体文件，并在 PostgreSQL 建立资产记录。相册通过数据库关系关联资产，文件是否完整还要通过实际内容哈希回读检查。",
+      "后台任务处理媒体，独立机器学习服务计算图像或文本向量。语义搜索把查询向量与数据库中的资产向量比较。本轮实际执行了 CLIP 嵌入和搜索，没有依赖 LLM 文本回答。",
+      "数据库停机和应用重启会影响资产操作。本轮在故障前后读取资产、相册、向量和文件状态；启动时遇到的时钟回拨与迁移顺序问题另有原始日志和修复记录。"
+    ],
+    "components": [
+      [
+        "Server / Web / 移动端",
+        "媒体、相册与搜索接口",
+        "PostgreSQL 资产和相册状态"
+      ],
+      [
+        "异步任务 / Valkey",
+        "后台处理与任务调度",
+        "队列和处理状态"
+      ],
+      [
+        "Machine learning",
+        "图像与文本嵌入",
+        "真实 CLIP 模型及缓存"
+      ],
+      [
+        "媒体卷 / 向量扩展",
+        "保存原文件 / 执行向量查询",
+        "文件哈希、VectorChord / pgvector"
+      ]
+    ],
+    "tested": "最终通过运行包含 7 个场景：上传、重复上传处理、相册关联、文件哈希、真实向量和语义搜索、数据库故障恢复、应用重启。之前的失败运行另行保留，不能把其中重复执行的场景再加进这 7 项。",
+    "research": "它提供不依赖聊天模型的 AI 样本，可以观察文件、数据库记录和向量任务是否同步完成，以及服务恢复后这些状态能否一致。",
+    "sources": [
+      "README.md",
+      "docker/docker-compose.yml",
+      "server/src/services/smart-info.service.ts",
+      "server/src/services/search.service.ts"
+    ],
+    "source_evidence": [
+      {
+        "file": "README.md",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/README.md",
+        "sha256": "27b511ae6ee3be2295c4c1e0674dd0ac5b0c6023d9fdd9187869b1605ff56fad",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "docker/docker-compose.yml",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/docker/docker-compose.yml",
+        "sha256": "2601c893aa3217d3c0c7284c23aaa1699aac75b533c84c0315fd16b7889fd552",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "server/src/services/smart-info.service.ts",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/services/smart-info.service.ts",
+        "sha256": "e95aa5c081644ff9b995f2e841c108ffe1b91714e0c9f29a803e37bb3e91c454",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      },
+      {
+        "file": "server/src/services/search.service.ts",
+        "local_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/services/search.service.ts",
+        "sha256": "73979e4b40570b6e74a1705bec9d738b4de94f460f7e40f3ffbd79dd6406dc87",
+        "basis": "fixed local checkout; any local modifications are recorded in selection.json"
+      }
+    ],
+    "evidence_basis": "Repository description/design from fixed README and source files; executed statements from this report's retained test evidence. No new services started for this editorial revision."
+  }
+}

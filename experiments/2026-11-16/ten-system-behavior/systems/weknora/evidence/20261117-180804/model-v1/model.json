@@ -1,0 +1,168 @@
+{
+  "method": "AALpy 2.0.0 Moore RPNI generalized state merging; transition output is destination Moore output",
+  "input_completion": null,
+  "unknown_edges": "not specified; fail prediction if requested",
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "access": [],
+      "observation": {
+        "documents": "0",
+        "parse_status": null,
+        "selected_document_exists": false
+      }
+    },
+    {
+      "id": "s1",
+      "access": [
+        "upload"
+      ],
+      "observation": {
+        "documents": "1",
+        "parse_status": "completed",
+        "selected_document_exists": true
+      }
+    },
+    {
+      "id": "s2",
+      "access": [
+        "upload",
+        "observe"
+      ],
+      "observation": {
+        "documents": "1",
+        "parse_status": "completed",
+        "selected_document_exists": true
+      }
+    },
+    {
+      "id": "s3",
+      "access": [
+        "upload",
+        "observe",
+        "retrieve"
+      ],
+      "observation": {
+        "documents": "1",
+        "parse_status": "completed",
+        "selected_document_exists": true
+      }
+    },
+    {
+      "id": "s4",
+      "access": [
+        "upload",
+        "observe",
+        "ask"
+      ],
+      "observation": {
+        "documents": "1",
+        "parse_status": "completed",
+        "selected_document_exists": true
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "documents": "0",
+          "parse_status": null,
+          "selected_document_exists": false
+        }
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s0",
+      "input": "upload",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        },
+        "persisted_fact_in_chunks": true
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "input": "retrieve",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        },
+        "retrieved_selected_fact": true
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s2",
+      "input": "ask",
+      "output": {
+        "answer_contains_selected_fact": true,
+        "assistant_message_persisted": true,
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s2",
+      "input": "delete_document",
+      "output": {
+        "observed": {
+          "documents": "0",
+          "parse_status": null,
+          "selected_document_exists": false
+        }
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s3",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s4",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "to": "s2"
+    }
+  ]
+}

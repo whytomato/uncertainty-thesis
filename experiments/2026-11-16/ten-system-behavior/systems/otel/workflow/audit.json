@@ -1,0 +1,174 @@
+{
+  "system": "otel",
+  "model_sha256": "6819fa283e4fe5e131befcda8ca7cfa1430b1b257fc95a7df339b5cba561503b",
+  "transitions": 18,
+  "activity_nodes": 35,
+  "activity_flows": 37,
+  "undefined_state_input_pairs": [
+    {
+      "state": "s0",
+      "input": "checkout"
+    },
+    {
+      "state": "s2",
+      "input": "add_one"
+    },
+    {
+      "state": "s2",
+      "input": "checkout"
+    },
+    {
+      "state": "s2",
+      "input": "clear_cart"
+    },
+    {
+      "state": "s3",
+      "input": "checkout"
+    },
+    {
+      "state": "s3",
+      "input": "clear_cart"
+    },
+    {
+      "state": "s3",
+      "input": "observe"
+    },
+    {
+      "state": "s4",
+      "input": "checkout"
+    },
+    {
+      "state": "s4",
+      "input": "clear_cart"
+    },
+    {
+      "state": "s5",
+      "input": "add_one"
+    },
+    {
+      "state": "s5",
+      "input": "checkout"
+    },
+    {
+      "state": "s6",
+      "input": "add_one"
+    },
+    {
+      "state": "s6",
+      "input": "clear_cart"
+    },
+    {
+      "state": "s7",
+      "input": "add_one"
+    },
+    {
+      "state": "s7",
+      "input": "clear_cart"
+    },
+    {
+      "state": "s8",
+      "input": "add_one"
+    },
+    {
+      "state": "s8",
+      "input": "checkout"
+    },
+    {
+      "state": "s8",
+      "input": "clear_cart"
+    }
+  ],
+  "pair_coverage": {
+    "possible_in_model": 35,
+    "training": 21,
+    "validation": 30,
+    "observed_either": 34,
+    "not_seen_in_validation": [
+      [
+        "s1",
+        "checkout",
+        "observe"
+      ],
+      [
+        "s1",
+        "observe",
+        "checkout"
+      ],
+      [
+        "s1",
+        "observe",
+        "clear_cart"
+      ],
+      [
+        "s1",
+        "observe",
+        "observe"
+      ],
+      [
+        "s7",
+        "observe",
+        "checkout"
+      ]
+    ]
+  },
+  "replayed_sequences": {
+    "training": 5,
+    "validation": 12
+  },
+  "replayed_steps": {
+    "training": 42,
+    "validation": 111
+  },
+  "raw_event_types": {
+    "http": 236,
+    "database_read": 244
+  },
+  "sources": [
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/model-v1/model.json",
+      "sha256": "6819fa283e4fe5e131befcda8ca7cfa1430b1b257fc95a7df339b5cba561503b"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+      "sha256": "7af244fd463a09bd568c9d6051d22c962891c7658c8e521df2c3c48141169e16"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/events.jsonl",
+      "sha256": "0a119f4e2b7c528932a320330412d6c16a707316f4e674e32d32b2b6519e412b"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/jaeger-traces.json",
+      "sha256": "1ca54d12f8138022d98140861b2813c3b061f122dbdde31406a795496a4a645e"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/span-correlations.json",
+      "sha256": "bcc66f4eb37a91b4882ac22c3f915da7ed7f17827ee9cf4501bdb8934faff699"
+    }
+  ],
+  "activity_json_sha256": "6474a1392fdb110fc011ec441d427249f61bdf3fea6bfe87f34a36a7691617fe",
+  "internal_workflow_complete": false,
+  "translation": "exact finite-state to reactive activity translation; overview is hierarchical, not a mined test trace",
+  "live_retest_this_revision": false,
+  "business_view_states": 8,
+  "business_view_transitions": 10,
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 8,
+    "original_states": 9,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  },
+  "business_pair_coverage": {
+    "ignored_reads": [
+      "observe"
+    ],
+    "possible_in_model": 11,
+    "training": 9,
+    "validation": 11,
+    "observed_either": 11,
+    "not_seen_in_validation": [],
+    "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+  }
+}

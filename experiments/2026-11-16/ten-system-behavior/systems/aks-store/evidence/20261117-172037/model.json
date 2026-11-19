@@ -1,0 +1,460 @@
+{
+  "method": "AALpy L*",
+  "scope": "selected real order; submit includes awaiting queue consumption; state values 0/1/2/99; repeated submit creates a new selected order without deleting old orders",
+  "initial": "s0",
+  "alphabet": [
+    "submit_order",
+    "read_order",
+    "status_pending",
+    "status_processing",
+    "status_completed",
+    "status_unknown"
+  ],
+  "learning_info": {
+    "learning_rounds": 1,
+    "automaton_size": 5,
+    "queries_learning": 180,
+    "steps_learning": 612,
+    "queries_eq_oracle": 25,
+    "steps_eq_oracle": 185,
+    "learning_time": 5.26,
+    "eq_oracle_time": 0.6,
+    "total_time": 5.86,
+    "characterization_set": [
+      [
+        "submit_order"
+      ],
+      [
+        "read_order"
+      ],
+      [
+        "status_pending"
+      ],
+      [
+        "status_processing"
+      ],
+      [
+        "status_completed"
+      ],
+      [
+        "status_unknown"
+      ]
+    ],
+    "cache_saved": 6
+  },
+  "states": [
+    {
+      "id": "s0",
+      "access": [],
+      "observation": {
+        "selected_exists": false,
+        "status": null
+      }
+    },
+    {
+      "id": "s1",
+      "access": [
+        "submit_order"
+      ],
+      "observation": {
+        "selected_exists": true,
+        "status": 0
+      }
+    },
+    {
+      "id": "s2",
+      "access": [
+        "submit_order",
+        "status_processing"
+      ],
+      "observation": {
+        "selected_exists": true,
+        "status": 1
+      }
+    },
+    {
+      "id": "s3",
+      "access": [
+        "submit_order",
+        "status_completed"
+      ],
+      "observation": {
+        "selected_exists": true,
+        "status": 2
+      }
+    },
+    {
+      "id": "s4",
+      "access": [
+        "submit_order",
+        "status_unknown"
+      ],
+      "observation": {
+        "selected_exists": true,
+        "status": 99
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "submit_order",
+      "to": "s1",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "read_order",
+      "to": "s0",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": false,
+          "status": null
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "status_pending",
+      "to": "s0",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": false,
+          "status": null
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "status_processing",
+      "to": "s0",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": false,
+          "status": null
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "status_completed",
+      "to": "s0",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": false,
+          "status": null
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "status_unknown",
+      "to": "s0",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": false,
+          "status": null
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "submit_order",
+      "to": "s1",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "read_order",
+      "to": "s1",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "status_pending",
+      "to": "s1",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "status_processing",
+      "to": "s2",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 1
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "status_completed",
+      "to": "s3",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 2
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "status_unknown",
+      "to": "s4",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 99
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "submit_order",
+      "to": "s1",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "read_order",
+      "to": "s2",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 1
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "status_pending",
+      "to": "s1",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "status_processing",
+      "to": "s2",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 1
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "status_completed",
+      "to": "s3",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 2
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "status_unknown",
+      "to": "s4",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 99
+        }
+      }
+    },
+    {
+      "from": "s3",
+      "input": "submit_order",
+      "to": "s1",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s3",
+      "input": "read_order",
+      "to": "s3",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 2
+        }
+      }
+    },
+    {
+      "from": "s3",
+      "input": "status_pending",
+      "to": "s1",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s3",
+      "input": "status_processing",
+      "to": "s2",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 1
+        }
+      }
+    },
+    {
+      "from": "s3",
+      "input": "status_completed",
+      "to": "s3",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 2
+        }
+      }
+    },
+    {
+      "from": "s3",
+      "input": "status_unknown",
+      "to": "s4",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 99
+        }
+      }
+    },
+    {
+      "from": "s4",
+      "input": "submit_order",
+      "to": "s1",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s4",
+      "input": "read_order",
+      "to": "s4",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 99
+        }
+      }
+    },
+    {
+      "from": "s4",
+      "input": "status_pending",
+      "to": "s1",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 0
+        }
+      }
+    },
+    {
+      "from": "s4",
+      "input": "status_processing",
+      "to": "s2",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 1
+        }
+      }
+    },
+    {
+      "from": "s4",
+      "input": "status_completed",
+      "to": "s3",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 2
+        }
+      }
+    },
+    {
+      "from": "s4",
+      "input": "status_unknown",
+      "to": "s4",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "selected_exists": true,
+          "status": 99
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+{
+  "time": 1794215419.797333,
+  "run": "evidence/immich/20261109-170339-6f9307",
+  "database_volume": "rt-immich-20261109-170339-6f9307-postgres",
+  "network": "none",
+  "mode": "psql default_transaction_read_only=on; no rows changed",
+  "queries": {
+    "vectors": {
+      "sql": "SELECT \"assetId\",vector_dims(embedding) AS dimensions FROM smart_search",
+      "rows": [
+        {
+          "assetId": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+          "dimensions": 512
+        }
+      ],
+      "server_notices": ""
+    },
+    "album_memberships": {
+      "sql": "SELECT \"albumId\",\"assetId\" FROM album_asset",
+      "rows": [
+        {
+          "albumId": "87392bd2-55b4-482c-9dd0-f77a51307f2a",
+          "assetId": "0aad5211-8084-4db6-9add-dab384e3f4d1"
+        }
+      ],
+      "server_notices": ""
+    },
+    "counts": {
+      "sql": "SELECT (SELECT count(*) FROM asset) AS assets,(SELECT count(*) FROM album) AS albums,(SELECT count(*) FROM smart_search) AS vectors",
+      "rows": [
+        {
+          "assets": 1,
+          "albums": 1,
+          "vectors": 1
+        }
+      ],
+      "server_notices": ""
+    },
+    "database": {
+      "sql": "SELECT current_database() AS name,version() AS version,pg_database_size(current_database()) AS bytes",
+      "rows": [
+        {
+          "name": "immich",
+          "version": "PostgreSQL 14.19 (Debian 14.19-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "bytes": 151823139
+        }
+      ],
+      "server_notices": ""
+    },
+    "extensions": {
+      "sql": "SELECT extname,extversion FROM pg_extension ORDER BY extname",
+      "rows": [
+        {
+          "extname": "cube",
+          "extversion": "1.5"
+        },
+        {
+          "extname": "earthdistance",
+          "extversion": "1.1"
+        },
+        {
+          "extname": "pg_trgm",
+          "extversion": "1.6"
+        },
+        {
+          "extname": "plpgsql",
+          "extversion": "1.0"
+        },
+        {
+          "extname": "unaccent",
+          "extversion": "1.1"
+        },
+        {
+          "extname": "uuid-ossp",
+          "extversion": "1.1"
+        },
+        {
+          "extname": "vchord",
+          "extversion": "0.4.3"
+        },
+        {
+          "extname": "vector",
+          "extversion": "0.8.1"
+        }
+      ],
+      "server_notices": ""
+    },
+    "migrations": {
+      "sql": "SELECT count(*) AS total,min(timestamp) AS first_recorded,max(timestamp) AS last_recorded FROM kysely_migrations",
+      "rows": [
+        {
+          "total": 101,
+          "first_recorded": "2026-11-09T09:03:42.411Z",
+          "last_recorded": "2026-11-09T09:03:42.620Z"
+        }
+      ],
+      "server_notices": ""
+    },
+    "schema": {
+      "sql": "SELECT table_name,column_name,data_type FROM information_schema.columns WHERE table_schema='public' AND table_name IN ('asset','album','album_asset','smart_search') ORDER BY table_name,ordinal_position",
+      "rows": [
+        {
+          "table_name": "album",
+          "column_name": "id",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "album",
+          "column_name": "albumName",
+          "data_type": "character varying"
+        },
+        {
+          "table_name": "album",
+          "column_name": "createdAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "album",
+          "column_name": "albumThumbnailAssetId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "album",
+          "column_name": "updatedAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "album",
+          "column_name": "description",
+          "data_type": "text"
+        },
+        {
+          "table_name": "album",
+          "column_name": "deletedAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "album",
+          "column_name": "isActivityEnabled",
+          "data_type": "boolean"
+        },
+        {
+          "table_name": "album",
+          "column_name": "order",
+          "data_type": "character varying"
+        },
+        {
+          "table_name": "album",
+          "column_name": "updateId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "album_asset",
+          "column_name": "albumId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "album_asset",
+          "column_name": "assetId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "album_asset",
+          "column_name": "createdAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "album_asset",
+          "column_name": "updatedAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "album_asset",
+          "column_name": "updateId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "id",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "ownerId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "type",
+          "data_type": "character varying"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "originalPath",
+          "data_type": "character varying"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "fileCreatedAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "fileModifiedAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "isFavorite",
+          "data_type": "boolean"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "duration",
+          "data_type": "integer"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "checksum",
+          "data_type": "bytea"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "livePhotoVideoId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "updatedAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "createdAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "originalFileName",
+          "data_type": "character varying"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "thumbhash",
+          "data_type": "bytea"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "isOffline",
+          "data_type": "boolean"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "libraryId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "isExternal",
+          "data_type": "boolean"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "deletedAt",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "localDateTime",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "stackId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "duplicateId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "status",
+          "data_type": "USER-DEFINED"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "updateId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "visibility",
+          "data_type": "USER-DEFINED"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "width",
+          "data_type": "integer"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "height",
+          "data_type": "integer"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "isEdited",
+          "data_type": "boolean"
+        },
+        {
+          "table_name": "asset",
+          "column_name": "checksumAlgorithm",
+          "data_type": "USER-DEFINED"
+        },
+        {
+          "table_name": "smart_search",
+          "column_name": "assetId",
+          "data_type": "uuid"
+        },
+        {
+          "table_name": "smart_search",
+          "column_name": "embedding",
+          "data_type": "USER-DEFINED"
+        }
+      ],
+      "server_notices": ""
+    }
+  },
+  "deployment": [
+    {
+      "kind": "image",
+      "time": 1794215019.976749,
+      "reference": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "id": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "repo_digests": [
+        "ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23"
+      ],
+      "architecture": "arm64",
+      "labels": {
+        "org.opencontainers.image.created": "2025-10-07T12:08:54.320Z",
+        "org.opencontainers.image.description": "Base images for Immich containers",
+        "org.opencontainers.image.licenses": "AGPL-3.0",
+        "org.opencontainers.image.revision": "c5095615488fa07469b5df48a3c3e5cebeed7296",
+        "org.opencontainers.image.source": "https://github.com/immich-app/base-images",
+        "org.opencontainers.image.title": "base-images",
+        "org.opencontainers.image.url": "https://github.com/immich-app/base-images",
+        "org.opencontainers.image.version": "14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0"
+      }
+    },
+    {
+      "kind": "container_started",
+      "time": 1794215020.1457,
+      "role": "database",
+      "name": "rt-immich-20261109-170339-6f9307-database",
+      "id": "dab7fd67e712eb7ffb078e4e57f33f45d6c5869ce01c96792d8af7d26f40d550",
+      "image_id": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "port": null,
+      "environment": {
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "[REDACTED]",
+        "POSTGRES_DB": "immich",
+        "POSTGRES_INITDB_ARGS": "--data-checksums"
+      },
+      "volumes": {
+        "rt-immich-20261109-170339-6f9307-postgres": {
+          "bind": "/var/lib/postgresql/data",
+          "mode": "rw"
+        }
+      }
+    },
+    {
+      "kind": "image",
+      "time": 1794215020.1554189,
+      "reference": "valkey/valkey:9",
+      "id": "sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7",
+      "repo_digests": [
+        "valkey/valkey@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7"
+      ],
+      "architecture": "arm64",
+      "labels": {
+        "org.opencontainers.image.source": "https://github.com/valkey-io/valkey"
+      }
+    },
+    {
+      "kind": "container_started",
+      "time": 1794215020.324942,
+      "role": "redis",
+      "name": "rt-immich-20261109-170339-6f9307-redis",
+      "id": "643beda651f1b9cd722b4446bbbbda531703da46fc2f00b763519240df8dae8b",
+      "image_id": "sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7",
+      "port": null,
+      "environment": {},
+      "volumes": {}
+    },
+    {
+      "kind": "image",
+      "time": 1794215020.3376372,
+      "reference": "ghcr.io/immich-app/immich-machine-learning:v3.3.6",
+      "id": "sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2",
+      "repo_digests": [
+        "ghcr.io/immich-app/immich-machine-learning@sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2"
+      ],
+      "architecture": "arm64",
+      "labels": {
+        "org.opencontainers.image.created": "2026-11-04T17:25:45.825Z",
+        "org.opencontainers.image.description": "High performance self-hosted photo and video management solution.",
+        "org.opencontainers.image.licenses": "AGPL-3.0",
+        "org.opencontainers.image.revision": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+        "org.opencontainers.image.source": "https://github.com/immich-app/immich",
+        "org.opencontainers.image.title": "immich",
+        "org.opencontainers.image.url": "https://github.com/immich-app/immich",
+        "org.opencontainers.image.version": "v3.3.6"
+      }
+    },
+    {
+      "kind": "container_started",
+      "time": 1794215020.507862,
+      "role": "ml",
+      "name": "rt-immich-20261109-170339-6f9307-ml",
+      "id": "55a3be746639e501bd64ac5e8898cdbcf866e1481a9884cb745ce5e6514acfd6",
+      "image_id": "sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2",
+      "port": null,
+      "environment": {},
+      "volumes": {
+        "rt-immich-20261109-170339-6f9307-model-cache": {
+          "bind": "/cache",
+          "mode": "rw"
+        }
+      }
+    },
+    {
+      "kind": "image",
+      "time": 1794215020.520637,
+      "reference": "ghcr.io/immich-app/immich-server:v3.3.6",
+      "id": "sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a",
+      "repo_digests": [
+        "ghcr.io/immich-app/immich-server@sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a"
+      ],
+      "architecture": "arm64",
+      "labels": {
+        "org.opencontainers.image.created": "2026-11-04T17:25:42.810Z",
+        "org.opencontainers.image.description": "High performance self-hosted photo and video management solution.",
+        "org.opencontainers.image.licenses": "AGPL-3.0",
+        "org.opencontainers.image.revision": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+        "org.opencontainers.image.source": "https://github.com/immich-app/immich",
+        "org.opencontainers.image.title": "immich",
+        "org.opencontainers.image.url": "https://github.com/immich-app/immich",
+        "org.opencontainers.image.version": "v3.3.6"
+      }
+    },
+    {
+      "kind": "container_started",
+      "time": 1794215020.645689,
+      "role": "app",
+      "name": "rt-immich-20261109-170339-6f9307-app",
+      "id": "4ce59c961a5c641e37e5e61316a67c5a703b1b95d5069e7a08529acaf70b77ac",
+      "image_id": "sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a",
+      "port": 2283,
+      "environment": {
+        "DB_HOSTNAME": "database",
+        "DB_USERNAME": "postgres",
+        "DB_PASSWORD": "[REDACTED]",
+        "DB_DATABASE_NAME": "immich",
+        "REDIS_HOSTNAME": "redis",
+        "IMMICH_MACHINE_LEARNING_URL": "http://immich-machine-learning:3003"
+      },
+      "volumes": {
+        "rt-immich-20261109-170339-6f9307-media": {
+          "bind": "/data",
+          "mode": "rw"
+        }
+      }
+    }
+  ]
+}

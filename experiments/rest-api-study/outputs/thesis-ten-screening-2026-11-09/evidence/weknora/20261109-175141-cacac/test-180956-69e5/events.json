@@ -1,0 +1,512 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794218996.726994,
+    "query": "SELECT email FROM users WHERE email LIKE 'research-%@example.com' ORDER BY created_at LIMIT 1",
+    "database": "weknora",
+    "rows": [
+      {
+        "email": "research-d5b697a75e03@example.com"
+      }
+    ],
+    "label": null
+  },
+  {
+    "kind": "http",
+    "time": 1794218996.787194,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/auth/login",
+    "start": 1794218996.727309,
+    "end": 1794218996.787179,
+    "seconds": 0.059870004653930664,
+    "status": 200,
+    "request": {
+      "email": "research-d5b697a75e03@example.com",
+      "password": "[REDACTED]"
+    },
+    "response": "[AUTH RESPONSE REDACTED]"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218996.823457,
+    "query": "SELECT id,parse_status,file_hash FROM knowledges WHERE deleted_at IS NULL ORDER BY id",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "parse_status": "completed",
+        "file_hash": "423a96337732247ffad67b35087571a7"
+      },
+      {
+        "id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "parse_status": "completed",
+        "file_hash": "2550c2469b3f611c4a7967baa6c756f9"
+      }
+    ],
+    "label": "before restart knowledge"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218996.853601,
+    "query": "SELECT id,knowledge_id,md5(content) AS content_hash FROM chunks ORDER BY id",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "102788e7-5aea-47ba-a9ed-e916d51e185d",
+        "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "content_hash": "694a9e9aaaf80f5ea6bd468d90cd09cc"
+      },
+      {
+        "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "content_hash": "423a96337732247ffad67b35087571a7"
+      },
+      {
+        "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "content_hash": "a576552b9ee0f1aab3124fe7dc6be1b2"
+      },
+      {
+        "id": "d8a08d09-2c9b-4eee-ae57-126234172d7d",
+        "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "content_hash": "e0cf23667207bdb958a7c3a9b3f41ef3"
+      }
+    ],
+    "label": "before restart chunks"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218996.9059892,
+    "query": "SELECT id,knowledge_id,dimension,md5(embedding::text) AS vector_hash FROM embeddings ORDER BY id",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": 1,
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "dimension": 768,
+        "vector_hash": "2a04e9e325430cbe716854a8afe4260d"
+      },
+      {
+        "id": 2,
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "dimension": 768,
+        "vector_hash": "3257f105a8a87cffabc3f3c2be3e2ec5"
+      },
+      {
+        "id": 3,
+        "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "dimension": 768,
+        "vector_hash": "32db017da7cf3f99d5ea8a6dfffae299"
+      },
+      {
+        "id": 4,
+        "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "dimension": 768,
+        "vector_hash": "139f47b10ba5e707c6ba780592fe4dac"
+      }
+    ],
+    "label": "before restart vectors"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218996.9329238,
+    "query": "SELECT id,session_id,role,md5(content) AS content_hash FROM messages ORDER BY id",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "7a1b11a2-4ac8-4c60-8001-2d6e7551747b",
+        "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+        "role": "assistant",
+        "content_hash": "9ec702814cbda970cf3874ec5f877bb4"
+      },
+      {
+        "id": "7c80737d-1ba5-4fc6-91d5-2fa6988c6948",
+        "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+        "role": "user",
+        "content_hash": "db1e47e2a218cf16a4ac547a3cce256e"
+      }
+    ],
+    "label": "before restart messages"
+  },
+  {
+    "kind": "restart",
+    "time": 1794218996.933119,
+    "service": "api",
+    "action": "restart original process; database, vectors and file volumes retained"
+  },
+  {
+    "kind": "http",
+    "time": 1794218999.241728,
+    "method": "GET",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge/8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+    "start": 1794218999.2354848,
+    "end": 1794218999.241708,
+    "seconds": 0.006223201751708984,
+    "status": 200,
+    "request": null,
+    "response": {
+      "data": {
+        "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "tenant_id": 10000,
+        "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+        "tags": null,
+        "type": "file",
+        "title": "research-d5b697a75e03.txt",
+        "description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+        "source": "",
+        "channel": "web",
+        "parse_status": "completed",
+        "pending_subtasks_count": 0,
+        "summary_status": "completed",
+        "profile": {
+          "gist": "研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。",
+          "topics": [
+            "研究库存审计",
+            "密封包检索代码",
+            "合成测试数据",
+            "研究案例记录"
+          ],
+          "doc_type": "审计记录",
+          "typical_question": "研究案例 d5b697a75e03 的密封包检索代码是什么？"
+        },
+        "enable_status": "enabled",
+        "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+        "file_name": "research-d5b697a75e03.txt",
+        "folder_path": "",
+        "file_type": "txt",
+        "file_size": 151,
+        "file_hash": "423a96337732247ffad67b35087571a7",
+        "file_path": "resource://eNKNpib7SoQ_mxfdqsen2A",
+        "storage_size": 4985,
+        "metadata": null,
+        "custom_metadata": {},
+        "last_faq_import_result": null,
+        "created_at": "2026-11-09T09:55:37.017251Z",
+        "updated_at": "2026-11-09T09:55:41.186445Z",
+        "processed_at": "2026-11-09T09:55:41.186445Z",
+        "error_message": "",
+        "deleted_at": null,
+        "knowledge_base_name": ""
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794218999.244329,
+    "method": "GET",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge/ecc3886e-5ee5-42db-9535-184e9b871d5c",
+    "start": 1794218999.241982,
+    "end": 1794218999.244315,
+    "seconds": 0.002332925796508789,
+    "status": 200,
+    "request": null,
+    "response": {
+      "data": {
+        "id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "tenant_id": 10000,
+        "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+        "tags": null,
+        "type": "file",
+        "title": "recovery-5601da5660.pdf",
+        "description": "该文档是一份简短的测试性记录，主题为“解析器恢复”（parser recovery），并给出两个标识符：研究编号 5601 da5660 与调度代码 PDF-dd5bff1639de。文档明确说明其中包含的是合成测试数据，而非真实业务信息。全文没有进一步展开解析器恢复的背景、方法或结论，仅用于承载并传递这两个代码值。",
+        "source": "",
+        "channel": "web",
+        "parse_status": "completed",
+        "pending_subtasks_count": 0,
+        "summary_status": "completed",
+        "profile": {
+          "gist": "一份关于解析器恢复的简短测试记录，给出研究编号与调度代码 PDF-dd5bff1639de。",
+          "topics": [
+            "解析器恢复",
+            "调度代码",
+            "合成测试数据",
+            "研究编号"
+          ],
+          "doc_type": "测试数据说明",
+          "typical_question": "解析器恢复研究中对应的调度代码是什么？"
+        },
+        "enable_status": "enabled",
+        "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+        "file_name": "recovery-5601da5660.pdf",
+        "folder_path": "",
+        "file_type": "pdf",
+        "file_size": 718,
+        "file_hash": "2550c2469b3f611c4a7967baa6c756f9",
+        "file_path": "resource://NHo1OG92vuyt0QzZfJgJEw",
+        "storage_size": 4950,
+        "metadata": null,
+        "custom_metadata": {},
+        "last_faq_import_result": null,
+        "created_at": "2026-11-09T09:57:14.280948Z",
+        "updated_at": "2026-11-09T10:01:01.526743Z",
+        "processed_at": "2026-11-09T10:01:01.526743Z",
+        "error_message": "",
+        "deleted_at": null,
+        "knowledge_base_name": ""
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218999.278944,
+    "query": "SELECT id,parse_status,file_hash FROM knowledges WHERE deleted_at IS NULL ORDER BY id",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "parse_status": "completed",
+        "file_hash": "423a96337732247ffad67b35087571a7"
+      },
+      {
+        "id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "parse_status": "completed",
+        "file_hash": "2550c2469b3f611c4a7967baa6c756f9"
+      }
+    ],
+    "label": "after restart knowledge"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218999.3104808,
+    "query": "SELECT id,knowledge_id,md5(content) AS content_hash FROM chunks ORDER BY id",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "102788e7-5aea-47ba-a9ed-e916d51e185d",
+        "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "content_hash": "694a9e9aaaf80f5ea6bd468d90cd09cc"
+      },
+      {
+        "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "content_hash": "423a96337732247ffad67b35087571a7"
+      },
+      {
+        "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "content_hash": "a576552b9ee0f1aab3124fe7dc6be1b2"
+      },
+      {
+        "id": "d8a08d09-2c9b-4eee-ae57-126234172d7d",
+        "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "content_hash": "e0cf23667207bdb958a7c3a9b3f41ef3"
+      }
+    ],
+    "label": "after restart chunks"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218999.353548,
+    "query": "SELECT id,knowledge_id,dimension,md5(embedding::text) AS vector_hash FROM embeddings ORDER BY id",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": 1,
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "dimension": 768,
+        "vector_hash": "2a04e9e325430cbe716854a8afe4260d"
+      },
+      {
+        "id": 2,
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "dimension": 768,
+        "vector_hash": "3257f105a8a87cffabc3f3c2be3e2ec5"
+      },
+      {
+        "id": 3,
+        "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "dimension": 768,
+        "vector_hash": "32db017da7cf3f99d5ea8a6dfffae299"
+      },
+      {
+        "id": 4,
+        "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+        "dimension": 768,
+        "vector_hash": "139f47b10ba5e707c6ba780592fe4dac"
+      }
+    ],
+    "label": "after restart vectors"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218999.4190688,
+    "query": "SELECT id,session_id,role,md5(content) AS content_hash FROM messages ORDER BY id",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "7a1b11a2-4ac8-4c60-8001-2d6e7551747b",
+        "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+        "role": "assistant",
+        "content_hash": "9ec702814cbda970cf3874ec5f877bb4"
+      },
+      {
+        "id": "7c80737d-1ba5-4fc6-91d5-2fa6988c6948",
+        "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+        "role": "user",
+        "content_hash": "db1e47e2a218cf16a4ac547a3cce256e"
+      }
+    ],
+    "label": "after restart messages"
+  },
+  {
+    "kind": "verified",
+    "time": 1794218999.41944,
+    "case": "restart_direct_sql_hashes_unchanged",
+    "facts": {
+      "before": {
+        "knowledge": [
+          {
+            "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "parse_status": "completed",
+            "file_hash": "423a96337732247ffad67b35087571a7"
+          },
+          {
+            "id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "parse_status": "completed",
+            "file_hash": "2550c2469b3f611c4a7967baa6c756f9"
+          }
+        ],
+        "chunks": [
+          {
+            "id": "102788e7-5aea-47ba-a9ed-e916d51e185d",
+            "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "content_hash": "694a9e9aaaf80f5ea6bd468d90cd09cc"
+          },
+          {
+            "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+            "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "content_hash": "423a96337732247ffad67b35087571a7"
+          },
+          {
+            "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+            "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "content_hash": "a576552b9ee0f1aab3124fe7dc6be1b2"
+          },
+          {
+            "id": "d8a08d09-2c9b-4eee-ae57-126234172d7d",
+            "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "content_hash": "e0cf23667207bdb958a7c3a9b3f41ef3"
+          }
+        ],
+        "vectors": [
+          {
+            "id": 1,
+            "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "dimension": 768,
+            "vector_hash": "2a04e9e325430cbe716854a8afe4260d"
+          },
+          {
+            "id": 2,
+            "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "dimension": 768,
+            "vector_hash": "3257f105a8a87cffabc3f3c2be3e2ec5"
+          },
+          {
+            "id": 3,
+            "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "dimension": 768,
+            "vector_hash": "32db017da7cf3f99d5ea8a6dfffae299"
+          },
+          {
+            "id": 4,
+            "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "dimension": 768,
+            "vector_hash": "139f47b10ba5e707c6ba780592fe4dac"
+          }
+        ],
+        "messages": [
+          {
+            "id": "7a1b11a2-4ac8-4c60-8001-2d6e7551747b",
+            "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+            "role": "assistant",
+            "content_hash": "9ec702814cbda970cf3874ec5f877bb4"
+          },
+          {
+            "id": "7c80737d-1ba5-4fc6-91d5-2fa6988c6948",
+            "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+            "role": "user",
+            "content_hash": "db1e47e2a218cf16a4ac547a3cce256e"
+          }
+        ]
+      },
+      "after": {
+        "knowledge": [
+          {
+            "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "parse_status": "completed",
+            "file_hash": "423a96337732247ffad67b35087571a7"
+          },
+          {
+            "id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "parse_status": "completed",
+            "file_hash": "2550c2469b3f611c4a7967baa6c756f9"
+          }
+        ],
+        "chunks": [
+          {
+            "id": "102788e7-5aea-47ba-a9ed-e916d51e185d",
+            "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "content_hash": "694a9e9aaaf80f5ea6bd468d90cd09cc"
+          },
+          {
+            "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+            "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "content_hash": "423a96337732247ffad67b35087571a7"
+          },
+          {
+            "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+            "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "content_hash": "a576552b9ee0f1aab3124fe7dc6be1b2"
+          },
+          {
+            "id": "d8a08d09-2c9b-4eee-ae57-126234172d7d",
+            "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "content_hash": "e0cf23667207bdb958a7c3a9b3f41ef3"
+          }
+        ],
+        "vectors": [
+          {
+            "id": 1,
+            "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "dimension": 768,
+            "vector_hash": "2a04e9e325430cbe716854a8afe4260d"
+          },
+          {
+            "id": 2,
+            "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+            "dimension": 768,
+            "vector_hash": "3257f105a8a87cffabc3f3c2be3e2ec5"
+          },
+          {
+            "id": 3,
+            "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "dimension": 768,
+            "vector_hash": "32db017da7cf3f99d5ea8a6dfffae299"
+          },
+          {
+            "id": 4,
+            "knowledge_id": "ecc3886e-5ee5-42db-9535-184e9b871d5c",
+            "dimension": 768,
+            "vector_hash": "139f47b10ba5e707c6ba780592fe4dac"
+          }
+        ],
+        "messages": [
+          {
+            "id": "7a1b11a2-4ac8-4c60-8001-2d6e7551747b",
+            "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+            "role": "assistant",
+            "content_hash": "9ec702814cbda970cf3874ec5f877bb4"
+          },
+          {
+            "id": "7c80737d-1ba5-4fc6-91d5-2fa6988c6948",
+            "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+            "role": "user",
+            "content_hash": "db1e47e2a218cf16a4ac547a3cce256e"
+          }
+        ]
+      }
+    }
+  }
+]

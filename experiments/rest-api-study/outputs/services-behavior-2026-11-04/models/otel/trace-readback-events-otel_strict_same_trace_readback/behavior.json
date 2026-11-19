@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "otel_strict_same_trace_readback",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/otel/trace-readback-events.json",
+  "evidence_sha256": "51ec2c91ff6d8afaf6633e2d30c3d65ef35f7ee60ecdf61ec67a389df99a8ce2",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45266/jaeger/ui/api/v3/traces?query.service_name=frontend&query.start_time_min=2026-11-04T06%3A44%3A11.967288%2B00%3A00&query.start_time_max=2026-11-04T10%3A44%3A11.967572%2B00%3A00&query.search_depth=200",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "a88da5e838a0fda438d90bcc73f8f16d1116e393ac426ba31b9080af557093cb",
+      "start": 1793789051.967637,
+      "end": 1793789052.018475
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

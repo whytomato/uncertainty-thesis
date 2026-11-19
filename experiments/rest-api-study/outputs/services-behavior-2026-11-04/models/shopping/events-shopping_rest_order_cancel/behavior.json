@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "shopping_rest_order_cancel",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/shopping/events.json",
+  "evidence_sha256": "f99ef1ecef8410316c1a266a1cd634e1984f2c9176fb4b2073236cdb84772941",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45420/api/v1/products",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "c99c918cbf7207d6827d0be7c00b1fe65a78ea9fca9242a4d008d5fcfdd0415d",
+      "start": 1793780937.900557,
+      "end": 1793780937.93599
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45430/api/v1/orders",
+      "status": 201,
+      "evidence_pointer": "/1",
+      "request_sha256": "a5c324e6128dfc5e0a0face090b6997921723e3ef4837651ba2ef0bffec9c46e",
+      "response_sha256": "23b3da024b55f051a1cbb16b3c44391735a1a4668174f9281310ecb1ac905737",
+      "start": 1793780937.9363048,
+      "end": 1793780937.989334
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45430/api/v1/orders/f5fbad5e-ce92-4931-b14e-7eb169c55614",
+      "status": 200,
+      "evidence_pointer": "/2",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "23b3da024b55f051a1cbb16b3c44391735a1a4668174f9281310ecb1ac905737",
+      "start": 1793780937.9896278,
+      "end": 1793780937.991713
+    },
+    {
+      "id": "request_4",
+      "method": "DELETE",
+      "endpoint": "http://127.0.0.1:45430/api/v1/orders/f5fbad5e-ce92-4931-b14e-7eb169c55614",
+      "status": 200,
+      "evidence_pointer": "/3",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "78803c40133b05f297a8097b1bee3308fde2fc71e07f1db0c5712a30aee3e024",
+      "start": 1793780937.992158,
+      "end": 1793780937.994355
+    },
+    {
+      "id": "request_5",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45430/api/v1/orders/f5fbad5e-ce92-4931-b14e-7eb169c55614",
+      "status": 200,
+      "evidence_pointer": "/4",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "78803c40133b05f297a8097b1bee3308fde2fc71e07f1db0c5712a30aee3e024",
+      "start": 1793780937.994731,
+      "end": 1793780937.9962182
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

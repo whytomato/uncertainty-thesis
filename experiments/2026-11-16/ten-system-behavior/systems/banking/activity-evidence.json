@@ -1,0 +1,485 @@
+{
+  "system": "banking",
+  "model_source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/model.json",
+  "model_sha256": "9bdf143384864b59a6291741f7a925e82afa23618973f5f0d39840753f352cdc",
+  "transition_count": 8,
+  "replayed_steps": 595,
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "a_to_b",
+      "to": "s1",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": "Completed"
+      },
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 1,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 43,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": 43
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "b_to_a",
+      "to": "s0",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": null
+      },
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 2,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 2
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 44,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": 44
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "self_transfer",
+      "to": "s0",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": null
+      },
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 3,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 3
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 45,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": 45
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "read_balances",
+      "to": "s0",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": null
+      },
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 1,
+          "step_index": 0,
+          "phase": "learning",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 44,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": 44
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "a_to_b",
+      "to": "s1",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": null
+      },
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 13,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 13
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 47,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": 47
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "b_to_a",
+      "to": "s0",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": "Completed"
+      },
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 14,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 14
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 48,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": 48
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "self_transfer",
+      "to": "s1",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": null
+      },
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 15,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 15
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 49,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": 49
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "read_balances",
+      "to": "s1",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": null
+      },
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 16,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 16
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 43,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": 43
+        }
+      }
+    }
+  ],
+  "view_kind": "single_operation_activity",
+  "activities": [
+    {
+      "action": "a_to_b",
+      "label": "A 向 B 转账 25",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/diagrams/activity-a_to_b.puml",
+      "source_sha256": "df48367f217d542f6e6f098a89d537ddf9ad13c5e7ee0291582a6b67f7ef54dd",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/diagrams/activity-a_to_b.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s0"
+          ],
+          "guard_observations": [
+            {
+              "a_balance": 25,
+              "b_balance": 0
+            }
+          ],
+          "output": {
+            "http_status": 201,
+            "observed": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "transfer_status": "Completed"
+          },
+          "transitions": [
+            [
+              "s0",
+              "a_to_b"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s1"
+          ],
+          "guard_observations": [
+            {
+              "a_balance": 0,
+              "b_balance": 25
+            }
+          ],
+          "output": {
+            "http_status": 400,
+            "observed": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "transfer_status": null
+          },
+          "transitions": [
+            [
+              "s1",
+              "a_to_b"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "b_to_a",
+      "label": "B 向 A 转账 25",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/diagrams/activity-b_to_a.puml",
+      "source_sha256": "d50e000b036bd498865001f043c32df6c2514013f2f44c16c6fd3f2f67ed21a9",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/diagrams/activity-b_to_a.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s0"
+          ],
+          "guard_observations": [
+            {
+              "a_balance": 25,
+              "b_balance": 0
+            }
+          ],
+          "output": {
+            "http_status": 400,
+            "observed": {
+              "a_balance": 25,
+              "b_balance": 0
+            },
+            "transfer_status": null
+          },
+          "transitions": [
+            [
+              "s0",
+              "b_to_a"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s1"
+          ],
+          "guard_observations": [
+            {
+              "a_balance": 0,
+              "b_balance": 25
+            }
+          ],
+          "output": {
+            "http_status": 201,
+            "observed": {
+              "a_balance": 25,
+              "b_balance": 0
+            },
+            "transfer_status": "Completed"
+          },
+          "transitions": [
+            [
+              "s1",
+              "b_to_a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "read_balances",
+      "label": "查询余额",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/diagrams/activity-read_balances.puml",
+      "source_sha256": "e92de9d1a3d36a30a24b8e2d3c1c0f59a09e23ebd7de01934d346f7adaaa4279",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/diagrams/activity-read_balances.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s0"
+          ],
+          "guard_observations": [
+            {
+              "a_balance": 25,
+              "b_balance": 0
+            }
+          ],
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "a_balance": 25,
+              "b_balance": 0
+            },
+            "transfer_status": null
+          },
+          "transitions": [
+            [
+              "s0",
+              "read_balances"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s1"
+          ],
+          "guard_observations": [
+            {
+              "a_balance": 0,
+              "b_balance": 25
+            }
+          ],
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "transfer_status": null
+          },
+          "transitions": [
+            [
+              "s1",
+              "read_balances"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "self_transfer",
+      "label": "向自身转账 25",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/diagrams/activity-self_transfer.puml",
+      "source_sha256": "1f763b4ee1941581c747ccd8fc7579c4bb38bac249250bb547d410032d759a74",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/diagrams/activity-self_transfer.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s0"
+          ],
+          "guard_observations": [
+            {
+              "a_balance": 25,
+              "b_balance": 0
+            }
+          ],
+          "output": {
+            "http_status": 400,
+            "observed": {
+              "a_balance": 25,
+              "b_balance": 0
+            },
+            "transfer_status": null
+          },
+          "transitions": [
+            [
+              "s0",
+              "self_transfer"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s1"
+          ],
+          "guard_observations": [
+            {
+              "a_balance": 0,
+              "b_balance": 25
+            }
+          ],
+          "output": {
+            "http_status": 400,
+            "observed": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "transfer_status": null
+          },
+          "transitions": [
+            [
+              "s1",
+              "self_transfer"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "External operation precondition/action/result; no inference of internal workflow or mandatory sequence",
+  "notation_sources": [
+    "https://www.omg.org/spec/UML/2.5.1",
+    "https://plantuml.com/en/activity-diagram-beta"
+  ]
+}

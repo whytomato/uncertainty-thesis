@@ -1,0 +1,37 @@
+十套研究样本筛选与证据复核（2026-11-09）
+
+先读 selection-policy.json、selection.json 和 report.html。
+选中十套不等于完整依赖全部通过。保留原六套；Travel、Shopping、SmartFix、Boutique 转为补充案例。
+本轮新增 Onyx、WeKnora、WrenAI GenBI 应用、Immich。不要把模块、worker 和基础设施容器算成独立业务微服务。
+
+工作区：/Users/whytomato/Documents/Codex/2026-10-28/zai
+Python：work/real-ten-2026-11-09/venv/bin/python
+新源码：work/thesis-ten-screening-2026-11-09/repos
+原源码路径见 selection.json。不得覆盖原工作树或删除历史数据。
+
+离线检查（不会启动任何服务）：
+work/real-ten-2026-11-09/venv/bin/python -m unittest discover -s outputs/thesis-ten-screening-2026-11-09/tests -p test_screening_integrity.py -v
+
+更新源码度量（本机固定版本；不 git pull）：
+work/real-ten-2026-11-09/venv/bin/python outputs/thesis-ten-screening-2026-11-09/tools/measure_all.py
+Star 刷新需本机已登录 gh，只读公开仓库；不记录令牌。
+
+新 Immich 实测：先启动专用 real-business-lab VM，再执行 tools/prepare_clock.py，最后执行 tests/test_immich_live.py。
+Lima 2.2.1 与 guest chrony 同时校时造成迁移时间戳倒退已实测；prepare_clock 仅暂停 guest chrony、复位 tick/frequency 并采样，不修改宿主机时钟或迁移校验。收尾脚本恢复 chrony 后停 VM。
+首次准备工具需在此专用 VM 安装 adjtimex（本次已安装），不用于任何其他 VM。
+每次建立隔离网络和命名卷，写入合成图片与用户；finally 停止/移除本次容器，保留卷。
+原始事件、测试结果与失败尝试全部保留在 evidence/immich/<run-id>/。
+不要并发运行其他系统。结束后执行 tools/close_selection_lab.py 停 VM，复核端口。
+
+历史行为图由 tools/generate_observed_figures.py 从真实记录生成，37 张分图对应 27 个历史映射条目（非独立接口覆盖率）。
+图件排版已通过校验；不得手动加未观测的内部 SQL/Kafka/Agent 分支。
+数据库/队列旁证在 report.html 每个场景下展开，不保证每条场景都有前后快照。
+单独的图件是 workflow 展示，历史 behavior.sysml 原样保留；图件校验不等同 SysML 语义或业务验收。
+
+报告生成：tools/build_report.py。原始 evidence 不作编辑修补。
+本轮无 PR、commit 或 push。静态选型脚本与离线回归不计作真实业务 smoke 通过。
+
+本轮实际结果：Immich 第五次尝试 20261109-170339-6f9307 完成 7 项验收；前四次失败/中断的原因在 evidence/immich-findings.json，均保留。
+当前共有 45 张分页图：历史 25 个有 HTTP 序列的场景 37 张，新 Immich 7 个场景 8 张。旧对应表另有 2 个无可绘制 HTTP 序列条目，不混入场景覆盖数。
+真实数据库详情：evidence/immich/20261109-170339-6f9307/final-database-details.json。
+本轮完整依赖状态见 scope-and-progress.json；Onyx/WeKnora/WrenAI 仍待实测，不得据本报告声称十套都跑通。

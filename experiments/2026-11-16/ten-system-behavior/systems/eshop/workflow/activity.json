@@ -1,0 +1,2822 @@
+{
+  "system": "eshop",
+  "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/model.json",
+  "source_sha256": "d973fb7f4292cd0381a81c176d544aa3a10995665fb54d5e6f64eb995222742b",
+  "kind": "reactive_business_activity",
+  "initial_model_state": "b0",
+  "states": [
+    {
+      "id": "b0",
+      "observation": {
+        "order_status": "Submitted"
+      },
+      "original_context_sets": [
+        [
+          "s0"
+        ]
+      ]
+    },
+    {
+      "id": "b1",
+      "observation": {
+        "order_status": "AwaitingValidation"
+      },
+      "original_context_sets": [
+        [
+          "s1"
+        ]
+      ]
+    },
+    {
+      "id": "b2",
+      "observation": {
+        "order_status": "Cancelled"
+      },
+      "original_context_sets": [
+        [
+          "s2"
+        ]
+      ]
+    },
+    {
+      "id": "b3",
+      "observation": {
+        "order_status": "StockConfirmed"
+      },
+      "original_context_sets": [
+        [
+          "s3"
+        ]
+      ]
+    },
+    {
+      "id": "b4",
+      "observation": {
+        "order_status": "Paid"
+      },
+      "original_context_sets": [
+        [
+          "s4"
+        ]
+      ]
+    },
+    {
+      "id": "b5",
+      "observation": {
+        "order_status": "Shipped"
+      },
+      "original_context_sets": [
+        [
+          "s5"
+        ]
+      ]
+    }
+  ],
+  "alphabet": [
+    "SetAwaitingValidationStatus",
+    "SetCancelledStatus",
+    "SetCancelledStatusWhenStockIsRejected",
+    "SetPaidStatus",
+    "SetShippedStatus",
+    "SetStockConfirmedStatus"
+  ],
+  "nodes": [
+    {
+      "id": "initial",
+      "type": "InitialNode"
+    },
+    {
+      "id": "merge_b0",
+      "type": "MergeNode",
+      "state": "b0"
+    },
+    {
+      "id": "wait_b0",
+      "type": "AcceptEventAction",
+      "state": "b0",
+      "inputs": [
+        "SetAwaitingValidationStatus",
+        "SetCancelledStatus",
+        "SetCancelledStatusWhenStockIsRejected",
+        "SetPaidStatus",
+        "SetShippedStatus",
+        "SetStockConfirmedStatus"
+      ]
+    },
+    {
+      "id": "choose_b0",
+      "type": "DecisionNode",
+      "state": "b0"
+    },
+    {
+      "id": "merge_b1",
+      "type": "MergeNode",
+      "state": "b1"
+    },
+    {
+      "id": "wait_b1",
+      "type": "AcceptEventAction",
+      "state": "b1",
+      "inputs": [
+        "SetAwaitingValidationStatus",
+        "SetCancelledStatus",
+        "SetCancelledStatusWhenStockIsRejected",
+        "SetPaidStatus",
+        "SetShippedStatus",
+        "SetStockConfirmedStatus"
+      ]
+    },
+    {
+      "id": "choose_b1",
+      "type": "DecisionNode",
+      "state": "b1"
+    },
+    {
+      "id": "merge_b2",
+      "type": "MergeNode",
+      "state": "b2"
+    },
+    {
+      "id": "wait_b2",
+      "type": "AcceptEventAction",
+      "state": "b2",
+      "inputs": [
+        "SetAwaitingValidationStatus",
+        "SetCancelledStatus",
+        "SetCancelledStatusWhenStockIsRejected",
+        "SetPaidStatus",
+        "SetShippedStatus",
+        "SetStockConfirmedStatus"
+      ]
+    },
+    {
+      "id": "choose_b2",
+      "type": "DecisionNode",
+      "state": "b2"
+    },
+    {
+      "id": "merge_b3",
+      "type": "MergeNode",
+      "state": "b3"
+    },
+    {
+      "id": "wait_b3",
+      "type": "AcceptEventAction",
+      "state": "b3",
+      "inputs": [
+        "SetAwaitingValidationStatus",
+        "SetCancelledStatus",
+        "SetCancelledStatusWhenStockIsRejected",
+        "SetPaidStatus",
+        "SetShippedStatus",
+        "SetStockConfirmedStatus"
+      ]
+    },
+    {
+      "id": "choose_b3",
+      "type": "DecisionNode",
+      "state": "b3"
+    },
+    {
+      "id": "merge_b4",
+      "type": "MergeNode",
+      "state": "b4"
+    },
+    {
+      "id": "wait_b4",
+      "type": "AcceptEventAction",
+      "state": "b4",
+      "inputs": [
+        "SetAwaitingValidationStatus",
+        "SetCancelledStatus",
+        "SetCancelledStatusWhenStockIsRejected",
+        "SetPaidStatus",
+        "SetShippedStatus",
+        "SetStockConfirmedStatus"
+      ]
+    },
+    {
+      "id": "choose_b4",
+      "type": "DecisionNode",
+      "state": "b4"
+    },
+    {
+      "id": "merge_b5",
+      "type": "MergeNode",
+      "state": "b5"
+    },
+    {
+      "id": "wait_b5",
+      "type": "AcceptEventAction",
+      "state": "b5",
+      "inputs": [
+        "SetAwaitingValidationStatus",
+        "SetCancelledStatus",
+        "SetCancelledStatusWhenStockIsRejected",
+        "SetPaidStatus",
+        "SetShippedStatus",
+        "SetStockConfirmedStatus"
+      ]
+    },
+    {
+      "id": "choose_b5",
+      "type": "DecisionNode",
+      "state": "b5"
+    },
+    {
+      "id": "call_0",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "SetAwaitingValidationStatus",
+      "output": {
+        "events": [
+          "OrderStatusChangedToAwaitingValidationDomainEvent"
+        ],
+        "exception": null,
+        "status": "AwaitingValidation"
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 1,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 415,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "SetAwaitingValidationStatus",
+          "to": "s1",
+          "output": {
+            "events": [
+              "OrderStatusChangedToAwaitingValidationDomainEvent"
+            ],
+            "exception": null,
+            "status": "AwaitingValidation"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 1,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 415,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_1",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "SetCancelledStatus",
+      "output": {
+        "events": [
+          "OrderCancelledDomainEvent"
+        ],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 2,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 416,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "SetCancelledStatus",
+          "to": "s2",
+          "output": {
+            "events": [
+              "OrderCancelledDomainEvent"
+            ],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 2,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 416,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_2",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "SetCancelledStatusWhenStockIsRejected",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Submitted"
+      },
+      "successor": "b0",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 3,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 417,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "SetCancelledStatusWhenStockIsRejected",
+          "to": "s0",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Submitted"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 3,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 417,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_3",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "SetPaidStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Submitted"
+      },
+      "successor": "b0",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 4,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 418,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "SetPaidStatus",
+          "to": "s0",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Submitted"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 4,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 418,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_4",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "SetShippedStatus",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Submitted"
+      },
+      "successor": "b0",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 5,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 419,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "SetShippedStatus",
+          "to": "s0",
+          "output": {
+            "events": [],
+            "exception": "OrderingDomainException",
+            "status": "Submitted"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 5,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 419,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_5",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "SetStockConfirmedStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Submitted"
+      },
+      "successor": "b0",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 6,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 420,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "SetStockConfirmedStatus",
+          "to": "s0",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Submitted"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 6,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 420,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_6",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "SetAwaitingValidationStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "AwaitingValidation"
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 43,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 422,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "SetAwaitingValidationStatus",
+          "to": "s1",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "AwaitingValidation"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 43,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 422,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_7",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "SetCancelledStatus",
+      "output": {
+        "events": [
+          "OrderCancelledDomainEvent"
+        ],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 44,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 423,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "SetCancelledStatus",
+          "to": "s2",
+          "output": {
+            "events": [
+              "OrderCancelledDomainEvent"
+            ],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 44,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 423,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_8",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "SetCancelledStatusWhenStockIsRejected",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 45,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 424,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "SetCancelledStatusWhenStockIsRejected",
+          "to": "s2",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 45,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 424,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_9",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "SetPaidStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "AwaitingValidation"
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 46,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 425,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "SetPaidStatus",
+          "to": "s1",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "AwaitingValidation"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 46,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 425,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_10",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "SetShippedStatus",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "AwaitingValidation"
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 47,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 426,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "SetShippedStatus",
+          "to": "s1",
+          "output": {
+            "events": [],
+            "exception": "OrderingDomainException",
+            "status": "AwaitingValidation"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 47,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 426,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_11",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "SetStockConfirmedStatus",
+      "output": {
+        "events": [
+          "OrderStatusChangedToStockConfirmedDomainEvent"
+        ],
+        "exception": null,
+        "status": "StockConfirmed"
+      },
+      "successor": "b3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 48,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 427,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "SetStockConfirmedStatus",
+          "to": "s3",
+          "output": {
+            "events": [
+              "OrderStatusChangedToStockConfirmedDomainEvent"
+            ],
+            "exception": null,
+            "status": "StockConfirmed"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 48,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 427,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_12",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "SetAwaitingValidationStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 36,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 429,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "SetAwaitingValidationStatus",
+          "to": "s2",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 36,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 429,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_13",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "SetCancelledStatus",
+      "output": {
+        "events": [
+          "OrderCancelledDomainEvent"
+        ],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 37,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 430,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "SetCancelledStatus",
+          "to": "s2",
+          "output": {
+            "events": [
+              "OrderCancelledDomainEvent"
+            ],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 37,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 430,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_14",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "SetCancelledStatusWhenStockIsRejected",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 38,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 431,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "SetCancelledStatusWhenStockIsRejected",
+          "to": "s2",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 38,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 431,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_15",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "SetPaidStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 39,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 432,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "SetPaidStatus",
+          "to": "s2",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 39,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 432,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_16",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "SetShippedStatus",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 40,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 433,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "SetShippedStatus",
+          "to": "s2",
+          "output": {
+            "events": [],
+            "exception": "OrderingDomainException",
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 40,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 433,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_17",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "SetStockConfirmedStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 41,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 434,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "SetStockConfirmedStatus",
+          "to": "s2",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 41,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 434,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_18",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "SetAwaitingValidationStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "StockConfirmed"
+      },
+      "successor": "b3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 106,
+          "step_index": 2,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 436,
+          "step_index": 2,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s3",
+          "input": "SetAwaitingValidationStatus",
+          "to": "s3",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "StockConfirmed"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 106,
+              "step_index": 2,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 436,
+              "step_index": 2,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_19",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "SetCancelledStatus",
+      "output": {
+        "events": [
+          "OrderCancelledDomainEvent"
+        ],
+        "exception": null,
+        "status": "Cancelled"
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 107,
+          "step_index": 2,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 437,
+          "step_index": 2,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s3",
+          "input": "SetCancelledStatus",
+          "to": "s2",
+          "output": {
+            "events": [
+              "OrderCancelledDomainEvent"
+            ],
+            "exception": null,
+            "status": "Cancelled"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 107,
+              "step_index": 2,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 437,
+              "step_index": 2,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_20",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "SetCancelledStatusWhenStockIsRejected",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "StockConfirmed"
+      },
+      "successor": "b3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 108,
+          "step_index": 2,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 438,
+          "step_index": 2,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s3",
+          "input": "SetCancelledStatusWhenStockIsRejected",
+          "to": "s3",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "StockConfirmed"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 108,
+              "step_index": 2,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 438,
+              "step_index": 2,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_21",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "SetPaidStatus",
+      "output": {
+        "events": [
+          "OrderStatusChangedToPaidDomainEvent"
+        ],
+        "exception": null,
+        "status": "Paid"
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 109,
+          "step_index": 2,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 439,
+          "step_index": 2,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s3",
+          "input": "SetPaidStatus",
+          "to": "s4",
+          "output": {
+            "events": [
+              "OrderStatusChangedToPaidDomainEvent"
+            ],
+            "exception": null,
+            "status": "Paid"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 109,
+              "step_index": 2,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 439,
+              "step_index": 2,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_22",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "SetShippedStatus",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "StockConfirmed"
+      },
+      "successor": "b3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 110,
+          "step_index": 2,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 440,
+          "step_index": 2,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s3",
+          "input": "SetShippedStatus",
+          "to": "s3",
+          "output": {
+            "events": [],
+            "exception": "OrderingDomainException",
+            "status": "StockConfirmed"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 110,
+              "step_index": 2,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 440,
+              "step_index": 2,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_23",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "SetStockConfirmedStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "StockConfirmed"
+      },
+      "successor": "b3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 111,
+          "step_index": 2,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 441,
+          "step_index": 2,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s3",
+          "input": "SetStockConfirmedStatus",
+          "to": "s3",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "StockConfirmed"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 111,
+              "step_index": 2,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 441,
+              "step_index": 2,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_24",
+      "type": "CallBehaviorAction",
+      "state": "b4",
+      "action": "SetAwaitingValidationStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 169,
+          "step_index": 3,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 443,
+          "step_index": 3,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "SetAwaitingValidationStatus",
+          "to": "s4",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Paid"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 169,
+              "step_index": 3,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 443,
+              "step_index": 3,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_25",
+      "type": "CallBehaviorAction",
+      "state": "b4",
+      "action": "SetCancelledStatus",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Paid"
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 170,
+          "step_index": 3,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 444,
+          "step_index": 3,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "SetCancelledStatus",
+          "to": "s4",
+          "output": {
+            "events": [],
+            "exception": "OrderingDomainException",
+            "status": "Paid"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 170,
+              "step_index": 3,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 444,
+              "step_index": 3,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_26",
+      "type": "CallBehaviorAction",
+      "state": "b4",
+      "action": "SetCancelledStatusWhenStockIsRejected",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 171,
+          "step_index": 3,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 445,
+          "step_index": 3,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "SetCancelledStatusWhenStockIsRejected",
+          "to": "s4",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Paid"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 171,
+              "step_index": 3,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 445,
+              "step_index": 3,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_27",
+      "type": "CallBehaviorAction",
+      "state": "b4",
+      "action": "SetPaidStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 172,
+          "step_index": 3,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 446,
+          "step_index": 3,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "SetPaidStatus",
+          "to": "s4",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Paid"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 172,
+              "step_index": 3,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 446,
+              "step_index": 3,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_28",
+      "type": "CallBehaviorAction",
+      "state": "b4",
+      "action": "SetShippedStatus",
+      "output": {
+        "events": [
+          "OrderShippedDomainEvent"
+        ],
+        "exception": null,
+        "status": "Shipped"
+      },
+      "successor": "b5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 173,
+          "step_index": 3,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 447,
+          "step_index": 3,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "SetShippedStatus",
+          "to": "s5",
+          "output": {
+            "events": [
+              "OrderShippedDomainEvent"
+            ],
+            "exception": null,
+            "status": "Shipped"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 173,
+              "step_index": 3,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 447,
+              "step_index": 3,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_29",
+      "type": "CallBehaviorAction",
+      "state": "b4",
+      "action": "SetStockConfirmedStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Paid"
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 174,
+          "step_index": 3,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 448,
+          "step_index": 3,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "SetStockConfirmedStatus",
+          "to": "s4",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Paid"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 174,
+              "step_index": 3,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 448,
+              "step_index": 3,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_30",
+      "type": "CallBehaviorAction",
+      "state": "b5",
+      "action": "SetAwaitingValidationStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      },
+      "successor": "b5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 211,
+          "step_index": 4,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 450,
+          "step_index": 4,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s5",
+          "input": "SetAwaitingValidationStatus",
+          "to": "s5",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Shipped"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 211,
+              "step_index": 4,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 450,
+              "step_index": 4,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_31",
+      "type": "CallBehaviorAction",
+      "state": "b5",
+      "action": "SetCancelledStatus",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Shipped"
+      },
+      "successor": "b5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 212,
+          "step_index": 4,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 451,
+          "step_index": 4,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s5",
+          "input": "SetCancelledStatus",
+          "to": "s5",
+          "output": {
+            "events": [],
+            "exception": "OrderingDomainException",
+            "status": "Shipped"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 212,
+              "step_index": 4,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 451,
+              "step_index": 4,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_32",
+      "type": "CallBehaviorAction",
+      "state": "b5",
+      "action": "SetCancelledStatusWhenStockIsRejected",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      },
+      "successor": "b5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 213,
+          "step_index": 4,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 452,
+          "step_index": 4,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s5",
+          "input": "SetCancelledStatusWhenStockIsRejected",
+          "to": "s5",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Shipped"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 213,
+              "step_index": 4,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 452,
+              "step_index": 4,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_33",
+      "type": "CallBehaviorAction",
+      "state": "b5",
+      "action": "SetPaidStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      },
+      "successor": "b5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 214,
+          "step_index": 4,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 453,
+          "step_index": 4,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s5",
+          "input": "SetPaidStatus",
+          "to": "s5",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Shipped"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 214,
+              "step_index": 4,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 453,
+              "step_index": 4,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_34",
+      "type": "CallBehaviorAction",
+      "state": "b5",
+      "action": "SetShippedStatus",
+      "output": {
+        "events": [],
+        "exception": "OrderingDomainException",
+        "status": "Shipped"
+      },
+      "successor": "b5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 215,
+          "step_index": 4,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 454,
+          "step_index": 4,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s5",
+          "input": "SetShippedStatus",
+          "to": "s5",
+          "output": {
+            "events": [],
+            "exception": "OrderingDomainException",
+            "status": "Shipped"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 215,
+              "step_index": 4,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 454,
+              "step_index": 4,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_35",
+      "type": "CallBehaviorAction",
+      "state": "b5",
+      "action": "SetStockConfirmedStatus",
+      "output": {
+        "events": [],
+        "exception": null,
+        "status": "Shipped"
+      },
+      "successor": "b5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 216,
+          "step_index": 4,
+          "phase": "learning",
+          "query_id": null
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+          "line": 455,
+          "step_index": 4,
+          "phase": "validation",
+          "query_id": null
+        }
+      },
+      "origins": [
+        {
+          "from": "s5",
+          "input": "SetStockConfirmedStatus",
+          "to": "s5",
+          "output": {
+            "events": [],
+            "exception": null,
+            "status": "Shipped"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 216,
+              "step_index": 4,
+              "phase": "learning",
+              "query_id": null
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/eshop-uml-behavior/evidence/domain-20261117-162343/queries.jsonl",
+              "line": 455,
+              "step_index": 4,
+              "phase": "validation",
+              "query_id": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "f0",
+      "source": "merge_b0",
+      "target": "wait_b0"
+    },
+    {
+      "id": "f1",
+      "source": "wait_b0",
+      "target": "choose_b0"
+    },
+    {
+      "id": "f2",
+      "source": "merge_b1",
+      "target": "wait_b1"
+    },
+    {
+      "id": "f3",
+      "source": "wait_b1",
+      "target": "choose_b1"
+    },
+    {
+      "id": "f4",
+      "source": "merge_b2",
+      "target": "wait_b2"
+    },
+    {
+      "id": "f5",
+      "source": "wait_b2",
+      "target": "choose_b2"
+    },
+    {
+      "id": "f6",
+      "source": "merge_b3",
+      "target": "wait_b3"
+    },
+    {
+      "id": "f7",
+      "source": "wait_b3",
+      "target": "choose_b3"
+    },
+    {
+      "id": "f8",
+      "source": "merge_b4",
+      "target": "wait_b4"
+    },
+    {
+      "id": "f9",
+      "source": "wait_b4",
+      "target": "choose_b4"
+    },
+    {
+      "id": "f10",
+      "source": "merge_b5",
+      "target": "wait_b5"
+    },
+    {
+      "id": "f11",
+      "source": "wait_b5",
+      "target": "choose_b5"
+    },
+    {
+      "id": "f12",
+      "source": "initial",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f13",
+      "source": "choose_b0",
+      "target": "call_0",
+      "guard": {
+        "request": "SetAwaitingValidationStatus"
+      }
+    },
+    {
+      "id": "f14",
+      "source": "call_0",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f15",
+      "source": "choose_b0",
+      "target": "call_1",
+      "guard": {
+        "request": "SetCancelledStatus"
+      }
+    },
+    {
+      "id": "f16",
+      "source": "call_1",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f17",
+      "source": "choose_b0",
+      "target": "call_2",
+      "guard": {
+        "request": "SetCancelledStatusWhenStockIsRejected"
+      }
+    },
+    {
+      "id": "f18",
+      "source": "call_2",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f19",
+      "source": "choose_b0",
+      "target": "call_3",
+      "guard": {
+        "request": "SetPaidStatus"
+      }
+    },
+    {
+      "id": "f20",
+      "source": "call_3",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f21",
+      "source": "choose_b0",
+      "target": "call_4",
+      "guard": {
+        "request": "SetShippedStatus"
+      }
+    },
+    {
+      "id": "f22",
+      "source": "call_4",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f23",
+      "source": "choose_b0",
+      "target": "call_5",
+      "guard": {
+        "request": "SetStockConfirmedStatus"
+      }
+    },
+    {
+      "id": "f24",
+      "source": "call_5",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f25",
+      "source": "choose_b1",
+      "target": "call_6",
+      "guard": {
+        "request": "SetAwaitingValidationStatus"
+      }
+    },
+    {
+      "id": "f26",
+      "source": "call_6",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f27",
+      "source": "choose_b1",
+      "target": "call_7",
+      "guard": {
+        "request": "SetCancelledStatus"
+      }
+    },
+    {
+      "id": "f28",
+      "source": "call_7",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f29",
+      "source": "choose_b1",
+      "target": "call_8",
+      "guard": {
+        "request": "SetCancelledStatusWhenStockIsRejected"
+      }
+    },
+    {
+      "id": "f30",
+      "source": "call_8",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f31",
+      "source": "choose_b1",
+      "target": "call_9",
+      "guard": {
+        "request": "SetPaidStatus"
+      }
+    },
+    {
+      "id": "f32",
+      "source": "call_9",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f33",
+      "source": "choose_b1",
+      "target": "call_10",
+      "guard": {
+        "request": "SetShippedStatus"
+      }
+    },
+    {
+      "id": "f34",
+      "source": "call_10",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f35",
+      "source": "choose_b1",
+      "target": "call_11",
+      "guard": {
+        "request": "SetStockConfirmedStatus"
+      }
+    },
+    {
+      "id": "f36",
+      "source": "call_11",
+      "target": "merge_b3"
+    },
+    {
+      "id": "f37",
+      "source": "choose_b2",
+      "target": "call_12",
+      "guard": {
+        "request": "SetAwaitingValidationStatus"
+      }
+    },
+    {
+      "id": "f38",
+      "source": "call_12",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f39",
+      "source": "choose_b2",
+      "target": "call_13",
+      "guard": {
+        "request": "SetCancelledStatus"
+      }
+    },
+    {
+      "id": "f40",
+      "source": "call_13",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f41",
+      "source": "choose_b2",
+      "target": "call_14",
+      "guard": {
+        "request": "SetCancelledStatusWhenStockIsRejected"
+      }
+    },
+    {
+      "id": "f42",
+      "source": "call_14",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f43",
+      "source": "choose_b2",
+      "target": "call_15",
+      "guard": {
+        "request": "SetPaidStatus"
+      }
+    },
+    {
+      "id": "f44",
+      "source": "call_15",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f45",
+      "source": "choose_b2",
+      "target": "call_16",
+      "guard": {
+        "request": "SetShippedStatus"
+      }
+    },
+    {
+      "id": "f46",
+      "source": "call_16",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f47",
+      "source": "choose_b2",
+      "target": "call_17",
+      "guard": {
+        "request": "SetStockConfirmedStatus"
+      }
+    },
+    {
+      "id": "f48",
+      "source": "call_17",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f49",
+      "source": "choose_b3",
+      "target": "call_18",
+      "guard": {
+        "request": "SetAwaitingValidationStatus"
+      }
+    },
+    {
+      "id": "f50",
+      "source": "call_18",
+      "target": "merge_b3"
+    },
+    {
+      "id": "f51",
+      "source": "choose_b3",
+      "target": "call_19",
+      "guard": {
+        "request": "SetCancelledStatus"
+      }
+    },
+    {
+      "id": "f52",
+      "source": "call_19",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f53",
+      "source": "choose_b3",
+      "target": "call_20",
+      "guard": {
+        "request": "SetCancelledStatusWhenStockIsRejected"
+      }
+    },
+    {
+      "id": "f54",
+      "source": "call_20",
+      "target": "merge_b3"
+    },
+    {
+      "id": "f55",
+      "source": "choose_b3",
+      "target": "call_21",
+      "guard": {
+        "request": "SetPaidStatus"
+      }
+    },
+    {
+      "id": "f56",
+      "source": "call_21",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f57",
+      "source": "choose_b3",
+      "target": "call_22",
+      "guard": {
+        "request": "SetShippedStatus"
+      }
+    },
+    {
+      "id": "f58",
+      "source": "call_22",
+      "target": "merge_b3"
+    },
+    {
+      "id": "f59",
+      "source": "choose_b3",
+      "target": "call_23",
+      "guard": {
+        "request": "SetStockConfirmedStatus"
+      }
+    },
+    {
+      "id": "f60",
+      "source": "call_23",
+      "target": "merge_b3"
+    },
+    {
+      "id": "f61",
+      "source": "choose_b4",
+      "target": "call_24",
+      "guard": {
+        "request": "SetAwaitingValidationStatus"
+      }
+    },
+    {
+      "id": "f62",
+      "source": "call_24",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f63",
+      "source": "choose_b4",
+      "target": "call_25",
+      "guard": {
+        "request": "SetCancelledStatus"
+      }
+    },
+    {
+      "id": "f64",
+      "source": "call_25",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f65",
+      "source": "choose_b4",
+      "target": "call_26",
+      "guard": {
+        "request": "SetCancelledStatusWhenStockIsRejected"
+      }
+    },
+    {
+      "id": "f66",
+      "source": "call_26",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f67",
+      "source": "choose_b4",
+      "target": "call_27",
+      "guard": {
+        "request": "SetPaidStatus"
+      }
+    },
+    {
+      "id": "f68",
+      "source": "call_27",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f69",
+      "source": "choose_b4",
+      "target": "call_28",
+      "guard": {
+        "request": "SetShippedStatus"
+      }
+    },
+    {
+      "id": "f70",
+      "source": "call_28",
+      "target": "merge_b5"
+    },
+    {
+      "id": "f71",
+      "source": "choose_b4",
+      "target": "call_29",
+      "guard": {
+        "request": "SetStockConfirmedStatus"
+      }
+    },
+    {
+      "id": "f72",
+      "source": "call_29",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f73",
+      "source": "choose_b5",
+      "target": "call_30",
+      "guard": {
+        "request": "SetAwaitingValidationStatus"
+      }
+    },
+    {
+      "id": "f74",
+      "source": "call_30",
+      "target": "merge_b5"
+    },
+    {
+      "id": "f75",
+      "source": "choose_b5",
+      "target": "call_31",
+      "guard": {
+        "request": "SetCancelledStatus"
+      }
+    },
+    {
+      "id": "f76",
+      "source": "call_31",
+      "target": "merge_b5"
+    },
+    {
+      "id": "f77",
+      "source": "choose_b5",
+      "target": "call_32",
+      "guard": {
+        "request": "SetCancelledStatusWhenStockIsRejected"
+      }
+    },
+    {
+      "id": "f78",
+      "source": "call_32",
+      "target": "merge_b5"
+    },
+    {
+      "id": "f79",
+      "source": "choose_b5",
+      "target": "call_33",
+      "guard": {
+        "request": "SetPaidStatus"
+      }
+    },
+    {
+      "id": "f80",
+      "source": "call_33",
+      "target": "merge_b5"
+    },
+    {
+      "id": "f81",
+      "source": "choose_b5",
+      "target": "call_34",
+      "guard": {
+        "request": "SetShippedStatus"
+      }
+    },
+    {
+      "id": "f82",
+      "source": "call_34",
+      "target": "merge_b5"
+    },
+    {
+      "id": "f83",
+      "source": "choose_b5",
+      "target": "call_35",
+      "guard": {
+        "request": "SetStockConfirmedStatus"
+      }
+    },
+    {
+      "id": "f84",
+      "source": "call_35",
+      "target": "merge_b5"
+    }
+  ],
+  "scope": "Frozen behavior at published operation granularity; read-only projection is explicitly recorded; no internal workflow inference",
+  "final_nodes": [],
+  "control_contract": "One external request at a time; guards enumerate known requests in current model context. Undefined combinations are outside this model, never default success.",
+  "projection": {
+    "hidden_reads": [
+      "Read"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 6,
+    "original_states": 6,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  }
+}

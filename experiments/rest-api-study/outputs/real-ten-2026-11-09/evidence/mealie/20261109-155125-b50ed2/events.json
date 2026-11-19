@@ -1,0 +1,69 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794210685.826134,
+    "commit": "9552df62118224a377d9c9b0a62706a62220ab86",
+    "release": "v3.30.0",
+    "source_nonblank_lines": 84035,
+    "domain": "食谱与家庭餐食管理",
+    "entities": "user / household / recipe / ingredient / meal plan / shopping list"
+  },
+  {
+    "kind": "image",
+    "time": 1794210685.862108,
+    "reference": "ghcr.io/mealie-recipes/mealie:v3.30.0",
+    "id": "sha256:90f83da6f3ab0a421efc827118a556168573930105f13fa3321768f42163d784",
+    "repo_digests": [
+      "ghcr.io/mealie-recipes/mealie@sha256:90f83da6f3ab0a421efc827118a556168573930105f13fa3321768f42163d784"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-11-01T00:02:09.076Z",
+      "org.opencontainers.image.description": "Mealie is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in Vue for a pleasant user experience for the whole family. Easily add recipes into your database by providing the url and mealie will automatically import the relevant data or add a family recipe with the UI editor",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "9552df62118224a377d9c9b0a62706a62220ab86",
+      "org.opencontainers.image.source": "https://github.com/mealie-recipes/mealie",
+      "org.opencontainers.image.title": "mealie",
+      "org.opencontainers.image.url": "https://github.com/mealie-recipes/mealie",
+      "org.opencontainers.image.version": "v3.30.0"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210685.9901361,
+    "role": "app",
+    "name": "rt-mealie-20261109-155125-b50ed2-app",
+    "id": "d1d7ab467958c3e6f9a071866787f6ac0bf50fde8473a1727f74cb6ba7e0b321",
+    "image_id": "sha256:90f83da6f3ab0a421efc827118a556168573930105f13fa3321768f42163d784",
+    "port": 9000,
+    "environment": {
+      "DB_ENGINE": "sqlite",
+      "ALLOW_SIGNUP": "false",
+      "BASE_URL": "http://127.0.0.1:46908",
+      "TZ": "UTC"
+    },
+    "volumes": {
+      "rt-mealie-20261109-155125-b50ed2-data": {
+        "bind": "/app/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210688.7183502,
+    "start": 1794210688.505346,
+    "end": 1794210688.7183092,
+    "seconds": 0.21296310424804688,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/users/token",
+    "status": 405,
+    "request": {
+      "username": "changeme@example.com",
+      "password": "[REDACTED]"
+    },
+    "response": {
+      "detail": "Method Not Allowed"
+    }
+  }
+]

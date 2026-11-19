@@ -1,0 +1,615 @@
+[
+  {
+    "kind": "http",
+    "time": 1794223254.1648488,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/auth/register",
+    "start": 1794223254.044883,
+    "end": 1794223254.164832,
+    "seconds": 0.1199491024017334,
+    "status": 201,
+    "request": {
+      "username": "week_562918fe1a86",
+      "password": "[REDACTED]",
+      "email": "week_562918fe1a86@example.com",
+      "firstName": "Research",
+      "lastName": "Acceptance"
+    },
+    "response": "[AUTH RESPONSE REDACTED]"
+  },
+  {
+    "kind": "http",
+    "time": 1794223254.281656,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/auth/login",
+    "start": 1794223254.1651,
+    "end": 1794223254.281645,
+    "seconds": 0.11654496192932129,
+    "status": 200,
+    "request": {
+      "username": "week_562918fe1a86",
+      "password": "[REDACTED]"
+    },
+    "response": "[AUTH RESPONSE REDACTED]"
+  },
+  {
+    "kind": "http",
+    "time": 1794223254.287893,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/accounts",
+    "start": 1794223254.2818618,
+    "end": 1794223254.2878861,
+    "seconds": 0.006024360656738281,
+    "status": 200,
+    "request": {
+      "accountType": "Checking",
+      "initialBalance": 1000,
+      "currency": "USD"
+    },
+    "response": {
+      "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "accountNumber": "ACC40156492",
+      "accountType": "Checking",
+      "balance": 1000,
+      "currency": "USD",
+      "createdAt": "2026-11-09T11:20:54.391614Z"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794223254.292115,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/accounts",
+    "start": 1794223254.2880828,
+    "end": 1794223254.29211,
+    "seconds": 0.004027128219604492,
+    "status": 200,
+    "request": {
+      "accountType": "Savings",
+      "initialBalance": 100,
+      "currency": "USD"
+    },
+    "response": {
+      "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+      "accountNumber": "ACC52630638",
+      "accountType": "Savings",
+      "balance": 100,
+      "currency": "USD",
+      "createdAt": "2026-11-09T11:20:54.3970139Z"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794223254.4683268,
+    "database": "Cosmos BankingDemo",
+    "query": [
+      [
+        "Accounts",
+        "2241499c-8aef-48b5-bb1b-0a441dd4b680"
+      ],
+      [
+        "Accounts",
+        "a40ac6eb-5297-43db-aa8d-418c6e30fdbb"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "balance": 1000
+      },
+      {
+        "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "balance": 100
+      }
+    ],
+    "label": "before transfer"
+  },
+  {
+    "kind": "http",
+    "time": 1794223254.864477,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/transfers",
+    "start": 1794223254.468574,
+    "end": 1794223254.864466,
+    "seconds": 0.3958919048309326,
+    "status": 201,
+    "request": {
+      "fromAccountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "toAccountId": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+      "fromAccountNumber": "ACC40156492",
+      "toAccountNumber": "ACC52630638",
+      "amount": 25,
+      "description": "Sequential real dependency verification"
+    },
+    "response": {
+      "id": "16c9b5aa-4670-49db-bd70-c718185f9daa",
+      "userId": "c4b49fcd-c376-4224-8fae-44dccf88da62",
+      "fromAccountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "toAccountId": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+      "fromAccountNumber": "ACC40156492",
+      "toAccountNumber": "ACC52630638",
+      "amount": 25,
+      "currency": "USD",
+      "status": "Completed",
+      "initiatedAt": "2026-11-09T11:20:54.7764668Z",
+      "completedAt": "2026-11-09T11:20:54.8031504Z",
+      "description": "Sequential real dependency verification",
+      "failureReason": null
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794223255.0418172,
+    "database": "Cosmos BankingDemo",
+    "query": [
+      [
+        "Accounts",
+        "2241499c-8aef-48b5-bb1b-0a441dd4b680"
+      ],
+      [
+        "Accounts",
+        "a40ac6eb-5297-43db-aa8d-418c6e30fdbb"
+      ],
+      [
+        "Transfers",
+        "16c9b5aa-4670-49db-bd70-c718185f9daa"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "balance": 975
+      },
+      {
+        "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "balance": 125
+      },
+      {
+        "id": "16c9b5aa-4670-49db-bd70-c718185f9daa",
+        "fromAccountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "toAccountId": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "amount": 25,
+        "status": "Completed"
+      }
+    ],
+    "label": "after transfer"
+  },
+  {
+    "kind": "middleware_read",
+    "time": 1794223255.291638,
+    "store": "Redis Streams",
+    "matching_events": [
+      {
+        "stream": "banking-events",
+        "event": {
+          "eventType": "TransferInitiated",
+          "timestamp": "2026-11-09T11:20:54.8478205Z",
+          "data": {
+            "fromAccountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+            "toAccountId": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+            "amount": 25.0,
+            "description": "Sequential real dependency verification"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "kind": "verified",
+    "time": 1794223255.291884,
+    "case": "transfer_cosmos_balances_and_redis",
+    "facts": {
+      "before": [
+        {
+          "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "balance": 1000
+        },
+        {
+          "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "balance": 100
+        }
+      ],
+      "after": [
+        {
+          "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "balance": 975
+        },
+        {
+          "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "balance": 125
+        },
+        {
+          "id": "16c9b5aa-4670-49db-bd70-c718185f9daa",
+          "fromAccountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "toAccountId": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "amount": 25,
+          "status": "Completed"
+        }
+      ],
+      "transfer_id": "16c9b5aa-4670-49db-bd70-c718185f9daa",
+      "matching_events": [
+        {
+          "stream": "banking-events",
+          "event": {
+            "eventType": "TransferInitiated",
+            "timestamp": "2026-11-09T11:20:54.8478205Z",
+            "data": {
+              "fromAccountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+              "toAccountId": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+              "amount": 25.0,
+              "description": "Sequential real dependency verification"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794223255.456291,
+    "database": "Cosmos BankingDemo",
+    "query": [
+      [
+        "Accounts",
+        "2241499c-8aef-48b5-bb1b-0a441dd4b680"
+      ],
+      [
+        "Accounts",
+        "a40ac6eb-5297-43db-aa8d-418c6e30fdbb"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "balance": 975
+      },
+      {
+        "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "balance": 125
+      }
+    ],
+    "label": "before rejected self-transfer"
+  },
+  {
+    "kind": "http",
+    "time": 1794223255.468541,
+    "method": "POST",
+    "url": "http://127.0.0.1:45600/api/transfers",
+    "start": 1794223255.4574258,
+    "end": 1794223255.468534,
+    "seconds": 0.011108160018920898,
+    "status": 400,
+    "request": {
+      "fromAccountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "toAccountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "fromAccountNumber": "ACC40156492",
+      "toAccountNumber": "ACC40156492",
+      "amount": 25,
+      "description": "Sequential real dependency verification"
+    },
+    "response": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      "title": "One or more validation errors occurred.",
+      "status": 400,
+      "errors": {
+        "ToAccountId": [
+          "ToAccountId must not equal FromAccountId (self-transfers are not allowed)."
+        ]
+      },
+      "traceId": "00-67cc2d8e821c401c225da711f3752967-44852e537cab925c-01"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794223255.633611,
+    "database": "Cosmos BankingDemo",
+    "query": [
+      [
+        "Accounts",
+        "2241499c-8aef-48b5-bb1b-0a441dd4b680"
+      ],
+      [
+        "Accounts",
+        "a40ac6eb-5297-43db-aa8d-418c6e30fdbb"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "balance": 975
+      },
+      {
+        "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "balance": 125
+      }
+    ],
+    "label": "after rejected self-transfer"
+  },
+  {
+    "kind": "verified",
+    "time": 1794223255.633903,
+    "case": "invalid_transfer_no_balance_change",
+    "facts": {
+      "before": [
+        {
+          "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "balance": 975
+        },
+        {
+          "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "balance": 125
+        }
+      ],
+      "after": [
+        {
+          "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "balance": 975
+        },
+        {
+          "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "balance": 125
+        }
+      ],
+      "response": {
+        "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+        "title": "One or more validation errors occurred.",
+        "status": 400,
+        "errors": {
+          "ToAccountId": [
+            "ToAccountId must not equal FromAccountId (self-transfers are not allowed)."
+          ]
+        },
+        "traceId": "00-67cc2d8e821c401c225da711f3752967-44852e537cab925c-01"
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794223255.798133,
+    "database": "Cosmos BankingDemo",
+    "query": [
+      [
+        "Accounts",
+        "2241499c-8aef-48b5-bb1b-0a441dd4b680"
+      ],
+      [
+        "Accounts",
+        "a40ac6eb-5297-43db-aa8d-418c6e30fdbb"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "balance": 975
+      },
+      {
+        "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "balance": 125
+      }
+    ],
+    "label": "before account service outage"
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794223255.889278,
+    "service": "account-service",
+    "action": "stop"
+  },
+  {
+    "kind": "http",
+    "time": 1794223266.022013,
+    "method": "GET",
+    "url": "http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680",
+    "start": 1794223255.889502,
+    "end": 1794223266.021918,
+    "seconds": 10.132416009902954,
+    "status": 502,
+    "request": null,
+    "response": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.25.5</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+    "kind": "recovery",
+    "time": 1794223266.133537,
+    "service": "account-service",
+    "action": "start"
+  },
+  {
+    "kind": "http",
+    "time": 1794223266.136,
+    "method": "GET",
+    "url": "http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680",
+    "start": 1794223266.1338398,
+    "end": 1794223266.135983,
+    "seconds": 0.0021431446075439453,
+    "status": 502,
+    "request": null,
+    "response": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.25.5</center>\r\n</body>\r\n</html>\r\n"
+  },
+  {
+    "kind": "http",
+    "time": 1794223268.3980858,
+    "method": "GET",
+    "url": "http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680",
+    "start": 1794223268.146313,
+    "end": 1794223268.398077,
+    "seconds": 0.25176405906677246,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "userId": "c4b49fcd-c376-4224-8fae-44dccf88da62",
+      "accountNumber": "ACC40156492",
+      "accountType": "Checking",
+      "balance": 975,
+      "currency": "USD",
+      "createdAt": "2026-11-09T11:20:54.391614Z",
+      "isActive": true
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794223268.561787,
+    "database": "Cosmos BankingDemo",
+    "query": [
+      [
+        "Accounts",
+        "2241499c-8aef-48b5-bb1b-0a441dd4b680"
+      ],
+      [
+        "Accounts",
+        "a40ac6eb-5297-43db-aa8d-418c6e30fdbb"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "balance": 975
+      },
+      {
+        "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "balance": 125
+      }
+    ],
+    "label": "after account service recovery"
+  },
+  {
+    "kind": "verified",
+    "time": 1794223268.5621161,
+    "case": "account_outage_recovery_cosmos_unchanged",
+    "facts": {
+      "before": [
+        {
+          "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "balance": 975
+        },
+        {
+          "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "balance": 125
+        }
+      ],
+      "after": [
+        {
+          "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "balance": 975
+        },
+        {
+          "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "balance": 125
+        }
+      ],
+      "api_readback": {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "userId": "c4b49fcd-c376-4224-8fae-44dccf88da62",
+        "accountNumber": "ACC40156492",
+        "accountType": "Checking",
+        "balance": 975,
+        "currency": "USD",
+        "createdAt": "2026-11-09T11:20:54.391614Z",
+        "isActive": true
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794223268.729842,
+    "database": "Cosmos BankingDemo",
+    "query": [
+      [
+        "Accounts",
+        "2241499c-8aef-48b5-bb1b-0a441dd4b680"
+      ],
+      [
+        "Accounts",
+        "a40ac6eb-5297-43db-aa8d-418c6e30fdbb"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "balance": 975
+      },
+      {
+        "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "balance": 125
+      }
+    ],
+    "label": "before unavailable Foundry risk call"
+  },
+  {
+    "kind": "http",
+    "time": 1794223268.7437341,
+    "method": "POST",
+    "url": "http://127.0.0.1:45622/detect",
+    "start": 1794223268.7301571,
+    "end": 1794223268.7437289,
+    "seconds": 0.013571739196777344,
+    "status": 503,
+    "request": {
+      "transactionId": "research-risk-df7cbefe939a468ebc37ef5ae9857281",
+      "accountId": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+      "amount": 25,
+      "type": "Transfer",
+      "category": "Transfer",
+      "description": "Provider availability test"
+    },
+    "response": {
+      "detail": "Risk assessment unavailable"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794223268.904667,
+    "database": "Cosmos BankingDemo",
+    "query": [
+      [
+        "Accounts",
+        "2241499c-8aef-48b5-bb1b-0a441dd4b680"
+      ],
+      [
+        "Accounts",
+        "a40ac6eb-5297-43db-aa8d-418c6e30fdbb"
+      ]
+    ],
+    "rows": [
+      {
+        "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+        "balance": 975
+      },
+      {
+        "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+        "balance": 125
+      }
+    ],
+    "label": "after unavailable Foundry risk call"
+  },
+  {
+    "kind": "verified",
+    "time": 1794223268.9049668,
+    "case": "foundry_missing_is_503_not_zero_risk",
+    "facts": {
+      "before": [
+        {
+          "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "balance": 975
+        },
+        {
+          "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "balance": 125
+        }
+      ],
+      "after": [
+        {
+          "id": "2241499c-8aef-48b5-bb1b-0a441dd4b680",
+          "balance": 975
+        },
+        {
+          "id": "a40ac6eb-5297-43db-aa8d-418c6e30fdbb",
+          "balance": 125
+        }
+      ],
+      "response": {
+        "detail": "Risk assessment unavailable"
+      }
+    }
+  }
+]

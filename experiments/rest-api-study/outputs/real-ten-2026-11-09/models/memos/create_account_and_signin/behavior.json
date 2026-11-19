@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "create_account_and_signin",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/evidence/memos/20261109-152620-487ca7/events.json",
+  "evidence_sha256": "0e1d44840a41795e6419e8435ee1e7b549b8fb7b083ab58619e097326ecfbdd8",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46902/api/users",
+      "status": 200,
+      "evidence_pointer": "/3",
+      "request_sha256": "17e64fb519847719a7fe4473a31e78022b0a276acf2ee527f52ff9d4eaf55193",
+      "response_sha256": "951ad7407e35357a36ccbe8128e6d02dcf76a4c0622142a529b46cda9ae98b1a",
+      "start": 1794209181.172364,
+      "end": 1794209181.247078
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46902/api/auth/signin",
+      "status": 200,
+      "evidence_pointer": "/4",
+      "request_sha256": "51a173ab2b1c69dc643d11e7fe8671861aaee63502174dcb15bd6516d2830027",
+      "response_sha256": "be7ca3f63e1e4a944fbf8391fafe6ba451ccda6cac35b271b121182ac400b0e4",
+      "start": 1794209181.24737,
+      "end": 1794209181.2960708
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

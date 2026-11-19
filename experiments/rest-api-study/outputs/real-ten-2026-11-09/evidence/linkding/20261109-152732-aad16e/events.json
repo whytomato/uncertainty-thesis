@@ -1,0 +1,129 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794209252.181559,
+    "commit": "24b5ad6cc9bde497b5d1b1e86aed5a2fb7d25c2f",
+    "release": "v1.47.0",
+    "source_nonblank_lines": 14978,
+    "domain": "书签与网页归档",
+    "entities": "user / bookmark / tag / shared bookmark / asset"
+  },
+  {
+    "kind": "image",
+    "time": 1794209252.214541,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209252.3601658,
+    "role": "input-origin",
+    "name": "rt-linkding-20261109-152732-aad16e-input-origin",
+    "id": "846f29b0438c75b4ac75d1d9d9f107f1737de6a65a463d60f7c9bfb6d5139472",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {}
+  },
+  {
+    "kind": "synthetic_input_origin",
+    "time": 1794209252.360342,
+    "hostname": "origin.test",
+    "files": {
+      "article.html": "56ebb28af723b941ca49005b1663a1f5c2adea56752d8454e79f13794ad90abc"
+    },
+    "purpose": "test-owned HTML/RSS input; original application fetches and persists it"
+  },
+  {
+    "kind": "image",
+    "time": 1794209306.453888,
+    "reference": "sissbruecker/linkding:1.47.0",
+    "id": "sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
+    "repo_digests": [
+      "sissbruecker/linkding@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.source": "https://github.com/sissbruecker/linkding"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209306.5694342,
+    "role": "app",
+    "name": "rt-linkding-20261109-152732-aad16e-app",
+    "id": "089b8e98cc1a4525c9b48b030c19eb0bd0712dacef9053bdaf33359d23e3dc6d",
+    "image_id": "sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
+    "port": 9090,
+    "environment": {
+      "LD_SUPERUSER_NAME": "coverage",
+      "LD_SUPERUSER_PASSWORD": "[REDACTED]"
+    },
+    "volumes": {
+      "rt-linkding-20261109-152732-aad16e-data": {
+        "bind": "/etc/linkding/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "bootstrap",
+    "time": 1794209308.93314,
+    "method": "original Django management shell; administrator and API credential only, business writes use API",
+    "credentials": "not retained"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209309.0824451,
+    "label": "create_before",
+    "value": {
+      "bookmark": [],
+      "tag": [],
+      "bookmark_tag": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209309.109214,
+    "start": 1794209309.082603,
+    "end": 1794209309.109163,
+    "seconds": 0.026560068130493164,
+    "method": "POST",
+    "url": "http://127.0.0.1:46903/api/bookmarks/",
+    "status": 201,
+    "request": {
+      "url": "http://origin.test:8000/article.html",
+      "tag_names": [
+        "research",
+        "maintenance"
+      ],
+      "unread": true
+    },
+    "response": {
+      "id": 1,
+      "url": "http://origin.test:8000/article.html",
+      "title": "",
+      "description": "",
+      "notes": "",
+      "web_archive_snapshot_url": "https://web.archive.org/web/20261109072829/http://origin.test:8000/article.html",
+      "favicon_url": null,
+      "preview_image_url": null,
+      "is_archived": false,
+      "unread": true,
+      "shared": false,
+      "tag_names": [
+        "maintenance",
+        "research"
+      ],
+      "date_added": "2026-11-09T07:28:29.129407Z",
+      "date_modified": "2026-11-09T07:28:29.129410Z",
+      "website_title": null,
+      "website_description": null
+    }
+  }
+]

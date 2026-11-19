@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "album_membership_sql_readback",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-170339-6f9307/events.json",
+  "evidence_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47001/api/albums",
+      "status": 201,
+      "evidence_pointer": "/25",
+      "request_sha256": "aa8fedf1e867f3ab53bab68700b3334bbc7f6f9ce44293b6afaff229711bc970",
+      "response_sha256": "655feefbd67f613205a4b9699fb30b9303744aadb8bccfc93bad17074805e90f",
+      "start": 1794215024.104845,
+      "end": 1794215024.122761
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "status": 200,
+      "evidence_pointer": "/26",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "824a8044dd789d8803b27d8bf405985d6857ba92cff2405e19d311aa7e4f2bf6",
+      "start": 1794215024.123241,
+      "end": 1794215024.1414669
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

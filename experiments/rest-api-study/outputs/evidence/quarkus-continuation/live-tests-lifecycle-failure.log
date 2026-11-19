@@ -1,0 +1,33 @@
+test_01_real_model_http_narration (__main__.QuarkusLiveTests.test_01_real_model_http_narration) ... ok
+test_02_real_provider_unavailable_fallback (__main__.QuarkusLiveTests.test_02_real_provider_unavailable_fallback) ... ERROR
+test_03_default_disabled_integration (__main__.QuarkusLiveTests.test_03_default_disabled_integration) ... ERROR
+test_04_fallback_does_not_fabricate_hero_victory (__main__.QuarkusLiveTests.test_04_fallback_does_not_fabricate_hero_victory) ... expected failure
+
+======================================================================
+ERROR: test_02_real_provider_unavailable_fallback (__main__.QuarkusLiveTests.test_02_real_provider_unavailable_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_quarkus_live.py", line 108, in test_02_real_provider_unavailable_fallback
+    with Application('provider-unavailable',{'quarkus.langchain4j.openai.enable-integration':'true','quarkus.langchain4j.openai.base-url':f'http://127.0.0.1:{closed_port}/v1/','quarkus.langchain4j.openai.timeout':'2s'}):
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_quarkus_live.py", line 59, in __enter__
+    s.bind(('127.0.0.1',PORT))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 48] Address already in use
+
+======================================================================
+ERROR: test_03_default_disabled_integration (__main__.QuarkusLiveTests.test_03_default_disabled_integration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_quarkus_live.py", line 115, in test_03_default_disabled_integration
+    with Application('integration-disabled',{'quarkus.langchain4j.openai.enable-integration':'false'}):
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/tests/test_quarkus_live.py", line 59, in __enter__
+    s.bind(('127.0.0.1',PORT))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 48] Address already in use
+
+----------------------------------------------------------------------
+Ran 4 tests in 95.484s
+
+FAILED (errors=2, expected failures=1)

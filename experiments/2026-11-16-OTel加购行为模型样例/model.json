@@ -1,0 +1,1213 @@
+{
+  "model_kind": "non-deterministic Mealy-style automaton learned by k-tails over (input/output) symbols",
+  "k": 2,
+  "initial_state": 0,
+  "n_states": 17,
+  "n_transitions": 20,
+  "latency_in_output": true,
+  "end_marker": {
+    "symbol": "⊣",
+    "meaning": "observation window ended here; not a system state"
+  },
+  "states": {
+    "0": {
+      "cart_service_last_set": [],
+      "last_cart_read": [
+        "not read yet"
+      ],
+      "incoming": [],
+      "observation_ended_here_for": []
+    },
+    "1": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "not read yet"
+      ],
+      "incoming": [
+        "add(q=2)/http200+tool_ok|latency[0,30)s"
+      ],
+      "observation_ended_here_for": []
+    },
+    "2": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "cart_read@[0,5)s/q=2"
+      ],
+      "observation_ended_here_for": []
+    },
+    "3": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2",
+        "q=3",
+        "q=4"
+      ],
+      "incoming": [
+        "cart_read@[0,5)s/q=3",
+        "cart_read@[0,5)s/q=4",
+        "cart_read@[10,30)s/q=3",
+        "cart_read@[30,120)s/q=2",
+        "get_cart_tool/tool_empty_userId"
+      ],
+      "observation_ended_here_for": [
+        "test-185338-9fd5",
+        "test-185636-6989",
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866",
+        "test-190909-0302",
+        "test-191155-0ce5"
+      ]
+    },
+    "4": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "get_cart_tool/tool_ok"
+      ],
+      "observation_ended_here_for": []
+    },
+    "5": {
+      "cart_service_last_set": [
+        "down"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "stop(cart)/—"
+      ],
+      "observation_ended_here_for": []
+    },
+    "6": {
+      "cart_service_last_set": [
+        "down"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "add(q=1)/http200+tool_error|latency[30,120)s"
+      ],
+      "observation_ended_here_for": []
+    },
+    "7": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "start(cart)/—"
+      ],
+      "observation_ended_here_for": []
+    },
+    "8": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "add(q=1)/http200+tool_ok|latency[0,30)s"
+      ],
+      "observation_ended_here_for": []
+    },
+    "9": {
+      "cart_service_last_set": [
+        "down"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "add(q=1)/http200+tool_error|latency[0,30)s"
+      ],
+      "observation_ended_here_for": []
+    },
+    "10": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "start(cart)/—"
+      ],
+      "observation_ended_here_for": []
+    },
+    "11": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "cart_read@[5,10)s/q=2"
+      ],
+      "observation_ended_here_for": [
+        "test-190220-38ca"
+      ]
+    },
+    "12": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "cart_read@[5,10)s/q=2"
+      ],
+      "observation_ended_here_for": []
+    },
+    "13": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "cart_read@[10,30)s/q=2"
+      ],
+      "observation_ended_here_for": []
+    },
+    "14": {
+      "cart_service_last_set": [
+        "down"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "add(q=1)/http200+tool_error|latency≥120s"
+      ],
+      "observation_ended_here_for": []
+    },
+    "15": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "start(cart)/—"
+      ],
+      "observation_ended_here_for": []
+    },
+    "16": {
+      "cart_service_last_set": [
+        "up"
+      ],
+      "last_cart_read": [
+        "q=2"
+      ],
+      "incoming": [
+        "add(q=1)/http200+tool_ok|latency≥120s"
+      ],
+      "observation_ended_here_for": []
+    }
+  },
+  "transitions": [
+    {
+      "from": 0,
+      "input": "add(q=2)",
+      "output": "http200+tool_ok|latency[0,30)s",
+      "to": 1,
+      "support_runs": [
+        "test-185338-9fd5",
+        "test-185636-6989",
+        "test-190220-38ca",
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866",
+        "test-190909-0302",
+        "test-191155-0ce5"
+      ],
+      "support": 8,
+      "evidence": [
+        "test-185338-9fd5/2",
+        "test-185636-6989/2",
+        "test-190220-38ca/2",
+        "test-190338-8e1c/2",
+        "test-190518-d15b/2",
+        "test-190732-2866/2",
+        "test-190909-0302/2",
+        "test-191155-0ce5/2"
+      ]
+    },
+    {
+      "from": 1,
+      "input": "cart_read@[0,5)s",
+      "output": "q=2",
+      "to": 2,
+      "support_runs": [
+        "test-185338-9fd5",
+        "test-185636-6989",
+        "test-190220-38ca",
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866",
+        "test-190909-0302",
+        "test-191155-0ce5"
+      ],
+      "support": 8,
+      "evidence": [
+        "test-185338-9fd5/3",
+        "test-185636-6989/3",
+        "test-190220-38ca/3",
+        "test-190338-8e1c/3",
+        "test-190518-d15b/3",
+        "test-190732-2866/3",
+        "test-190909-0302/3",
+        "test-191155-0ce5/3"
+      ]
+    },
+    {
+      "from": 2,
+      "input": "get_cart_tool",
+      "output": "tool_empty_userId",
+      "to": 3,
+      "support_runs": [
+        "test-185338-9fd5"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-185338-9fd5/7"
+      ]
+    },
+    {
+      "from": 2,
+      "input": "get_cart_tool",
+      "output": "tool_ok",
+      "to": 4,
+      "support_runs": [
+        "test-185636-6989",
+        "test-190220-38ca",
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866",
+        "test-190909-0302",
+        "test-191155-0ce5"
+      ],
+      "support": 7,
+      "evidence": [
+        "test-185636-6989/7",
+        "test-190220-38ca/7",
+        "test-190338-8e1c/7",
+        "test-190518-d15b/7",
+        "test-190732-2866/7",
+        "test-190909-0302/7",
+        "test-191155-0ce5/7"
+      ]
+    },
+    {
+      "from": 4,
+      "input": "stop(cart)",
+      "output": "—",
+      "to": 5,
+      "support_runs": [
+        "test-185636-6989",
+        "test-190220-38ca",
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866",
+        "test-190909-0302",
+        "test-191155-0ce5"
+      ],
+      "support": 7,
+      "evidence": [
+        "test-185636-6989/11",
+        "test-190220-38ca/11",
+        "test-190338-8e1c/11",
+        "test-190518-d15b/11",
+        "test-190732-2866/11",
+        "test-190909-0302/11",
+        "test-191155-0ce5/11"
+      ]
+    },
+    {
+      "from": 5,
+      "input": "add(q=1)",
+      "output": "http200+tool_error|latency[0,30)s",
+      "to": 9,
+      "support_runs": [
+        "test-190220-38ca",
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866"
+      ],
+      "support": 4,
+      "evidence": [
+        "test-190220-38ca/12",
+        "test-190338-8e1c/12",
+        "test-190518-d15b/12",
+        "test-190732-2866/12"
+      ]
+    },
+    {
+      "from": 5,
+      "input": "add(q=1)",
+      "output": "http200+tool_error|latency[30,120)s",
+      "to": 6,
+      "support_runs": [
+        "test-185636-6989",
+        "test-190909-0302"
+      ],
+      "support": 2,
+      "evidence": [
+        "test-185636-6989/12",
+        "test-190909-0302/12"
+      ]
+    },
+    {
+      "from": 5,
+      "input": "add(q=1)",
+      "output": "http200+tool_error|latency≥120s",
+      "to": 14,
+      "support_runs": [
+        "test-191155-0ce5"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-191155-0ce5/12"
+      ]
+    },
+    {
+      "from": 6,
+      "input": "start(cart)",
+      "output": "—",
+      "to": 7,
+      "support_runs": [
+        "test-185636-6989",
+        "test-190909-0302"
+      ],
+      "support": 2,
+      "evidence": [
+        "test-185636-6989/14",
+        "test-190909-0302/14"
+      ]
+    },
+    {
+      "from": 7,
+      "input": "add(q=1)",
+      "output": "http200+tool_ok|latency[0,30)s",
+      "to": 8,
+      "support_runs": [
+        "test-185636-6989"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-185636-6989/15"
+      ]
+    },
+    {
+      "from": 7,
+      "input": "cart_read@[5,10)s",
+      "output": "q=2",
+      "to": 12,
+      "support_runs": [
+        "test-190909-0302"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-190909-0302/15",
+        "test-190909-0302/16"
+      ]
+    },
+    {
+      "from": 8,
+      "input": "cart_read@[0,5)s",
+      "output": "q=4",
+      "to": 3,
+      "support_runs": [
+        "test-185636-6989"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-185636-6989/16"
+      ]
+    },
+    {
+      "from": 9,
+      "input": "start(cart)",
+      "output": "—",
+      "to": 10,
+      "support_runs": [
+        "test-190220-38ca",
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866"
+      ],
+      "support": 4,
+      "evidence": [
+        "test-190220-38ca/14",
+        "test-190338-8e1c/14",
+        "test-190518-d15b/14",
+        "test-190732-2866/14"
+      ]
+    },
+    {
+      "from": 10,
+      "input": "cart_read@[5,10)s",
+      "output": "q=2",
+      "to": 11,
+      "support_runs": [
+        "test-190220-38ca",
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866"
+      ],
+      "support": 4,
+      "evidence": [
+        "test-190220-38ca/15",
+        "test-190338-8e1c/15",
+        "test-190518-d15b/15",
+        "test-190732-2866/15"
+      ]
+    },
+    {
+      "from": 11,
+      "input": "cart_read@[10,30)s",
+      "output": "q=3",
+      "to": 3,
+      "support_runs": [
+        "test-190338-8e1c",
+        "test-190518-d15b",
+        "test-190732-2866"
+      ],
+      "support": 3,
+      "evidence": [
+        "test-190338-8e1c/16",
+        "test-190518-d15b/16",
+        "test-190732-2866/16"
+      ]
+    },
+    {
+      "from": 12,
+      "input": "cart_read@[10,30)s",
+      "output": "q=2",
+      "to": 13,
+      "support_runs": [
+        "test-190909-0302"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-190909-0302/17",
+        "test-190909-0302/18",
+        "test-190909-0302/19",
+        "test-190909-0302/20",
+        "test-190909-0302/21",
+        "test-190909-0302/22",
+        "test-190909-0302/23"
+      ]
+    },
+    {
+      "from": 13,
+      "input": "cart_read@[30,120)s",
+      "output": "q=2",
+      "to": 3,
+      "support_runs": [
+        "test-190909-0302"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-190909-0302/24",
+        "test-190909-0302/25",
+        "test-190909-0302/26",
+        "test-190909-0302/27",
+        "test-190909-0302/28",
+        "test-190909-0302/29",
+        "test-190909-0302/30",
+        "test-190909-0302/31",
+        "test-190909-0302/32",
+        "test-190909-0302/33",
+        "test-190909-0302/34",
+        "test-190909-0302/35",
+        "test-190909-0302/36",
+        "test-190909-0302/37",
+        "test-190909-0302/38",
+        "test-190909-0302/39",
+        "test-190909-0302/40",
+        "test-190909-0302/41",
+        "test-190909-0302/42",
+        "test-190909-0302/43",
+        "test-190909-0302/44"
+      ]
+    },
+    {
+      "from": 14,
+      "input": "start(cart)",
+      "output": "—",
+      "to": 15,
+      "support_runs": [
+        "test-191155-0ce5"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-191155-0ce5/14"
+      ]
+    },
+    {
+      "from": 15,
+      "input": "add(q=1)",
+      "output": "http200+tool_ok|latency≥120s",
+      "to": 16,
+      "support_runs": [
+        "test-191155-0ce5"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-191155-0ce5/15"
+      ]
+    },
+    {
+      "from": 16,
+      "input": "cart_read@[0,5)s",
+      "output": "q=3",
+      "to": 3,
+      "support_runs": [
+        "test-191155-0ce5"
+      ],
+      "support": 1,
+      "evidence": [
+        "test-191155-0ce5/16"
+      ]
+    }
+  ],
+  "uncertainty_points": [
+    {
+      "kind": "output_nondeterminism",
+      "state": 2,
+      "input": "get_cart_tool",
+      "alternatives": [
+        {
+          "output": "tool_empty_userId",
+          "to": 3,
+          "runs": [
+            "test-185338-9fd5"
+          ]
+        },
+        {
+          "output": "tool_ok",
+          "to": 4,
+          "runs": [
+            "test-185636-6989",
+            "test-190220-38ca",
+            "test-190338-8e1c",
+            "test-190518-d15b",
+            "test-190732-2866",
+            "test-190909-0302",
+            "test-191155-0ce5"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "output_nondeterminism",
+      "state": 5,
+      "input": "add(q=1)",
+      "alternatives": [
+        {
+          "output": "http200+tool_error|latency[30,120)s",
+          "to": 6,
+          "runs": [
+            "test-185636-6989",
+            "test-190909-0302"
+          ]
+        },
+        {
+          "output": "http200+tool_error|latency[0,30)s",
+          "to": 9,
+          "runs": [
+            "test-190220-38ca",
+            "test-190338-8e1c",
+            "test-190518-d15b",
+            "test-190732-2866"
+          ]
+        },
+        {
+          "output": "http200+tool_error|latency≥120s",
+          "to": 14,
+          "runs": [
+            "test-191155-0ce5"
+          ]
+        }
+      ]
+    }
+  ],
+  "per_run_failed_add_annotations": {
+    "test-185338-9fd5": {
+      "failed_add_observed": false
+    },
+    "test-185636-6989": {
+      "failed_add_latency_s": 31.185,
+      "q_before_failed_add": 2,
+      "failed_add_effect": {
+        "status": "inferred_by_arithmetic_only",
+        "reading": "failed add likely persisted",
+        "assumption": "later add(q=1) applied exactly once; no direct read in between",
+        "unchanged_until_s": null,
+        "evidence": [
+          "test-185636-6989/16"
+        ]
+      }
+    },
+    "test-190220-38ca": {
+      "failed_add_latency_s": 15.28,
+      "q_before_failed_add": 2,
+      "failed_add_effect": {
+        "status": "not_observed_within_window",
+        "unchanged_until_s": 5.123,
+        "meaning": "no change seen up to this read start; NOT evidence of no future write"
+      }
+    },
+    "test-190338-8e1c": {
+      "failed_add_latency_s": 16.829,
+      "q_before_failed_add": 2,
+      "failed_add_effect": {
+        "status": "observed_directly",
+        "change_located_between_s": [
+          5.155,
+          10.755
+        ],
+        "evidence": [
+          "test-190338-8e1c/16"
+        ]
+      }
+    },
+    "test-190518-d15b": {
+      "failed_add_latency_s": 15.727,
+      "q_before_failed_add": 2,
+      "failed_add_effect": {
+        "status": "observed_directly",
+        "change_located_between_s": [
+          5.143,
+          11.287
+        ],
+        "evidence": [
+          "test-190518-d15b/16"
+        ]
+      }
+    },
+    "test-190732-2866": {
+      "failed_add_latency_s": 15.749,
+      "q_before_failed_add": 2,
+      "failed_add_effect": {
+        "status": "observed_directly",
+        "change_located_between_s": [
+          5.137,
+          11.089
+        ],
+        "evidence": [
+          "test-190732-2866/16"
+        ]
+      }
+    },
+    "test-190909-0302": {
+      "failed_add_latency_s": 50.948,
+      "q_before_failed_add": 2,
+      "failed_add_effect": {
+        "status": "not_observed_within_window",
+        "unchanged_until_s": 92.744,
+        "meaning": "no change seen up to this read start; NOT evidence of no future write"
+      }
+    },
+    "test-191155-0ce5": {
+      "failed_add_latency_s": 148.348,
+      "q_before_failed_add": 2,
+      "failed_add_effect": {
+        "status": "inferred_by_arithmetic_only",
+        "reading": "failed add not persisted before the later add",
+        "assumption": "later add(q=1) applied exactly once; no direct read in between",
+        "unchanged_until_s": null,
+        "evidence": [
+          "test-191155-0ce5/16"
+        ]
+      }
+    }
+  },
+  "not_established_by_these_traces": [
+    "internal retry count",
+    "underlying exception type",
+    "exact commit time",
+    "probability of late write",
+    "causal attribution to one internal attempt"
+  ],
+  "db_change_corroboration": [
+    {
+      "db_read": "test-185338-9fd5/4",
+      "latest_cart_api_value_before": "q=2"
+    },
+    {
+      "db_read": "test-185636-6989/4",
+      "latest_cart_api_value_before": "q=2"
+    },
+    {
+      "db_read": "test-190220-38ca/4",
+      "latest_cart_api_value_before": "q=2"
+    },
+    {
+      "db_read": "test-190338-8e1c/4",
+      "latest_cart_api_value_before": "q=2"
+    },
+    {
+      "db_read": "test-190338-8e1c/17",
+      "latest_cart_api_value_before": "q=3"
+    },
+    {
+      "db_read": "test-190518-d15b/4",
+      "latest_cart_api_value_before": "q=2"
+    },
+    {
+      "db_read": "test-190518-d15b/17",
+      "latest_cart_api_value_before": "q=3"
+    },
+    {
+      "db_read": "test-190732-2866/4",
+      "latest_cart_api_value_before": "q=2"
+    },
+    {
+      "db_read": "test-190732-2866/17",
+      "latest_cart_api_value_before": "q=3"
+    },
+    {
+      "db_read": "test-190909-0302/4",
+      "latest_cart_api_value_before": "q=2"
+    },
+    {
+      "db_read": "test-191155-0ce5/4",
+      "latest_cart_api_value_before": "q=2"
+    },
+    {
+      "db_read": "test-191155-0ce5/17",
+      "latest_cart_api_value_before": "q=3"
+    }
+  ],
+  "leave_one_out_sanity_check": [
+    {
+      "held_out": "test-190338-8e1c",
+      "input": "cart_read@[10,30)s",
+      "truth": "q=3",
+      "predicted_output_set": [
+        "q=3"
+      ],
+      "truth_in_set": true
+    },
+    {
+      "held_out": "test-190518-d15b",
+      "input": "cart_read@[10,30)s",
+      "truth": "q=3",
+      "predicted_output_set": [
+        "q=3"
+      ],
+      "truth_in_set": true
+    },
+    {
+      "held_out": "test-190732-2866",
+      "input": "cart_read@[10,30)s",
+      "truth": "q=3",
+      "predicted_output_set": [
+        "q=3"
+      ],
+      "truth_in_set": true
+    },
+    {
+      "held_out": "test-190909-0302",
+      "input": "cart_read@[10,30)s",
+      "truth": "q=2",
+      "predicted_output_set": [
+        "unknown (prefix not in model)"
+      ],
+      "truth_in_set": false
+    }
+  ],
+  "sources": [
+    {
+      "run": "test-185338-9fd5",
+      "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-185338-9fd5/events.json",
+      "sha256": "679853266ec327fa02592aae87d53affd339bf8088cf479c3b564a6782af80cb",
+      "symbols": [
+        [
+          "add(q=2)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=2",
+          1
+        ],
+        [
+          "get_cart_tool",
+          "tool_empty_userId",
+          1
+        ]
+      ]
+    },
+    {
+      "run": "test-185636-6989",
+      "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-185636-6989/events.json",
+      "sha256": "d21eaa9efe19814278d7330900013c53025c4491c797c5c26357398fc23d7668",
+      "symbols": [
+        [
+          "add(q=2)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=2",
+          1
+        ],
+        [
+          "get_cart_tool",
+          "tool_ok",
+          1
+        ],
+        [
+          "stop(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_error|latency[30,120)s",
+          1
+        ],
+        [
+          "start(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=4",
+          1
+        ]
+      ]
+    },
+    {
+      "run": "test-190220-38ca",
+      "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-190220-38ca/events.json",
+      "sha256": "1ff66de44a602d7b80a2091ba7675fc883c1dbc1f412640eca3183fafdbf1f83",
+      "symbols": [
+        [
+          "add(q=2)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=2",
+          1
+        ],
+        [
+          "get_cart_tool",
+          "tool_ok",
+          1
+        ],
+        [
+          "stop(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_error|latency[0,30)s",
+          1
+        ],
+        [
+          "start(cart)",
+          "—",
+          1
+        ],
+        [
+          "cart_read@[5,10)s",
+          "q=2",
+          1
+        ]
+      ]
+    },
+    {
+      "run": "test-190338-8e1c",
+      "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-190338-8e1c/events.json",
+      "sha256": "df4c5ae7bc1fd69580cfd4cfaef97ad12e2e80355c0b382aaaebc8445a95c261",
+      "symbols": [
+        [
+          "add(q=2)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=2",
+          1
+        ],
+        [
+          "get_cart_tool",
+          "tool_ok",
+          1
+        ],
+        [
+          "stop(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_error|latency[0,30)s",
+          1
+        ],
+        [
+          "start(cart)",
+          "—",
+          1
+        ],
+        [
+          "cart_read@[5,10)s",
+          "q=2",
+          1
+        ],
+        [
+          "cart_read@[10,30)s",
+          "q=3",
+          1
+        ]
+      ]
+    },
+    {
+      "run": "test-190518-d15b",
+      "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-190518-d15b/events.json",
+      "sha256": "07246fceaf56d25c0bf6e0cc1474b115157a0d9814e141e6b2f370aa0e18cae7",
+      "symbols": [
+        [
+          "add(q=2)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=2",
+          1
+        ],
+        [
+          "get_cart_tool",
+          "tool_ok",
+          1
+        ],
+        [
+          "stop(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_error|latency[0,30)s",
+          1
+        ],
+        [
+          "start(cart)",
+          "—",
+          1
+        ],
+        [
+          "cart_read@[5,10)s",
+          "q=2",
+          1
+        ],
+        [
+          "cart_read@[10,30)s",
+          "q=3",
+          1
+        ]
+      ]
+    },
+    {
+      "run": "test-190732-2866",
+      "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-190732-2866/events.json",
+      "sha256": "a60191db970944e0f6cf79dd17587cfe4772bb2b5b74bce51eec6fa3e1e9930b",
+      "symbols": [
+        [
+          "add(q=2)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=2",
+          1
+        ],
+        [
+          "get_cart_tool",
+          "tool_ok",
+          1
+        ],
+        [
+          "stop(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_error|latency[0,30)s",
+          1
+        ],
+        [
+          "start(cart)",
+          "—",
+          1
+        ],
+        [
+          "cart_read@[5,10)s",
+          "q=2",
+          1
+        ],
+        [
+          "cart_read@[10,30)s",
+          "q=3",
+          1
+        ]
+      ]
+    },
+    {
+      "run": "test-190909-0302",
+      "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-190909-0302/events.json",
+      "sha256": "2aa3380121afbb785f798f138c43cda556af2ca31114f7ec961e68c65595abf4",
+      "symbols": [
+        [
+          "add(q=2)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=2",
+          1
+        ],
+        [
+          "get_cart_tool",
+          "tool_ok",
+          1
+        ],
+        [
+          "stop(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_error|latency[30,120)s",
+          1
+        ],
+        [
+          "start(cart)",
+          "—",
+          1
+        ],
+        [
+          "cart_read@[5,10)s",
+          "q=2",
+          2
+        ],
+        [
+          "cart_read@[10,30)s",
+          "q=2",
+          7
+        ],
+        [
+          "cart_read@[30,120)s",
+          "q=2",
+          21
+        ]
+      ]
+    },
+    {
+      "run": "test-191155-0ce5",
+      "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-191155-0ce5/events.json",
+      "sha256": "d728038bd1bd87396c433c313ee1a6bac78a651f236b339bce5c74fb8354e9fd",
+      "symbols": [
+        [
+          "add(q=2)",
+          "http200+tool_ok|latency[0,30)s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=2",
+          1
+        ],
+        [
+          "get_cart_tool",
+          "tool_ok",
+          1
+        ],
+        [
+          "stop(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_error|latency≥120s",
+          1
+        ],
+        [
+          "start(cart)",
+          "—",
+          1
+        ],
+        [
+          "add(q=1)",
+          "http200+tool_ok|latency≥120s",
+          1
+        ],
+        [
+          "cart_read@[0,5)s",
+          "q=3",
+          1
+        ]
+      ]
+    }
+  ],
+  "excluded_runs": {
+    "test-185504-7482": "trace starts from a cart populated by another run; no common initial state"
+  },
+  "hand_written_parts": [
+    "event-to-symbol adapter (symbolize)",
+    "time and latency bucket edges",
+    "scope cut before checkout"
+  ],
+  "never_used_as_input": [
+    "middleware_read",
+    "state_snapshot",
+    "verified",
+    "test names",
+    "test pass/fail",
+    "assert messages"
+  ]
+}

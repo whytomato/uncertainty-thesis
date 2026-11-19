@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "eshop · 实测请求 21–25",
+    "subtitle": "历史 HTTP 观测顺序；不表示内部调用、事务或完整状态机",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase",
+    "visual_preset": "editorial"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-21",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/orders/",
+      "tag": "/28",
+      "width": 190
+    },
+    {
+      "id": "observed-22",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/orders/",
+      "tag": "/29",
+      "width": 190
+    },
+    {
+      "id": "observed-23",
+      "lane": "observations",
+      "col": 2,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/orders/",
+      "tag": "/30",
+      "width": 190
+    },
+    {
+      "id": "observed-24",
+      "lane": "observations",
+      "col": 3,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/orders/",
+      "tag": "/31",
+      "width": 190
+    },
+    {
+      "id": "observed-25",
+      "lane": "observations",
+      "col": 4,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/orders/",
+      "tag": "/32",
+      "width": 190
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-21",
+      "to": "observed-22",
+      "role": "main"
+    },
+    {
+      "id": "order-1",
+      "from": "observed-22",
+      "to": "observed-23",
+      "role": "main"
+    },
+    {
+      "id": "order-2",
+      "from": "observed-23",
+      "to": "observed-24",
+      "role": "main"
+    },
+    {
+      "id": "order-3",
+      "from": "observed-24",
+      "to": "observed-25",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据边界",
+      "items": [
+        "场景：eshop_order_processors_sql_and_basket_clear",
+        "数据库与消息旁证见报告，不推断缺失的内部调用。",
+        "原记录 SHA256：707f00228c314b5f"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-21",
+    "observed-22",
+    "observed-23",
+    "observed-24",
+    "observed-25"
+  ]
+}

@@ -1,0 +1,910 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794217593.7220638,
+    "query": "SELECT count(*) AS n FROM \"user\"",
+    "database": "postgres",
+    "rows": [
+      {
+        "n": 1
+      }
+    ],
+    "label": "users before"
+  },
+  {
+    "kind": "http",
+    "time": 1794217593.942644,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/auth/register",
+    "start": 1794217593.722338,
+    "end": 1794217593.9426339,
+    "seconds": 0.22029590606689453,
+    "status": 201,
+    "request": {
+      "email": "research-792e8d9a0907@example.com",
+      "password": "[REDACTED]"
+    },
+    "response": "[AUTH RESPONSE REDACTED]"
+  },
+  {
+    "kind": "http",
+    "time": 1794217594.001546,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/auth/login",
+    "start": 1794217593.9428768,
+    "end": 1794217594.001526,
+    "seconds": 0.058649301528930664,
+    "status": 204,
+    "request": {
+      "username": "research-792e8d9a0907@example.com",
+      "password": "[REDACTED]"
+    },
+    "response": "[AUTH RESPONSE REDACTED]"
+  },
+  {
+    "kind": "http",
+    "time": 1794217594.0203788,
+    "method": "GET",
+    "url": "http://127.0.0.1:47101/me",
+    "start": 1794217594.0017831,
+    "end": 1794217594.020363,
+    "seconds": 0.018579959869384766,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+      "email": "research-792e8d9a0907@example.com",
+      "is_active": true,
+      "is_superuser": false,
+      "is_verified": false,
+      "account_type": "STANDARD",
+      "preferences": {
+        "chosen_assistants": null,
+        "hidden_assistants": [],
+        "visible_assistants": [],
+        "default_model": null,
+        "pinned_assistants": [],
+        "shortcut_enabled": false,
+        "auto_scroll": null,
+        "temperature_override_enabled": null,
+        "temperature_default": null,
+        "reasoning_effort_default": null,
+        "theme_preference": null,
+        "language": null,
+        "chat_background": null,
+        "default_app_mode": "CHAT",
+        "paste_as_tile": false,
+        "voice_auto_send": false,
+        "voice_auto_playback": false,
+        "voice_playback_speed": 1.0,
+        "assistant_specific_configs": null
+      },
+      "personalization": {
+        "name": "",
+        "role": "",
+        "use_memories": true,
+        "enable_memory_tool": true,
+        "memories": [],
+        "user_preferences": ""
+      },
+      "token_expires_at": "[REDACTED]",
+      "is_cloud_superuser": false,
+      "team_name": "public",
+      "is_anonymous_user": null,
+      "password_configured": "[REDACTED]",
+      "tenant_info": {
+        "invitation": null,
+        "new_tenant": null
+      },
+      "effective_permissions": [
+        "add:agents",
+        "admin",
+        "basic",
+        "craft_sandbox",
+        "create:user_api_keys",
+        "generate:image",
+        "manage:actions",
+        "manage:agents",
+        "manage:bots",
+        "manage:connectors",
+        "manage:document_sets",
+        "manage:llms",
+        "manage:service_account_api_keys",
+        "manage:skills",
+        "manage:user_groups",
+        "read:admin",
+        "read:agent_analytics",
+        "read:agents",
+        "read:chat",
+        "read:connectors",
+        "read:document_sets",
+        "read:query_history",
+        "read:search",
+        "read:user_groups",
+        "read:users",
+        "use:llm_gateway",
+        "write:chat"
+      ],
+      "is_group_manager": false,
+      "admin_capabilities": [
+        "add:agents",
+        "admin",
+        "basic",
+        "craft_sandbox",
+        "create:user_api_keys",
+        "generate:image",
+        "manage:actions",
+        "manage:agents",
+        "manage:bots",
+        "manage:connectors",
+        "manage:document_sets",
+        "manage:llms",
+        "manage:service_account_api_keys",
+        "manage:skills",
+        "manage:user_groups",
+        "read:admin",
+        "read:agent_analytics",
+        "read:agents",
+        "read:chat",
+        "read:connectors",
+        "read:document_sets",
+        "read:query_history",
+        "read:search",
+        "read:user_groups",
+        "read:users",
+        "use:llm_gateway",
+        "write:chat"
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217594.056562,
+    "query": "SELECT id,email,is_active FROM \"user\" WHERE email='research-792e8d9a0907@example.com'",
+    "database": "postgres",
+    "rows": [
+      {
+        "id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+        "email": "research-792e8d9a0907@example.com",
+        "is_active": true
+      }
+    ],
+    "label": "created account"
+  },
+  {
+    "kind": "verified",
+    "time": 1794217594.056819,
+    "case": "account_persistence",
+    "facts": {
+      "before": [
+        {
+          "n": 1
+        }
+      ],
+      "after": [
+        {
+          "id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+          "email": "research-792e8d9a0907@example.com",
+          "is_active": true
+        }
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794217594.777087,
+    "method": "PUT",
+    "url": "http://127.0.0.1:47101/admin/llm/provider?is_creation=true",
+    "start": 1794217594.056946,
+    "end": 1794217594.7770722,
+    "seconds": 0.7201261520385742,
+    "status": 200,
+    "request": {
+      "name": "DeepSeek runtime 792e8d9a0907",
+      "provider": "openai",
+      "api_key": "[REDACTED]",
+      "api_base": "http://192.168.5.2:47190/v1",
+      "api_key_changed": "[REDACTED]",
+      "is_public": true,
+      "groups": [],
+      "personas": [],
+      "model_configurations": [
+        {
+          "name": "deepseek-flash",
+          "is_visible": true,
+          "max_input_tokens": "[REDACTED]",
+          "display_name": "deepseek-flash",
+          "supports_image_input": false
+        }
+      ]
+    },
+    "response": {
+      "name": "DeepSeek runtime 792e8d9a0907",
+      "provider": "openai",
+      "api_key": "[REDACTED]",
+      "zoom_voice_provider_id": null,
+      "api_base": "http://192.168.5.2:47190/v1",
+      "api_version": null,
+      "custom_config": null,
+      "is_public": true,
+      "is_auto_mode": false,
+      "groups": [],
+      "personas": [],
+      "deployment_name": null,
+      "id": 1,
+      "model_configurations": [
+        {
+          "id": 1,
+          "name": "deepseek-flash",
+          "is_visible": true,
+          "supports_decisions": false,
+          "supports_chat": true,
+          "max_input_tokens": "[REDACTED]",
+          "supports_image_input": true,
+          "supports_reasoning": true,
+          "supported_reasoning_efforts": [
+            "off",
+            "low",
+            "medium",
+            "high"
+          ],
+          "reasoning_effort_max": null,
+          "reasoning_effort_default": null,
+          "temperature_default": null,
+          "is_router": false,
+          "is_recommended_default": false,
+          "display_name": "DeepSeek V4.1 Flash 1017",
+          "custom_display_name": null,
+          "provider_display_name": "DeepSeek (OpenAI)",
+          "vendor": "DeepSeek",
+          "version": null,
+          "region": null
+        }
+      ],
+      "next_model_configuration_offset": null
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794217594.799198,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/admin/llm/default",
+    "start": 1794217594.777438,
+    "end": 1794217594.799191,
+    "seconds": 0.02175307273864746,
+    "status": 200,
+    "request": {
+      "provider_id": 1,
+      "model_name": "deepseek-flash"
+    },
+    "response": null
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217594.8239481,
+    "query": "SELECT id,name FROM user_project",
+    "database": "postgres",
+    "rows": [],
+    "label": "projects before"
+  },
+  {
+    "kind": "http",
+    "time": 1794217594.845006,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/user/projects/create?name=Research-792e8d9a0907",
+    "start": 1794217594.824193,
+    "end": 1794217594.844998,
+    "seconds": 0.020804882049560547,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 1,
+      "name": "Research-792e8d9a0907",
+      "description": null,
+      "created_at": "2026-11-09T09:46:34.864038Z",
+      "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+      "instructions": null,
+      "chat_sessions": []
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217594.8716002,
+    "query": "SELECT id,name FROM user_project WHERE id=1",
+    "database": "postgres",
+    "rows": [
+      {
+        "id": 1,
+        "name": "Research-792e8d9a0907"
+      }
+    ],
+    "label": "project after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794217594.8718941,
+    "case": "project_database_write",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": 1,
+          "name": "Research-792e8d9a0907"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217594.891243,
+    "query": "SELECT id,name,status,chunk_count FROM user_file",
+    "database": "postgres",
+    "rows": [],
+    "label": "files before"
+  },
+  {
+    "kind": "http",
+    "time": 1794217595.767091,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/user/projects/file/upload",
+    "start": 1794217594.891573,
+    "end": 1794217595.76707,
+    "seconds": 0.8754971027374268,
+    "status": 200,
+    "request": {
+      "files": [
+        {
+          "field": "files",
+          "name": "research-792e8d9a0907.txt",
+          "sha256": "99ba4ae6d81f3e7fe265a8ac68d5908e9cc40cfa15bf76aa4f7e20ae2c79f404"
+        }
+      ]
+    },
+    "response": {
+      "user_files": [
+        {
+          "id": "e92830b1-442c-46fd-aa01-da80478e1860",
+          "temp_id": null,
+          "name": "research-792e8d9a0907.txt",
+          "project_id": null,
+          "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+          "file_id": "6c8ba2af-f68c-47dc-9bbe-985cecd8782d",
+          "created_at": "2026-11-09T09:46:35.738762Z",
+          "status": "PROCESSING",
+          "last_accessed_at": "2026-11-09T09:46:35.738136Z",
+          "file_type": "text/plain",
+          "chat_file_type": "plain_text",
+          "token_count": "[REDACTED]",
+          "chunk_count": null
+        }
+      ],
+      "rejected_files": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794217595.798356,
+    "method": "GET",
+    "url": "http://127.0.0.1:47101/user/projects/files/1",
+    "start": 1794217595.7674298,
+    "end": 1794217595.798346,
+    "seconds": 0.030916213989257812,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": "e92830b1-442c-46fd-aa01-da80478e1860",
+        "temp_id": null,
+        "name": "research-792e8d9a0907.txt",
+        "project_id": null,
+        "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+        "file_id": "6c8ba2af-f68c-47dc-9bbe-985cecd8782d",
+        "created_at": "2026-11-09T09:46:35.738762",
+        "status": "PROCESSING",
+        "last_accessed_at": "2026-11-09T09:46:35.738136Z",
+        "file_type": "text/plain",
+        "chat_file_type": "plain_text",
+        "token_count": "[REDACTED]",
+        "chunk_count": null
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794217600.8262029,
+    "method": "GET",
+    "url": "http://127.0.0.1:47101/user/projects/files/1",
+    "start": 1794217600.799009,
+    "end": 1794217600.8261929,
+    "seconds": 0.02718377113342285,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": "e92830b1-442c-46fd-aa01-da80478e1860",
+        "temp_id": null,
+        "name": "research-792e8d9a0907.txt",
+        "project_id": null,
+        "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+        "file_id": "6c8ba2af-f68c-47dc-9bbe-985cecd8782d",
+        "created_at": "2026-11-09T09:46:35.738762",
+        "status": "PROCESSING",
+        "last_accessed_at": "2026-11-09T09:46:35.738136Z",
+        "file_type": "text/plain",
+        "chat_file_type": "plain_text",
+        "token_count": "[REDACTED]",
+        "chunk_count": null
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794217605.858211,
+    "method": "GET",
+    "url": "http://127.0.0.1:47101/user/projects/files/1",
+    "start": 1794217605.8271942,
+    "end": 1794217605.8582,
+    "seconds": 0.031005859375,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": "e92830b1-442c-46fd-aa01-da80478e1860",
+        "temp_id": null,
+        "name": "research-792e8d9a0907.txt",
+        "project_id": null,
+        "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+        "file_id": "6c8ba2af-f68c-47dc-9bbe-985cecd8782d",
+        "created_at": "2026-11-09T09:46:35.738762",
+        "status": "PROCESSING",
+        "last_accessed_at": "2026-11-09T09:46:35.738136Z",
+        "file_type": "text/plain",
+        "chat_file_type": "plain_text",
+        "token_count": "[REDACTED]",
+        "chunk_count": null
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794217610.893017,
+    "method": "GET",
+    "url": "http://127.0.0.1:47101/user/projects/files/1",
+    "start": 1794217610.8587751,
+    "end": 1794217610.892995,
+    "seconds": 0.034219980239868164,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": "e92830b1-442c-46fd-aa01-da80478e1860",
+        "temp_id": null,
+        "name": "research-792e8d9a0907.txt",
+        "project_id": null,
+        "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+        "file_id": "6c8ba2af-f68c-47dc-9bbe-985cecd8782d",
+        "created_at": "2026-11-09T09:46:35.738762",
+        "status": "COMPLETED",
+        "last_accessed_at": "2026-11-09T09:46:35.738136Z",
+        "file_type": "text/plain",
+        "chat_file_type": "plain_text",
+        "token_count": "[REDACTED]",
+        "chunk_count": 1
+      }
+    ]
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217610.927881,
+    "query": "SELECT id,name,status,chunk_count FROM user_file WHERE id='e92830b1-442c-46fd-aa01-da80478e1860'",
+    "database": "postgres",
+    "rows": [
+      {
+        "id": "e92830b1-442c-46fd-aa01-da80478e1860",
+        "name": "research-792e8d9a0907.txt",
+        "status": "COMPLETED",
+        "chunk_count": 1
+      }
+    ],
+    "label": "file indexed"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794217610.9884958,
+    "service": "opensearch",
+    "indices": [
+      {
+        "health": "green",
+        "status": "open",
+        "index": ".plugins-ml-config",
+        "uuid": "-Uv9nOoyS16qRXdsPIQGzA",
+        "pri": "1",
+        "rep": "0",
+        "docs.count": "1",
+        "docs.deleted": "0",
+        "store.size": "4.5kb",
+        "pri.store.size": "4.5kb"
+      },
+      {
+        "health": "green",
+        "status": "open",
+        "index": "security-auditlog-2026.11.09",
+        "uuid": "iF1lvkH3RFuCkmjKkl8u8A",
+        "pri": "1",
+        "rep": "0",
+        "docs.count": "4",
+        "docs.deleted": "0",
+        "store.size": "62.4kb",
+        "pri.store.size": "62.4kb"
+      },
+      {
+        "health": "yellow",
+        "status": "open",
+        "index": "danswer_chunk_ibm_granite_granite_embedding_97m_multilingual_r2",
+        "uuid": "qSKSGj3AS9m7jJBq9cYXyA",
+        "pri": "1",
+        "rep": "1",
+        "docs.count": "1",
+        "docs.deleted": "0",
+        "store.size": "11.8kb",
+        "pri.store.size": "11.8kb"
+      },
+      {
+        "health": "green",
+        "status": "open",
+        "index": "top_queries-2026.11.09-89259",
+        "uuid": "ugA3RIpVQE-BWWeZyI-p9Q",
+        "pri": "1",
+        "rep": "0",
+        "docs.count": "6",
+        "docs.deleted": "0",
+        "store.size": "69.7kb",
+        "pri.store.size": "69.7kb"
+      },
+      {
+        "health": "green",
+        "status": "open",
+        "index": ".opendistro_security",
+        "uuid": "tM6lx2zTRC2cB3SADKY8BQ",
+        "pri": "1",
+        "rep": "0",
+        "docs.count": "9",
+        "docs.deleted": "0",
+        "store.size": "86kb",
+        "pri.store.size": "86kb"
+      }
+    ]
+  },
+  {
+    "kind": "verified",
+    "time": 1794217610.989169,
+    "case": "document_real_embedding_and_index",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": "e92830b1-442c-46fd-aa01-da80478e1860",
+          "name": "research-792e8d9a0907.txt",
+          "status": "COMPLETED",
+          "chunk_count": 1
+        }
+      ],
+      "file_id": "e92830b1-442c-46fd-aa01-da80478e1860"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794217611.019616,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/chat/create-chat-session",
+    "start": 1794217610.989814,
+    "end": 1794217611.019608,
+    "seconds": 0.029793977737426758,
+    "status": 200,
+    "request": {
+      "persona_id": 0,
+      "description": "Research 792e8d9a0907",
+      "project_id": 1
+    },
+    "response": {
+      "chat_session_id": "38045837-3975-4115-92e7-c1bcc09a31cb",
+      "incognito": false
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217611.037834,
+    "query": "SELECT id,message_type,message FROM chat_message WHERE chat_session_id='38045837-3975-4115-92e7-c1bcc09a31cb'",
+    "database": "postgres",
+    "rows": [],
+    "label": "messages before"
+  },
+  {
+    "kind": "http",
+    "time": 1794217615.357897,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/chat/send-chat-message",
+    "start": 1794217611.038096,
+    "end": 1794217615.357873,
+    "seconds": 4.319777011871338,
+    "status": 200,
+    "request": {
+      "chat_session_id": "38045837-3975-4115-92e7-c1bcc09a31cb",
+      "message": "Find the retrieval code for research case 792e8d9a0907 in the project document. Include its source.",
+      "parent_message_id": -1,
+      "stream": false
+    },
+    "response": {
+      "answer": "**Retrieval code:** `VAULT-c7c7c5683b8845`\n\n**Source:** [[1]]() — document 1, titled `research-792e8d9a0907.txt` (the \"Research inventory audit\" entry).\n\nThe document also notes that this code is synthetic test data [[1]]().",
+      "answer_citationless": "**Retrieval code:** `VAULT-c7c7c5683b8845`\n\n**Source:** — document 1, titled `research-792e8d9a0907.txt` (the \"Research inventory audit\" entry).\n\nThe document also notes that this code is synthetic test data.",
+      "pre_answer_reasoning": "The user asks to find the retrieval code for research case 792e8d9a0907 in the project document, including its source. From document 1, code is VAULT-c7c7c5683b8845. Include source, presumably document 1 title research-792e8d9a0907.txt.\n\nCite inline [1].",
+      "tool_calls": [],
+      "top_documents": [
+        {
+          "document_id": "e92830b1-442c-46fd-aa01-da80478e1860",
+          "chunk_ind": 0,
+          "semantic_identifier": "research-792e8d9a0907.txt",
+          "link": null,
+          "blurb": "Research inventory audit.\nThe sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845.\nThis code is synthetic test data.",
+          "source_type": "file",
+          "boost": 1,
+          "hidden": false,
+          "metadata": {},
+          "score": 0.0,
+          "is_relevant": null,
+          "relevance_explanation": null,
+          "match_highlights": [
+            "Research inventory audit.\nThe sealed package for research case 792e8d9a0907 has retrieval code VAULT-c7c7c5683b8845.\nThis code is synthetic test data."
+          ],
+          "source_types": null,
+          "updated_at": null,
+          "primary_owners": null,
+          "secondary_owners": null,
+          "is_internet": false,
+          "file_id": null
+        }
+      ],
+      "citation_info": [
+        {
+          "type": "citation_info",
+          "citation_number": 1,
+          "document_id": "e92830b1-442c-46fd-aa01-da80478e1860"
+        }
+      ],
+      "message_id": 3,
+      "chat_session_id": "38045837-3975-4115-92e7-c1bcc09a31cb",
+      "incognito": false,
+      "error_msg": null
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217615.3937762,
+    "query": "SELECT id,message_type,message FROM chat_message WHERE chat_session_id='38045837-3975-4115-92e7-c1bcc09a31cb'",
+    "database": "postgres",
+    "rows": [
+      {
+        "id": 1,
+        "message_type": "SYSTEM",
+        "message": ""
+      },
+      {
+        "id": 2,
+        "message_type": "USER",
+        "message": "Find the retrieval code for research case 792e8d9a0907 in the project document. Include its source."
+      },
+      {
+        "id": 3,
+        "message_type": "ASSISTANT",
+        "message": "**Retrieval code:** `VAULT-c7c7c5683b8845`\n\n**Source:** [[1]]() — document 1, titled `research-792e8d9a0907.txt` (the \"Research inventory audit\" entry).\n\nThe document also notes that this code is synthetic test data [[1]]()."
+      }
+    ],
+    "label": "messages after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794217615.394099,
+    "case": "rag_answer_and_persisted_message",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": 1,
+          "message_type": "SYSTEM",
+          "message": ""
+        },
+        {
+          "id": 2,
+          "message_type": "USER",
+          "message": "Find the retrieval code for research case 792e8d9a0907 in the project document. Include its source."
+        },
+        {
+          "id": 3,
+          "message_type": "ASSISTANT",
+          "message": "**Retrieval code:** `VAULT-c7c7c5683b8845`\n\n**Source:** [[1]]() — document 1, titled `research-792e8d9a0907.txt` (the \"Research inventory audit\" entry).\n\nThe document also notes that this code is synthetic test data [[1]]()."
+        }
+      ],
+      "expected_fact": "VAULT-c7c7c5683b8845",
+      "chat_session_id": "38045837-3975-4115-92e7-c1bcc09a31cb"
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794217615.3942971,
+    "service": "postgres",
+    "action": "stop"
+  },
+  {
+    "kind": "http",
+    "time": 1794217615.7134988,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/user/projects/create?name=Fault-792e8d9a0907",
+    "start": 1794217615.6953878,
+    "end": 1794217615.713492,
+    "seconds": 0.018104076385498047,
+    "status": 500,
+    "request": null,
+    "response": {
+      "error_code": "INTERNAL_ERROR",
+      "detail": "An internal server error occurred."
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794217617.859168,
+    "service": "postgres",
+    "action": "start"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217617.8806982,
+    "query": "SELECT id,name FROM user_project WHERE name='Fault-792e8d9a0907'",
+    "database": "postgres",
+    "rows": [],
+    "label": "failed write did not persist"
+  },
+  {
+    "kind": "http",
+    "time": 1794217617.9248261,
+    "method": "POST",
+    "url": "http://127.0.0.1:47101/user/projects/create?name=Recovered-792e8d9a0907",
+    "start": 1794217617.881091,
+    "end": 1794217617.924819,
+    "seconds": 0.043727874755859375,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 2,
+      "name": "Recovered-792e8d9a0907",
+      "description": null,
+      "created_at": "2026-11-09T09:46:57.943271Z",
+      "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+      "instructions": null,
+      "chat_sessions": []
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217617.943553,
+    "query": "SELECT id,name FROM user_project WHERE id=2",
+    "database": "postgres",
+    "rows": [
+      {
+        "id": 2,
+        "name": "Recovered-792e8d9a0907"
+      }
+    ],
+    "label": "recovered write"
+  },
+  {
+    "kind": "verified",
+    "time": 1794217617.943872,
+    "case": "database_outage_write_and_recovery",
+    "facts": {
+      "phantom": [],
+      "after": [
+        {
+          "id": 2,
+          "name": "Recovered-792e8d9a0907"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "restart",
+    "time": 1794217617.944038,
+    "service": "api"
+  },
+  {
+    "kind": "http",
+    "time": 1794217646.57359,
+    "method": "GET",
+    "url": "http://127.0.0.1:47101/user/projects",
+    "start": 1794217646.536423,
+    "end": 1794217646.573577,
+    "seconds": 0.03715395927429199,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "name": "Research-792e8d9a0907",
+        "description": null,
+        "created_at": "2026-11-09T09:46:34.864038Z",
+        "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+        "instructions": null,
+        "chat_sessions": [
+          {
+            "id": "38045837-3975-4115-92e7-c1bcc09a31cb",
+            "name": "Research 792e8d9a0907",
+            "persona_id": 0,
+            "time_created": "2026-11-09T09:46:51.032662+00:00",
+            "time_updated": "2026-11-09T09:46:51.032662+00:00",
+            "shared_status": "private",
+            "current_alternate_model": null,
+            "current_temperature_override": null,
+            "current_reasoning_effort_override": null
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Recovered-792e8d9a0907",
+        "description": null,
+        "created_at": "2026-11-09T09:46:57.943271Z",
+        "user_id": "bf5e6876-46b8-4b43-8abd-bf29d9603d27",
+        "instructions": null,
+        "chat_sessions": []
+      }
+    ]
+  },
+  {
+    "kind": "database_read",
+    "time": 1794217646.5954938,
+    "query": "SELECT id,message_type,message FROM chat_message WHERE chat_session_id='38045837-3975-4115-92e7-c1bcc09a31cb'",
+    "database": "postgres",
+    "rows": [
+      {
+        "id": 1,
+        "message_type": "SYSTEM",
+        "message": ""
+      },
+      {
+        "id": 2,
+        "message_type": "USER",
+        "message": "Find the retrieval code for research case 792e8d9a0907 in the project document. Include its source."
+      },
+      {
+        "id": 3,
+        "message_type": "ASSISTANT",
+        "message": "**Retrieval code:** `VAULT-c7c7c5683b8845`\n\n**Source:** [[1]]() — document 1, titled `research-792e8d9a0907.txt` (the \"Research inventory audit\" entry).\n\nThe document also notes that this code is synthetic test data [[1]]()."
+      }
+    ],
+    "label": "messages after restart"
+  },
+  {
+    "kind": "verified",
+    "time": 1794217646.5958478,
+    "case": "restart_preserves_project_and_chat",
+    "facts": {
+      "project_id": 1,
+      "messages": [
+        {
+          "id": 1,
+          "message_type": "SYSTEM",
+          "message": ""
+        },
+        {
+          "id": 2,
+          "message_type": "USER",
+          "message": "Find the retrieval code for research case 792e8d9a0907 in the project document. Include its source."
+        },
+        {
+          "id": 3,
+          "message_type": "ASSISTANT",
+          "message": "**Retrieval code:** `VAULT-c7c7c5683b8845`\n\n**Source:** [[1]]() — document 1, titled `research-792e8d9a0907.txt` (the \"Research inventory audit\" entry).\n\nThe document also notes that this code is synthetic test data [[1]]()."
+        }
+      ]
+    }
+  }
+]

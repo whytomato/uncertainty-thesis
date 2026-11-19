@@ -1,0 +1,267 @@
+{
+  "time": 1794223757.119138,
+  "databases": {
+    "catalogdb": {
+      "version": {
+        "query": "SELECT version(),current_database() database,pg_database_size(current_database()) bytes",
+        "rows": [
+          {
+            "version": "PostgreSQL 15.4 (Debian 15.4-2.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit",
+            "database": "catalogdb",
+            "bytes": 8327983
+          }
+        ]
+      },
+      "extensions": {
+        "query": "SELECT extname,extversion FROM pg_extension",
+        "rows": [
+          {
+            "extname": "plpgsql",
+            "extversion": "1.0"
+          },
+          {
+            "extname": "vector",
+            "extversion": "0.5.1"
+          }
+        ]
+      },
+      "tables": {
+        "query": "SELECT schemaname,relname,n_live_tup estimated_rows,pg_total_relation_size(relid) bytes FROM pg_stat_user_tables ORDER BY 1,2",
+        "rows": [
+          {
+            "schemaname": "public",
+            "relname": "Catalog",
+            "estimated_rows": 103,
+            "bytes": 360448
+          },
+          {
+            "schemaname": "public",
+            "relname": "CatalogBrand",
+            "estimated_rows": 13,
+            "bytes": 24576
+          },
+          {
+            "schemaname": "public",
+            "relname": "CatalogType",
+            "estimated_rows": 8,
+            "bytes": 24576
+          },
+          {
+            "schemaname": "public",
+            "relname": "IntegrationEventLog",
+            "estimated_rows": 1,
+            "bytes": 32768
+          },
+          {
+            "schemaname": "public",
+            "relname": "__EFMigrationsHistory",
+            "estimated_rows": 3,
+            "bytes": 24576
+          }
+        ]
+      }
+    },
+    "orderingdb": {
+      "version": {
+        "query": "SELECT version(),current_database() database,pg_database_size(current_database()) bytes",
+        "rows": [
+          {
+            "version": "PostgreSQL 15.4 (Debian 15.4-2.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit",
+            "database": "orderingdb",
+            "bytes": 8147759
+          }
+        ]
+      },
+      "extensions": {
+        "query": "SELECT extname,extversion FROM pg_extension",
+        "rows": [
+          {
+            "extname": "plpgsql",
+            "extversion": "1.0"
+          }
+        ]
+      },
+      "tables": {
+        "query": "SELECT schemaname,relname,n_live_tup estimated_rows,pg_total_relation_size(relid) bytes FROM pg_stat_user_tables ORDER BY 1,2",
+        "rows": [
+          {
+            "schemaname": "ordering",
+            "relname": "IntegrationEventLog",
+            "estimated_rows": 5,
+            "bytes": 32768
+          },
+          {
+            "schemaname": "ordering",
+            "relname": "buyers",
+            "estimated_rows": 1,
+            "bytes": 49152
+          },
+          {
+            "schemaname": "ordering",
+            "relname": "cardtypes",
+            "estimated_rows": 3,
+            "bytes": 24576
+          },
+          {
+            "schemaname": "ordering",
+            "relname": "orderItems",
+            "estimated_rows": 1,
+            "bytes": 49152
+          },
+          {
+            "schemaname": "ordering",
+            "relname": "orders",
+            "estimated_rows": 1,
+            "bytes": 65536
+          },
+          {
+            "schemaname": "ordering",
+            "relname": "paymentmethods",
+            "estimated_rows": 1,
+            "bytes": 57344
+          },
+          {
+            "schemaname": "ordering",
+            "relname": "requests",
+            "estimated_rows": 1,
+            "bytes": 32768
+          },
+          {
+            "schemaname": "public",
+            "relname": "__EFMigrationsHistory",
+            "estimated_rows": 4,
+            "bytes": 24576
+          }
+        ]
+      }
+    },
+    "identitydb": {
+      "version": {
+        "query": "SELECT version(),current_database() database,pg_database_size(current_database()) bytes",
+        "rows": [
+          {
+            "version": "PostgreSQL 15.4 (Debian 15.4-2.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit",
+            "database": "identitydb",
+            "bytes": 8000303
+          }
+        ]
+      },
+      "extensions": {
+        "query": "SELECT extname,extversion FROM pg_extension",
+        "rows": [
+          {
+            "extname": "plpgsql",
+            "extversion": "1.0"
+          }
+        ]
+      },
+      "tables": {
+        "query": "SELECT schemaname,relname,n_live_tup estimated_rows,pg_total_relation_size(relid) bytes FROM pg_stat_user_tables ORDER BY 1,2",
+        "rows": [
+          {
+            "schemaname": "public",
+            "relname": "AspNetRoleClaims",
+            "estimated_rows": 0,
+            "bytes": 24576
+          },
+          {
+            "schemaname": "public",
+            "relname": "AspNetRoles",
+            "estimated_rows": 0,
+            "bytes": 24576
+          },
+          {
+            "schemaname": "public",
+            "relname": "AspNetUserClaims",
+            "estimated_rows": 0,
+            "bytes": 24576
+          },
+          {
+            "schemaname": "public",
+            "relname": "AspNetUserLogins",
+            "estimated_rows": 0,
+            "bytes": 24576
+          },
+          {
+            "schemaname": "public",
+            "relname": "AspNetUserRoles",
+            "estimated_rows": 0,
+            "bytes": 24576
+          },
+          {
+            "schemaname": "public",
+            "relname": "AspNetUserTokens",
+            "estimated_rows": 0,
+            "bytes": 16384
+          },
+          {
+            "schemaname": "public",
+            "relname": "AspNetUsers",
+            "estimated_rows": 2,
+            "bytes": 65536
+          },
+          {
+            "schemaname": "public",
+            "relname": "__EFMigrationsHistory",
+            "estimated_rows": 1,
+            "bytes": 24576
+          }
+        ]
+      }
+    },
+    "webhooksdb": {
+      "version": {
+        "query": "SELECT version(),current_database() database,pg_database_size(current_database()) bytes",
+        "rows": [
+          {
+            "version": "PostgreSQL 15.4 (Debian 15.4-2.pgdg120+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit",
+            "database": "webhooksdb",
+            "bytes": 7713583
+          }
+        ]
+      },
+      "extensions": {
+        "query": "SELECT extname,extversion FROM pg_extension",
+        "rows": [
+          {
+            "extname": "plpgsql",
+            "extversion": "1.0"
+          }
+        ]
+      },
+      "tables": {
+        "query": "SELECT schemaname,relname,n_live_tup estimated_rows,pg_total_relation_size(relid) bytes FROM pg_stat_user_tables ORDER BY 1,2",
+        "rows": [
+          {
+            "schemaname": "public",
+            "relname": "Subscriptions",
+            "estimated_rows": 0,
+            "bytes": 16384
+          },
+          {
+            "schemaname": "public",
+            "relname": "__EFMigrationsHistory",
+            "estimated_rows": 1,
+            "bytes": 24576
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Native .NET services, PostgreSQL/pgvector, Redis, RabbitMQ; original simulated payment processor",
+  "redis_info": "# Server\r\nredis_version:8.6.8\r\nredis_git_sha1:00000000\r\nredis_git_dirty:1\r\nredis_build_id:e80415d54f3203a7\r\nredis_mode:standalone\r\nos:Linux 7.0.0-42-generic aarch64\r\narch_bits:64\r\nmonotonic_clock:ARM CNTVCT @ 24 ticks/us\r\nmultiplexing_api:epoll\r\natomicvar_api:c11-builtin\r\ngcc_version:14.2.0\r\nprocess_id:7\r\nprocess_supervised:no\r\nrun_id:dd32dd9071b9693b96e0e63b4d9524e522ad5a2c\r\ntcp_port:6380\r\nserver_time_usec:1794223757570104\r\nuptime_in_seconds:435\r\nuptime_in_days:0\r\nhz:10\r\nconfigured_hz:10\r\nlru_clock:15838861\r\nexecutable:/data/redis-server\r\nconfig_file:\r\nio_threads_active:0\r\nlistener0:name=tcp,bind=*,bind=-::*,port=6380\r\nlistener2:name=tls,bind=*,bind=-::*,port=6379\r\n\r\n# Clients\r\nconnected_clients:5\r\ncluster_connections:0\r\nmaxclients:10000\r\nclient_recent_max_input_buffer:0\r\nclient_recent_max_output_buffer:0\r\nblocked_clients:0\r\ntracking_clients:0\r\npubsub_clients:2\r\nwatching_clients:0\r\nclients_in_timeout_table:0\r\ntotal_watched_keys:0\r\ntotal_blocking_keys:0\r\ntotal_blocking_keys_on_nokey:0\r\n\r\n# Memory\r\nused_memory:1117336\r\nused_memory_human:1.07M\r\nused_memory_rss:15974400\r\nused_memory_rss_human:15.23M\r\nused_memory_peak:1117680\r\nused_memory_peak_human:1.07M\r\nused_memory_peak_time:1794223757\r\nused_memory_peak_perc:100.23%\r\nused_memory_overhead:819088\r\nused_memory_startup:738992\r\nused_memory_dataset:298248\r\nused_memory_dataset_perc:78.83%\r\nallocator_allocated:5814720\r\nallocator_active:14614528\r\nallocator_resident:16318464\r\nallocator_muzzy:0\r\ntotal_system_memory:8297725952\r\ntotal_system_memory_human:7.73G\r\nused_memory_lua:32768\r\nused_memory_vm_eval:32768\r\nused_memory_lua_human:32.00K\r\nused_memory_scripts_eval:0\r\nnumber_of_cached_scripts:0\r\nnumber_of_functions:0\r\nnumber_of_libraries:0\r\nused_memory_vm_functions:34816\r\nused_memory_vm_total:67584\r\nused_memory_vm_total_human:66.00K\r\nused_memory_functions:192\r\nused_memory_scripts:192\r\nused_memory_scripts_human:192B\r\nmaxmemory:0\r\nmaxmemory_human:0B\r\nmaxmemory_policy:noeviction\r\nallocator_frag_ratio:2.48\r\nallocator_frag_bytes:5551936\r\nallocator_rss_ratio:1.12\r\nallocator_rss_bytes:1703936\r\nrss_overhead_ratio:0.98\r\nrss_overhead_bytes:-344064\r\nmem_fragmentation_ratio:14.57\r\nmem_fragmentation_bytes:14877712\r\nmem_not_counted_for_evict:0\r\nmem_replication_backlog:0\r\nmem_total_replication_buffers:0\r\nmem_replica_full_sync_buffer:0\r\nmem_clients_slaves:0\r\nmem_clients_normal:9328\r\nmem_clients_normal_shared:0\r\nmem_clients_normal_unshared:0\r\nmem_cluster_slot_migration_output_buffer:0\r\nmem_cluster_slot_migration_input_buffer:0\r\nmem_cluster_slot_migration_input_buffer_peak:0\r\nmem_cluster_links:0\r\nmem_aof_buffer:0\r\nmem_allocator:jemalloc-5.3.0\r\nmem_overhead_db_hashtable_rehashing:0\r\nactive_defrag_running:0\r\nlazyfree_pending_objects:0\r\nlazyfreed_objects:0\r\n\r\n# Persistence\r\nloading:0\r\nasync_loading:0\r\ncurrent_cow_peak:0\r\ncurrent_cow_size:0\r\ncurrent_cow_size_age:0\r\ncurrent_fork_perc:0.00\r\ncurrent_save_keys_processed:0\r\ncurrent_save_keys_total:0\r\nrdb_changes_since_last_save:3\r\nrdb_bgsave_in_progress:0\r\nrdb_last_save_time:1794223322\r\nrdb_last_bgsave_status:ok\r\nrdb_last_bgsave_time_sec:-1\r\nrdb_current_bgsave_time_sec:-1\r\nrdb_saves:0\r\nrdb_saves_consecutive_failures:0\r\nrdb_last_cow_size:0\r\nrdb_last_load_keys_expired:0\r\nrdb_last_load_keys_loaded:0\r\naof_enabled:0\r\naof_rewrite_in_progress:0\r\naof_rewrite_scheduled:0\r\naof_last_rewrite_time_sec:-1\r\naof_current_rewrite_time_sec:-1\r\naof_last_bgrewrite_status:ok\r\naof_rewrites:0\r\naof_rewrites_consecutive_failures:0\r\naof_last_write_status:ok\r\naof_last_cow_size:0\r\nmodule_fork_in_progress:0\r\nmodule_fork_last_cow_size:0\r\n\r\n# Threads\r\nio_thread_0:clients=5,reads=108,writes=104\r\n\r\n# Stats\r\ntotal_connections_received:8\r\ntotal_commands_processed:116\r\ninstantaneous_ops_per_sec:0\r\ntotal_net_input_bytes:4457\r\ntotal_net_output_bytes:9872\r\ntotal_net_repl_input_bytes:0\r\ntotal_net_repl_output_bytes:0\r\ninstantaneous_input_kbps:0.00\r\ninstantaneous_output_kbps:0.00\r\ninstantaneous_input_repl_kbps:0.00\r\ninstantaneous_output_repl_kbps:0.00\r\nrejected_connections:0\r\nsync_full:0\r\nsync_partial_ok:0\r\nsync_partial_err:0\r\nexpired_subkeys:0\r\nexpired_subkeys_active:0\r\nexpired_keys:0\r\nexpired_keys_active:0\r\nexpired_stale_perc:0.00\r\nexpired_time_cap_reached_count:0\r\nexpire_cycle_cpu_milliseconds:11\r\nevicted_keys:0\r\nevicted_clients:0\r\nevicted_scripts:0\r\ntotal_eviction_exceeded_time:0\r\ncurrent_eviction_exceeded_time:0\r\nkeyspace_hits:7\r\nkeyspace_misses:8\r\npubsub_channels:1\r\npubsub_patterns:0\r\npubsubshard_channels:0\r\nlatest_fork_usec:0\r\ntotal_forks:0\r\nmigrate_cached_sockets:0\r\nslave_expires_tracked_keys:0\r\nactive_defrag_hits:0\r\nactive_defrag_misses:0\r\nactive_defrag_key_hits:0\r\nactive_defrag_key_misses:0\r\ntotal_active_defrag_time:0\r\ncurrent_active_defrag_time:0\r\ntracking_total_keys:0\r\ntracking_total_items:0\r\ntracking_total_prefixes:0\r\nunexpected_error_replies:0\r\ntotal_error_replies:4\r\ndump_payload_sanitizations:0\r\ntotal_reads_processed:108\r\ntotal_writes_processed:104\r\nio_threaded_reads_processed:0\r\nio_threaded_writes_processed:0\r\nio_threaded_total_prefetch_batches:0\r\nio_threaded_total_prefetch_entries:0\r\nclient_query_buffer_limit_disconnections:0\r\nclient_output_buffer_limit_disconnections:0\r\nreply_buffer_shrinks:4\r\nreply_buffer_expands:0\r\neventloop_cycles:5254\r\neventloop_duration_sum:1074895\r\neventloop_duration_cmd_sum:2737\r\ninstantaneous_eventloop_cycles_per_sec:14\r\ninstantaneous_eventloop_duration_usec:183\r\nacl_access_denied_auth:0\r\nacl_access_denied_cmd:0\r\nacl_access_denied_key:0\r\nacl_access_denied_channel:0\r\nacl_access_denied_tls_cert:0\r\n\r\n# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:56e6ac387124484b4e076e75ae01ac67034c604f\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:0\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:0\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:0\r\nrepl_backlog_histlen:0\r\n\r\n# CPU\r\nused_cpu_sys:0.589189\r\nused_cpu_user:0.767478\r\nused_cpu_sys_children:0.001462\r\nused_cpu_user_children:0.000000\r\nused_cpu_sys_main_thread:0.588670\r\nused_cpu_user_main_thread:0.767724\r\n\r\n# Hotkeys\r\n\r\n# Modules\r\nmodule:name=vectorset,ver=1,api=1,filters=0,usedby=[],using=[],options=[handle-io-errors|handle-repl-async-load]\r\n\r\n# Errorstats\r\nerrorstat_ERR:count=4\r\n\r\n# Cluster\r\ncluster_enabled:0\r\n\r\n# Keyspace\r\ndb0:keys=1,expires=0,avg_ttl=0,subexpiry=0\r\n\r\n# Keysizes\r\ndb0_distrib_strings_sizes:128=1\r\n",
+  "rabbitmq": {
+    "version": {
+      "exit_code": 0,
+      "output": "Asking node rabbit@9ea10b9e0505 for its RabbitMQ version...\n4.3.7\n"
+    },
+    "queues": {
+      "exit_code": 0,
+      "output": "Timeout: 60.0 seconds ...\nListing queues for vhost / ...\nname\tmessages\tconsumers\nOrderProcessor\t0\t1\nOrdering\t0\t1\nOrdering.webapp\t0\t1\nCatalog\t0\t1\nWebhooks\t0\t1\nBasket\t0\t1\nPaymentProcessor\t0\t1\n"
+    },
+    "bindings": {
+      "exit_code": 0,
+      "output": "Listing bindings for vhost /...\nsource_name\tdestination_name\trouting_key\n\tOrderProcessor\tOrderProcessor\n\tOrdering\tOrdering\n\tOrdering.webapp\tOrdering.webapp\n\tCatalog\tCatalog\n\tWebhooks\tWebhooks\n\tBasket\tBasket\n\tPaymentProcessor\tPaymentProcessor\neshop_event_bus\tOrdering.webapp\tOrderStatusChangedToStockConfirmedIntegrationEvent\neshop_event_bus\tOrdering\tOrderPaymentSucceededIntegrationEvent\neshop_event_bus\tWebhooks\tOrderStatusChangedToShippedIntegrationEvent\neshop_event_bus\tOrdering\tGracePeriodConfirmedIntegrationEvent\neshop_event_bus\tOrdering\tOrderStockRejectedIntegrationEvent\neshop_event_bus\tOrdering.webapp\tOrderStatusChangedToPaidIntegrationEvent\neshop_event_bus\tOrdering.webapp\tOrderStatusChangedToCancelledIntegrationEvent\neshop_event_bus\tOrdering.webapp\tOrderStatusChangedToAwaitingValidationIntegrationEvent\neshop_event_bus\tOrdering\tOrderStockConfirmedIntegrationEvent\neshop_event_bus\tCatalog\tOrderStatusChangedToAwaitingValidationIntegrationEvent\neshop_event_bus\tWebhooks\tOrderStatusChangedToPaidIntegrationEvent\neshop_event_bus\tOrdering.webapp\tOrderStatusChangedToShippedIntegrationEvent\neshop_event_bus\tOrdering.webapp\tOrderStatusChangedToSubmittedIntegrationEvent\neshop_event_bus\tWebhooks\tProductPriceChangedIntegrationEvent\neshop_event_bus\tCatalog\tOrderStatusChangedToPaidIntegrationEvent\neshop_event_bus\tOrdering\tOrderPaymentFailedIntegrationEvent\neshop_event_bus\tBasket\tOrderStartedIntegrationEvent\neshop_event_bus\tPaymentProcessor\tOrderStatusChangedToStockConfirmedIntegrationEvent\n"
+    }
+  }
+}

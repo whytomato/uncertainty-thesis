@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实际问题与未验收部分｜微服务与 AI 行为实测报告</title><link rel="stylesheet" href="assets/report.css"></head><body><a class="skip" href="#main">跳到正文</a><div class="layout"><nav class="contents" aria-label="报告目录"><p class="contents-title">报告目录</p><ol><li><a href="report.html"><span class="num">1</span><span>概览与取舍</span></a></li><li><a href="report-statistics.html"><span class="num">2</span><span>规模与接口统计</span></a></li><li><a href="report-petclinic.html"><span class="num">3</span><span>Spring Petclinic Microservices</span></a></li><li><a href="report-quarkus.html"><span class="num">4</span><span>Quarkus Super Heroes</span></a></li><li><a href="report-banking.html"><span class="num">5</span><span>Online Banking</span></a></li><li><a href="report-eshop.html"><span class="num">6</span><span>eShop</span></a></li><li><a href="report-otel.html"><span class="num">7</span><span>Astronomy Shop</span></a></li><li><a href="report-aks-store.html"><span class="num">8</span><span>AKS Store</span></a></li><li><a href="report-onyx.html"><span class="num">9</span><span>Onyx</span></a></li><li><a href="report-weknora.html"><span class="num">10</span><span>WeKnora</span></a></li><li><a href="report-wrenai.html"><span class="num">11</span><span>WrenAI</span></a></li><li><a href="report-immich.html"><span class="num">12</span><span>Immich</span></a></li><li><a href="report-findings.html" aria-current="page"><span class="num">13</span><span>问题与未验收部分</span></a></li><li><a href="report-reproduce.html"><span class="num">14</span><span>清理与复现</span></a></li></ol><a class="utility" href="report-print.html">连续阅读 / 打印版</a></nav><main id="main" class="sheet"><div class="folio"><span>微服务与 AI 行为实测</span><span>第 13 / 14 页</span></div><h1 class="page-title">实际问题与未验收部分</h1><section><h2>实际问题与证据边界</h2><ol><li>OTel get_cart 参数错误已修正；超时后延迟写入已多次复现，也有未复现运行，不能宣称重试安全。</li><li>eShop seed 显式 ID 未推进序列，导致新增主键冲突；同库修复序列后新建与向量检索通过，源码初始化补丁编译通过。</li><li>AKS DocumentDB 重启重复初始化失败，原生 --skip-init-data 配置在保留卷后通过恢复和再次重启。</li><li>WrenAI JSON Schema 兼容补丁支持核心 SQL 链；推荐问题任务仍报 JSON 错误。</li><li>Onyx/Petclinic 部分 AI 失败外层返回 HTTP 200；WrenAI 重启后旧任务为 200 + failed/not found。</li><li>Banking Foundry worker/copilot、Quarkus/AKS 图片生成尚未验收；OTel 店铺镜像与统计源码版本不一致。</li><li>eShop ChatState 实测是原版组件加真实后端服务的 smoke，没有宣称浏览器 UI 验收。</li></ol><p>缺陷是否修复、哪次重测通过，以各系统页面的具体记录为准。源码分析、执行失败和正常通过分别保留。</p></section><section><h2>尚未完成的验收</h2><pre>{
+  &quot;selected&quot;: 10,
+  &quot;original_retained&quot;: 6,
+  &quot;new_selected&quot;: 4,
+  &quot;source_screened&quot;: 10,
+  &quot;fresh_business_ml_pass_systems&quot;: [
+    &quot;immich&quot;
+  ],
+  &quot;new_systems_not_executed&quot;: [],
+  &quot;all_ten_dependencies_accepted&quot;: false,
+  &quot;status&quot;: &quot;十套均已执行限定核心业务场景；可选云依赖、全部接口和故障分支没有全部验收。缺陷复现另列，不能并入正常通过数量。&quot;,
+  &quot;fresh_ai_business_pass_systems&quot;: [
+    &quot;aks-store&quot;,
+    &quot;eshop&quot;,
+    &quot;onyx&quot;,
+    &quot;otel&quot;,
+    &quot;petclinic&quot;,
+    &quot;quarkus&quot;,
+    &quot;weknora&quot;,
+    &quot;wrenai&quot;
+  ],
+  &quot;updated&quot;: 1794223995.906811,
+  &quot;fresh_business_pass_systems&quot;: [
+    &quot;aks-store&quot;,
+    &quot;banking&quot;,
+    &quot;eshop&quot;,
+    &quot;immich&quot;,
+    &quot;onyx&quot;,
+    &quot;otel&quot;,
+    &quot;petclinic&quot;,
+    &quot;quarkus&quot;,
+    &quot;weknora&quot;,
+    &quot;wrenai&quot;
+  ],
+  &quot;all_ten_scoped_business_executed&quot;: true,
+  &quot;fresh_real_embedding_systems&quot;: [
+    &quot;immich&quot;,
+    &quot;onyx&quot;,
+    &quot;weknora&quot;,
+    &quot;wrenai&quot;,
+    &quot;eshop&quot;
+  ]
+}</pre><p>Banking 原版 Foundry worker/copilot 仍缺项目、模型部署与授权身份；通用聊天模型不能代替该验收。Quarkus 和 AKS 的图片生成仍未验收。OTel 原生 Agent 已有真实调用证据，但商店镜像与统计源码版本不同，超时后延迟写入也没有得到彻底解决。新增系统的实际通过项见本轮运行记录；未完成项以 scope-and-progress.json 为准。</p><p>本轮数据库前后状态与恢复实验见各套对应表。十套限定核心业务均已有本轮证据；这不等于所有可选功能、全部接口或所有失败分支通过。</p></section><section><h2>本轮定位的运行阻碍：数据库迁移与时钟回拨</h2><pre>{
+  &quot;observed&quot;: &quot;新建数据库迁移时间戳在序号顺序上倒退；InitialMigration 08:53:10.561Z，后续 StackSyncChanges 08:53:10.462Z；API 进程拒绝启动。&quot;,
+  &quot;evidence&quot;: &quot;../immich/20261109-165307-d3f782/migration-order-readback.json&quot;,
+  &quot;correlation&quot;: &quot;Lima 在 16:53:10+08:00 报 guest clock adjusted，偏差139ms；chronyc tracking 报 Frequency 12772.218 ppm slow。&quot;,
+  &quot;cause_assessment&quot;: &quot;数据库迁移日志依赖墙上时钟顺序，VM 回拨使迁移顺序检查失败；同时运行的 chrony 与 Lima 校时冲突为环境诱因。没有注入假时间或修改迁移记录。&quot;,
+  &quot;official_source&quot;: &quot;https://github.com/lima-vm/lima/blob/v2.2.1/pkg/hostagent/timesync.go&quot;,
+  &quot;remediation&quot;: &quot;专用 VM 暂停 chrony，复位内核频率与 tick，使用 Lima 单一校时；采样确认时钟不回退后重跑。失败数据库保留。&quot;,
+  &quot;runtime_changes_not_business_patches&quot;: true
+}</pre><p><a href="evidence/immich-clock-finding/host-clock-events.json">Lima 同秒校时日志</a> · <a href="evidence/immich/20261109-165307-d3f782/migration-order-readback.json">失败数据库迁移表只读快照</a> · <a href="evidence/immich-clock-finding/remediation.json">校时参数前后与实际采样</a></p><p>官方 Lima 2.2.1 实现每 10 秒同步 guest 时钟，见 <a href="https://github.com/lima-vm/lima/blob/v2.2.1/pkg/hostagent/timesync.go">官方源码</a>。本轮修正专用实验环境，不设置 DB_SKIP_MIGRATIONS、不启用无序迁移、不修改已有迁移时间戳。</p></section><nav class="pager" aria-label="翻页"><a rel="prev" href="report-immich.html">上一页：Immich</a><span class="page-count">13 / 14</span><a class="next" rel="next" href="report-reproduce.html">下一页：清理与复现</a></nav><nav class="page-numbers" aria-label="按页码跳转"><a href="report.html" aria-label="第 1 页：概览与取舍">1</a><a href="report-statistics.html" aria-label="第 2 页：规模与接口统计">2</a><a href="report-petclinic.html" aria-label="第 3 页：Spring Petclinic Microservices">3</a><a href="report-quarkus.html" aria-label="第 4 页：Quarkus Super Heroes">4</a><a href="report-banking.html" aria-label="第 5 页：Online Banking">5</a><a href="report-eshop.html" aria-label="第 6 页：eShop">6</a><a href="report-otel.html" aria-label="第 7 页：Astronomy Shop">7</a><a href="report-aks-store.html" aria-label="第 8 页：AKS Store">8</a><a href="report-onyx.html" aria-label="第 9 页：Onyx">9</a><a href="report-weknora.html" aria-label="第 10 页：WeKnora">10</a><a href="report-wrenai.html" aria-label="第 11 页：WrenAI">11</a><a href="report-immich.html" aria-label="第 12 页：Immich">12</a><a href="report-findings.html" aria-label="第 13 页：问题与未验收部分" aria-current="page">13</a><a href="report-reproduce.html" aria-label="第 14 页：清理与复现">14</a></nav><footer>实测截至 2026-11-09。排版更新：2026-11-09 19:56 CST。结论仅适用于记录中的版本和场景。</footer></main></div></body></html>

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "mobile_yarp_catalog_same_data",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192833-38d5/events.json",
+  "evidence_sha256": "e349698baa0fa3044ca40f2802a7e12e6b1857a5dd3f650b72f44cf8be0d1da9",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items?api-version=1.0",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "678ee456f50caf2b3a26e028d34d13d39cc4023b609d430a2a232c9e01c9283b",
+      "start": 1794223713.4202209,
+      "end": 1794223713.4244852
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://localhost:63299/catalog-api/api/catalog/items?api-version=1.0",
+      "status": 200,
+      "evidence_pointer": "/2",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "678ee456f50caf2b3a26e028d34d13d39cc4023b609d430a2a232c9e01c9283b",
+      "start": 1794223713.4248152,
+      "end": 1794223713.4822772
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

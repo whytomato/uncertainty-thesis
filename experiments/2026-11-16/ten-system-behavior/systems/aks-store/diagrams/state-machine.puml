@@ -1,0 +1,35 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title aks-store｜业务状态机
+hide empty description
+state "当前订单存在 = 否\n处理状态值 = 无\n(s0)" as s0
+state "当前订单存在 = 是\n处理状态值 = 0\n(s1)" as s1
+state "当前订单存在 = 是\n处理状态值 = 1\n(s2)" as s2
+state "当前订单存在 = 是\n处理状态值 = 2\n(s3)" as s3
+state "当前订单存在 = 是\n处理状态值 = 99\n(s4)" as s4
+[*] --> s0
+s0 --> s1 : 提交订单并等待入库
+s1 --> s2 : 设为处理中（1）
+s1 --> s3 : 设为完成（2）
+s1 --> s4 : 提交状态值 99
+s2 --> s1 : 提交订单并等待入库 / 设为待处理（0）
+s2 --> s3 : 设为完成（2）
+s2 --> s4 : 提交状态值 99
+s3 --> s1 : 提交订单并等待入库 / 设为待处理（0）
+s3 --> s2 : 设为处理中（1）
+s3 --> s4 : 提交状态值 99
+s4 --> s1 : 提交订单并等待入库 / 设为待处理（0）
+s4 --> s2 : 设为处理中（1）
+s4 --> s3 : 设为完成（2）
+legend bottom
+图中显示 16 条改变状态的转移；全部 30 条转移见表。
+状态与转移来自冻结模型。Moore 节点含上次输出，不等同于内部实体状态。
+缺少边表示未知；没有补边或默认成功。
+endlegend
+@enduml

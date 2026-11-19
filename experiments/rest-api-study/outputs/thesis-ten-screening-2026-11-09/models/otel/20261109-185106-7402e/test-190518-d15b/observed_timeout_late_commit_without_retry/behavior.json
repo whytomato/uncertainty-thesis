@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "observed_timeout_late_commit_without_retry",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-190518-d15b/events.json",
+  "evidence_sha256": "07246fceaf56d25c0bf6e0cc1474b115157a0d9814e141e6b2f370aa0e18cae7",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47410/prompt",
+      "status": 200,
+      "evidence_pointer": "/12",
+      "request_sha256": "4b07a6728d93c65c24b3ccaf8e767770a277ce05fafb285774b3144cf39aaae4",
+      "response_sha256": "d0eba5743e8a6dd8fdf41234347ca21173a1770b7c783163caf3605b92daae36",
+      "start": 1794222333.501102,
+      "end": 1794222349.227697
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200/api/cart?sessionId=agent-bd1571872ea9406aaf27ba0a85d5d9ab&currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/15",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "52862f736a962f518a0469f91cdfc7d0481f4552148be4f2da664831ddaf658f",
+      "start": 1794222354.370642,
+      "end": 1794222357.49633
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200/api/cart?sessionId=agent-bd1571872ea9406aaf27ba0a85d5d9ab&currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/16",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "2b58d7fd4add120217dc7ec1e647e8ebb34c240bc6a27b4f76652e95fb370c3b",
+      "start": 1794222360.49856,
+      "end": 1794222360.51486
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

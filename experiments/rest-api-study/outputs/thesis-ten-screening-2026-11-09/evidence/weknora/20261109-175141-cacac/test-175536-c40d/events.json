@@ -1,0 +1,1139 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794218136.7566059,
+    "query": "SELECT count(*) AS n FROM users",
+    "database": "weknora",
+    "rows": [
+      {
+        "n": 0
+      }
+    ],
+    "label": "users before"
+  },
+  {
+    "kind": "http",
+    "time": 1794218136.8144882,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/auth/register",
+    "start": 1794218136.756922,
+    "end": 1794218136.814477,
+    "seconds": 0.05755496025085449,
+    "status": 201,
+    "request": {
+      "username": "research-d5b697a75e03",
+      "email": "research-d5b697a75e03@example.com",
+      "password": "[REDACTED]"
+    },
+    "response": "[AUTH RESPONSE REDACTED]"
+  },
+  {
+    "kind": "http",
+    "time": 1794218136.866575,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/auth/login",
+    "start": 1794218136.814702,
+    "end": 1794218136.866561,
+    "seconds": 0.05185890197753906,
+    "status": 200,
+    "request": {
+      "email": "research-d5b697a75e03@example.com",
+      "password": "[REDACTED]"
+    },
+    "response": "[AUTH RESPONSE REDACTED]"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218136.894133,
+    "query": "SELECT id,email FROM users WHERE email='research-d5b697a75e03@example.com'",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "a52c9aa9-5faf-4755-bc53-f5cc0d76b7dc",
+        "email": "research-d5b697a75e03@example.com"
+      }
+    ],
+    "label": "account after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794218136.894335,
+    "case": "account_persistence",
+    "facts": {
+      "before": [
+        {
+          "n": 0
+        }
+      ],
+      "after": [
+        {
+          "id": "a52c9aa9-5faf-4755-bc53-f5cc0d76b7dc",
+          "email": "research-d5b697a75e03@example.com"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794218136.8989282,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/models",
+    "start": 1794218136.894445,
+    "end": 1794218136.898915,
+    "seconds": 0.004470109939575195,
+    "status": 201,
+    "request": {
+      "name": "deepseek-flash",
+      "display_name": "DeepSeek research d5b697a75e03",
+      "type": "KnowledgeQA",
+      "source": "remote",
+      "parameters": {
+        "base_url": "http://192.168.5.2:47190/v1",
+        "api_key": "[REDACTED]",
+        "provider": "openai",
+        "interface_type": "openai"
+      }
+    },
+    "response": {
+      "data": {
+        "id": "90d095d6-e49c-4132-b4df-1ac674952b0a",
+        "tenant_id": 10000,
+        "name": "deepseek-flash",
+        "display_name": "DeepSeek research d5b697a75e03",
+        "type": "KnowledgeQA",
+        "source": "remote",
+        "description": "",
+        "parameters": {
+          "base_url": "http://192.168.5.2:47190/v1",
+          "interface_type": "openai",
+          "embedding_parameters": {
+            "dimension": 0,
+            "truncate_prompt_tokens": "[REDACTED]",
+            "supports_dimension_override": false
+          },
+          "parameter_size": "",
+          "provider": "openai",
+          "supports_vision": false
+        },
+        "is_default": false,
+        "is_builtin": false,
+        "status": "active",
+        "created_at": "2026-11-09T09:55:36.9208981Z",
+        "updated_at": "2026-11-09T09:55:36.9208981Z",
+        "credentials": {
+          "api_key": "[REDACTED]",
+          "app_secret": "[REDACTED]"
+        },
+        "capabilities": {
+          "provider": "openai",
+          "api": "openai-completions",
+          "cataloged": false,
+          "reasoning": false,
+          "thinking_levels": [
+            "off",
+            "auto",
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "thinking_format": "openai",
+          "max_tokens_field": "[REDACTED]"
+        }
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794218136.902276,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/models",
+    "start": 1794218136.899185,
+    "end": 1794218136.902266,
+    "seconds": 0.003081083297729492,
+    "status": 201,
+    "request": {
+      "name": "nomic-embed-text",
+      "display_name": "Nomic research d5b697a75e03",
+      "type": "Embedding",
+      "source": "local",
+      "parameters": {
+        "base_url": "http://192.168.5.2:47191",
+        "embedding_parameters": {
+          "dimension": 768
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+        "tenant_id": 10000,
+        "name": "nomic-embed-text",
+        "display_name": "Nomic research d5b697a75e03",
+        "type": "Embedding",
+        "source": "local",
+        "description": "",
+        "parameters": {
+          "base_url": "http://192.168.5.2:47191",
+          "interface_type": "",
+          "embedding_parameters": {
+            "dimension": 768,
+            "truncate_prompt_tokens": "[REDACTED]",
+            "supports_dimension_override": false
+          },
+          "parameter_size": "",
+          "provider": "",
+          "supports_vision": false
+        },
+        "is_default": false,
+        "is_builtin": false,
+        "status": "downloading",
+        "created_at": "2026-11-09T09:55:36.9247381Z",
+        "updated_at": "2026-11-09T09:55:36.9247381Z",
+        "credentials": {
+          "api_key": "[REDACTED]",
+          "app_secret": "[REDACTED]"
+        }
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218136.930274,
+    "query": "SELECT id,name FROM knowledge_bases",
+    "database": "weknora",
+    "rows": [],
+    "label": "KB before"
+  },
+  {
+    "kind": "http",
+    "time": 1794218136.935488,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge-bases",
+    "start": 1794218136.930513,
+    "end": 1794218136.935474,
+    "seconds": 0.0049610137939453125,
+    "status": 201,
+    "request": {
+      "name": "Research d5b697a75e03",
+      "type": "document",
+      "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+      "summary_model_id": "90d095d6-e49c-4132-b4df-1ac674952b0a",
+      "chunking_config": {
+        "chunk_size": 512,
+        "chunk_overlap": 50
+      }
+    },
+    "response": {
+      "data": {
+        "asr_config": {
+          "enabled": false,
+          "language": "",
+          "model_id": ""
+        },
+        "auto_tag_config": null,
+        "capabilities": {
+          "faq": false,
+          "graph": false,
+          "keyword": true,
+          "vector": true,
+          "wiki": false
+        },
+        "chunk_count": 0,
+        "chunking_config": {
+          "chunk_overlap": 50,
+          "chunk_size": 512,
+          "separators": null
+        },
+        "created_at": "2026-11-09T09:55:36.956654683Z",
+        "creator_id": "a52c9aa9-5faf-4755-bc53-f5cc0d76b7dc",
+        "deleted_at": null,
+        "description": "",
+        "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+        "extract_config": null,
+        "faq_config": null,
+        "id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+        "image_processing_config": {
+          "model_id": ""
+        },
+        "indexing_strategy": {
+          "graph_enabled": false,
+          "keyword_enabled": true,
+          "vector_enabled": true,
+          "wiki_enabled": false
+        },
+        "is_pinned": false,
+        "is_processing": false,
+        "is_temporary": false,
+        "knowledge_count": 0,
+        "name": "Research d5b697a75e03",
+        "pinned_at": null,
+        "processing_count": 0,
+        "profile_config": null,
+        "question_generation_config": null,
+        "share_count": 0,
+        "storage_backend_id": "1c471cb5-a69a-4ab2-8c87-9d824c2e8e85",
+        "storage_config": {
+          "app_id": "",
+          "bucket_name": "",
+          "path_prefix": "",
+          "provider": "",
+          "region": "",
+          "secret_id": "[REDACTED]",
+          "secret_key": "[REDACTED]"
+        },
+        "storage_provider_config": {
+          "provider": "local"
+        },
+        "summary_model_id": "90d095d6-e49c-4132-b4df-1ac674952b0a",
+        "tenant_id": 10000,
+        "type": "document",
+        "updated_at": "2026-11-09T09:55:36.956654892Z",
+        "vector_store_engine_type": "postgres",
+        "vector_store_name": "System default",
+        "vector_store_source": "env",
+        "vector_store_status": "available",
+        "vlm_config": {
+          "api_key": "[REDACTED]",
+          "base_url": "",
+          "enabled": false,
+          "interface_type": "",
+          "model_id": "",
+          "model_name": ""
+        },
+        "wiki_config": null
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218136.964556,
+    "query": "SELECT id,name,embedding_model_id FROM knowledge_bases WHERE id='80c82224-e912-4a6c-bcf3-9da59d60830a'",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+        "name": "Research d5b697a75e03",
+        "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f"
+      }
+    ],
+    "label": "KB after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794218136.96485,
+    "case": "knowledge_base_database_write",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+          "name": "Research d5b697a75e03",
+          "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218136.990457,
+    "query": "SELECT id,parse_status FROM knowledges WHERE knowledge_base_id='80c82224-e912-4a6c-bcf3-9da59d60830a'",
+    "database": "weknora",
+    "rows": [],
+    "label": "knowledge before"
+  },
+  {
+    "kind": "http",
+    "time": 1794218137.000778,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge-bases/80c82224-e912-4a6c-bcf3-9da59d60830a/knowledge/file",
+    "start": 1794218136.990707,
+    "end": 1794218137.000756,
+    "seconds": 0.010049104690551758,
+    "status": 200,
+    "request": {
+      "files": [
+        {
+          "field": "file",
+          "name": "research-d5b697a75e03.txt",
+          "sha256": "1e4d3d68cd4ed9fee57cd66e017ef0c931ba8f00e1a05ae5a23d8ea32571954b"
+        }
+      ]
+    },
+    "response": {
+      "data": {
+        "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "tenant_id": 10000,
+        "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+        "tags": null,
+        "type": "file",
+        "title": "research-d5b697a75e03.txt",
+        "description": "",
+        "source": "",
+        "channel": "web",
+        "parse_status": "pending",
+        "pending_subtasks_count": 0,
+        "summary_status": "none",
+        "enable_status": "disabled",
+        "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+        "file_name": "research-d5b697a75e03.txt",
+        "folder_path": "",
+        "file_type": "txt",
+        "file_size": 151,
+        "file_hash": "423a96337732247ffad67b35087571a7",
+        "file_path": "resource://eNKNpib7SoQ_mxfdqsen2A",
+        "storage_size": 0,
+        "metadata": null,
+        "custom_metadata": {},
+        "last_faq_import_result": null,
+        "created_at": "2026-11-09T09:55:37.017251975Z",
+        "updated_at": "2026-11-09T09:55:37.017252058Z",
+        "processed_at": null,
+        "error_message": "",
+        "deleted_at": null,
+        "knowledge_base_name": ""
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794218137.003561,
+    "method": "GET",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge/8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+    "start": 1794218137.001038,
+    "end": 1794218137.003552,
+    "seconds": 0.002513885498046875,
+    "status": 200,
+    "request": null,
+    "response": {
+      "data": {
+        "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "tenant_id": 10000,
+        "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+        "tags": null,
+        "type": "file",
+        "title": "research-d5b697a75e03.txt",
+        "description": "",
+        "source": "",
+        "channel": "web",
+        "parse_status": "pending",
+        "pending_subtasks_count": 0,
+        "summary_status": "none",
+        "enable_status": "disabled",
+        "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+        "file_name": "research-d5b697a75e03.txt",
+        "folder_path": "",
+        "file_type": "txt",
+        "file_size": 151,
+        "file_hash": "423a96337732247ffad67b35087571a7",
+        "file_path": "resource://eNKNpib7SoQ_mxfdqsen2A",
+        "storage_size": 0,
+        "metadata": null,
+        "custom_metadata": {},
+        "last_faq_import_result": null,
+        "created_at": "2026-11-09T09:55:37.017251Z",
+        "updated_at": "2026-11-09T09:55:37.017252Z",
+        "processed_at": null,
+        "error_message": "",
+        "deleted_at": null,
+        "knowledge_base_name": ""
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794218141.01038,
+    "method": "GET",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge/8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+    "start": 1794218141.0048819,
+    "end": 1794218141.010368,
+    "seconds": 0.005486249923706055,
+    "status": 200,
+    "request": null,
+    "response": {
+      "data": {
+        "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "tenant_id": 10000,
+        "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+        "tags": null,
+        "type": "file",
+        "title": "research-d5b697a75e03.txt",
+        "description": "",
+        "source": "",
+        "channel": "web",
+        "parse_status": "finalizing",
+        "pending_subtasks_count": 1,
+        "summary_status": "processing",
+        "enable_status": "enabled",
+        "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+        "file_name": "research-d5b697a75e03.txt",
+        "folder_path": "",
+        "file_type": "txt",
+        "file_size": 151,
+        "file_hash": "423a96337732247ffad67b35087571a7",
+        "file_path": "resource://eNKNpib7SoQ_mxfdqsen2A",
+        "storage_size": 4985,
+        "metadata": null,
+        "custom_metadata": {},
+        "last_faq_import_result": null,
+        "created_at": "2026-11-09T09:55:37.017251Z",
+        "updated_at": "2026-11-09T09:55:38.426126Z",
+        "processed_at": "2026-11-09T09:55:37.64607Z",
+        "error_message": "",
+        "deleted_at": null,
+        "knowledge_base_name": ""
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794218145.019835,
+    "method": "GET",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge/8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+    "start": 1794218145.014962,
+    "end": 1794218145.019795,
+    "seconds": 0.0048329830169677734,
+    "status": 200,
+    "request": null,
+    "response": {
+      "data": {
+        "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "tenant_id": 10000,
+        "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+        "tags": null,
+        "type": "file",
+        "title": "research-d5b697a75e03.txt",
+        "description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+        "source": "",
+        "channel": "web",
+        "parse_status": "completed",
+        "pending_subtasks_count": 0,
+        "summary_status": "completed",
+        "profile": {
+          "gist": "研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。",
+          "topics": [
+            "研究库存审计",
+            "密封包检索代码",
+            "合成测试数据",
+            "研究案例记录"
+          ],
+          "doc_type": "审计记录",
+          "typical_question": "研究案例 d5b697a75e03 的密封包检索代码是什么？"
+        },
+        "enable_status": "enabled",
+        "embedding_model_id": "1aad51bb-8cb3-4e9e-8f46-a1a6a046eb8f",
+        "file_name": "research-d5b697a75e03.txt",
+        "folder_path": "",
+        "file_type": "txt",
+        "file_size": 151,
+        "file_hash": "423a96337732247ffad67b35087571a7",
+        "file_path": "resource://eNKNpib7SoQ_mxfdqsen2A",
+        "storage_size": 4985,
+        "metadata": null,
+        "custom_metadata": {},
+        "last_faq_import_result": null,
+        "created_at": "2026-11-09T09:55:37.017251Z",
+        "updated_at": "2026-11-09T09:55:41.186445Z",
+        "processed_at": "2026-11-09T09:55:41.186445Z",
+        "error_message": "",
+        "deleted_at": null,
+        "knowledge_base_name": ""
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218145.05506,
+    "query": "SELECT id,parse_status FROM knowledges WHERE id='8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2'",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "parse_status": "completed"
+      }
+    ],
+    "label": "knowledge after"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218145.083999,
+    "query": "SELECT id,knowledge_id,content FROM chunks WHERE knowledge_id='8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2'",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "content": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data."
+      },
+      {
+        "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+        "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+        "content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。"
+      }
+    ],
+    "label": "persisted chunks"
+  },
+  {
+    "kind": "http",
+    "time": 1794218145.123866,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge-search",
+    "start": 1794218145.084331,
+    "end": 1794218145.1238358,
+    "seconds": 0.0395047664642334,
+    "status": 200,
+    "request": {
+      "query": "What is the retrieval code for research case d5b697a75e03?",
+      "knowledge_base_ids": [
+        "80c82224-e912-4a6c-bcf3-9da59d60830a"
+      ],
+      "disable_keywords_match": true,
+      "match_count": 5
+    },
+    "response": {
+      "data": [
+        {
+          "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "content": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "chunk_index": 0,
+          "knowledge_title": "research-d5b697a75e03.txt",
+          "start_at": 0,
+          "end_at": 151,
+          "seq": 0,
+          "score": 0.7997646863933646,
+          "match_type": 0,
+          "sub_chunk_id": null,
+          "metadata": {},
+          "chunk_type": "text",
+          "parent_chunk_id": "",
+          "image_info": "",
+          "knowledge_filename": "research-d5b697a75e03.txt",
+          "knowledge_source": "",
+          "knowledge_channel": "web",
+          "matched_content": "research-d5b697a75e03.txt\nResearch inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.",
+          "knowledge_description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+          "source_locators": [
+            {
+              "type": "text",
+              "mapping": "exact",
+              "source_hash": "423a96337732247ffad67b35087571a7",
+              "end": 151,
+              "quote": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data."
+            }
+          ]
+        },
+        {
+          "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+          "content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "chunk_index": 1,
+          "knowledge_title": "research-d5b697a75e03.txt",
+          "start_at": 0,
+          "end_at": 0,
+          "seq": 1,
+          "score": 0.6161048847705427,
+          "match_type": 0,
+          "sub_chunk_id": null,
+          "metadata": {},
+          "chunk_type": "summary",
+          "parent_chunk_id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "image_info": "",
+          "knowledge_filename": "research-d5b697a75e03.txt",
+          "knowledge_source": "",
+          "knowledge_channel": "web",
+          "matched_content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a"
+        }
+      ],
+      "meta": {
+        "rerank": {
+          "applied": false,
+          "outcome": "no_model",
+          "threshold": 0.2,
+          "effective_threshold": 0.2,
+          "top_score": 0,
+          "candidate_count": 2,
+          "result_count": 2
+        }
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794218145.124236,
+    "case": "document_real_vector_retrieval",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "parse_status": "completed"
+        }
+      ],
+      "chunks": [
+        {
+          "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "content": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data."
+        },
+        {
+          "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。"
+        }
+      ],
+      "retrieval": [
+        {
+          "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "content": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "chunk_index": 0,
+          "knowledge_title": "research-d5b697a75e03.txt",
+          "start_at": 0,
+          "end_at": 151,
+          "seq": 0,
+          "score": 0.7997646863933646,
+          "match_type": 0,
+          "sub_chunk_id": null,
+          "metadata": {},
+          "chunk_type": "text",
+          "parent_chunk_id": "",
+          "image_info": "",
+          "knowledge_filename": "research-d5b697a75e03.txt",
+          "knowledge_source": "",
+          "knowledge_channel": "web",
+          "matched_content": "research-d5b697a75e03.txt\nResearch inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.",
+          "knowledge_description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+          "source_locators": [
+            {
+              "type": "text",
+              "mapping": "exact",
+              "source_hash": "423a96337732247ffad67b35087571a7",
+              "end": 151,
+              "quote": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data."
+            }
+          ]
+        },
+        {
+          "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+          "content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "chunk_index": 1,
+          "knowledge_title": "research-d5b697a75e03.txt",
+          "start_at": 0,
+          "end_at": 0,
+          "seq": 1,
+          "score": 0.6161048847705427,
+          "match_type": 0,
+          "sub_chunk_id": null,
+          "metadata": {},
+          "chunk_type": "summary",
+          "parent_chunk_id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "image_info": "",
+          "knowledge_filename": "research-d5b697a75e03.txt",
+          "knowledge_source": "",
+          "knowledge_channel": "web",
+          "matched_content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794218145.128288,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/sessions",
+    "start": 1794218145.124479,
+    "end": 1794218145.128281,
+    "seconds": 0.003802061080932617,
+    "status": 201,
+    "request": {
+      "title": "Research d5b697a75e03"
+    },
+    "response": {
+      "data": {
+        "id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+        "title": "Research d5b697a75e03",
+        "description": "",
+        "tenant_id": 10000,
+        "kind": "",
+        "user_id": "a52c9aa9-5faf-4755-bc53-f5cc0d76b7dc",
+        "owner_auth_source": "web",
+        "is_pinned": false,
+        "created_at": "2026-11-09T09:55:45.150039979Z",
+        "updated_at": "2026-11-09T09:55:45.150040021Z",
+        "deleted_at": null
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218145.154263,
+    "query": "SELECT id,role,content FROM messages WHERE session_id='4d6776c7-aa93-4b31-af55-2f73d97b2d5a'",
+    "database": "weknora",
+    "rows": [],
+    "label": "messages before"
+  },
+  {
+    "kind": "http",
+    "time": 1794218148.461086,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge-chat/4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+    "start": 1794218145.154609,
+    "end": 1794218148.46097,
+    "seconds": 3.306360960006714,
+    "status": 200,
+    "request": {
+      "query": "What is the retrieval code for research case d5b697a75e03? Cite the source document.",
+      "knowledge_base_ids": [
+        "80c82224-e912-4a6c-bcf3-9da59d60830a"
+      ],
+      "summary_model_id": "90d095d6-e49c-4132-b4df-1ac674952b0a",
+      "disable_title": true,
+      "reasoning_effort": "low"
+    },
+    "response": "event:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"agent_query\",\"content\":\"\",\"done\":true,\"session_id\":\"4d6776c7-aa93-4b31-af55-2f73d97b2d5a\",\"assistant_message_id\":\"7a1b11a2-4ac8-4c60-8001-2d6e7551747b\",\"data\":{\"assistant_created_at\":\"2026-11-09T09:55:45.182992062Z\",\"assistant_message_id\":\"7a1b11a2-4ac8-4c60-8001-2d6e7551747b\",\"session_id\":\"4d6776c7-aa93-4b31-af55-2f73d97b2d5a\",\"user_created_at\":\"2026-11-09T09:55:45.181877604Z\",\"user_message_id\":\"7c80737d-1ba5-4fc6-91d5-2fa6988c6948\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"tool_call\",\"content\":\"Calling tool: query_understand\",\"done\":false,\"data\":{\"arguments\":{\"query\":\"What is the retrieval code for research case d5b697a75e03? Cite the source document.\"},\"tool_call_id\":\"559f6e16-026b-4eff-839e-edec7e47b676\",\"tool_name\":\"query_understand\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"tool_result\",\"content\":\"\",\"done\":false,\"data\":{\"duration_ms\":1725,\"error\":\"\",\"output\":\"已完成问题理解\",\"success\":true,\"tool_call_id\":\"559f6e16-026b-4eff-839e-edec7e47b676\",\"tool_name\":\"query_understand\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"tool_call\",\"content\":\"Calling tool: knowledge_search\",\"done\":false,\"data\":{\"arguments\":{\"query\":\"What is the retrieval code for research case d5b697a75e03, and cite the source document?\",\"search_source\":\"knowledge\"},\"tool_call_id\":\"68afe199-1d61-467f-9869-b9ab83fe182d\",\"tool_name\":\"knowledge_search\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"tool_result\",\"content\":\"\",\"done\":false,\"data\":{\"candidate_count\":0,\"count\":2,\"doc_count\":2,\"duration_ms\":206,\"error\":\"\",\"output\":\"检索到 2 条相关内容\",\"search_source\":\"knowledge\",\"success\":true,\"tool_call_id\":\"68afe199-1d61-467f-9869-b9ab83fe182d\",\"tool_name\":\"knowledge_search\",\"web_count\":0}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"references\",\"content\":\"\",\"done\":false,\"knowledge_references\":[{\"id\":\"186aa4ca-b23a-4f61-8473-c028b37aec43\",\"content\":\"Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.\",\"knowledge_id\":\"8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2\",\"chunk_index\":0,\"knowledge_title\":\"research-d5b697a75e03.txt\",\"start_at\":0,\"end_at\":151,\"seq\":0,\"score\":0.7584897975255633,\"match_type\":0,\"sub_chunk_id\":null,\"metadata\":{},\"chunk_type\":\"text\",\"parent_chunk_id\":\"\",\"image_info\":\"\",\"knowledge_filename\":\"research-d5b697a75e03.txt\",\"knowledge_source\":\"\",\"knowledge_channel\":\"web\",\"matched_content\":\"research-d5b697a75e03.txt\\nResearch inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.\",\"knowledge_description\":\"该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。\",\"knowledge_base_id\":\"80c82224-e912-4a6c-bcf3-9da59d60830a\",\"source_locators\":[{\"type\":\"text\",\"mapping\":\"exact\",\"source_hash\":\"423a96337732247ffad67b35087571a7\",\"end\":151,\"quote\":\"Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.\"}]},{\"id\":\"c424e301-6830-4202-9dbe-e4746746e34f\",\"content\":\"# Summary\\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\\n\\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。\",\"knowledge_id\":\"8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2\",\"chunk_index\":1,\"knowledge_title\":\"research-d5b697a75e03.txt\",\"start_at\":0,\"end_at\":0,\"seq\":1,\"score\":0.5888445019703418,\"match_type\":0,\"sub_chunk_id\":null,\"metadata\":{},\"chunk_type\":\"summary\",\"parent_chunk_id\":\"186aa4ca-b23a-4f61-8473-c028b37aec43\",\"image_info\":\"\",\"knowledge_filename\":\"research-d5b697a75e03.txt\",\"knowledge_source\":\"\",\"knowledge_channel\":\"web\",\"matched_content\":\"# Summary\\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\\n\\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。\",\"knowledge_description\":\"该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。\",\"knowledge_base_id\":\"80c82224-e912-4a6c-bcf3-9da59d60830a\"}],\"data\":{\"references\":[{\"id\":\"186aa4ca-b23a-4f61-8473-c028b37aec43\",\"content\":\"Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.\",\"knowledge_id\":\"8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2\",\"chunk_index\":0,\"knowledge_title\":\"research-d5b697a75e03.txt\",\"start_at\":0,\"end_at\":151,\"seq\":0,\"score\":0.7584897975255633,\"match_type\":0,\"sub_chunk_id\":null,\"metadata\":{},\"chunk_type\":\"text\",\"parent_chunk_id\":\"\",\"image_info\":\"\",\"knowledge_filename\":\"research-d5b697a75e03.txt\",\"knowledge_source\":\"\",\"knowledge_channel\":\"web\",\"matched_content\":\"research-d5b697a75e03.txt\\nResearch inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.\",\"knowledge_description\":\"该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。\",\"knowledge_base_id\":\"80c82224-e912-4a6c-bcf3-9da59d60830a\",\"source_locators\":[{\"type\":\"text\",\"mapping\":\"exact\",\"source_hash\":\"423a96337732247ffad67b35087571a7\",\"end\":151,\"quote\":\"Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.\"}]},{\"id\":\"c424e301-6830-4202-9dbe-e4746746e34f\",\"content\":\"# Summary\\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\\n\\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。\",\"knowledge_id\":\"8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2\",\"chunk_index\":1,\"knowledge_title\":\"research-d5b697a75e03.txt\",\"start_at\":0,\"end_at\":0,\"seq\":1,\"score\":0.5888445019703418,\"match_type\":0,\"sub_chunk_id\":null,\"metadata\":{},\"chunk_type\":\"summary\",\"parent_chunk_id\":\"186aa4ca-b23a-4f61-8473-c028b37aec43\",\"image_info\":\"\",\"knowledge_filename\":\"research-d5b697a75e03.txt\",\"knowledge_source\":\"\",\"knowledge_channel\":\"web\",\"matched_content\":\"# Summary\\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\\n\\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。\",\"knowledge_description\":\"该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。\",\"knowledge_base_id\":\"80c82224-e912-4a6c-bcf3-9da59d60830a\"}]}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\"The\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" use\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\"r asks\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" fo\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\"r the\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" retrieval\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" code\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\".\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" The\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" document\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" states\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" it\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\".\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" Cite\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\" \",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\"\\u003ckb doc=\\\"research-d5b697a75e03.txt\\\" chunk_id=\\\"186aa4ca-b23a-4f61-8473-c028b37aec43\\\" kb_id=\\\"80c82224-e912-4a6c-bcf3-9da59d60830a\\\" /\\u003e.\",\"done\":false,\"data\":{\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"thinking\",\"content\":\"\",\"done\":true,\"data\":{\"completed_at\":1794218148,\"duration_ms\":197,\"event_id\":\"579879bd-thinking\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"Research\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" case\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" \",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"d5\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"b\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"697\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"a\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"75\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"e\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"03\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" has\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" the\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" retrieval\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" code\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" **\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"VA\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"ULT\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"-\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"5\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"ea\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"22\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"af\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"767\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"cf\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"4\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"e\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"**\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" fo\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"r its\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" sealed\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" package\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\".\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" The\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" record\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" also\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" notes\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" that\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" this\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" is\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" synthetic\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" test\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" data\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\",\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" not\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" real\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" business\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" data\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\".\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\" \",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\\u003ckb doc=\\\"research-d5b697a75e03.txt\\\" chunk_id=\\\"186aa4ca-b23a-4f61-8473-c028b37aec43\\\" kb_id=\\\"80c82224-e912-4a6c-bcf3-9da59d60830a\\\" /\\u003e\",\"done\":false,\"data\":{\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"answer\",\"content\":\"\",\"done\":true,\"data\":{\"completed_at\":1794218148,\"duration_ms\":236,\"event_id\":\"6dfb4caa-answer\"}}\n\nevent:message\ndata:{\"id\":\"266e6fc7-acbf-4973-896d-c007c35e7106\",\"response_type\":\"complete\",\"content\":\"\",\"done\":true,\"data\":{\"final_content\":\"Research case d5b697a75e03 has the retrieval code **VAULT-5ea22af767cf4e** for its sealed package. The record also notes that this is synthetic test data, not real business data. \\u003ckb doc=\\\"research-d5b697a75e03.txt\\\" chunk_id=\\\"186aa4ca-b23a-4f61-8473-c028b37aec43\\\" kb_id=\\\"80c82224-e912-4a6c-bcf3-9da59d60830a\\\" /\\u003e\",\"total_duration_ms\":0,\"total_steps\":0}}\n\n"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218148.50091,
+    "query": "SELECT id,role,content FROM messages WHERE session_id='4d6776c7-aa93-4b31-af55-2f73d97b2d5a'",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "7a1b11a2-4ac8-4c60-8001-2d6e7551747b",
+        "role": "assistant",
+        "content": "Research case d5b697a75e03 has the retrieval code **VAULT-5ea22af767cf4e** for its sealed package. The record also notes that this is synthetic test data, not real business data. <kb doc=\"research-d5b697a75e03.txt\" chunk_id=\"186aa4ca-b23a-4f61-8473-c028b37aec43\" kb_id=\"80c82224-e912-4a6c-bcf3-9da59d60830a\" />"
+      },
+      {
+        "id": "7c80737d-1ba5-4fc6-91d5-2fa6988c6948",
+        "role": "user",
+        "content": "What is the retrieval code for research case d5b697a75e03? Cite the source document."
+      }
+    ],
+    "label": "messages after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794218148.501385,
+    "case": "rag_answer_and_persisted_message",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": "7a1b11a2-4ac8-4c60-8001-2d6e7551747b",
+          "role": "assistant",
+          "content": "Research case d5b697a75e03 has the retrieval code **VAULT-5ea22af767cf4e** for its sealed package. The record also notes that this is synthetic test data, not real business data. <kb doc=\"research-d5b697a75e03.txt\" chunk_id=\"186aa4ca-b23a-4f61-8473-c028b37aec43\" kb_id=\"80c82224-e912-4a6c-bcf3-9da59d60830a\" />"
+        },
+        {
+          "id": "7c80737d-1ba5-4fc6-91d5-2fa6988c6948",
+          "role": "user",
+          "content": "What is the retrieval code for research case d5b697a75e03? Cite the source document."
+        }
+      ],
+      "expected_fact": "VAULT-5ea22af767cf4e"
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794218148.5017128,
+    "service": "postgres",
+    "action": "stop"
+  },
+  {
+    "kind": "http",
+    "time": 1794218148.734378,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/sessions",
+    "start": 1794218148.732594,
+    "end": 1794218148.7343712,
+    "seconds": 0.0017771720886230469,
+    "status": 401,
+    "request": {
+      "title": "Fault-d5b697a75e03"
+    },
+    "response": {
+      "error": "Unauthorized: invalid or expired token"
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794218150.8935401,
+    "service": "postgres",
+    "action": "start"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218150.9204621,
+    "query": "SELECT id,title FROM sessions WHERE title='Fault-d5b697a75e03'",
+    "database": "weknora",
+    "rows": [],
+    "label": "no phantom session"
+  },
+  {
+    "kind": "http",
+    "time": 1794218150.92473,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/sessions",
+    "start": 1794218150.920867,
+    "end": 1794218150.924723,
+    "seconds": 0.0038559436798095703,
+    "status": 201,
+    "request": {
+      "title": "Recovered-d5b697a75e03"
+    },
+    "response": {
+      "data": {
+        "id": "ae799e7a-72a8-4821-90cc-772caf7bdc95",
+        "title": "Recovered-d5b697a75e03",
+        "description": "",
+        "tenant_id": 10000,
+        "kind": "",
+        "user_id": "a52c9aa9-5faf-4755-bc53-f5cc0d76b7dc",
+        "owner_auth_source": "web",
+        "is_pinned": false,
+        "created_at": "2026-11-09T09:55:50.947176815Z",
+        "updated_at": "2026-11-09T09:55:50.947176857Z",
+        "deleted_at": null
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794218150.9494798,
+    "query": "SELECT id,title FROM sessions WHERE id='ae799e7a-72a8-4821-90cc-772caf7bdc95'",
+    "database": "weknora",
+    "rows": [
+      {
+        "id": "ae799e7a-72a8-4821-90cc-772caf7bdc95",
+        "title": "Recovered-d5b697a75e03"
+      }
+    ],
+    "label": "recovered session"
+  },
+  {
+    "kind": "verified",
+    "time": 1794218150.9499211,
+    "case": "database_outage_write_and_recovery",
+    "facts": {
+      "phantom": [],
+      "after": [
+        {
+          "id": "ae799e7a-72a8-4821-90cc-772caf7bdc95",
+          "title": "Recovered-d5b697a75e03"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "restart",
+    "time": 1794218150.9502132,
+    "service": "api"
+  },
+  {
+    "kind": "http",
+    "time": 1794218153.1905541,
+    "method": "GET",
+    "url": "http://127.0.0.1:47201/api/v1/sessions/4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+    "start": 1794218153.178404,
+    "end": 1794218153.190542,
+    "seconds": 0.012137889862060547,
+    "status": 200,
+    "request": null,
+    "response": {
+      "data": {
+        "id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+        "title": "Research d5b697a75e03",
+        "description": "",
+        "tenant_id": 10000,
+        "kind": "",
+        "user_id": "a52c9aa9-5faf-4755-bc53-f5cc0d76b7dc",
+        "owner_auth_source": "web",
+        "is_pinned": false,
+        "last_request_state": {
+          "agent_enabled": false,
+          "model_id": "90d095d6-e49c-4132-b4df-1ac674952b0a",
+          "reasoning_effort": "low",
+          "knowledge_base_ids": [
+            "80c82224-e912-4a6c-bcf3-9da59d60830a"
+          ],
+          "local_browser_enabled": false,
+          "web_search_enabled": false
+        },
+        "created_at": "2026-11-09T09:55:45.150039Z",
+        "updated_at": "2026-11-09T09:55:45.180371Z",
+        "deleted_at": null
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794218153.245885,
+    "method": "POST",
+    "url": "http://127.0.0.1:47201/api/v1/knowledge-search",
+    "start": 1794218153.1916559,
+    "end": 1794218153.245858,
+    "seconds": 0.05420207977294922,
+    "status": 200,
+    "request": {
+      "query": "retrieval code research case d5b697a75e03",
+      "knowledge_base_ids": [
+        "80c82224-e912-4a6c-bcf3-9da59d60830a"
+      ],
+      "disable_keywords_match": true
+    },
+    "response": {
+      "data": [
+        {
+          "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "content": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "chunk_index": 0,
+          "knowledge_title": "research-d5b697a75e03.txt",
+          "start_at": 0,
+          "end_at": 151,
+          "seq": 0,
+          "score": 0.80085297678675,
+          "match_type": 0,
+          "sub_chunk_id": null,
+          "metadata": {},
+          "chunk_type": "text",
+          "parent_chunk_id": "",
+          "image_info": "",
+          "knowledge_filename": "research-d5b697a75e03.txt",
+          "knowledge_source": "",
+          "knowledge_channel": "web",
+          "matched_content": "research-d5b697a75e03.txt\nResearch inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.",
+          "knowledge_description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+          "source_locators": [
+            {
+              "type": "text",
+              "mapping": "exact",
+              "source_hash": "423a96337732247ffad67b35087571a7",
+              "end": 151,
+              "quote": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data."
+            }
+          ]
+        },
+        {
+          "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+          "content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "chunk_index": 1,
+          "knowledge_title": "research-d5b697a75e03.txt",
+          "start_at": 0,
+          "end_at": 0,
+          "seq": 1,
+          "score": 0.6323368553527803,
+          "match_type": 0,
+          "sub_chunk_id": null,
+          "metadata": {},
+          "chunk_type": "summary",
+          "parent_chunk_id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "image_info": "",
+          "knowledge_filename": "research-d5b697a75e03.txt",
+          "knowledge_source": "",
+          "knowledge_channel": "web",
+          "matched_content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a"
+        }
+      ],
+      "meta": {
+        "rerank": {
+          "applied": false,
+          "outcome": "no_model",
+          "threshold": 0.2,
+          "effective_threshold": 0.2,
+          "top_score": 0,
+          "candidate_count": 2,
+          "result_count": 2
+        }
+      },
+      "success": true
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794218153.246379,
+    "case": "restart_preserves_knowledge_and_session",
+    "facts": {
+      "session_id": "4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+      "retrieval": [
+        {
+          "id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "content": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "chunk_index": 0,
+          "knowledge_title": "research-d5b697a75e03.txt",
+          "start_at": 0,
+          "end_at": 151,
+          "seq": 0,
+          "score": 0.80085297678675,
+          "match_type": 0,
+          "sub_chunk_id": null,
+          "metadata": {},
+          "chunk_type": "text",
+          "parent_chunk_id": "",
+          "image_info": "",
+          "knowledge_filename": "research-d5b697a75e03.txt",
+          "knowledge_source": "",
+          "knowledge_channel": "web",
+          "matched_content": "research-d5b697a75e03.txt\nResearch inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data.",
+          "knowledge_description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a",
+          "source_locators": [
+            {
+              "type": "text",
+              "mapping": "exact",
+              "source_hash": "423a96337732247ffad67b35087571a7",
+              "end": 151,
+              "quote": "Research inventory audit. The sealed package for research case d5b697a75e03 has retrieval code VAULT-5ea22af767cf4e. The record is synthetic test data."
+            }
+          ]
+        },
+        {
+          "id": "c424e301-6830-4202-9dbe-e4746746e34f",
+          "content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_id": "8d4b2e16-b54f-4bc8-9f53-072ab2e9e6a2",
+          "chunk_index": 1,
+          "knowledge_title": "research-d5b697a75e03.txt",
+          "start_at": 0,
+          "end_at": 0,
+          "seq": 1,
+          "score": 0.6323368553527803,
+          "match_type": 0,
+          "sub_chunk_id": null,
+          "metadata": {},
+          "chunk_type": "summary",
+          "parent_chunk_id": "186aa4ca-b23a-4f61-8473-c028b37aec43",
+          "image_info": "",
+          "knowledge_filename": "research-d5b697a75e03.txt",
+          "knowledge_source": "",
+          "knowledge_channel": "web",
+          "matched_content": "# Summary\n研究库存审计记录：案例 d5b697a75e03 的密封包检索代码为 VAULT-5ea22af767cf4e，属合成测试数据。\n\n该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_description": "该文档是一则研究库存审计的记录条目，涉及研究案例 d5b697a75e03。文中说明该案例的密封包配有检索代码 VAULT-5ea22af767cf4e，用于在审计过程中定位和调取该密封包。文档同时声明该记录属于合成测试数据，并非真实业务数据，因此仅适用于测试或流程验证用途。",
+          "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a"
+        }
+      ]
+    }
+  }
+]

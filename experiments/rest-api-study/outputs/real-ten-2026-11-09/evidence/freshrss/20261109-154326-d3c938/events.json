@@ -1,0 +1,862 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794210206.890223,
+    "commit": "08f97bd497ace733c151ea1c709d85cd5b65cc53",
+    "release": "1.30.4",
+    "source_nonblank_lines": 36987,
+    "domain": "多用户 RSS 聚合阅读",
+    "entities": "user / category / feed / entry / reading state"
+  },
+  {
+    "kind": "image",
+    "time": 1794210206.934159,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210207.106974,
+    "role": "input-origin",
+    "name": "rt-freshrss-20261109-154326-d3c938-input-origin",
+    "id": "54bc730eb1f812f816d0ee636c6ae68df014594054e433bfd654ee6312736920",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {}
+  },
+  {
+    "kind": "synthetic_input_origin",
+    "time": 1794210207.107156,
+    "hostname": "origin.test",
+    "files": {
+      "feed.xml": "ba9e1953468e56e025769aae437e5dc01e0485d36adbc70490c37e8b58b9d0c2",
+      "recovery.xml": "f2cf511dc10f7b5a7d785bc16792402c4779d5e1bc004682805bc7f3b92d536b"
+    },
+    "purpose": "test-owned HTML/RSS input; original application fetches and persists it"
+  },
+  {
+    "kind": "image",
+    "time": 1794210207.1188219,
+    "reference": "freshrss/freshrss:1.30.4",
+    "id": "sha256:af44385229541bee24aa9148d0ff8f3b40e095373c63a2c0f74e09a27d3c59df",
+    "repo_digests": [
+      "freshrss/freshrss@sha256:af44385229541bee24aa9148d0ff8f3b40e095373c63a2c0f74e09a27d3c59df"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-10-21T20:46:14.278Z",
+      "org.opencontainers.image.description": "A free, self-hostable news aggregator…",
+      "org.opencontainers.image.documentation": "https://freshrss.github.io/FreshRSS/",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "08f97bd497ace733c151ea1c709d85cd5b65cc53",
+      "org.opencontainers.image.source": "https://github.com/FreshRSS/FreshRSS",
+      "org.opencontainers.image.title": "FreshRSS",
+      "org.opencontainers.image.url": "https://freshrss.org/",
+      "org.opencontainers.image.vendor": "FreshRSS",
+      "org.opencontainers.image.version": "1.30.4"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210207.2442071,
+    "role": "app",
+    "name": "rt-freshrss-20261109-154326-d3c938-app",
+    "id": "86b5178d316ecf2ac451a675810b61ed715a80cc157fe639108db723375805f9",
+    "image_id": "sha256:af44385229541bee24aa9148d0ff8f3b40e095373c63a2c0f74e09a27d3c59df",
+    "port": 80,
+    "environment": {
+      "INTERNAL_HOST_ALLOWLIST": "origin.test:8000",
+      "TZ": "UTC"
+    },
+    "volumes": {
+      "rt-freshrss-20261109-154326-d3c938-data": {
+        "bind": "/var/www/FreshRSS/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210210.694958,
+    "start": 1794210210.663452,
+    "end": 1794210210.694928,
+    "seconds": 0.03147602081298828,
+    "method": "POST",
+    "url": "http://127.0.0.1:46906/api/greader.php/accounts/ClientLogin",
+    "status": 200,
+    "request": {
+      "Email": "coverage",
+      "Passwd": "[REDACTED]"
+    },
+    "response": "[REDACTED_AUTH_RESPONSE]"
+  },
+  {
+    "kind": "http",
+    "time": 1794210210.6974201,
+    "start": 1794210210.695177,
+    "end": 1794210210.697408,
+    "seconds": 0.0022308826446533203,
+    "method": "GET",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/token",
+    "status": 200,
+    "request": null,
+    "response": "[REDACTED_AUTH_RESPONSE]"
+  },
+  {
+    "kind": "verified",
+    "time": 1794210210.6975439,
+    "case": "official_install_and_api_login",
+    "facts": {
+      "note": "CLI bootstrap and credentials are not business DB acceptance"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210210.7105331,
+    "engine": "SQLite",
+    "volume": "rt-freshrss-20261109-154326-d3c938-data",
+    "file": "users/coverage/db.sqlite",
+    "queries": {
+      "category": "select id,name from category order by id",
+      "feed": "select id,url,name,category from feed order by id",
+      "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210210.849202,
+    "label": "subscribe_before",
+    "value": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Uncategorized"
+        }
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "name": "FreshRSS releases",
+          "category": 1
+        }
+      ],
+      "entry": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210210.882328,
+    "start": 1794210210.849371,
+    "end": 1794210210.882299,
+    "seconds": 0.0329279899597168,
+    "method": "POST",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/subscription/quickadd",
+    "status": 200,
+    "request": {
+      "T": "[REDACTED]",
+      "quickadd": "http://origin.test:8000/feed.xml"
+    },
+    "response": {
+      "numResults": 1,
+      "query": "http://origin.test:8000/feed.xml",
+      "streamId": "feed/2",
+      "streamName": "Research feed"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210210.894837,
+    "engine": "SQLite",
+    "volume": "rt-freshrss-20261109-154326-d3c938-data",
+    "file": "users/coverage/db.sqlite",
+    "queries": {
+      "category": "select id,name from category order by id",
+      "feed": "select id,url,name,category from feed order by id",
+      "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210211.030108,
+    "label": "subscribe_after",
+    "value": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Uncategorized"
+        }
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "name": "FreshRSS releases",
+          "category": 1
+        },
+        {
+          "id": 2,
+          "url": "http://origin.test:8000/feed.xml",
+          "name": "Research feed",
+          "category": 1
+        }
+      ],
+      "entry": [
+        {
+          "id": 1794210210916195,
+          "id_feed": 2,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 0,
+          "is_favorite": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210211.030287,
+    "case": "subscribe_and_fetch_article",
+    "facts": {
+      "state_labels": [
+        "subscribe_before",
+        "subscribe_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210211.033869,
+    "start": 1794210211.030391,
+    "end": 1794210211.033834,
+    "seconds": 0.003443002700805664,
+    "method": "POST",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/subscription/edit",
+    "status": 200,
+    "request": {
+      "T": "[REDACTED]",
+      "ac": "edit",
+      "s": "feed/2",
+      "a": "user/-/label/Research"
+    },
+    "response": "OK"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210211.046276,
+    "engine": "SQLite",
+    "volume": "rt-freshrss-20261109-154326-d3c938-data",
+    "file": "users/coverage/db.sqlite",
+    "queries": {
+      "category": "select id,name from category order by id",
+      "feed": "select id,url,name,category from feed order by id",
+      "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210211.17699,
+    "label": "category_after",
+    "value": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Uncategorized"
+        },
+        {
+          "id": 2,
+          "name": "Research"
+        }
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "name": "FreshRSS releases",
+          "category": 1
+        },
+        {
+          "id": 2,
+          "url": "http://origin.test:8000/feed.xml",
+          "name": "Research feed",
+          "category": 2
+        }
+      ],
+      "entry": [
+        {
+          "id": 1794210210916195,
+          "id_feed": 2,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 0,
+          "is_favorite": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210211.177214,
+    "case": "move_feed_to_category",
+    "facts": {
+      "state_labels": [
+        "subscribe_after",
+        "category_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210211.1802602,
+    "start": 1794210211.177346,
+    "end": 1794210211.180233,
+    "seconds": 0.0028870105743408203,
+    "method": "POST",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/edit-tag",
+    "status": 200,
+    "request": {
+      "T": "[REDACTED]",
+      "i": "1794210210916195",
+      "a": "user/-/state/com.google/read"
+    },
+    "response": "OK"
+  },
+  {
+    "kind": "http",
+    "time": 1794210211.182623,
+    "start": 1794210211.1804569,
+    "end": 1794210211.1826031,
+    "seconds": 0.0021462440490722656,
+    "method": "POST",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/edit-tag",
+    "status": 200,
+    "request": {
+      "T": "[REDACTED]",
+      "i": "1794210210916195",
+      "a": "user/-/state/com.google/starred"
+    },
+    "response": "OK"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210211.195518,
+    "engine": "SQLite",
+    "volume": "rt-freshrss-20261109-154326-d3c938-data",
+    "file": "users/coverage/db.sqlite",
+    "queries": {
+      "category": "select id,name from category order by id",
+      "feed": "select id,url,name,category from feed order by id",
+      "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210211.324661,
+    "label": "read_after",
+    "value": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Uncategorized"
+        },
+        {
+          "id": 2,
+          "name": "Research"
+        }
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "name": "FreshRSS releases",
+          "category": 1
+        },
+        {
+          "id": 2,
+          "url": "http://origin.test:8000/feed.xml",
+          "name": "Research feed",
+          "category": 2
+        }
+      ],
+      "entry": [
+        {
+          "id": 1794210210916195,
+          "id_feed": 2,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 1,
+          "is_favorite": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210211.324893,
+    "case": "read_and_star_article",
+    "facts": {
+      "state_labels": [
+        "category_after",
+        "read_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210211.3270369,
+    "start": 1794210211.3250299,
+    "end": 1794210211.327008,
+    "seconds": 0.001978158950805664,
+    "method": "POST",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/subscription/edit",
+    "status": 400,
+    "request": {
+      "T": "[REDACTED]",
+      "ac": "unsupported-action",
+      "s": "feed/2"
+    },
+    "response": "Bad Request!"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210211.339917,
+    "engine": "SQLite",
+    "volume": "rt-freshrss-20261109-154326-d3c938-data",
+    "file": "users/coverage/db.sqlite",
+    "queries": {
+      "category": "select id,name from category order by id",
+      "feed": "select id,url,name,category from feed order by id",
+      "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210211.472529,
+    "label": "invalid_after",
+    "value": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Uncategorized"
+        },
+        {
+          "id": 2,
+          "name": "Research"
+        }
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "name": "FreshRSS releases",
+          "category": 1
+        },
+        {
+          "id": 2,
+          "url": "http://origin.test:8000/feed.xml",
+          "name": "Research feed",
+          "category": 2
+        }
+      ],
+      "entry": [
+        {
+          "id": 1794210210916195,
+          "id_feed": 2,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 1,
+          "is_favorite": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210211.4727502,
+    "case": "invalid_subscription_action_no_write",
+    "facts": {
+      "state_labels": [
+        "read_after",
+        "invalid_after"
+      ]
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794210211.484575,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210211.5787258,
+    "role": "db-lock",
+    "name": "rt-freshrss-20261109-154326-d3c938-db-lock",
+    "id": "d29ddd8690f0138a5e756db73293c48c0107d3c6642d17838746e99834ff79c1",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-freshrss-20261109-154326-d3c938-data": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794210211.791133,
+    "dependency": "SQLite",
+    "action": "BEGIN IMMEDIATE external write lock",
+    "container": "d29ddd8690f0138a5e756db73293c48c0107d3c6642d17838746e99834ff79c1"
+  },
+  {
+    "kind": "http",
+    "time": 1794210273.580828,
+    "start": 1794210211.791803,
+    "end": 1794210273.5807428,
+    "seconds": 61.78893995285034,
+    "method": "POST",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/subscription/quickadd",
+    "status": 200,
+    "request": {
+      "T": "[REDACTED]",
+      "quickadd": "http://origin.test:8000/recovery.xml"
+    },
+    "response": {
+      "numResults": 0,
+      "error": "Feed not added! http://origin.test:8000/recovery.xml"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210273.6157088,
+    "engine": "SQLite",
+    "volume": "rt-freshrss-20261109-154326-d3c938-data",
+    "file": "users/coverage/db.sqlite",
+    "queries": {
+      "category": "select id,name from category order by id",
+      "feed": "select id,url,name,category from feed order by id",
+      "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210273.7638242,
+    "label": "locked_after",
+    "value": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Uncategorized"
+        },
+        {
+          "id": 2,
+          "name": "Research"
+        }
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "name": "FreshRSS releases",
+          "category": 1
+        },
+        {
+          "id": 2,
+          "url": "http://origin.test:8000/feed.xml",
+          "name": "Research feed",
+          "category": 2
+        }
+      ],
+      "entry": [
+        {
+          "id": 1794210210916195,
+          "id_feed": 2,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 1,
+          "is_favorite": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794210275.837784,
+    "dependency": "SQLite",
+    "action": "external lock process stopped; rollback releases lock"
+  },
+  {
+    "kind": "verified",
+    "time": 1794210275.838091,
+    "case": "database_lock_reports_business_error",
+    "facts": {
+      "note": "HTTP 200 with numResults=0 and error is business failure",
+      "state_labels": [
+        "invalid_after",
+        "locked_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210275.847887,
+    "start": 1794210275.8383229,
+    "end": 1794210275.8478541,
+    "seconds": 0.009531259536743164,
+    "method": "POST",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/subscription/quickadd",
+    "status": 200,
+    "request": {
+      "T": "[REDACTED]",
+      "quickadd": "http://origin.test:8000/recovery.xml"
+    },
+    "response": {
+      "numResults": 1,
+      "query": "http://origin.test:8000/recovery.xml",
+      "streamId": "feed/3",
+      "streamName": "Recovery feed"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210275.8656619,
+    "engine": "SQLite",
+    "volume": "rt-freshrss-20261109-154326-d3c938-data",
+    "file": "users/coverage/db.sqlite",
+    "queries": {
+      "category": "select id,name from category order by id",
+      "feed": "select id,url,name,category from feed order by id",
+      "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210276.004597,
+    "label": "recovery_after",
+    "value": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Uncategorized"
+        },
+        {
+          "id": 2,
+          "name": "Research"
+        }
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "name": "FreshRSS releases",
+          "category": 1
+        },
+        {
+          "id": 2,
+          "url": "http://origin.test:8000/feed.xml",
+          "name": "Research feed",
+          "category": 2
+        },
+        {
+          "id": 3,
+          "url": "http://origin.test:8000/recovery.xml",
+          "name": "Recovery feed",
+          "category": 1
+        }
+      ],
+      "entry": [
+        {
+          "id": 1794210210916195,
+          "id_feed": 2,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 1,
+          "is_favorite": 1
+        },
+        {
+          "id": 1794210275903804,
+          "id_feed": 3,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 0,
+          "is_favorite": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210276.004828,
+    "case": "database_lock_recovery",
+    "facts": {
+      "state_labels": [
+        "locked_after",
+        "recovery_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210277.245156,
+    "start": 1794210277.231931,
+    "end": 1794210277.245064,
+    "seconds": 0.013133049011230469,
+    "method": "GET",
+    "url": "http://127.0.0.1:46906/api/greader.php/reader/api/0/subscription/list?output=json",
+    "status": 200,
+    "request": null,
+    "response": {
+      "subscriptions": [
+        {
+          "id": "feed/2",
+          "title": "Research feed",
+          "categories": [
+            {
+              "id": "user/-/label/Research",
+              "label": "Research"
+            }
+          ],
+          "url": "http://origin.test:8000/feed.xml",
+          "htmlUrl": "http://origin.test:8000/",
+          "iconUrl": "http://127.0.0.1:46906/f.php?h=805b017e",
+          "frss:priority": "main"
+        },
+        {
+          "id": "feed/1",
+          "title": "FreshRSS releases",
+          "categories": [
+            {
+              "id": "user/-/label/Uncategorized",
+              "label": "Uncategorized"
+            }
+          ],
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "htmlUrl": "https://github.com/FreshRSS/FreshRSS/",
+          "iconUrl": "http://127.0.0.1:46906/f.php?h=33c32060",
+          "frss:priority": "main"
+        },
+        {
+          "id": "feed/3",
+          "title": "Recovery feed",
+          "categories": [
+            {
+              "id": "user/-/label/Uncategorized",
+              "label": "Uncategorized"
+            }
+          ],
+          "url": "http://origin.test:8000/recovery.xml",
+          "htmlUrl": "http://origin.test:8000/",
+          "iconUrl": "http://127.0.0.1:46906/f.php?h=805b017e",
+          "frss:priority": "main"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210277.2621171,
+    "engine": "SQLite",
+    "volume": "rt-freshrss-20261109-154326-d3c938-data",
+    "file": "users/coverage/db.sqlite",
+    "queries": {
+      "category": "select id,name from category order by id",
+      "feed": "select id,url,name,category from feed order by id",
+      "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210277.391438,
+    "label": "restart_after",
+    "value": {
+      "category": [
+        {
+          "id": 1,
+          "name": "Uncategorized"
+        },
+        {
+          "id": 2,
+          "name": "Research"
+        }
+      ],
+      "feed": [
+        {
+          "id": 1,
+          "url": "https://github.com/FreshRSS/FreshRSS/releases.atom",
+          "name": "FreshRSS releases",
+          "category": 1
+        },
+        {
+          "id": 2,
+          "url": "http://origin.test:8000/feed.xml",
+          "name": "Research feed",
+          "category": 2
+        },
+        {
+          "id": 3,
+          "url": "http://origin.test:8000/recovery.xml",
+          "name": "Recovery feed",
+          "category": 1
+        }
+      ],
+      "entry": [
+        {
+          "id": 1794210210916195,
+          "id_feed": 2,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 1,
+          "is_favorite": 1
+        },
+        {
+          "id": 1794210275903804,
+          "id_feed": 3,
+          "guid": "coverage-1",
+          "title": "Inspection 739",
+          "is_read": 0,
+          "is_favorite": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210277.391711,
+    "case": "restart_persistence",
+    "facts": {
+      "state_labels": [
+        "recovery_after",
+        "restart_after"
+      ]
+    }
+  }
+]

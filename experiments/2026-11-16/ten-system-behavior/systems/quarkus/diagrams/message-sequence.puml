@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title Quarkus｜真实战斗事件与统计消费
+actor "实验客户端" as Client
+participant "战斗服务" as Fights
+database "MongoDB" as Mongo
+queue "Kafka fights" as Kafka
+participant "独立消息观察者" as Observer
+participant "统计服务" as Stats
+note over Client, Stats
+原统计流需要订阅团队统计和胜者榜；此处选取一个新验证中的战斗。
+箭头来自真实 HTTP、数据库回读、Kafka 消费及原生消费日志。
+关联战斗 ID：6afc3203f503513a175ce977
+end note
+Client -> Fights : POST /api/fights [事件 99]
+Fights --> Client : 200 / 战斗 ID
+Client -> Mongo : 独立回读当前角色战斗 [事件 103]
+Mongo --> Client : 同一战斗 ID、胜者、败者
+Kafka -> Observer : 真实 Avro 事件 [事件 100]
+Kafka -> Stats : 同一战斗 ID [原生消费日志第 77 行]
+Stats --> Client : /stats/team 胜场累计 [事件 101]
+note over Observer, Stats
+仅按战斗 ID 关联观测，图中横向排列不宣称不同观察者的时间先后。
+未记录到的生产调用、数据库内部调用不补画。
+end note
+@enduml

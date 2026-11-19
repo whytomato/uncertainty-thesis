@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "otel_order_trace_correlated",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/otel/events.json",
+  "evidence_sha256": "1271c2adadfb4f7ae806f29b0f33ac082221474fa1f57bc593a88a8741ebed14",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45266/jaeger/ui/api/v3/traces?query.service_name=frontend&query.start_time_min=2026-11-04T09%3A42%3A40.135185%2B00%3A00&query.start_time_max=2026-11-04T10%3A44%3A40.135655%2B00%3A00&query.search_depth=100",
+      "status": 200,
+      "evidence_pointer": "/11",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "0bc76c75d79d2b35e1435258043b7f5cd62c0c017977974cb2c8af77c950d9d3",
+      "start": 1793788960.135765,
+      "end": 1793788960.163209
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45266/jaeger/ui/api/v3/traces?query.service_name=frontend&query.start_time_min=2026-11-04T09%3A42%3A40.135185%2B00%3A00&query.start_time_max=2026-11-04T10%3A44%3A40.135655%2B00%3A00&query.search_depth=100",
+      "status": 200,
+      "evidence_pointer": "/12",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "c4a1329215b967b6eb5a919d9b276f29ceb52bf79e48399e50eefd79d79c75a0",
+      "start": 1793788963.173751,
+      "end": 1793788963.197703
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "date": "2026-10-13",
+  "scope": "补充论文环境与地理位置不确定性候选；只读资料和源码",
+  "candidates": [
+    {
+      "id": "openmeteo",
+      "repo": "open-meteo/open-meteo",
+      "name": "Open-Meteo",
+      "url": "https://github.com/open-meteo/open-meteo",
+      "sha": "735f488affdb3d8332df878ac7508d12bc51a42c",
+      "retrieved_date": "2026-10-13",
+      "group": "environment_location",
+      "function": "天气预报与集合预报 API",
+      "architecture": "Swift／Vapor；模型下载／同步节点与 API 节点可分开部署，非典型业务微服务",
+      "rest_api": "有，GET /v1/ensemble",
+      "ai": "本次选用集合预报，不以 LLM 为前提",
+      "kinds": [
+        "EnvironmentUncertainty"
+      ],
+      "uncertain_statement": "未来某时段的降雨、风速等室外条件会是什么？",
+      "perspective": "读取指定地点、未来时段预报的调用方",
+      "indeterminacy_source": "初始条件和模型参数不完备；网格分辨率限制（对应 MissingInfo／InsufficientResolution 的分析映射）",
+      "nature": "从预测者视角存在 Epistemic 成分；集合成员差异不能单独证明不可约 Aleatory 性质",
+      "effect_or_propagation": "不同初始条件／模型参数→成员预报分歧→API 输出→使用者的户外计划；最后一步是研究场景，不是仓库已实现业务",
+      "evidence_summary": "官方集合文档说明扰动初值／参数及成员、均值和 spread；OpenAPI 明确 ensemble 接口",
+      "boundary": "集合离散程度不自动等于校准后的可信区间；未运行预报模型或业务决策",
+      "mapping_status": "source_supported",
+      "license": "AGPL-3.0；托管 API 使用条款与天气数据许可另计",
+      "evidence": [
+        {
+          "file": "openapi/ensemble.yml",
+          "start": 16,
+          "end": 35,
+          "claim": "集合预报 REST 路径与模型成员接口",
+          "revision": "735f488affdb3d8332df878ac7508d12bc51a42c",
+          "url": "https://github.com/open-meteo/open-meteo/blob/735f488affdb3d8332df878ac7508d12bc51a42c/openapi/ensemble.yml#L16-L35"
+        },
+        {
+          "file": "docs/sync-command.md",
+          "start": 3,
+          "end": 9,
+          "claim": "下载节点与 API 节点的分布式部署",
+          "revision": "735f488affdb3d8332df878ac7508d12bc51a42c",
+          "url": "https://github.com/open-meteo/open-meteo/blob/735f488affdb3d8332df878ac7508d12bc51a42c/docs/sync-command.md#L3-L9"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/ensemble-api",
+          "claim": "环境不确定性依据：扰动初始条件／参数，保留成员预报和 spread",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        }
+      ],
+      "validation": "仅官方文档与固定提交源码核查；未部署、未调用业务接口、未执行测试。"
+    },
+    {
+      "id": "homeassistant",
+      "repo": "home-assistant/core",
+      "name": "Home Assistant",
+      "url": "https://github.com/home-assistant/core",
+      "sha": "451a9426a7c46bd8c35e7c5f7e663ee86d5719b4",
+      "retrieved_date": "2026-10-13",
+      "group": "environment_location",
+      "function": "家庭自动化、天气与位置集成",
+      "architecture": "Python 模块化核心、实体／事件／自动化引擎；集成平台，不按业务拆微服务",
+      "rest_api": "有，/api/states；/api/services/weather/get_forecasts?return_response",
+      "ai": "本轮天气与定位链不依赖 LLM",
+      "kinds": [
+        "EnvironmentUncertainty",
+        "GeographicalLocationUncertainty"
+      ],
+      "uncertain_statement": "环境：未来是否降雨；位置：精度范围跨越边界时，人是否真的在家？",
+      "perspective": "自动化读取预报时；系统将设备坐标与精度转换为 home／not_home 时",
+      "indeterminacy_source": "预报信息不足及定位精度限制；MissingInfo／InsufficientResolution（分析映射）",
+      "nature": "观察者对未来环境与实际位置缺乏知识；暂按 Epistemic 分析，不推定传感误差分布",
+      "effect_or_propagation": "降雨概率→天气实体／REST→自动化（官方支持）；坐标与 location_accuracy→zone 判断→设备状态（源码确认）；具体设备动作未运行",
+      "evidence_summary": "天气接口保留 precipitation_probability，字段可缺省；定位源码将 location_accuracy 传给区域判断",
+      "boundary": "自动化依赖用户配置；天气来自提供商；精度参与判断不证明存在错误判定",
+      "mapping_status": "source_supported",
+      "license": "Apache-2.0",
+      "evidence": [
+        {
+          "url": "https://www.home-assistant.io/actions/weather.get_forecasts/",
+          "claim": "降雨概率字段及基于降雨概率的自动化入口",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        },
+        {
+          "url": "https://developers.home-assistant.io/docs/api/rest/",
+          "claim": "REST 获取预报、返回 service_response 的官方示例",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        },
+        {
+          "file": "homeassistant/components/device_tracker/entity.py",
+          "start": 386,
+          "end": 391,
+          "claim": "将位置精度传入区域判断",
+          "revision": "451a9426a7c46bd8c35e7c5f7e663ee86d5719b4",
+          "url": "https://github.com/home-assistant/core/blob/451a9426a7c46bd8c35e7c5f7e663ee86d5719b4/homeassistant/components/device_tracker/entity.py#L386-L391"
+        },
+        {
+          "file": "homeassistant/components/zone/__init__.py",
+          "start": 169,
+          "end": 174,
+          "claim": "区域判定使用距离、区域半径和输入精度半径",
+          "revision": "451a9426a7c46bd8c35e7c5f7e663ee86d5719b4",
+          "url": "https://github.com/home-assistant/core/blob/451a9426a7c46bd8c35e7c5f7e663ee86d5719b4/homeassistant/components/zone/__init__.py#L169-L174"
+        },
+        {
+          "file": "homeassistant/components/weather/__init__.py",
+          "start": 180,
+          "end": 182,
+          "claim": "预报类型允许概率缺失",
+          "revision": "451a9426a7c46bd8c35e7c5f7e663ee86d5719b4",
+          "url": "https://github.com/home-assistant/core/blob/451a9426a7c46bd8c35e7c5f7e663ee86d5719b4/homeassistant/components/weather/__init__.py#L180-L182"
+        }
+      ],
+      "validation": "仅官方文档与固定提交源码核查；未部署、未调用业务接口、未执行测试。"
+    },
+    {
+      "id": "traccar",
+      "repo": "traccar/traccar",
+      "name": "Traccar",
+      "url": "https://github.com/traccar/traccar",
+      "sha": "fafb4c103f2cfce161aca8f6802948d3efccc24b",
+      "retrieved_date": "2026-10-13",
+      "group": "environment_location",
+      "function": "GPS 车辆／设备追踪与围栏事件",
+      "architecture": "Java；Netty 接设备、Jetty／Jersey 提供 REST，共享数据库；可多实例，非独立业务微服务",
+      "rest_api": "有，/api/positions、/api/geofences",
+      "ai": "所查定位链不依赖 LLM；可选 MCP 不等于模型推理",
+      "kinds": [
+        "GeographicalLocationUncertainty"
+      ],
+      "uncertain_statement": "报告坐标靠近围栏时，设备实际上在围栏内还是外？",
+      "perspective": "处理上报位置及围栏事件的服务／使用者",
+      "indeterminacy_source": "InsufficientResolution／MissingInfo（分析映射）：设备报告的估计定位精度有限或缺失",
+      "nature": "对真实物理位置的 Epistemic 不确定性；无误差分布或置信水平实测",
+      "effect_or_propagation": "设备位置与 accuracy→配置过滤→围栏归属／进入离开事件→通知；处理机制有源码与官方架构依据，误报尚未验证",
+      "evidence_summary": "OpenAPI 定义 accuracy 为米制估计精度；FilterHandler 在 accuracy 超过配置阈值时过滤；围栏处理器生成进出事件",
+      "boundary": "阈值是处理策略，不能证明位置真实；实际 accuracy 是否提供及含义依赖设备／协议",
+      "mapping_status": "source_supported",
+      "license": "Apache-2.0",
+      "evidence": [
+        {
+          "file": "openapi.yaml",
+          "start": 3874,
+          "end": 3877,
+          "claim": "REST 位置对象携带估计精度（米）",
+          "revision": "fafb4c103f2cfce161aca8f6802948d3efccc24b",
+          "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/openapi.yaml#L3874-L3877"
+        },
+        {
+          "file": "src/main/java/org/traccar/handler/FilterHandler.java",
+          "start": 89,
+          "end": 93,
+          "claim": "源码实际比较 accuracy > filterAccuracy",
+          "revision": "fafb4c103f2cfce161aca8f6802948d3efccc24b",
+          "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/src/main/java/org/traccar/handler/FilterHandler.java#L89-L93"
+        },
+        {
+          "file": "src/main/java/org/traccar/handler/events/GeofenceEventHandler.java",
+          "start": 78,
+          "end": 86,
+          "claim": "根据围栏归属变化产生进入／离开事件",
+          "revision": "fafb4c103f2cfce161aca8f6802948d3efccc24b",
+          "url": "https://github.com/traccar/traccar/blob/fafb4c103f2cfce161aca8f6802948d3efccc24b/src/main/java/org/traccar/handler/events/GeofenceEventHandler.java#L78-L86"
+        },
+        {
+          "url": "https://www.traccar.org/architecture/",
+          "claim": "设备接入、过滤、围栏、通知及 REST 的处理顺序与架构",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        }
+      ],
+      "validation": "仅官方文档与固定提交源码核查；未部署、未调用业务接口、未执行测试。"
+    },
+    {
+      "id": "owntracks",
+      "repo": "owntracks/recorder",
+      "name": "OwnTracks Recorder",
+      "url": "https://github.com/owntracks/recorder",
+      "sha": "f202b5be11fc98097d69ef460c1753cffe8300be",
+      "retrieved_date": "2026-10-13",
+      "group": "environment_location",
+      "function": "个人位置记录、轨迹与地址查询",
+      "architecture": "C Recorder＋文件存储／LMDB 缓存；移动端经 HTTP 或 MQTT 上报，单服务提供 REST",
+      "rest_api": "有，/api/0/locations、/api/0/last",
+      "ai": "所查位置记录链无 LLM",
+      "kinds": [
+        "GeographicalLocationUncertainty"
+      ],
+      "uncertain_statement": "返回的坐标／缓存地址能把设备实际位置确定到多细？",
+      "perspective": "读取位置 API 和地址标签的调用方",
+      "indeterminacy_source": "InsufficientResolution：设备 acc 与 geohash 缓存粒度；MissingInfo：未获知精确实际位置",
+      "nature": "对实际位置的 Epistemic 不确定性；缓存规则本身为确定性，不等于随机故障",
+      "effect_or_propagation": "设备估计位置＋acc→记录→REST；坐标→截断 geohash→缓存地址→调用方解释。降低精度会让不同坐标共用地址",
+      "evidence_summary": "官方协议定义 acc 为米制定位精度；README 给出 API 数据示例，并说明低 geohash 精度复用地址",
+      "boundary": "缓存精度不改变原始 GPS 坐标；不将地址近似直接称为定位错误；未实测设备",
+      "mapping_status": "source_supported",
+      "license": "GPL-2.0-or-later",
+      "evidence": [
+        {
+          "url": "https://owntracks.org/booklet/tech/json/",
+          "claim": "location.acc 表示上报位置的米制精度，且为可选字段",
+          "accessed": "2026-10-13",
+          "kind": "official_documentation"
+        },
+        {
+          "file": "API.md",
+          "start": 32,
+          "end": 44,
+          "claim": "位置历史 REST 接口与返回格式",
+          "revision": "f202b5be11fc98097d69ef460c1753cffe8300be",
+          "url": "https://github.com/owntracks/recorder/blob/f202b5be11fc98097d69ef460c1753cffe8300be/API.md#L32-L44"
+        },
+        {
+          "file": "README.md",
+          "start": 689,
+          "end": 705,
+          "claim": "geohash 截断、缓存命中与地址复用",
+          "revision": "f202b5be11fc98097d69ef460c1753cffe8300be",
+          "url": "https://github.com/owntracks/recorder/blob/f202b5be11fc98097d69ef460c1753cffe8300be/README.md#L689-L705"
+        },
+        {
+          "file": "README.md",
+          "start": 458,
+          "end": 467,
+          "claim": "位置数据例子保留精度",
+          "revision": "f202b5be11fc98097d69ef460c1753cffe8300be",
+          "url": "https://github.com/owntracks/recorder/blob/f202b5be11fc98097d69ef460c1753cffe8300be/README.md#L458-L467"
+        }
+      ],
+      "validation": "仅官方文档与固定提交源码核查；未部署、未调用业务接口、未执行测试。"
+    }
+  ],
+  "screening_note": "FROST-Server 为备选线索；本次未找到足够直接的具体不确定性场景依据，未纳入。"
+}

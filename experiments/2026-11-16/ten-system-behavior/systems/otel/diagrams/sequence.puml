@@ -1,0 +1,129 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title otel｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "API_49650" as API_49650
+participant "DatabaseObserver" as DatabaseObserver
+note over Client
+验证查询 6；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> API_49650 : GET /api/cart [证据 134]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 135]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : DELETE /api/cart [证据 136]
+API_49650 --> Client : 204
+Client -> API_49650 : GET /api/cart [证据 137]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 138]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 139]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 140]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : POST /api/cart [证据 141]
+API_49650 --> Client : 200
+Client -> API_49650 : GET /api/cart [证据 142]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 143]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 144]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 145]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 146]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 147]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 148]
+API_49650 --> Client : 200
+Client -> API_49650 : POST /api/checkout [证据 149]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 150]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 151]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 152]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 153]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 154]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : POST /api/cart [证据 155]
+API_49650 --> Client : 200
+Client -> API_49650 : GET /api/cart [证据 156]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 157]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 158]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 159]
+API_49650 --> Client : 200
+Client -> API_49650 : POST /api/checkout [证据 160]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 161]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 162]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 163]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 164]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 165]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 166]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 167]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 168]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 169]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 170]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 171]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 172]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 173]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 174]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 175]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 176]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 177]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 178]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 179]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 180]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 181]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 182]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 183]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 184]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 185]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 186]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49650 : GET /api/cart [证据 187]
+API_49650 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 188]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 189]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+@enduml

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "upload_asset_sql_readback",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-170339-6f9307/events.json",
+  "evidence_sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47001/api/auth/admin-sign-up",
+      "status": 201,
+      "evidence_pointer": "/10",
+      "request_sha256": "a059678e75ed629fe123395e17f2b972aa54f35bf12c33d89e89054b10860cfc",
+      "response_sha256": "fc1d2e1762751469fbd94cf04555944d8cae858767005e72ce1853f41583e7d5",
+      "start": 1794215023.695253,
+      "end": 1794215023.7971241
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47001/api/auth/login",
+      "status": 201,
+      "evidence_pointer": "/11",
+      "request_sha256": "48ae41a81446318dba13076e6fe300791b7f6a8012be791d244f4bbb32aef688",
+      "response_sha256": "fc1d2e1762751469fbd94cf04555944d8cae858767005e72ce1853f41583e7d5",
+      "start": 1794215023.797413,
+      "end": 1794215023.8732202
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:47001/api/users/me",
+      "status": 200,
+      "evidence_pointer": "/12",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "35344882da6cbd31e734d5b20a3d5774dbb26b886d542485b68ff69ad04f2160",
+      "start": 1794215023.873479,
+      "end": 1794215023.888126
+    },
+    {
+      "id": "request_4",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47001/api/assets",
+      "status": 201,
+      "evidence_pointer": "/15",
+      "request_sha256": "57974dade7fc5dd9c03edc4030fd9edd3397d4181bfa55198eef185166b5fb31",
+      "response_sha256": "4a1ca37a45f5372c7ce772d58f68fcb1f7fe2e8f57c2fe46bf34b954255fd03a",
+      "start": 1794215023.94875,
+      "end": 1794215023.968576
+    },
+    {
+      "id": "request_5",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:47001/api/assets/0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "status": 200,
+      "evidence_pointer": "/16",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "1f9aa1ee989dd4f825155c6b4a3ca6205b7350177f8ee1ce6935e20daa219719",
+      "start": 1794215023.9688718,
+      "end": 1794215023.975979
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

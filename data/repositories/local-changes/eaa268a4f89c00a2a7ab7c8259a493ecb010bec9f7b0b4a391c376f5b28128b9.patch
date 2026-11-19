@@ -1,0 +1,41 @@
+diff --git a/wren-ai-service/src/providers/llm/litellm.py b/wren-ai-service/src/providers/llm/litellm.py
+index e94918b..db09ee6 100644
+--- a/wren-ai-service/src/providers/llm/litellm.py
++++ b/wren-ai-service/src/providers/llm/litellm.py
+@@ -1,4 +1,6 @@
+ import os
++import json
++from jsonschema import validate as validate_json_schema
+ from typing import Any, Callable, Dict, List, Optional
+ 
+ import backoff
+@@ -104,6 +106,18 @@ class LitellmLLMProvider(LLMProvider):
+                 **(generation_kwargs or {}),
+             }
+ 
++            # Explicit opt-in for providers supporting JSON objects but not strict schemas.
++            schema = None
++            if generation_kwargs.pop("json_schema_compat", False):
++                response_format = generation_kwargs.get("response_format", {})
++                if response_format.get("type") == "json_schema":
++                    schema = response_format["json_schema"]["schema"]
++                    generation_kwargs["response_format"] = {"type": "json_object"}
++                    openai_formatted_messages.append({
++                        "role": "user",
++                        "content": "Return only JSON conforming to this JSON Schema: " + json.dumps(schema),
++                    })
++
+             allowed_openai_params = generation_kwargs.get(
+                 "allowed_openai_params", []
+             ) + (["reasoning_effort"] if self._model.startswith("gpt-5") else [])
+@@ -156,6 +170,10 @@ class LitellmLLMProvider(LLMProvider):
+             for response in completions:
+                 check_finish_reason(response)
+ 
++            if schema is not None:
++                for response in completions:
++                    validate_json_schema(json.loads(extract_braces_content(response.content)), schema)
++
+             return {
+                 "replies": [
+                     extract_braces_content(message.content) for message in completions

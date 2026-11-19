@@ -1,0 +1,1980 @@
+{
+  "name": "research-otel",
+  "networks": {
+    "default": {
+      "name": "research-otel-default",
+      "driver": "bridge",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "accounting": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "167772160"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "DB_CONNECTION_STRING": "Host=astronomy-db;Username=astronomy_user;Password=astronomy_password;Database=astronomy_db",
+        "KAFKA_ADDR": "kafka:9092",
+        "KAFKA_TOPIC": "orders",
+        "OTEL_DOTNET_AUTO_TRACES_ENTITYFRAMEWORKCORE_INSTRUMENTATION_ENABLED": "false",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low",
+        "OTEL_SERVICE_NAME": "accounting"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-accounting",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "accounting"
+      }
+    },
+    "ad": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "314572800"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "AD_PORT": "9555",
+        "AD_PROMETHEUS_PORT": "9465",
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "OTEL_EXPERIMENTAL_SDK_TELEMETRY_VERSION": "latest",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_LOGS_EXPORTER": "otlp",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=medium",
+        "OTEL_SERVICE_NAME": "ad",
+        "_JAVA_OPTIONS": null
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-ad",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "bash -c 'echo > /dev/tcp/localhost/9555'"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "20s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9555,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45214"
+        },
+        {
+          "mode": "ingress",
+          "target": 9465,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45215"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "ad"
+      }
+    },
+    "astronomy-db": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "83886080"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": [
+        "postgres",
+        "-c",
+        "shared_preload_libraries=pg_stat_statements"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_PASSWORD": "changeit"
+      },
+      "image": "postgres:18.6",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/postgresql/init.sql",
+          "target": "/docker-entrypoint-initdb.d/init.sql",
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 10,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 5432,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45218"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "astronomy-db"
+      }
+    },
+    "cart": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "167772160"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "ASPNETCORE_HTTP_PORTS": "7070",
+        "CART_PORT": "7070",
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "OPAMP_SERVER_ENDPOINT": "wss://opamp-server:4320/v1/opamp",
+        "OPAMP_SERVER_TLS_INSECURE_SKIP_VERIFY": "true",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4317",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=high",
+        "OTEL_SERVICE_NAME": "cart",
+        "VALKEY_ADDR": "valkey-cart:6379"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-cart",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "opamp-server": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        },
+        "valkey-cart": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 7070,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45222"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "cart"
+      }
+    },
+    "checkout": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "20971520"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "CART_ADDR": "cart:7070",
+        "CHECKOUT_PORT": "5050",
+        "CURRENCY_ADDR": "currency:7001",
+        "EMAIL_ADDR": "http://email:6060",
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "GOMEMLIMIT": "16MiB",
+        "KAFKA_ADDR": "kafka:9092",
+        "KAFKA_TOPIC": "orders",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+        "OTEL_GO_X_OBSERVABILITY": "true",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=critical",
+        "OTEL_SERVICE_NAME": "checkout",
+        "PAYMENT_ADDR": "payment:50051",
+        "PRODUCT_CATALOG_ADDR": "product-catalog:3550",
+        "SHIPPING_ADDR": "http://shipping:50050"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-checkout",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "depends_on": {
+        "cart": {
+          "condition": "service_started",
+          "required": true
+        },
+        "currency": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "email": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "kafka": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        },
+        "payment": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "product-catalog": {
+          "condition": "service_started",
+          "required": true
+        },
+        "shipping": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/bin/grpc_health_probe",
+          "-addr=:5050"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 5050,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45226"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "checkout"
+      }
+    },
+    "currency": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "20971520"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "CURRENCY_PORT": "7001",
+        "IPV6_ENABLED": "false",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4317",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=high",
+        "OTEL_SERVICE_NAME": "currency",
+        "VERSION": "3.1.0"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-currency",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "nc -z localhost 7001"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 7001,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45230"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "currency"
+      }
+    },
+    "email": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "104857600"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "APP_ENV": "production",
+        "EMAIL_PORT": "6060",
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=medium",
+        "OTEL_SERVICE_NAME": "email"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-email",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "ruby",
+          "-e",
+          "require 'socket'; TCPSocket.new('localhost', 6060).close"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 6060,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45234"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "email"
+      }
+    },
+    "flagd": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "78643200"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": [
+        "start",
+        "--uri",
+        "file:./etc/flagd/demo.flagd.json"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "GOMEMLIMIT": "60MiB",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low",
+        "OTEL_SERVICE_NAME": "flagd"
+      },
+      "image": "ghcr.io/open-feature/flagd:v0.16.0",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/flagd",
+          "target": "/etc/flagd",
+          "bind": {}
+        }
+      ],
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8013,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45238"
+        },
+        {
+          "mode": "ingress",
+          "target": 8016,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45239"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "flagd"
+      }
+    },
+    "flagd-ui": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "209715200"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "FLAGD_UI_PORT": "4000",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low",
+        "OTEL_SERVICE_NAME": "flagd-ui",
+        "PHX_HOST": "localhost",
+        "SECRET_KEY_BASE": "yYrECL4qbNwleYInGJYvVnSkwJuSQJ4ijPTx5tirGUXrbznFIBFVJdPl5t6O9ASw"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-flagd-ui",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/flagd",
+          "target": "/app/data",
+          "bind": {}
+        }
+      ],
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "bash",
+          "-c",
+          "echo > /dev/tcp/localhost/4000"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 4000,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45242"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "flagd-ui"
+      }
+    },
+    "fraud-detection": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "314572800"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "KAFKA_ADDR": "kafka:9092",
+        "KAFKA_TOPIC": "orders",
+        "OTEL_EXPERIMENTAL_SDK_TELEMETRY_VERSION": "latest",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_INSTRUMENTATION_KAFKA_EXPERIMENTAL_SPAN_ATTRIBUTES": "true",
+        "OTEL_INSTRUMENTATION_MESSAGING_EXPERIMENTAL_RECEIVE_TELEMETRY_ENABLED": "true",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low",
+        "OTEL_SERVICE_NAME": "fraud-detection",
+        "_JAVA_OPTIONS": null
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-fraud-detection",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "fraud-detection"
+      }
+    },
+    "frontend": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "262144000"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "AD_ADDR": "ad:9555",
+        "CART_ADDR": "cart:7070",
+        "CHECKOUT_ADDR": "checkout:5050",
+        "CURRENCY_ADDR": "currency:7001",
+        "ENV_PLATFORM": "local",
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "FRONTEND_ADDR": "frontend:8080",
+        "OTEL_COLLECTOR_HOST": "otel-collector",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4317",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=critical",
+        "OTEL_SERVICE_NAME": "frontend",
+        "PORT": "8080",
+        "PRODUCT_CATALOG_ADDR": "product-catalog:3550",
+        "PUBLIC_OTEL_EXPORTER_OTLP_TRACES_ENDPOINT": "http://localhost:8080/otlp-http/v1/traces",
+        "RECOMMENDATION_ADDR": "recommendation:9001",
+        "SHIPPING_ADDR": "http://shipping:50050",
+        "WEB_OTEL_SERVICE_NAME": "frontend-web"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-frontend",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "ad": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "cart": {
+          "condition": "service_started",
+          "required": true
+        },
+        "checkout": {
+          "condition": "service_started",
+          "required": true
+        },
+        "currency": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "image-provider": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        },
+        "product-catalog": {
+          "condition": "service_started",
+          "required": true
+        },
+        "quote": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "recommendation": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "shipping": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/nodejs/bin/node",
+          "-e",
+          "require('net').connect(8080,require('os').hostname(),function(){process.exit(0)}).on('error',function(){process.exit(1)})"
+        ],
+        "timeout": "10s",
+        "interval": "10s",
+        "retries": 5,
+        "start_period": "1m0s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45250"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "frontend"
+      }
+    },
+    "frontend-proxy": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "94371840"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "dns_search": [
+        ""
+      ],
+      "entrypoint": null,
+      "environment": {
+        "CHATBOT_HOST": "chatbot",
+        "CHATBOT_PORT": "7860",
+        "ENVOY_ADDR": "0.0.0.0",
+        "ENVOY_ADMIN_PORT": "10000",
+        "ENVOY_PORT": "8080",
+        "FIREPIT_HOST": "firepit",
+        "FIREPIT_PORT": "8080",
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "FLAGD_UI_HOST": "flagd-ui",
+        "FLAGD_UI_PORT": "4000",
+        "FRONTEND_HOST": "frontend",
+        "FRONTEND_PORT": "8080",
+        "GRAFANA_HOST": "grafana",
+        "GRAFANA_PORT": "3000",
+        "IMAGE_PROVIDER_HOST": "image-provider",
+        "IMAGE_PROVIDER_PORT": "8081",
+        "JAEGER_HOST": "jaeger",
+        "JAEGER_UI_PORT": "16686",
+        "LOCUST_WEB_HOST": "load-generator",
+        "LOCUST_WEB_PORT": "8089",
+        "OPAMP_SERVER_HOST": "opamp-server",
+        "OPAMP_SERVER_UI_PORT": "4321",
+        "OTEL_COLLECTOR_HOST": "otel-collector",
+        "OTEL_COLLECTOR_PORT_GRPC": "4317",
+        "OTEL_COLLECTOR_PORT_HTTP": "4318",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=critical",
+        "OTEL_SERVICE_NAME": "frontend-proxy",
+        "OTEL_SERVICE_NAMESPACE": "opentelemetry-demo",
+        "TELEMETRY_DOCS_HOST": "telemetry-docs",
+        "TELEMETRY_DOCS_PORT": "8000"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-frontend-proxy",
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd-ui": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "frontend": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "grafana": {
+          "condition": "service_started",
+          "required": true
+        },
+        "jaeger": {
+          "condition": "service_started",
+          "required": true
+        },
+        "opamp-server": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "telemetry-docs": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "bash",
+          "-c",
+          "echo > /dev/tcp/localhost/8080"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "45200",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        },
+        {
+          "mode": "ingress",
+          "target": 10000,
+          "published": "45255",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "frontend-proxy"
+      }
+    },
+    "grafana": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "524288000"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "GF_INSTALL_PLUGINS": "grafana-opensearch-datasource"
+      },
+      "image": "grafana/grafana:13.2.1",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/grafana/grafana.ini",
+          "target": "/etc/grafana/grafana.ini",
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/grafana/provisioning",
+          "target": "/etc/grafana/provisioning",
+          "bind": {}
+        }
+      ],
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 3000,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45258"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "grafana"
+      }
+    },
+    "image-provider": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "125829120"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "IMAGE_PROVIDER_PORT": "8081",
+        "OTEL_COLLECTOR_HOST": "otel-collector",
+        "OTEL_COLLECTOR_PORT_GRPC": "4317",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low",
+        "OTEL_SERVICE_NAME": "image-provider"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-image-provider",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://localhost:8081/status"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8081,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45262"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "image-provider"
+      }
+    },
+    "jaeger": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "1258291200"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": [
+        "--config=file:/etc/jaeger/config.yml"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "JAEGER_GRPC_PORT": "4317",
+        "JAEGER_HOST": "jaeger",
+        "MEMORY_MAX_TRACES": "25000",
+        "OTEL_COLLECTOR_HOST": "otel-collector",
+        "OTEL_COLLECTOR_PORT_HTTP": "4318",
+        "PROMETHEUS_ADDR": "prometheus:9090"
+      },
+      "image": "quay.io/jaegertracing/jaeger:2.21.0",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/jaeger/config.yml",
+          "target": "/etc/jaeger/config.yml",
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/jaeger/ui-config.json",
+          "target": "/etc/jaeger/ui-config.json",
+          "bind": {}
+        }
+      ],
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 16686,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45266"
+        },
+        {
+          "mode": "ingress",
+          "target": 4317,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45267"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "jaeger"
+      }
+    },
+    "kafka": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "650117120"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "KAFKA_ADVERTISED_LISTENERS": "PLAINTEXT://kafka:9092",
+        "KAFKA_CONTROLLER_QUORUM_VOTERS": "1@kafka:9093",
+        "KAFKA_HEAP_OPTS": "-Xmx400m -Xms400m",
+        "KAFKA_LISTENERS": "PLAINTEXT://kafka:9092,CONTROLLER://kafka:9093",
+        "OTEL_EXPERIMENTAL_SDK_TELEMETRY_VERSION": "latest",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low",
+        "OTEL_SERVICE_NAME": "kafka",
+        "_JAVA_OPTIONS": null
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-kafka",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "nc -z kafka 9092"
+        ],
+        "timeout": "10s",
+        "interval": "5s",
+        "retries": 10,
+        "start_period": "10s"
+      },
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "kafka"
+      }
+    },
+    "opamp-server": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "68157440"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "image": "ghcr.io/open-telemetry/demo:latest-opamp-server",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://localhost:4321/"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 10,
+        "start_period": "10s"
+      },
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "opamp-server"
+      }
+    },
+    "opensearch": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "1073741824"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "DISABLE_INSTALL_DEMO_CONFIG": "true",
+        "DISABLE_SECURITY_PLUGIN": "true",
+        "OPENSEARCH_JAVA_OPTS": "-Xms400m -Xmx400m",
+        "_JAVA_OPTIONS": null,
+        "bootstrap.memory_lock": "false",
+        "cluster.name": "demo-cluster",
+        "discovery.type": "single-node",
+        "node.name": "demo-node"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-opensearch",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "ulimits": {
+        "nofile": {
+          "soft": 65536,
+          "hard": 65536
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl -s http://localhost:9200/_cluster/health | grep -E '\"status\":\"(green|yellow)\"'"
+        ],
+        "timeout": "10s",
+        "interval": "5s",
+        "retries": 10,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9200,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45282"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "opensearch"
+      }
+    },
+    "otel-collector": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "419430400"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": [
+        "--config=/etc/otelcol-config.yml",
+        "--config=/etc/otelcol-config-full.yml",
+        "--config=/etc/otelcol-config-observability.yml",
+        "--config=/etc/otelcol-config-extras.yml",
+        "--feature-gates=service.profilesSupport",
+        "--config=/etc/otelcol-local-unprivileged.yml"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "AD_PROMETHEUS_PORT": "9465",
+        "FRONTEND_PROXY_ADDR": "frontend-proxy:8080",
+        "GOMEMLIMIT": "160MiB",
+        "HOST_FILESYSTEM": "/",
+        "IMAGE_PROVIDER_HOST": "image-provider",
+        "IMAGE_PROVIDER_PORT": "8081",
+        "KAFKA_ADDR": "kafka:9092",
+        "OTEL_COLLECTOR_HOST": "otel-collector",
+        "OTEL_COLLECTOR_PORT_GRPC": "4317",
+        "OTEL_COLLECTOR_PORT_HTTP": "4318",
+        "POSTGRES_HOST": "astronomy-db",
+        "POSTGRES_MONITORING_PASSWORD": "monitoring_password",
+        "POSTGRES_PORT": "5432"
+      },
+      "image": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.160.0",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otelcol-base-unprivileged.yml",
+          "target": "/etc/otelcol-config.yml",
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/otel-collector/otelcol-config-extras.yml",
+          "target": "/etc/otelcol-config-extras.yml",
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/otel-collector/otelcol-config-full.yml",
+          "target": "/etc/otelcol-config-full.yml",
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/otel-collector/otelcol-config-observability.yml",
+          "target": "/etc/otelcol-config-observability.yml",
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/config/otelcol-local-unprivileged.yml",
+          "target": "/etc/otelcol-local-unprivileged.yml",
+          "read_only": true
+        }
+      ],
+      "depends_on": {
+        "jaeger": {
+          "condition": "service_started",
+          "required": true
+        },
+        "opamp-server": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "opensearch": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 4317,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45286"
+        },
+        {
+          "mode": "ingress",
+          "target": 4318,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45287"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "otel-collector"
+      }
+    },
+    "payment": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "146800640"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "IPV6_ENABLED": "false",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4317",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_EXPORTER_OTLP_PROTOCOL": "grpc",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=critical",
+        "OTEL_SERVICE_NAME": "payment",
+        "PAYMENT_PORT": "50051"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-payment",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/nodejs/bin/node",
+          "-e",
+          "const net=require('net');const c=new net.Socket(); c.setTimeout(2000); c.connect(50051,'127.0.0.1',()=>{c.destroy();process.exit(0)}); c.on('error',()=>process.exit(1)); c.on('timeout',()=>process.exit(1))"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 50051,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45290"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "payment"
+      }
+    },
+    "product-catalog": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "134217728"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "DB_CONNECTION_STRING": "postgres://astronomy_user:astronomy_password@astronomy-db/astronomy_db?sslmode=disable",
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "GOMEMLIMIT": "16MiB",
+        "OPAMP_SERVER_ENDPOINT": "wss://opamp-server:4320/v1/opamp",
+        "OPAMP_SERVER_TLS_INSECURE_SKIP_VERIFY": "true",
+        "OTEL_CONFIG_FILE": "/otel-config.yml",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4317",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_GO_X_OBSERVABILITY": "true",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=high",
+        "OTEL_SEMCONV_STABILITY_OPT_IN": "database",
+        "OTEL_SERVICE_NAME": "product-catalog",
+        "PRODUCT_CATALOG_PORT": "3550"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-product-catalog",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/otel-config.yml",
+          "target": "/otel-config.yml",
+          "bind": {}
+        }
+      ],
+      "depends_on": {
+        "astronomy-db": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "opamp-server": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/bin/grpc_health_probe",
+          "-addr=:3550"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 3550,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "45294"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "product-catalog"
+      }
+    },
+    "prometheus": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "209715200"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": [
+        "--web.console.templates=/etc/prometheus/consoles",
+        "--web.console.libraries=/etc/prometheus/console_libraries",
+        "--storage.tsdb.retention.time=7d",
+        "--config.file=/etc/prometheus/prometheus-config.yaml",
+        "--storage.tsdb.path=/prometheus",
+        "--web.enable-lifecycle",
+        "--web.route-prefix=/",
+        "--web.enable-otlp-receiver",
+        "--enable-feature=exemplar-storage"
+      ],
+      "entrypoint": null,
+      "image": "quay.io/prometheus/prometheus:v3.13.3",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel/src/prometheus/prometheus-config.yaml",
+          "target": "/etc/prometheus/prometheus-config.yaml",
+          "bind": {}
+        }
+      ],
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9090,
+          "published": "45298",
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "prometheus"
+      }
+    },
+    "quote": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "41943040"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "IPV6_ENABLED": "false",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_PHP_AUTOLOAD_ENABLED": "true",
+        "OTEL_PHP_INTERNAL_METRICS_ENABLED": "true",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=low",
+        "OTEL_SERVICE_NAME": "quote",
+        "QUOTE_PORT": "8090"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-quote",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "php",
+          "-r",
+          "fsockopen('localhost', 8090) or die('fail');"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8090,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "46115"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "quote"
+      }
+    },
+    "recommendation": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "524288000"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "OTEL_EXPERIMENTAL_SDK_TELEMETRY_VERSION": "latest",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=medium",
+        "OTEL_SERVICE_NAME": "recommendation",
+        "PRODUCT_CATALOG_ADDR": "product-catalog:3550",
+        "RECOMMENDATION_PORT": "9001",
+        "_JAVA_OPTIONS": null
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-recommendation",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        },
+        "product-catalog": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "bash -c 'echo > /dev/tcp/localhost/9001'"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "20s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 9001,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "46120"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "recommendation"
+      }
+    },
+    "shipping": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "20971520"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "FLAGD_HOST": "flagd",
+        "FLAGD_PORT": "8013",
+        "IPV6_ENABLED": "false",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+        "OTEL_EXPORTER_OTLP_METRICS_DEFAULT_HISTOGRAM_AGGREGATION": "explicit_bucket_histogram",
+        "OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE": "cumulative",
+        "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+        "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=opentelemetry-demo,service.version=3.1.0,service.criticality=high",
+        "OTEL_SERVICE_NAME": "shipping",
+        "QUOTE_ADDR": "http://quote:8090",
+        "SHIPPING_PORT": "50050"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-shipping",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "depends_on": {
+        "flagd": {
+          "condition": "service_started",
+          "required": true
+        },
+        "otel-collector": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/app/healthcheck"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 50050,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "46125"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "shipping"
+      }
+    },
+    "telemetry-docs": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "104857600"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "OTEL_COLLECTOR_HOST": "otel-collector",
+        "OTEL_COLLECTOR_PORT_GRPC": "4317",
+        "OTEL_SERVICE_NAME": "telemetry-docs",
+        "TELEMETRY_DOCS_PORT": "8000"
+      },
+      "image": "ghcr.io/open-telemetry/demo:latest-telemetry-docs",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://localhost:8000/"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8000,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "46130"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "telemetry-docs"
+      }
+    },
+    "valkey-cart": {
+      "deploy": {
+        "resources": {
+          "limits": {
+            "memory": "20971520"
+          }
+        },
+        "placement": {}
+      },
+      "restart": "no",
+      "command": null,
+      "entrypoint": null,
+      "image": "ghcr.io/valkey-io/valkey:9.1.2-alpine3.24",
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-file": "2",
+          "max-size": "5m"
+        }
+      },
+      "networks": {
+        "default": null
+      },
+      "user": "valkey",
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "valkey-cli ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 10,
+        "start_period": "5s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 6379,
+          "protocol": "tcp",
+          "host_ip": "127.0.0.1",
+          "published": "46135"
+        }
+      ],
+      "labels": {
+        "research.system": "otel",
+        "research.workspace": "thesis-ten-screening-2026-11-09",
+        "research.phase": "ai-live",
+        "research.role": "valkey-cart"
+      }
+    }
+  },
+  "x-default-logging": {
+    "driver": "json-file",
+    "options": {
+      "max-file": "2",
+      "max-size": "5m"
+    }
+  }
+}

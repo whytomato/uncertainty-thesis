@@ -1,0 +1,1125 @@
+[
+  {
+    "kind": "start",
+    "time": 1793705909.7117062,
+    "service": "config-server",
+    "pid": 70440,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-config-server/target/spring-petclinic-config-server-4.0.1.jar",
+      "--server.port=29188",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/",
+      "--spring.profiles.active=native",
+      "--spring.cloud.config.server.native.search-locations=file:/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic-config/"
+    ]
+  },
+  {
+    "kind": "start",
+    "time": 1793705911.4241788,
+    "service": "customers-service",
+    "pid": 70446,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar",
+      "--server.port=29182",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/"
+    ]
+  },
+  {
+    "kind": "start",
+    "time": 1793705916.536598,
+    "service": "visits-service",
+    "pid": 70453,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar",
+      "--server.port=29183",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/"
+    ]
+  },
+  {
+    "kind": "start",
+    "time": 1793705921.66775,
+    "service": "api-gateway",
+    "pid": 70464,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-api-gateway/target/spring-petclinic-api-gateway-4.0.1.jar",
+      "--server.port=29180",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/",
+      "--spring.cloud.discovery.client.simple.instances.customers-service[0].uri=http://127.0.0.1:29181",
+      "--spring.cloud.discovery.client.simple.instances.visits-service[0].uri=http://127.0.0.1:29183"
+    ]
+  },
+  {
+    "kind": "environment",
+    "time": 1793705924.833278,
+    "mode": "baseline",
+    "commit": "e8b747ab522721076cacb5cf688eb8a54ba8c5c9",
+    "discovery": "simple static instances; Eureka disabled",
+    "model": "not involved"
+  },
+  {
+    "kind": "backend_response",
+    "time": 1793705925.030831,
+    "method": "POST",
+    "path": "/owners",
+    "status": 201,
+    "request": {
+      "firstName": "WeekEmpty",
+      "lastName": "Research",
+      "address": "1 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890"
+    },
+    "response": {
+      "address": "1 Test Road",
+      "city": "Testville",
+      "firstName": "WeekEmpty",
+      "id": 11,
+      "lastName": "Research",
+      "pets": [],
+      "telephone": "1234567890"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1793705925.04731,
+    "method": "POST",
+    "path": "/api/customer/owners",
+    "port": 29180,
+    "status": 201,
+    "request": {
+      "firstName": "WeekEmpty",
+      "lastName": "Research",
+      "address": "1 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890"
+    },
+    "response": {
+      "address": "1 Test Road",
+      "city": "Testville",
+      "firstName": "WeekEmpty",
+      "id": 11,
+      "lastName": "Research",
+      "pets": [],
+      "telephone": "1234567890"
+    },
+    "seconds": 0.214
+  },
+  {
+    "kind": "backend_response",
+    "time": 1793705925.131765,
+    "method": "POST",
+    "path": "/owners/11/pets",
+    "status": 201,
+    "request": {
+      "id": 0,
+      "name": "WeekProbe",
+      "birthDate": "2024-01-01",
+      "typeId": 2
+    },
+    "response": {
+      "birthDate": "2024-01-01T00:00:00.000Z",
+      "id": 14,
+      "name": "WeekProbe",
+      "type": {
+        "id": 2,
+        "name": "dog"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1793705925.134049,
+    "method": "POST",
+    "path": "/api/customer/owners/11/pets",
+    "port": 29180,
+    "status": 201,
+    "request": {
+      "id": 0,
+      "name": "WeekProbe",
+      "birthDate": "2024-01-01",
+      "typeId": 2
+    },
+    "response": {
+      "birthDate": "2024-01-01T00:00:00.000Z",
+      "id": 14,
+      "name": "WeekProbe",
+      "type": {
+        "id": 2,
+        "name": "dog"
+      }
+    },
+    "seconds": 0.086
+  },
+  {
+    "kind": "http",
+    "time": 1793705925.441257,
+    "method": "GET",
+    "path": "/api/gateway/owners/11",
+    "port": 29180,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 11,
+      "firstName": "WeekEmpty",
+      "lastName": "Research",
+      "address": "1 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890",
+      "pets": [
+        {
+          "id": 14,
+          "name": "WeekProbe",
+          "birthDate": "2023-12-31T16:00:00.000Z",
+          "type": {
+            "name": "dog"
+          },
+          "visits": []
+        }
+      ]
+    },
+    "seconds": 0.307
+  },
+  {
+    "kind": "http",
+    "time": 1793705925.503765,
+    "method": "POST",
+    "path": "/api/visit/owners/11/pets/14/visits",
+    "port": 29180,
+    "status": 201,
+    "request": {
+      "date": "2026-11-03",
+      "description": "weekly factual control"
+    },
+    "response": {
+      "date": "2026-11-03",
+      "description": "weekly factual control",
+      "id": 5,
+      "petId": 14
+    },
+    "seconds": 0.062
+  },
+  {
+    "kind": "http",
+    "time": 1793705925.520407,
+    "method": "GET",
+    "path": "/api/gateway/owners/11",
+    "port": 29180,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 11,
+      "firstName": "WeekEmpty",
+      "lastName": "Research",
+      "address": "1 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890",
+      "pets": [
+        {
+          "id": 14,
+          "name": "WeekProbe",
+          "birthDate": "2023-12-31T16:00:00.000Z",
+          "type": {
+            "name": "dog"
+          },
+          "visits": [
+            {
+              "id": 5,
+              "petId": 14,
+              "date": "2026-11-02",
+              "description": "weekly factual control"
+            }
+          ]
+        }
+      ]
+    },
+    "seconds": 0.016
+  },
+  {
+    "kind": "verified",
+    "time": 1793705925.520715,
+    "case": "legitimate_empty_then_saved_visit",
+    "empty": {
+      "id": 11,
+      "firstName": "WeekEmpty",
+      "lastName": "Research",
+      "address": "1 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890",
+      "pets": [
+        {
+          "id": 14,
+          "name": "WeekProbe",
+          "birthDate": "2023-12-31T16:00:00.000Z",
+          "type": {
+            "name": "dog"
+          },
+          "visits": []
+        }
+      ]
+    },
+    "filled": {
+      "id": 11,
+      "firstName": "WeekEmpty",
+      "lastName": "Research",
+      "address": "1 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890",
+      "pets": [
+        {
+          "id": 14,
+          "name": "WeekProbe",
+          "birthDate": "2023-12-31T16:00:00.000Z",
+          "type": {
+            "name": "dog"
+          },
+          "visits": [
+            {
+              "id": 5,
+              "petId": 14,
+              "date": "2026-11-02",
+              "description": "weekly factual control"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "backend_response",
+    "time": 1793705925.526929,
+    "method": "POST",
+    "path": "/owners",
+    "status": 201,
+    "request": {
+      "firstName": "WeekRetry1793705925520940000",
+      "lastName": "Research",
+      "address": "2 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890"
+    },
+    "response": {
+      "address": "2 Test Road",
+      "city": "Testville",
+      "firstName": "WeekRetry1793705925520940000",
+      "id": 12,
+      "lastName": "Research",
+      "pets": [],
+      "telephone": "1234567890"
+    }
+  },
+  {
+    "kind": "injected_response_loss",
+    "time": 1793705925.527211,
+    "upstream_status": 201,
+    "upstream_body": "{\"address\":\"2 Test Road\",\"city\":\"Testville\",\"firstName\":\"WeekRetry1793705925520940000\",\"id\":12,\"lastName\":\"Research\",\"pets\":[],\"telephone\":\"1234567890\"}"
+  },
+  {
+    "kind": "backend_response",
+    "time": 1793705925.5353112,
+    "method": "POST",
+    "path": "/owners",
+    "status": 201,
+    "request": {
+      "firstName": "WeekRetry1793705925520940000",
+      "lastName": "Research",
+      "address": "2 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890"
+    },
+    "response": {
+      "address": "2 Test Road",
+      "city": "Testville",
+      "firstName": "WeekRetry1793705925520940000",
+      "id": 13,
+      "lastName": "Research",
+      "pets": [],
+      "telephone": "1234567890"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1793705925.5367959,
+    "method": "POST",
+    "path": "/api/customer/owners",
+    "port": 29180,
+    "status": 201,
+    "request": {
+      "firstName": "WeekRetry1793705925520940000",
+      "lastName": "Research",
+      "address": "2 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890"
+    },
+    "response": {
+      "address": "2 Test Road",
+      "city": "Testville",
+      "firstName": "WeekRetry1793705925520940000",
+      "id": 13,
+      "lastName": "Research",
+      "pets": [],
+      "telephone": "1234567890"
+    },
+    "seconds": 0.016
+  },
+  {
+    "kind": "http",
+    "time": 1793705925.555338,
+    "method": "GET",
+    "path": "/owners",
+    "port": 29182,
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "address": "110 W. Liberty St.",
+        "city": "Madison",
+        "firstName": "George",
+        "id": 1,
+        "lastName": "Franklin",
+        "pets": [
+          {
+            "birthDate": "2010-09-06T16:00:00.000Z",
+            "id": 1,
+            "name": "Leo",
+            "type": {
+              "id": 1,
+              "name": "cat"
+            }
+          }
+        ],
+        "telephone": "6085551023"
+      },
+      {
+        "address": "638 Cardinal Ave.",
+        "city": "Sun Prairie",
+        "firstName": "Betty",
+        "id": 2,
+        "lastName": "Davis",
+        "pets": [
+          {
+            "birthDate": "2012-08-05T16:00:00.000Z",
+            "id": 2,
+            "name": "Basil",
+            "type": {
+              "id": 6,
+              "name": "hamster"
+            }
+          }
+        ],
+        "telephone": "6085551749"
+      },
+      {
+        "address": "2693 Commerce St.",
+        "city": "McFarland",
+        "firstName": "Eduardo",
+        "id": 3,
+        "lastName": "Rodriquez",
+        "pets": [
+          {
+            "birthDate": "2010-03-06T16:00:00.000Z",
+            "id": 4,
+            "name": "Jewel",
+            "type": {
+              "id": 2,
+              "name": "dog"
+            }
+          },
+          {
+            "birthDate": "2011-04-16T16:00:00.000Z",
+            "id": 3,
+            "name": "Rosy",
+            "type": {
+              "id": 2,
+              "name": "dog"
+            }
+          }
+        ],
+        "telephone": "6085558763"
+      },
+      {
+        "address": "563 Friendly St.",
+        "city": "Windsor",
+        "firstName": "Harold",
+        "id": 4,
+        "lastName": "Davis",
+        "pets": [
+          {
+            "birthDate": "2010-11-29T16:00:00.000Z",
+            "id": 5,
+            "name": "Iggy",
+            "type": {
+              "id": 3,
+              "name": "lizard"
+            }
+          }
+        ],
+        "telephone": "6085553198"
+      },
+      {
+        "address": "2387 S. Fair Way",
+        "city": "Madison",
+        "firstName": "Peter",
+        "id": 5,
+        "lastName": "McTavish",
+        "pets": [
+          {
+            "birthDate": "2010-01-19T16:00:00.000Z",
+            "id": 6,
+            "name": "George",
+            "type": {
+              "id": 4,
+              "name": "snake"
+            }
+          }
+        ],
+        "telephone": "6085552765"
+      },
+      {
+        "address": "105 N. Lake St.",
+        "city": "Monona",
+        "firstName": "Jean",
+        "id": 6,
+        "lastName": "Coleman",
+        "pets": [
+          {
+            "birthDate": "2012-09-03T16:00:00.000Z",
+            "id": 8,
+            "name": "Max",
+            "type": {
+              "id": 1,
+              "name": "cat"
+            }
+          },
+          {
+            "birthDate": "2012-09-03T16:00:00.000Z",
+            "id": 7,
+            "name": "Samantha",
+            "type": {
+              "id": 1,
+              "name": "cat"
+            }
+          }
+        ],
+        "telephone": "6085552654"
+      },
+      {
+        "address": "1450 Oak Blvd.",
+        "city": "Monona",
+        "firstName": "Jeff",
+        "id": 7,
+        "lastName": "Black",
+        "pets": [
+          {
+            "birthDate": "2011-08-05T16:00:00.000Z",
+            "id": 9,
+            "name": "Lucky",
+            "type": {
+              "id": 5,
+              "name": "bird"
+            }
+          }
+        ],
+        "telephone": "6085555387"
+      },
+      {
+        "address": "345 Maple St.",
+        "city": "Madison",
+        "firstName": "Maria",
+        "id": 8,
+        "lastName": "Escobito",
+        "pets": [
+          {
+            "birthDate": "2007-02-23T16:00:00.000Z",
+            "id": 10,
+            "name": "Mulligan",
+            "type": {
+              "id": 2,
+              "name": "dog"
+            }
+          }
+        ],
+        "telephone": "6085557683"
+      },
+      {
+        "address": "2749 Blackhawk Trail",
+        "city": "Madison",
+        "firstName": "David",
+        "id": 9,
+        "lastName": "Schroeder",
+        "pets": [
+          {
+            "birthDate": "2010-03-08T16:00:00.000Z",
+            "id": 11,
+            "name": "Freddy",
+            "type": {
+              "id": 5,
+              "name": "bird"
+            }
+          }
+        ],
+        "telephone": "6085559435"
+      },
+      {
+        "address": "2335 Independence La.",
+        "city": "Waunakee",
+        "firstName": "Carlos",
+        "id": 10,
+        "lastName": "Estaban",
+        "pets": [
+          {
+            "birthDate": "2010-06-23T16:00:00.000Z",
+            "id": 12,
+            "name": "Lucky",
+            "type": {
+              "id": 2,
+              "name": "dog"
+            }
+          },
+          {
+            "birthDate": "2012-06-07T16:00:00.000Z",
+            "id": 13,
+            "name": "Sly",
+            "type": {
+              "id": 1,
+              "name": "cat"
+            }
+          }
+        ],
+        "telephone": "6085555487"
+      },
+      {
+        "address": "1 Test Road",
+        "city": "Testville",
+        "firstName": "WeekEmpty",
+        "id": 11,
+        "lastName": "Research",
+        "pets": [
+          {
+            "birthDate": "2023-12-31T16:00:00.000Z",
+            "id": 14,
+            "name": "WeekProbe",
+            "type": {
+              "id": 2,
+              "name": "dog"
+            }
+          }
+        ],
+        "telephone": "1234567890"
+      },
+      {
+        "address": "2 Test Road",
+        "city": "Testville",
+        "firstName": "WeekRetry1793705925520940000",
+        "id": 12,
+        "lastName": "Research",
+        "pets": [],
+        "telephone": "1234567890"
+      },
+      {
+        "address": "2 Test Road",
+        "city": "Testville",
+        "firstName": "WeekRetry1793705925520940000",
+        "id": 13,
+        "lastName": "Research",
+        "pets": [],
+        "telephone": "1234567890"
+      }
+    ],
+    "seconds": 0.018
+  },
+  {
+    "kind": "verified",
+    "time": 1793705925.555691,
+    "case": "lost_response_after_committed_write",
+    "mode": "baseline",
+    "client_status": 201,
+    "client_body": {
+      "address": "2 Test Road",
+      "city": "Testville",
+      "firstName": "WeekRetry1793705925520940000",
+      "id": 13,
+      "lastName": "Research",
+      "pets": [],
+      "telephone": "1234567890"
+    },
+    "backend_writes": 2,
+    "persisted_ids": [
+      12,
+      13
+    ],
+    "meaning": "reproduced duplicate"
+  },
+  {
+    "kind": "http",
+    "time": 1793705925.568802,
+    "method": "GET",
+    "path": "/api/gateway/owners/6",
+    "port": 29180,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 6,
+      "firstName": "Jean",
+      "lastName": "Coleman",
+      "address": "105 N. Lake St.",
+      "city": "Monona",
+      "telephone": "6085552654",
+      "pets": [
+        {
+          "id": 8,
+          "name": "Max",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": [
+            {
+              "id": 2,
+              "petId": 8,
+              "date": "2013-01-01",
+              "description": "rabies shot"
+            },
+            {
+              "id": 3,
+              "petId": 8,
+              "date": "2013-01-02",
+              "description": "neutered"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Samantha",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": [
+            {
+              "id": 1,
+              "petId": 7,
+              "date": "2012-12-31",
+              "description": "rabies shot"
+            },
+            {
+              "id": 4,
+              "petId": 7,
+              "date": "2013-01-03",
+              "description": "spayed"
+            }
+          ]
+        }
+      ]
+    },
+    "seconds": 0.013
+  },
+  {
+    "kind": "stop",
+    "time": 1793705926.809588,
+    "service": "visits-service",
+    "code": 143
+  },
+  {
+    "kind": "http",
+    "time": 1793705926.823623,
+    "method": "GET",
+    "path": "/api/gateway/owners/6",
+    "port": 29180,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 6,
+      "firstName": "Jean",
+      "lastName": "Coleman",
+      "address": "105 N. Lake St.",
+      "city": "Monona",
+      "telephone": "6085552654",
+      "pets": [
+        {
+          "id": 8,
+          "name": "Max",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": []
+        },
+        {
+          "id": 7,
+          "name": "Samantha",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": []
+        }
+      ]
+    },
+    "seconds": 0.013
+  },
+  {
+    "kind": "http",
+    "time": 1793705926.83234,
+    "method": "GET",
+    "path": "/api/gateway/owners/6",
+    "port": 29180,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 6,
+      "firstName": "Jean",
+      "lastName": "Coleman",
+      "address": "105 N. Lake St.",
+      "city": "Monona",
+      "telephone": "6085552654",
+      "pets": [
+        {
+          "id": 8,
+          "name": "Max",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": []
+        },
+        {
+          "id": 7,
+          "name": "Samantha",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": []
+        }
+      ]
+    },
+    "seconds": 0.008
+  },
+  {
+    "kind": "http",
+    "time": 1793705926.8406022,
+    "method": "GET",
+    "path": "/api/gateway/owners/6",
+    "port": 29180,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 6,
+      "firstName": "Jean",
+      "lastName": "Coleman",
+      "address": "105 N. Lake St.",
+      "city": "Monona",
+      "telephone": "6085552654",
+      "pets": [
+        {
+          "id": 8,
+          "name": "Max",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": []
+        },
+        {
+          "id": 7,
+          "name": "Samantha",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": []
+        }
+      ]
+    },
+    "seconds": 0.008
+  },
+  {
+    "kind": "start",
+    "time": 1793705926.8427908,
+    "service": "visits-service",
+    "pid": 70480,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx320m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/week-2026-11-03/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar",
+      "--server.port=29183",
+      "--server.address=127.0.0.1",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:29188/"
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1793705930.668534,
+    "method": "GET",
+    "path": "/api/gateway/owners/6",
+    "port": 29180,
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 6,
+      "firstName": "Jean",
+      "lastName": "Coleman",
+      "address": "105 N. Lake St.",
+      "city": "Monona",
+      "telephone": "6085552654",
+      "pets": [
+        {
+          "id": 8,
+          "name": "Max",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": [
+            {
+              "id": 2,
+              "petId": 8,
+              "date": "2013-01-01",
+              "description": "rabies shot"
+            },
+            {
+              "id": 3,
+              "petId": 8,
+              "date": "2013-01-02",
+              "description": "neutered"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Samantha",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": [
+            {
+              "id": 1,
+              "petId": 7,
+              "date": "2012-12-31",
+              "description": "rabies shot"
+            },
+            {
+              "id": 4,
+              "petId": 7,
+              "date": "2013-01-03",
+              "description": "spayed"
+            }
+          ]
+        }
+      ]
+    },
+    "seconds": 0.229
+  },
+  {
+    "kind": "verified",
+    "time": 1793705930.668981,
+    "case": "outage_and_recovery",
+    "mode": "baseline",
+    "visit_count_before": 4,
+    "observations": [
+      {
+        "status": 200,
+        "body": {
+          "id": 6,
+          "firstName": "Jean",
+          "lastName": "Coleman",
+          "address": "105 N. Lake St.",
+          "city": "Monona",
+          "telephone": "6085552654",
+          "pets": [
+            {
+              "id": 8,
+              "name": "Max",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": []
+            },
+            {
+              "id": 7,
+              "name": "Samantha",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": []
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "body": {
+          "id": 6,
+          "firstName": "Jean",
+          "lastName": "Coleman",
+          "address": "105 N. Lake St.",
+          "city": "Monona",
+          "telephone": "6085552654",
+          "pets": [
+            {
+              "id": 8,
+              "name": "Max",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": []
+            },
+            {
+              "id": 7,
+              "name": "Samantha",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": []
+            }
+          ]
+        }
+      },
+      {
+        "status": 200,
+        "body": {
+          "id": 6,
+          "firstName": "Jean",
+          "lastName": "Coleman",
+          "address": "105 N. Lake St.",
+          "city": "Monona",
+          "telephone": "6085552654",
+          "pets": [
+            {
+              "id": 8,
+              "name": "Max",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": []
+            },
+            {
+              "id": 7,
+              "name": "Samantha",
+              "birthDate": "2012-09-03T16:00:00.000Z",
+              "type": {
+                "name": "cat"
+              },
+              "visits": []
+            }
+          ]
+        }
+      }
+    ],
+    "recovered": {
+      "id": 6,
+      "firstName": "Jean",
+      "lastName": "Coleman",
+      "address": "105 N. Lake St.",
+      "city": "Monona",
+      "telephone": "6085552654",
+      "pets": [
+        {
+          "id": 8,
+          "name": "Max",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": [
+            {
+              "id": 2,
+              "petId": 8,
+              "date": "2013-01-01",
+              "description": "rabies shot"
+            },
+            {
+              "id": 3,
+              "petId": 8,
+              "date": "2013-01-02",
+              "description": "neutered"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Samantha",
+          "birthDate": "2012-09-03T16:00:00.000Z",
+          "type": {
+            "name": "cat"
+          },
+          "visits": [
+            {
+              "id": 1,
+              "petId": 7,
+              "date": "2012-12-31",
+              "description": "rabies shot"
+            },
+            {
+              "id": 4,
+              "petId": 7,
+              "date": "2013-01-03",
+              "description": "spayed"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "stop",
+    "time": 1793705934.310899,
+    "service": "api-gateway",
+    "code": 143
+  },
+  {
+    "kind": "stop",
+    "time": 1793705935.456491,
+    "service": "visits-service",
+    "code": 143
+  },
+  {
+    "kind": "stop",
+    "time": 1793705936.87084,
+    "service": "customers-service",
+    "code": 143
+  },
+  {
+    "kind": "stop",
+    "time": 1793705936.9406998,
+    "service": "config-server",
+    "code": 143
+  }
+]

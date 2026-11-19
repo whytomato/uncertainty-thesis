@@ -1,0 +1,464 @@
+{
+  "time": 1794219947.186039,
+  "system": "wrenai",
+  "services": [
+    {
+      "role": "db",
+      "container_id": "b7bc3ee41711f5b6e731746aa92a3c028addf897389f9dfd0b63fd1bd4aba261",
+      "image_id": "sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c",
+      "digests": [
+        "postgres@sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c"
+      ],
+      "architecture": "arm64",
+      "image_labels": null,
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T10:24:50.975930603Z",
+        "FinishedAt": "2026-11-09T10:24:50.487451978Z"
+      },
+      "ports": {
+        "5432/tcp": null
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "ai-wrenai-20261109-181206-cc0d9-business-postgres",
+          "Source": "/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-business-postgres/_data",
+          "Destination": "/var/lib/postgresql/data",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "memory_limit": 0
+    },
+    {
+      "role": "bootstrap",
+      "container_id": "7882a87dbb623b3e0abc9d784483596b641f1505009e1385f21e4ebc906f3dff",
+      "image_id": "sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada",
+      "digests": [
+        "ghcr.io/canner/wren-bootstrap@sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada"
+      ],
+      "architecture": "arm64",
+      "image_labels": null,
+      "state": {
+        "Status": "exited",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T10:12:08.522719406Z",
+        "FinishedAt": "2026-11-09T10:12:08.613355781Z"
+      },
+      "ports": {},
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "ai-wrenai-20261109-181206-cc0d9-application-data",
+          "Source": "/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-application-data/_data",
+          "Destination": "/app/data",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "memory_limit": 0
+    },
+    {
+      "role": "engine",
+      "container_id": "3a5acbf323456873be91dee08d74fad04043ff74206a137226d5998914f97785",
+      "image_id": "sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91",
+      "digests": [
+        "ghcr.io/canner/wren-engine@sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91"
+      ],
+      "architecture": "arm64",
+      "image_labels": {
+        "maintainer": "https://www.canner.io/",
+        "org.opencontainers.image.ref.name": "ubuntu",
+        "org.opencontainers.image.version": "24.04"
+      },
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T10:12:08.708506365Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "ports": {},
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "ai-wrenai-20261109-181206-cc0d9-application-data",
+          "Source": "/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-application-data/_data",
+          "Destination": "/usr/src/app/etc",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "memory_limit": 0
+    },
+    {
+      "role": "ibis",
+      "container_id": "d1f8807fc441ab5dd2bfc030d97f5322d4bf764ac4c84486b6e21840faf51c42",
+      "image_id": "sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940",
+      "digests": [
+        "ghcr.io/canner/wren-engine-ibis@sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940"
+      ],
+      "architecture": "arm64",
+      "image_labels": {
+        "org.opencontainers.image.created": "2025-11-19T08:34:25.962Z",
+        "org.opencontainers.image.description": "🤖 The Semantic Engine for Model Context Protocol(MCP) Clients and AI Agents 🔥",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.revision": "d759d810d24be4a75667243d7b7662b5e23e3934",
+        "org.opencontainers.image.source": "https://github.com/Canner/wren-engine",
+        "org.opencontainers.image.title": "wren-engine",
+        "org.opencontainers.image.url": "https://github.com/Canner/wren-engine",
+        "org.opencontainers.image.version": "main"
+      },
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T10:12:08.862650573Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "ports": {
+        "8000/tcp": null,
+        "8888/tcp": null
+      },
+      "mounts": [],
+      "memory_limit": 0
+    },
+    {
+      "role": "vectors",
+      "container_id": "02936e117bc88f5131678a8851b1e3063f0ca0c4b75cede9b4c86fc90d2d840c",
+      "image_id": "sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974",
+      "digests": [
+        "qdrant/qdrant@sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974"
+      ],
+      "architecture": "arm64",
+      "image_labels": {
+        "org.opencontainers.image.description": "Official Qdrant image",
+        "org.opencontainers.image.documentation": "https://qdrant.com/docs",
+        "org.opencontainers.image.source": "https://github.com/qdrant/qdrant",
+        "org.opencontainers.image.title": "Qdrant",
+        "org.opencontainers.image.url": "https://qdrant.com/",
+        "org.opencontainers.image.vendor": "Qdrant",
+        "org.opencontainers.image.version": "v1.15.0"
+      },
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T10:12:09.395590448Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "ports": {
+        "6333/tcp": null,
+        "6334/tcp": null
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "ai-wrenai-20261109-181206-cc0d9-vectors",
+          "Source": "/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-vectors/_data",
+          "Destination": "/qdrant/storage",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "memory_limit": 0
+    },
+    {
+      "role": "api",
+      "container_id": "a59c061e6afe9516371888279c94b1cfe4bea5666d3b9b14f413d3cc31d99334",
+      "image_id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+      "digests": [
+        "ghcr.io/canner/wren-ai-service@sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f"
+      ],
+      "architecture": "arm64",
+      "image_labels": {
+        "ghcr.io/canner/wren-ai-service": ""
+      },
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T10:25:13.316547155Z",
+        "FinishedAt": "2026-11-09T10:25:13.24131328Z"
+      },
+      "ports": {
+        "5555/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "47301"
+          }
+        ]
+      },
+      "mounts": [],
+      "memory_limit": 0
+    },
+    {
+      "role": "web",
+      "container_id": "d1fb60418ea7ca977965049f43c0a56aa4f3c495369846da7351c905a0f63bb0",
+      "image_id": "sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3",
+      "digests": [
+        "ghcr.io/canner/wren-ui@sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3"
+      ],
+      "architecture": "arm64",
+      "image_labels": {
+        "ghcr.io/canner/wren-ui": ""
+      },
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T10:12:10.215883907Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "47302"
+          }
+        ]
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "ai-wrenai-20261109-181206-cc0d9-application-data",
+          "Source": "/home/whytomato.guest/.local/share/docker/volumes/ai-wrenai-20261109-181206-cc0d9-application-data/_data",
+          "Destination": "/app/data",
+          "Driver": "local",
+          "Mode": "rw",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "memory_limit": 0
+    }
+  ],
+  "database": {
+    "version": {
+      "query": "SELECT version() AS version,current_database() AS database,pg_database_size(current_database()) AS bytes",
+      "rows": [
+        {
+          "version": "PostgreSQL 15.2 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 12.2.1_git20220924-r4) 12.2.1 20220924, 64-bit",
+          "database": "research",
+          "bytes": 7844655
+        }
+      ]
+    },
+    "extensions": {
+      "query": "SELECT extname,extversion FROM pg_extension ORDER BY extname",
+      "rows": [
+        {
+          "extname": "plpgsql",
+          "extversion": "1.0"
+        }
+      ]
+    },
+    "tables": {
+      "query": "SELECT schemaname,relname,n_live_tup AS estimated_live_rows,pg_total_relation_size(relid) AS bytes FROM pg_stat_user_tables ORDER BY relname",
+      "rows": [
+        {
+          "schemaname": "public",
+          "relname": "orders",
+          "estimated_live_rows": 3,
+          "bytes": 32768
+        }
+      ]
+    },
+    "schema": {
+      "query": "SELECT table_name,column_name,data_type,is_nullable FROM information_schema.columns WHERE table_schema='public' ORDER BY table_name,ordinal_position",
+      "rows": [
+        {
+          "table_name": "orders",
+          "column_name": "id",
+          "data_type": "integer",
+          "is_nullable": "NO"
+        },
+        {
+          "table_name": "orders",
+          "column_name": "customer",
+          "data_type": "text",
+          "is_nullable": "NO"
+        },
+        {
+          "table_name": "orders",
+          "column_name": "amount",
+          "data_type": "numeric",
+          "is_nullable": "NO"
+        },
+        {
+          "table_name": "orders",
+          "column_name": "status",
+          "data_type": "text",
+          "is_nullable": "NO"
+        }
+      ]
+    }
+  },
+  "runtime_contract": {
+    "url": "http://127.0.0.1:47301/openapi.json",
+    "operations": [
+      {
+        "method": "POST",
+        "path": "/v1/asks"
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/asks/{query_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/asks/{query_id}/result"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/asks/{query_id}/streaming-result"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/ask-feedbacks"
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/ask-feedbacks/{query_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/ask-feedbacks/{query_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/question-recommendations"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/question-recommendations/{event_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/relationship-recommendations"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/relationship-recommendations/{id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/semantics-descriptions"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/semantics-descriptions/{id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/semantics-preparations"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/semantics-preparations/{mdl_hash}/status"
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/semantics"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/sql-answers"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sql-answers/{query_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sql-answers/{query_id}/streaming"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/charts"
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/charts/{query_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/charts/{query_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/chart-adjustments"
+      },
+      {
+        "method": "PATCH",
+        "path": "/v1/chart-adjustments/{query_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/chart-adjustments/{query_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/sql-pairs"
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/sql-pairs"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sql-pairs/{event_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/sql-questions"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sql-questions/{query_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/instructions"
+      },
+      {
+        "method": "DELETE",
+        "path": "/v1/instructions"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/instructions/{event_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/sql-corrections"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/sql-corrections/{event_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/"
+      },
+      {
+        "method": "GET",
+        "path": "/health"
+      }
+    ],
+    "count": 37,
+    "scope": "published runtime contract; conditional/router reachability still needs per-operation tests"
+  }
+}

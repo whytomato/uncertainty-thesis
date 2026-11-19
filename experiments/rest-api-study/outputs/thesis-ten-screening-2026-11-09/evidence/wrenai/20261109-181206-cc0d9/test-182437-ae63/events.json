@@ -1,0 +1,938 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794219877.114788,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM project",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "projects before"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219877.148724,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id,type FROM project",
+    "rows": [
+      {
+        "id": 1,
+        "type": "POSTGRES"
+      }
+    ],
+    "label": "project after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219877.148934,
+    "case": "datasource_persisted_in_sqlite",
+    "facts": {
+      "before": [
+        {
+          "id": 1
+        }
+      ],
+      "after": [
+        {
+          "id": 1,
+          "type": "POSTGRES"
+        }
+      ],
+      "created_this_attempt": false
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219877.181537,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM model",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "models before"
+  },
+  {
+    "kind": "http",
+    "time": 1794219878.2082949,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219877.1817338,
+    "end": 1794219878.208281,
+    "seconds": 1.0265471935272217,
+    "status": 200,
+    "request": {
+      "query": "mutation{deploy(force:true)}",
+      "variables": {}
+    },
+    "response": {
+      "data": {
+        "deploy": {
+          "status": "SUCCESS"
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219878.244357,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM model",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "models after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219878.2446132,
+    "case": "semantic_model_persisted",
+    "facts": {
+      "before": [
+        {
+          "id": 1
+        }
+      ],
+      "after": [
+        {
+          "id": 1
+        }
+      ],
+      "created_this_attempt": false
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219878.250314,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219878.24471,
+    "end": 1794219878.2503061,
+    "seconds": 0.005596160888671875,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:AskingTaskInput!){createAskingTask(data:$d){id}}",
+      "variables": {
+        "d": {
+          "question": "What is the total amount of paid orders? Exclude cancelled orders."
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "createAskingTask": {
+          "id": "da8870df-7501-4144-8101-44fe94b2ca93"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219878.2525408,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219878.2505758,
+    "end": 1794219878.252535,
+    "seconds": 0.0019593238830566406,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "da8870df-7501-4144-8101-44fe94b2ca93"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": null
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219881.261614,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219881.255338,
+    "end": 1794219881.261604,
+    "seconds": 0.006266117095947266,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "da8870df-7501-4144-8101-44fe94b2ca93"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "PLANNING",
+          "candidates": [],
+          "error": null,
+          "retrievedTables": [
+            "public_orders"
+          ],
+          "queryId": "da8870df-7501-4144-8101-44fe94b2ca93"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219884.269584,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219884.2642171,
+    "end": 1794219884.2695758,
+    "seconds": 0.005358695983886719,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "da8870df-7501-4144-8101-44fe94b2ca93"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "PLANNING",
+          "candidates": [],
+          "error": null,
+          "retrievedTables": [
+            "public_orders"
+          ],
+          "queryId": "da8870df-7501-4144-8101-44fe94b2ca93"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219887.27564,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219887.273346,
+    "end": 1794219887.2756321,
+    "seconds": 0.002286195755004883,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "da8870df-7501-4144-8101-44fe94b2ca93"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "PLANNING",
+          "candidates": [],
+          "error": null,
+          "retrievedTables": [
+            "public_orders"
+          ],
+          "queryId": "da8870df-7501-4144-8101-44fe94b2ca93"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219890.2986932,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219890.27934,
+    "end": 1794219890.29868,
+    "seconds": 0.019340038299560547,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "da8870df-7501-4144-8101-44fe94b2ca93"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "FINISHED",
+          "candidates": [
+            {
+              "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+              "type": "LLM"
+            }
+          ],
+          "error": null,
+          "retrievedTables": [
+            "public_orders"
+          ],
+          "queryId": "da8870df-7501-4144-8101-44fe94b2ca93"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219890.3461719,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219890.299074,
+    "end": 1794219890.346161,
+    "seconds": 0.04708695411682129,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:PreviewSQLDataInput){previewSql(data:$d)}",
+      "variables": {
+        "d": {
+          "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+          "limit": 10,
+          "dryRun": false
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "previewSql": {
+          "correlationId": "cf6be589-d72e-401b-bda5-144883f87dc4",
+          "cacheHit": false,
+          "override": false,
+          "columns": [
+            {
+              "name": "total_amount",
+              "type": "decimal128(38, 9)"
+            }
+          ],
+          "data": [
+            [
+              "200.75"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219890.379096,
+    "query": "SELECT sum(amount) AS total FROM orders WHERE status='paid'",
+    "database": "research",
+    "rows": [
+      {
+        "total": 200.75
+      }
+    ],
+    "label": "independent business SQL oracle"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219890.379349,
+    "case": "real_text_to_sql_and_execution",
+    "facts": {
+      "generated_sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+      "application_result": {
+        "correlationId": "cf6be589-d72e-401b-bda5-144883f87dc4",
+        "cacheHit": false,
+        "override": false,
+        "columns": [
+          {
+            "name": "total_amount",
+            "type": "decimal128(38, 9)"
+          }
+        ],
+        "data": [
+          [
+            "200.75"
+          ]
+        ]
+      },
+      "independent_database_result": [
+        {
+          "total": 200.75
+        }
+      ],
+      "model_result": {
+        "status": "FINISHED",
+        "candidates": [
+          {
+            "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+            "type": "LLM"
+          }
+        ],
+        "error": null,
+        "retrievedTables": [
+          "public_orders"
+        ],
+        "queryId": "da8870df-7501-4144-8101-44fe94b2ca93"
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219890.412964,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM thread",
+    "rows": [],
+    "label": "thread before"
+  },
+  {
+    "kind": "http",
+    "time": 1794219890.42324,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219890.413246,
+    "end": 1794219890.423233,
+    "seconds": 0.009987115859985352,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:CreateThreadInput!){createThread(data:$d){id}}",
+      "variables": {
+        "d": {
+          "question": "What is the total amount of paid orders?",
+          "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+          "taskId": "da8870df-7501-4144-8101-44fe94b2ca93"
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "createThread": {
+          "id": 1
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219890.472268,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM thread",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "thread after"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219890.506059,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id,thread_id FROM thread_response",
+    "rows": [
+      {
+        "id": 1,
+        "thread_id": 1
+      }
+    ],
+    "label": "persisted thread response"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219890.506328,
+    "case": "question_thread_persistence",
+    "facts": {
+      "before": [],
+      "after": [
+        {
+          "id": 1
+        }
+      ],
+      "responses": [
+        {
+          "id": 1,
+          "thread_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794219890.506454,
+    "service": "business-postgres",
+    "action": "stop"
+  },
+  {
+    "kind": "http",
+    "time": 1794219891.004867,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219890.639392,
+    "end": 1794219891.004856,
+    "seconds": 0.3654642105102539,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:PreviewSQLDataInput){previewSql(data:$d)}",
+      "variables": {
+        "d": {
+          "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+          "limit": 10,
+          "dryRun": false
+        }
+      }
+    },
+    "response": {
+      "errors": [
+        {
+          "locations": [
+            {
+              "line": 1,
+              "column": 34
+            }
+          ],
+          "path": [
+            "previewSql"
+          ],
+          "message": "[Errno -3] Temporary failure in name resolution",
+          "extensions": {
+            "code": "IBIS_SERVER_ERROR",
+            "message": "[Errno -3] Temporary failure in name resolution",
+            "shortMessage": "Data connection error",
+            "other": {
+              "correlationId": "fb6a9e44-2a72-4171-b943-b0ec5dee4bd1",
+              "processTime": "0.35872204199995394",
+              "errorCode": "GET_CONNECTION_ERROR",
+              "message": "[Errno -3] Temporary failure in name resolution",
+              "metadata": null,
+              "phase": null,
+              "timestamp": "2026-11-09T10:24:50.612319"
+            }
+          }
+        }
+      ],
+      "data": null
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794219893.1641731,
+    "service": "business-postgres",
+    "action": "start"
+  },
+  {
+    "kind": "http",
+    "time": 1794219893.194208,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219893.1644769,
+    "end": 1794219893.194197,
+    "seconds": 0.029720067977905273,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:PreviewSQLDataInput){previewSql(data:$d)}",
+      "variables": {
+        "d": {
+          "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+          "limit": 10,
+          "dryRun": false
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "previewSql": {
+          "correlationId": "782b2f6c-600b-4ad6-a586-631186be2d4f",
+          "cacheHit": false,
+          "override": false,
+          "columns": [
+            {
+              "name": "total_amount",
+              "type": "decimal128(38, 9)"
+            }
+          ],
+          "data": [
+            [
+              "200.75"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219893.227802,
+    "query": "SELECT id,customer,amount,status FROM orders ORDER BY id",
+    "database": "research",
+    "rows": [
+      {
+        "id": 1,
+        "customer": "Alice",
+        "amount": 120.5,
+        "status": "paid"
+      },
+      {
+        "id": 2,
+        "customer": "Bob",
+        "amount": 80.25,
+        "status": "paid"
+      },
+      {
+        "id": 3,
+        "customer": "Chris",
+        "amount": 99.0,
+        "status": "cancelled"
+      }
+    ],
+    "label": "orders unchanged by failed read"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219893.228157,
+    "case": "database_read_outage_and_recovery",
+    "facts": {
+      "after": [
+        {
+          "id": 1,
+          "customer": "Alice",
+          "amount": 120.5,
+          "status": "paid"
+        },
+        {
+          "id": 2,
+          "customer": "Bob",
+          "amount": 80.25,
+          "status": "paid"
+        },
+        {
+          "id": 3,
+          "customer": "Chris",
+          "amount": 99.0,
+          "status": "cancelled"
+        }
+      ],
+      "recovered_result": {
+        "correlationId": "782b2f6c-600b-4ad6-a586-631186be2d4f",
+        "cacheHit": false,
+        "override": false,
+        "columns": [
+          {
+            "name": "total_amount",
+            "type": "decimal128(38, 9)"
+          }
+        ],
+        "data": [
+          [
+            "200.75"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "kind": "restart",
+    "time": 1794219893.22833,
+    "service": "ai"
+  },
+  {
+    "kind": "http",
+    "time": 1794219917.4884832,
+    "method": "GET",
+    "url": "http://127.0.0.1:47301/v1/asks/da8870df-7501-4144-8101-44fe94b2ca93/result",
+    "start": 1794219917.482825,
+    "end": 1794219917.4884639,
+    "seconds": 0.005638837814331055,
+    "status": 200,
+    "request": null,
+    "response": {
+      "status": "failed",
+      "rephrased_question": null,
+      "intent_reasoning": null,
+      "sql_generation_reasoning": null,
+      "type": "TEXT_TO_SQL",
+      "retrieved_tables": null,
+      "response": null,
+      "invalid_sql": null,
+      "error": {
+        "code": "OTHERS",
+        "message": "da8870df-7501-4144-8101-44fe94b2ca93 is not found"
+      },
+      "trace_id": null
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794219917.489079,
+    "description": "old in-memory task after AI restart",
+    "status": 200,
+    "result": {
+      "status": "failed",
+      "rephrased_question": null,
+      "intent_reasoning": null,
+      "sql_generation_reasoning": null,
+      "type": "TEXT_TO_SQL",
+      "retrieved_tables": null,
+      "response": null,
+      "invalid_sql": null,
+      "error": {
+        "code": "OTHERS",
+        "message": "da8870df-7501-4144-8101-44fe94b2ca93 is not found"
+      },
+      "trace_id": null
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219917.505653,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219917.489305,
+    "end": 1794219917.50564,
+    "seconds": 0.016335010528564453,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:AskingTaskInput!){createAskingTask(data:$d){id}}",
+      "variables": {
+        "d": {
+          "question": "What is the total amount of paid orders? Exclude cancelled orders."
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "createAskingTask": {
+          "id": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219917.5098162,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219917.506167,
+    "end": 1794219917.509805,
+    "seconds": 0.003638029098510742,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": null
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219920.5213811,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219920.514129,
+    "end": 1794219920.52136,
+    "seconds": 0.007230997085571289,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "PLANNING",
+          "candidates": [],
+          "error": null,
+          "retrievedTables": [
+            "public_orders"
+          ],
+          "queryId": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219923.530529,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219923.5236428,
+    "end": 1794219923.530507,
+    "seconds": 0.006864309310913086,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "PLANNING",
+          "candidates": [],
+          "error": null,
+          "retrievedTables": [
+            "public_orders"
+          ],
+          "queryId": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219926.5401971,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219926.532512,
+    "end": 1794219926.540181,
+    "seconds": 0.007668972015380859,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "GENERATING",
+          "candidates": [],
+          "error": null,
+          "retrievedTables": [
+            "public_orders"
+          ],
+          "queryId": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219929.5609689,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219929.546082,
+    "end": 1794219929.56095,
+    "seconds": 0.014868021011352539,
+    "status": 200,
+    "request": {
+      "query": "query($id:String!){askingTask(taskId:$id){status candidates{sql type} error{code message} retrievedTables queryId}}",
+      "variables": {
+        "id": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+      }
+    },
+    "response": {
+      "data": {
+        "askingTask": {
+          "status": "FINISHED",
+          "candidates": [
+            {
+              "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+              "type": "LLM"
+            }
+          ],
+          "error": null,
+          "retrievedTables": [
+            "public_orders"
+          ],
+          "queryId": "24f35c0b-ea0d-4aa4-80ac-d19e219923bd"
+        }
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794219929.62285,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219929.561779,
+    "end": 1794219929.6228411,
+    "seconds": 0.06106209754943848,
+    "status": 200,
+    "request": {
+      "query": "mutation($d:PreviewSQLDataInput){previewSql(data:$d)}",
+      "variables": {
+        "d": {
+          "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+          "limit": 10,
+          "dryRun": false
+        }
+      }
+    },
+    "response": {
+      "data": {
+        "previewSql": {
+          "correlationId": "d30f5e99-8aad-4797-ae51-861f40aabd29",
+          "cacheHit": false,
+          "override": false,
+          "columns": [
+            {
+              "name": "total_amount",
+              "type": "decimal128(38, 9)"
+            }
+          ],
+          "data": [
+            [
+              "200.75"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219929.6691442,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM thread",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "thread after AI restart"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219929.669448,
+    "case": "ai_restart_retry_and_sqlite_persistence",
+    "facts": {
+      "old_task_status": 200,
+      "old_task_result": {
+        "status": "failed",
+        "rephrased_question": null,
+        "intent_reasoning": null,
+        "sql_generation_reasoning": null,
+        "type": "TEXT_TO_SQL",
+        "retrieved_tables": null,
+        "response": null,
+        "invalid_sql": null,
+        "error": {
+          "code": "OTHERS",
+          "message": "da8870df-7501-4144-8101-44fe94b2ca93 is not found"
+        },
+        "trace_id": null
+      },
+      "retry_result": {
+        "correlationId": "d30f5e99-8aad-4797-ae51-861f40aabd29",
+        "cacheHit": false,
+        "override": false,
+        "columns": [
+          {
+            "name": "total_amount",
+            "type": "decimal128(38, 9)"
+          }
+        ],
+        "data": [
+          [
+            "200.75"
+          ]
+        ]
+      },
+      "persisted_threads": [
+        {
+          "id": 1
+        }
+      ]
+    }
+  }
+]

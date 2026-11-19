@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "quarkus · 实测请求 6–7",
+    "subtitle": "历史 HTTP 观测顺序；不表示内部调用、事务或完整状态机",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase",
+    "visual_preset": "editorial"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-6",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/fights/6aeaf67cfa02f449047ce4ff",
+      "tag": "/events/27",
+      "width": 210
+    },
+    {
+      "id": "observed-7",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "POST → 200",
+      "sublabel": "/api/fights/narrate",
+      "tag": "/events/32",
+      "width": 210
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-6",
+      "to": "observed-7",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据边界",
+      "items": [
+        "场景：business_smoke_pass",
+        "数据库与消息旁证见报告，不推断缺失的内部调用。",
+        "原记录 SHA256：472e44b56066a2e6"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-6",
+    "observed-7"
+  ]
+}

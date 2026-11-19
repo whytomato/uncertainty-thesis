@@ -1,0 +1,2191 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Online Banking｜微服务与 AI 行为实测报告</title><link rel="stylesheet" href="assets/report.css"></head><body><a class="skip" href="#main">跳到正文</a><div class="layout"><nav class="contents" aria-label="报告目录"><p class="contents-title">报告目录</p><ol><li><a href="report.html"><span class="num">1</span><span>概览与取舍</span></a></li><li><a href="report-statistics.html"><span class="num">2</span><span>规模与接口统计</span></a></li><li><a href="report-petclinic.html"><span class="num">3</span><span>Spring Petclinic Microservices</span></a></li><li><a href="report-quarkus.html"><span class="num">4</span><span>Quarkus Super Heroes</span></a></li><li><a href="report-banking.html" aria-current="page"><span class="num">5</span><span>Online Banking</span></a></li><li><a href="report-eshop.html"><span class="num">6</span><span>eShop</span></a></li><li><a href="report-otel.html"><span class="num">7</span><span>Astronomy Shop</span></a></li><li><a href="report-aks-store.html"><span class="num">8</span><span>AKS Store</span></a></li><li><a href="report-onyx.html"><span class="num">9</span><span>Onyx</span></a></li><li><a href="report-weknora.html"><span class="num">10</span><span>WeKnora</span></a></li><li><a href="report-wrenai.html"><span class="num">11</span><span>WrenAI</span></a></li><li><a href="report-immich.html"><span class="num">12</span><span>Immich</span></a></li><li><a href="report-findings.html"><span class="num">13</span><span>问题与未验收部分</span></a></li><li><a href="report-reproduce.html"><span class="num">14</span><span>清理与复现</span></a></li></ol><a class="utility" href="report-print.html">连续阅读 / 打印版</a></nav><main id="main" class="sheet"><div class="folio"><span>微服务与 AI 行为实测</span><span>第 5 / 14 页</span></div><section id="banking"><p class="eyebrow">官方示例/参考业务应用</p><h1 class="page-title">Online Banking</h1><div class="guide" data-guide="banking"><p class="subtitle">账户、转账与交易事件</p><nav class="section-links" aria-label="本页内容"><a href="#banking-purpose">业务用途</a><a href="#banking-implementation">实现方式</a><a href="#banking-tested">实测结论</a><a href="#banking-behavior">行为模型</a></nav><h3 id="banking-purpose">这个仓库做什么</h3><p>Online Banking 提供注册登录、账户管理、转账和交易记录，也包含金融问答、风险分析和开户 Agent。官方明确把它定位为演示应用，不能把这些实验结果当成银行系统的生产验收。</p><h3 id="banking-implementation">业务怎样完成</h3><ol><li>用户登录后拿到 JWT，通过 Gateway 调用账户和转账接口。Transfer 服务组织账户之间的操作，账户余额与转账单写入 Cosmos DB，交易事件写入 Redis Streams。</li><li>判断转账成功，需要同时检查转出余额、转入余额和转账单状态。本轮两个合成账户从 1000、100 转账 25 后，实际回读为 975、125，转账单为 Completed，并找到对应 Redis 事件。</li><li>原版 AI 服务依赖 Azure AI Foundry 的项目、部署和身份。通用 DeepSeek key 不能补齐这套协议，本轮保留该依赖缺失，实际检查风险接口是否返回 503，而非默认给出零风险。</li></ol><div class="table"><table><thead><tr><th>组件</th><th>负责的工作</th><th>状态与依赖</th></tr></thead><tbody><tr><td>User / Gateway</td><td>登录、JWT 与请求入口</td><td>用户数据、鉴权信息</td></tr><tr><td>Account / Transfer / Transaction</td><td>账户、转账与交易记录</td><td>Cosmos DB 文档和分区键</td></tr><tr><td>Event processor</td><td>处理交易事件</td><td>Redis Streams</td></tr><tr><td>AI / 开户 worker / banker copilot</td><td>风险、开户与员工辅助</td><td>Foundry；云端流程未验收</td></tr></tbody></table></div><h3 id="banking-tested">本轮测到了哪里</h3><p>本轮完成 4 个场景：真实转账和 Cosmos/Redis 回读、自转账拒绝且余额不变、账户服务故障恢复、缺少 Foundry 时明确返回 503。数据库使用本地 Cosmos 模拟器，结果不外推到云端高可用和生产交易安全。</p><h3>用于论文实验的理由</h3><p>这套应用的重点是多份业务状态之间的一致性，以及失败后是否残留部分修改。跨账户事务与并发转账仍需专门实验，本轮不能凭一次成功转账证明原子性。</p><details class="guide-sources"><summary>介绍依据：固定源码与原始说明</summary><p>实现方式来自以下本地固定版本。实际通过项见本页测试记录；这段职责说明不增加 behavior 模型中的执行分支。</p><ul><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/README.md">README.md</a></li><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/docs/architecture.md">docs/architecture.md</a></li></ul></details></div><details><summary>固定版本、架构与统计依据</summary><p>保留。账户、转账、流水、持久化与异步处理具有真实状态关联，可检验部分失败和恢复；AI 云依赖缺口必须保留。</p><div class="table"><table><thead><tr><th>项目</th><th>核实内容</th></tr></thead><tbody><tr><td>架构</td><td>原项目 / 业务微服务</td></tr><tr><td>服务边界</td><td>Gateway；客户、账户、交易等 .NET 服务；Redis Streams Go processor；Foundry worker/copilot 是待验组件</td></tr><tr><td>数据库与中间件</td><td>Cosmos DB vNext 本地模拟器：12 个容器与分区键；Redis Streams；Foundry 为外部依赖。</td></tr><tr><td>状态、AI 与限制</td><td>本轮实际 JWT、Cosmos 账户余额/转账单、Redis Streams、自转账拒绝与账户服务故障恢复。；原版 Foundry worker/copilot 需要 Azure 项目与授权身份，DeepSeek API key 不能替代。风险接口缺模型返回 503，不能默认零风险。</td></tr><tr><td>固定源码</td><td><a href="https://github.com/briandenicola/online-banking-demo/tree/3d2cae7175610c4f9ba0904597e2340ab52db091">briandenicola/online-banking-demo</a><br>fixed research baseline + recorded local changes<br><code>3d2cae7175610c4f9ba0904597e2340ab52db091</code></td></tr><tr><td>Star</td><td><a href="https://api.github.com/repos/briandenicola/online-banking-demo">1</a> · 2026-11-09T08:34:59Z</td></tr><tr><td>本机源码</td><td><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking">/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking</a></td></tr><tr><td>接口与依赖清单</td><td><a href="evidence/interfaces/banking.json">evidence/interfaces/banking.json</a></td></tr><tr><td>本报告历史模型内的 HTTP 观测</td><td>13 条记录；10 个具体方法+URL。动态 ID 未归并；不是接口覆盖率。</td></tr></tbody></table></div><details><summary>实现代码分项与主要目录</summary><pre>{
+  &quot;implementation_split&quot;: {
+    &quot;server_or_other_implementation&quot;: 48548
+  },
+  &quot;categories&quot;: {
+    &quot;non_test_source&quot;: 48548,
+    &quot;tools&quot;: 6309,
+    &quot;test&quot;: 52913,
+    &quot;excluded_generated_or_minified&quot;: 52,
+    &quot;test_fixture&quot;: 4977,
+    &quot;styles&quot;: 12
+  },
+  &quot;top_directories&quot;: [
+    [
+      &quot;src/ui-app&quot;,
+      17544
+    ],
+    [
+      &quot;src/banker-copilot-service&quot;,
+      7212
+    ],
+    [
+      &quot;src/authority-service&quot;,
+      6404
+    ],
+    [
+      &quot;src/account-opening-service&quot;,
+      3431
+    ],
+    [
+      &quot;src/ai-service&quot;,
+      3244
+    ],
+    [
+      &quot;src/user-service&quot;,
+      2448
+    ],
+    [
+      &quot;src/shared&quot;,
+      1347
+    ],
+    [
+      &quot;src/prompt-eval-service&quot;,
+      1265
+    ],
+    [
+      &quot;src/chatbot-service&quot;,
+      1254
+    ],
+    [
+      &quot;src/transaction-service&quot;,
+      966
+    ],
+    [
+      &quot;src/transfer-service&quot;,
+      660
+    ],
+    [
+      &quot;.squad/templates&quot;,
+      639
+    ],
+    [
+      &quot;src/budget-service&quot;,
+      604
+    ],
+    [
+      &quot;src/account-service&quot;,
+      578
+    ],
+    [
+      &quot;src/event-processor&quot;,
+      495
+    ],
+    [
+      &quot;.copilot/skills&quot;,
+      184
+    ]
+  ]
+}</pre></details></details><details class="archive"><summary>此前实测范围（与本轮分开）</summary><p>真实 JWT 登录后创建两个合成账户并转账 25：余额 1000/100→975/125，两边流水、Cosmos 独立读取与 Redis TransferInitiated 事件一致；自转账 400。网关缺尾斜杠 POST 的错误 301 已修复，未登录请求现在直接到鉴权 401。</p><p class="note">原版 Foundry 开户、员工 copilot 以及聊天云功能未完成。Cosmos 使用正确 SAN 的本地证书与容器 CA，未关 TLS；官方本地 vNext 不强制密钥认证，不能代替 Azure 的安全和完整特性验收。初始余额是测试额度。</p></details><h3>本轮 AI 与业务实测</h3><div class="table"><table><thead><tr><th>项目</th><th>本轮结果</th></tr></thead><tbody><tr><td>完整通过运行中的场景数</td><td>4</td></tr><tr><td>具体方法+URL 数</td><td>6（含动态 ID，不是覆盖率）</td></tr><tr><td>已验证用例</td><td>转账余额、转账单与 Redis 事件回读<br>非法转账未改变余额<br>账户服务恢复后 Cosmos 状态一致<br>缺少 Foundry 返回 503，不生成默认风险分数</td></tr><tr><td>边界与发现</td><td>本轮实际 JWT、Cosmos 账户余额/转账单、Redis Streams、自转账拒绝与账户服务故障恢复。<br>原版 Foundry worker/copilot 需要 Azure 项目与授权身份，DeepSeek API key 不能替代。风险接口缺模型返回 503，不能默认零风险。</td></tr></tbody></table></div><details><summary>运行、接口与数据库完整数据</summary><pre>{
+  &quot;system&quot;: &quot;banking&quot;,
+  &quot;accepted_runs&quot;: [
+    &quot;evidence/banking/20261109-191946-00c75/test-192054-2abd/result.json&quot;
+  ],
+  &quot;verified_cases&quot;: [
+    &quot;transfer_cosmos_balances_and_redis&quot;,
+    &quot;invalid_transfer_no_balance_change&quot;,
+    &quot;account_outage_recovery_cosmos_unchanged&quot;,
+    &quot;foundry_missing_is_503_not_zero_risk&quot;
+  ],
+  &quot;case_count&quot;: 4,
+  &quot;observed_unique_concrete_method_urls&quot;: 6,
+  &quot;observed_methods_urls&quot;: [
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45600/api/accounts&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45600/api/auth/login&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45600/api/auth/register&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45600/api/transfers&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45622/detect&quot;
+    }
+  ],
+  &quot;runtime_contract&quot;: null,
+  &quot;deployment&quot;: &quot;evidence/banking/20261109-191946-00c75/deployment-events.json&quot;,
+  &quot;details&quot;: &quot;evidence/banking/20261109-191946-00c75/runtime-details.json&quot;,
+  &quot;database&quot;: null,
+  &quot;services&quot;: [
+    {
+      &quot;role&quot;: &quot;cosmos&quot;,
+      &quot;container_id&quot;: &quot;c99a34521a13ca4384c8914ad1a7970ecf1e31faabe4f74b4dde53a488dec8c2&quot;,
+      &quot;image_id&quot;: &quot;sha256:db53613dae19d0a3d5ad50688d14aa6e957af082dafea56b52e1bd3a6b3f1406&quot;,
+      &quot;digests&quot;: [
+        &quot;mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator@sha256:db53613dae19d0a3d5ad50688d14aa6e957af082dafea56b52e1bd3a6b3f1406&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.visualstudio.msdata.image.build.buildnumber&quot;: &quot;20261019.1&quot;,
+        &quot;com.visualstudio.msdata.image.build.builduri&quot;: &quot;vstfs:///Build/Build/241715026&quot;,
+        &quot;com.visualstudio.msdata.image.build.containerTask&quot;: &quot;v1&quot;,
+        &quot;com.visualstudio.msdata.image.build.definitionname&quot;: &quot;PGCosmos.BuildContainer-Official-MultiStage&quot;,
+        &quot;com.visualstudio.msdata.image.build.pipelineTemplate&quot;: &quot;OneBranch.Official&quot;,
+        &quot;com.visualstudio.msdata.image.build.repository.name&quot;: &quot;pgcosmos&quot;,
+        &quot;com.visualstudio.msdata.image.build.repository.uri&quot;: &quot;https://msdata.visualstudio.com/CosmosDB/_git/pgcosmos&quot;,
+        &quot;com.visualstudio.msdata.image.build.sourcebranchname&quot;: &quot;EN20261019&quot;,
+        &quot;com.visualstudio.msdata.image.build.sourceversion&quot;: &quot;83ee6305421ce299ca9b6abca05b65238eb7f5dc&quot;,
+        &quot;com.visualstudio.msdata.image.system.teamfoundationcollectionuri&quot;: &quot;https://msdata.visualstudio.com/&quot;,
+        &quot;com.visualstudio.msdata.image.system.teamproject&quot;: &quot;CosmosDB&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:46.100786617Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.705936833Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;1234/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45691&quot;
+          }
+        ],
+        &quot;8081/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45690&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;research-banking_cosmos-data&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/research-banking_cosmos-data/_data&quot;,
+          &quot;Destination&quot;: &quot;/data&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        },
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/certs&quot;,
+          &quot;Destination&quot;: &quot;/research-certs&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;redis&quot;,
+      &quot;container_id&quot;: &quot;c3051f0c42c51881dae903d696f7dc668cfc1c87b29950dbc345d1b07656c513&quot;,
+      &quot;image_id&quot;: &quot;sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f&quot;,
+      &quot;digests&quot;: [
+        &quot;redis@sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: null,
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:46.233934577Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.718419233Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;6379/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45650&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;research-banking-redis-data&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/research-banking-redis-data/_data&quot;,
+          &quot;Destination&quot;: &quot;/data&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;user-service&quot;,
+      &quot;container_id&quot;: &quot;2a32d60f0b4a078fcef17705e36d7a7f8e5d9c99472478472f8159304e93b5d2&quot;,
+      &quot;image_id&quot;: &quot;sha256:31455b4a22acc380cb62a53da39db55ff68230570a8e091e5643848643d701f1&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-user-service@sha256:31455b4a22acc380cb62a53da39db55ff68230570a8e091e5643848643d701f1&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;user-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:46.377293676Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.702525538Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8080/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45666&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/certs/cosmos-ca-bundle.pem&quot;,
+          &quot;Destination&quot;: &quot;/research-ca.pem&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;account-service&quot;,
+      &quot;container_id&quot;: &quot;49a85d2e2c2a1770f9b663741689d9b8b5a517bf5e2d7fc73a87b77661ebfe47&quot;,
+      &quot;image_id&quot;: &quot;sha256:00b4d9222c033fad5c68d417472f061b7ec61a9c99509915c4ad3af596c2798c&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-account-service@sha256:00b4d9222c033fad5c68d417472f061b7ec61a9c99509915c4ad3af596c2798c&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;account-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:21:06.051692285Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T11:20:55.830964596Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8080/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45618&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/certs/cosmos-ca-bundle.pem&quot;,
+          &quot;Destination&quot;: &quot;/research-ca.pem&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;transaction-service&quot;,
+      &quot;container_id&quot;: &quot;84950dec182bab21fac8c66a427aace996b47f331757e2ff293eb78a3cc3d897&quot;,
+      &quot;image_id&quot;: &quot;sha256:8a9ef320a06f2392792093aef8cf55b78ffe6359fb8f518a2dea949e213ae868&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-transaction-service@sha256:8a9ef320a06f2392792093aef8cf55b78ffe6359fb8f518a2dea949e213ae868&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;transaction-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:46.651191299Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.705908605Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8080/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45654&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/certs/cosmos-ca-bundle.pem&quot;,
+          &quot;Destination&quot;: &quot;/research-ca.pem&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;transfer-service&quot;,
+      &quot;container_id&quot;: &quot;94fa6ce586b938e95f191fb40532cc1c5065ccf3678d34c33dae38053175edbe&quot;,
+      &quot;image_id&quot;: &quot;sha256:718a76e5761ad63edaf2be8111755ff8f8f5d6d18f869d2a6f17f43ff56891a2&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-transfer-service@sha256:718a76e5761ad63edaf2be8111755ff8f8f5d6d18f869d2a6f17f43ff56891a2&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;transfer-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:46.804030478Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.718156494Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8080/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45658&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/certs/cosmos-ca-bundle.pem&quot;,
+          &quot;Destination&quot;: &quot;/research-ca.pem&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;authority-service&quot;,
+      &quot;container_id&quot;: &quot;aba60ddac0cfd6380ee54912dfb93ee48fc2656906c570dfb348b0973721b7b5&quot;,
+      &quot;image_id&quot;: &quot;sha256:ecb306617dab3b7dd40f2b823627900aa3b4f5311bcaa6c136779bd321605096&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-authority-service@sha256:ecb306617dab3b7dd40f2b823627900aa3b4f5311bcaa6c136779bd321605096&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;authority-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:46.988104437Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.710867432Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8080/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45626&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/certs/cosmos-ca-bundle.pem&quot;,
+          &quot;Destination&quot;: &quot;/research-ca.pem&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        },
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/config/authority-policy.yaml&quot;,
+          &quot;Destination&quot;: &quot;/app/config/authority-policy.yaml&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        },
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/src/user-service/config/role-hierarchy.yaml&quot;,
+          &quot;Destination&quot;: &quot;/app/config/role-hierarchy.yaml&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;event-processor&quot;,
+      &quot;container_id&quot;: &quot;a8b62b9636fae70d288ebd8ae525d3a53c3a9e9c97a169a974ba5435fdda2b1b&quot;,
+      &quot;image_id&quot;: &quot;sha256:08456d93eef34d1c087730547d80f8d9ed01fe6076de403dffe4951e2f588d06&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-event-processor@sha256:08456d93eef34d1c087730547d80f8d9ed01fe6076de403dffe4951e2f588d06&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;event-processor&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:47.146467848Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.704969103Z&quot;
+      },
+      &quot;ports&quot;: {},
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;budget-service&quot;,
+      &quot;container_id&quot;: &quot;bfa63a5797fa27a2658b77cf88b0b947ffb8332d62f4fa9626fa5a9e9670b5ed&quot;,
+      &quot;image_id&quot;: &quot;sha256:a7f9d36595e485459818c49190e3ab63572ef59de2876e385e1ea6eede436f13&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-budget-service@sha256:a7f9d36595e485459818c49190e3ab63572ef59de2876e385e1ea6eede436f13&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;budget-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:47.306360204Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.707796419Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8003/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45634&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;ai-service&quot;,
+      &quot;container_id&quot;: &quot;96c8895e9b10de9fc809cf346749584a3710d0aa934276ec09ffc711c71f443b&quot;,
+      &quot;image_id&quot;: &quot;sha256:55418ec632560315dbc6ffb7eba9d587f380f0f32fb9c2244750bc53531de883&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-ai-service@sha256:55418ec632560315dbc6ffb7eba9d587f380f0f32fb9c2244750bc53531de883&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;ai-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:47.443498859Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.718676876Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8002/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45622&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/src/ai-service/app&quot;,
+          &quot;Destination&quot;: &quot;/app/app&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;chatbot-service&quot;,
+      &quot;container_id&quot;: &quot;b2052de24d1c9ea9ddf7080734ea3a60f27d496ba0764bc8e4341d6c0fb338c0&quot;,
+      &quot;image_id&quot;: &quot;sha256:e09baf1b51a90997acdb80706cb86268ebb960bb3520173dee6e6e3fc00adb6d&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-chatbot-service@sha256:e09baf1b51a90997acdb80706cb86268ebb960bb3520173dee6e6e3fc00adb6d&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;chatbot-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:47.576475705Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.705835404Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8001/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45638&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;account-opening-service&quot;,
+      &quot;container_id&quot;: &quot;139df7762406cb6ba7c0e4804793010d1ca7d3c899afdaadf44e0ee215657fe1&quot;,
+      &quot;image_id&quot;: &quot;sha256:66533b70b1fca1dd811f2b0374bb9154eb30bc5ec89db8f44599c918b96dfb8a&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-account-opening-service@sha256:66533b70b1fca1dd811f2b0374bb9154eb30bc5ec89db8f44599c918b96dfb8a&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;account-opening-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:47.720748775Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.710853443Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;8004/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45610&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;gateway&quot;,
+      &quot;container_id&quot;: &quot;34122ff1121cd6b2c06764d76b9169a299cf7fb0894bc95a0e065375458cccb3&quot;,
+      &quot;image_id&quot;: &quot;sha256:516475cc129da42866742567714ddc681e5eed7b9ee0b9e9c015e464b4221a00&quot;,
+      &quot;digests&quot;: [
+        &quot;nginx@sha256:516475cc129da42866742567714ddc681e5eed7b9ee0b9e9c015e464b4221a00&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;maintainer&quot;: &quot;NGINX Docker Maintainers &lt;docker-maint@nginx.com&gt;&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:47.872383498Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:38:59.708434766Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;80/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45600&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/infra/local/gateway.nginx.conf&quot;,
+          &quot;Destination&quot;: &quot;/etc/nginx/nginx.conf&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;ui-app&quot;,
+      &quot;container_id&quot;: &quot;6a4fce882ecc4cdd9d5a9ab5d5a59da2fc1e21637cf6bd0952f224e3a6654310&quot;,
+      &quot;image_id&quot;: &quot;sha256:ff1d90fe2f73e14837fa61a00d1f5ee0e4774484e0f683b9767cd5b45edd3bf1&quot;,
+      &quot;digests&quot;: [
+        &quot;research-banking-ui-app@sha256:ff1d90fe2f73e14837fa61a00d1f5ee0e4774484e0f683b9767cd5b45edd3bf1&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-banking&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;ui-app&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T11:19:48.137259817Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:40:50.99958517Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;80/tcp&quot;: null,
+        &quot;8080/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45680&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/infra/local/ui-app.nginx.conf&quot;,
+          &quot;Destination&quot;: &quot;/etc/nginx/nginx.conf&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        },
+        {
+          &quot;Type&quot;: &quot;bind&quot;,
+          &quot;Source&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/banking/deploy/kustomize/base/runtime-config.js&quot;,
+          &quot;Destination&quot;: &quot;/usr/share/nginx/html/runtime-config.js&quot;,
+          &quot;Mode&quot;: &quot;ro&quot;,
+          &quot;RW&quot;: false,
+          &quot;Propagation&quot;: &quot;rprivate&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    }
+  ],
+  &quot;cleanup&quot;: {
+    &quot;kind&quot;: &quot;cleanup&quot;,
+    &quot;time&quot;: 1794223315.2401621,
+    &quot;errors&quot;: [],
+    &quot;preserved_volumes&quot;: [
+      &quot;research-banking_cosmos-data&quot;,
+      &quot;research-banking-redis-data&quot;
+    ]
+  },
+  &quot;limits&quot;: [
+    &quot;本轮实际 JWT、Cosmos 账户余额/转账单、Redis Streams、自转账拒绝与账户服务故障恢复。&quot;,
+    &quot;原版 Foundry worker/copilot 需要 Azure 项目与授权身份，DeepSeek API key 不能替代。风险接口缺模型返回 503，不能默认零风险。&quot;
+  ],
+  &quot;real_deepseek_executed&quot;: false,
+  &quot;defect_reproduction_cases&quot;: [],
+  &quot;positive_or_recovery_case_count&quot;: 4
+}</pre></details><p><a href="evidence/banking/20261109-191946-00c75/runtime-details.json">实际数据库、表结构与容器明细</a></p><details><summary>实测服务、镜像、架构、端口与内存</summary><div class="table"><table><thead><tr><th>运行角色</th><th>镜像 ID</th><th>架构</th><th>绑定端口</th><th>容器内存上限（字节）</th></tr></thead><tbody><tr><td>cosmos</td><td>sha256:db53613dae19d0a3d5ad50688d14aa6e957af082dafea56b52e1bd3a6b3f1406</td><td>arm64</td><td><pre>{
+  &quot;1234/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45691&quot;
+    }
+  ],
+  &quot;8081/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45690&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>redis</td><td>sha256:8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f</td><td>arm64</td><td><pre>{
+  &quot;6379/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45650&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>user-service</td><td>sha256:31455b4a22acc380cb62a53da39db55ff68230570a8e091e5643848643d701f1</td><td>arm64</td><td><pre>{
+  &quot;8080/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45666&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>account-service</td><td>sha256:00b4d9222c033fad5c68d417472f061b7ec61a9c99509915c4ad3af596c2798c</td><td>arm64</td><td><pre>{
+  &quot;8080/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45618&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>transaction-service</td><td>sha256:8a9ef320a06f2392792093aef8cf55b78ffe6359fb8f518a2dea949e213ae868</td><td>arm64</td><td><pre>{
+  &quot;8080/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45654&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>transfer-service</td><td>sha256:718a76e5761ad63edaf2be8111755ff8f8f5d6d18f869d2a6f17f43ff56891a2</td><td>arm64</td><td><pre>{
+  &quot;8080/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45658&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>authority-service</td><td>sha256:ecb306617dab3b7dd40f2b823627900aa3b4f5311bcaa6c136779bd321605096</td><td>arm64</td><td><pre>{
+  &quot;8080/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45626&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>event-processor</td><td>sha256:08456d93eef34d1c087730547d80f8d9ed01fe6076de403dffe4951e2f588d06</td><td>arm64</td><td><pre>{}</pre></td><td>0</td></tr><tr><td>budget-service</td><td>sha256:a7f9d36595e485459818c49190e3ab63572ef59de2876e385e1ea6eede436f13</td><td>arm64</td><td><pre>{
+  &quot;8003/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45634&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>ai-service</td><td>sha256:55418ec632560315dbc6ffb7eba9d587f380f0f32fb9c2244750bc53531de883</td><td>arm64</td><td><pre>{
+  &quot;8002/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45622&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>chatbot-service</td><td>sha256:e09baf1b51a90997acdb80706cb86268ebb960bb3520173dee6e6e3fc00adb6d</td><td>arm64</td><td><pre>{
+  &quot;8001/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45638&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>account-opening-service</td><td>sha256:66533b70b1fca1dd811f2b0374bb9154eb30bc5ec89db8f44599c918b96dfb8a</td><td>arm64</td><td><pre>{
+  &quot;8004/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45610&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>gateway</td><td>sha256:516475cc129da42866742567714ddc681e5eed7b9ee0b9e9c015e464b4221a00</td><td>arm64</td><td><pre>{
+  &quot;80/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45600&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>ui-app</td><td>sha256:ff1d90fe2f73e14837fa61a00d1f5ee0e4774484e0f683b9767cd5b45edd3bf1</td><td>arm64</td><td><pre>{
+  &quot;80/tcp&quot;: null,
+  &quot;8080/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45680&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr></tbody></table></div></details><details><summary>本轮实际环境与版本</summary><pre>{
+  &quot;system&quot;: &quot;banking&quot;,
+  &quot;prefix&quot;: &quot;ai-banking-20261109-191946-00c75&quot;,
+  &quot;network&quot;: &quot;0a5c57c6ee1364282048f63da80babe5abf0b92b5e65e9d110b32b732d9598f8&quot;,
+  &quot;roles&quot;: {
+    &quot;cosmos&quot;: &quot;c99a34521a13ca4384c8914ad1a7970ecf1e31faabe4f74b4dde53a488dec8c2&quot;,
+    &quot;redis&quot;: &quot;c3051f0c42c51881dae903d696f7dc668cfc1c87b29950dbc345d1b07656c513&quot;,
+    &quot;user-service&quot;: &quot;2a32d60f0b4a078fcef17705e36d7a7f8e5d9c99472478472f8159304e93b5d2&quot;,
+    &quot;account-service&quot;: &quot;49a85d2e2c2a1770f9b663741689d9b8b5a517bf5e2d7fc73a87b77661ebfe47&quot;,
+    &quot;transaction-service&quot;: &quot;84950dec182bab21fac8c66a427aace996b47f331757e2ff293eb78a3cc3d897&quot;,
+    &quot;transfer-service&quot;: &quot;94fa6ce586b938e95f191fb40532cc1c5065ccf3678d34c33dae38053175edbe&quot;,
+    &quot;authority-service&quot;: &quot;aba60ddac0cfd6380ee54912dfb93ee48fc2656906c570dfb348b0973721b7b5&quot;,
+    &quot;event-processor&quot;: &quot;a8b62b9636fae70d288ebd8ae525d3a53c3a9e9c97a169a974ba5435fdda2b1b&quot;,
+    &quot;budget-service&quot;: &quot;bfa63a5797fa27a2658b77cf88b0b947ffb8332d62f4fa9626fa5a9e9670b5ed&quot;,
+    &quot;ai-service&quot;: &quot;96c8895e9b10de9fc809cf346749584a3710d0aa934276ec09ffc711c71f443b&quot;,
+    &quot;chatbot-service&quot;: &quot;b2052de24d1c9ea9ddf7080734ea3a60f27d496ba0764bc8e4341d6c0fb338c0&quot;,
+    &quot;account-opening-service&quot;: &quot;139df7762406cb6ba7c0e4804793010d1ca7d3c899afdaadf44e0ee215657fe1&quot;,
+    &quot;gateway&quot;: &quot;34122ff1121cd6b2c06764d76b9169a299cf7fb0894bc95a0e065375458cccb3&quot;,
+    &quot;ui-app&quot;: &quot;6a4fce882ecc4cdd9d5a9ab5d5a59da2fc1e21637cf6bd0952f224e3a6654310&quot;
+  },
+  &quot;volumes&quot;: [
+    &quot;research-banking_cosmos-data&quot;,
+    &quot;research-banking-redis-data&quot;
+  ],
+  &quot;ports&quot;: [],
+  &quot;evidence_dir&quot;: &quot;evidence/banking/20261109-191946-00c75&quot;,
+  &quot;started&quot;: 1794223186.061165,
+  &quot;preserve_network&quot;: true
+}</pre><p><a href="evidence/banking/20261109-191946-00c75/deployment-events.json">镜像摘要、配置与启动记录</a></p></details><p><a href="evidence/banking/20261109-191946-00c75/application-runtime-details.json">application-runtime-details.json</a></p><details><summary>本轮数据库版本、容量、表与中间件实际读数</summary><pre>{
+  &quot;time&quot;: 1794223313.962634,
+  &quot;database&quot;: {
+    &quot;engine&quot;: &quot;Azure Cosmos DB Linux emulator&quot;,
+    &quot;scope&quot;: &quot;original emulator with actual Accounts/Transfers documents; not cloud HA acceptance&quot;,
+    &quot;containers&quot;: [
+      {
+        &quot;id&quot;: &quot;Users&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/id&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;Accounts&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/id&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;Transactions&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/accountId&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;Transfers&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/id&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;login-audits&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/id&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;ChatSessions&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/userId&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;account-applications&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/id&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;copilot-approvals&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/requesterId&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;authority-policy&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/id&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;copilot-sessions&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/sessionId&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;copilot-artifacts&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/sessionId&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      },
+      {
+        &quot;id&quot;: &quot;copilot-traces&quot;,
+        &quot;partitionKey&quot;: {
+          &quot;kind&quot;: &quot;Hash&quot;,
+          &quot;paths&quot;: [
+            &quot;/runId&quot;
+          ],
+          &quot;version&quot;: 2
+        }
+      }
+    ]
+  },
+  &quot;redis_info&quot;: &quot;# Server\r\nredis_version:7.4.12\r\nredis_git_sha1:00000000\r\nredis_git_dirty:0\r\nredis_build_id:2d3dd1569b92d75e\r\nredis_mode:standalone\r\nos:Linux 7.0.0-42-generic aarch64\r\narch_bits:64\r\nmonotonic_clock:POSIX clock_gettime\r\nmultiplexing_api:epoll\r\natomicvar_api:c11-builtin\r\ngcc_version:14.2.0\r\nprocess_id:1\r\nprocess_supervised:no\r\nrun_id:bb19f4bc29a77aeebdc03e442c0c540583298da7\r\ntcp_port:6379\r\nserver_time_usec:1794223314252494\r\nuptime_in_seconds:128\r\nuptime_in_days:0\r\nhz:10\r\nconfigured_hz:10\r\nlru_clock:15838418\r\nexecutable:/data/redis-server\r\nconfig_file:\r\nio_threads_active:0\r\nlistener0:name=tcp,bind=*,bind=-::*,port=6379\r\n\r\n# Clients\r\nconnected_clients:12\r\ncluster_connections:0\r\nmaxclients:10000\r\nclient_recent_max_input_buffer:20667\r\nclient_recent_max_output_buffer:0\r\nblocked_clients:2\r\ntracking_clients:0\r\npubsub_clients:4\r\nwatching_clients:0\r\nclients_in_timeout_table:2\r\ntotal_watched_keys:0\r\ntotal_blocking_keys:1\r\ntotal_blocking_keys_on_nokey:1\r\n\r\n# Memory\r\nused_memory:1600488\r\nused_memory_human:1.53M\r\nused_memory_rss:9244672\r\nused_memory_rss_human:8.82M\r\nused_memory_peak:1659672\r\nused_memory_peak_human:1.58M\r\nused_memory_peak_perc:96.43%\r\nused_memory_overhead:1088935\r\nused_memory_startup:981360\r\nused_memory_dataset:511553\r\nused_memory_dataset_perc:82.62%\r\nallocator_allocated:4265368\r\nallocator_active:14483456\r\nallocator_resident:16318464\r\nallocator_muzzy:0\r\ntotal_system_memory:8297725952\r\ntotal_system_memory_human:7.73G\r\nused_memory_lua:32768\r\nused_memory_vm_eval:32768\r\nused_memory_lua_human:32.00K\r\nused_memory_scripts_eval:0\r\nnumber_of_cached_scripts:0\r\nnumber_of_functions:0\r\nnumber_of_libraries:0\r\nused_memory_vm_functions:33792\r\nused_memory_vm_total:66560\r\nused_memory_vm_total_human:65.00K\r\nused_memory_functions:192\r\nused_memory_scripts:192\r\nused_memory_scripts_human:192B\r\nmaxmemory:0\r\nmaxmemory_human:0B\r\nmaxmemory_policy:noeviction\r\nallocator_frag_ratio:4.16\r\nallocator_frag_bytes:6970216\r\nallocator_rss_ratio:1.13\r\nallocator_rss_bytes:1835008\r\nrss_overhead_ratio:0.57\r\nrss_overhead_bytes:-7073792\r\nmem_fragmentation_ratio:5.93\r\nmem_fragmentation_bytes:7684784\r\nmem_not_counted_for_evict:1536\r\nmem_replication_backlog:0\r\nmem_total_replication_buffers:0\r\nmem_clients_slaves:0\r\nmem_clients_normal:103927\r\nmem_cluster_links:0\r\nmem_aof_buffer:1536\r\nmem_allocator:jemalloc-5.3.0\r\nmem_overhead_db_hashtable_rehashing:0\r\nactive_defrag_running:0\r\nlazyfree_pending_objects:0\r\nlazyfreed_objects:0\r\n\r\n# Persistence\r\nloading:0\r\nasync_loading:0\r\ncurrent_cow_peak:0\r\ncurrent_cow_size:0\r\ncurrent_cow_size_age:0\r\ncurrent_fork_perc:0.00\r\ncurrent_save_keys_processed:0\r\ncurrent_save_keys_total:0\r\nrdb_changes_since_last_save:160\r\nrdb_bgsave_in_progress:0\r\nrdb_last_save_time:1794223186\r\nrdb_last_bgsave_status:ok\r\nrdb_last_bgsave_time_sec:-1\r\nrdb_current_bgsave_time_sec:-1\r\nrdb_saves:0\r\nrdb_last_cow_size:0\r\nrdb_last_load_keys_expired:0\r\nrdb_last_load_keys_loaded:0\r\naof_enabled:1\r\naof_rewrite_in_progress:0\r\naof_rewrite_scheduled:0\r\naof_last_rewrite_time_sec:-1\r\naof_current_rewrite_time_sec:-1\r\naof_last_bgrewrite_status:ok\r\naof_rewrites:0\r\naof_rewrites_consecutive_failures:0\r\naof_last_write_status:ok\r\naof_last_cow_size:0\r\nmodule_fork_in_progress:0\r\nmodule_fork_last_cow_size:0\r\naof_current_size:36126\r\naof_base_size:89\r\naof_pending_rewrite:0\r\naof_buffer_length:0\r\naof_pending_bio_fsync:0\r\naof_delayed_fsync:0\r\n\r\n# Stats\r\ntotal_connections_received:42\r\ntotal_commands_processed:450\r\ninstantaneous_ops_per_sec:2\r\ntotal_net_input_bytes:48804\r\ntotal_net_output_bytes:22386\r\ntotal_net_repl_input_bytes:0\r\ntotal_net_repl_output_bytes:0\r\ninstantaneous_input_kbps:0.21\r\ninstantaneous_output_kbps:0.23\r\ninstantaneous_input_repl_kbps:0.00\r\ninstantaneous_output_repl_kbps:0.00\r\nrejected_connections:0\r\nsync_full:0\r\nsync_partial_ok:0\r\nsync_partial_err:0\r\nexpired_subkeys:0\r\nexpired_keys:0\r\nexpired_stale_perc:0.00\r\nexpired_time_cap_reached_count:0\r\nexpire_cycle_cpu_milliseconds:11\r\nevicted_keys:0\r\nevicted_clients:0\r\nevicted_scripts:0\r\ntotal_eviction_exceeded_time:0\r\ncurrent_eviction_exceeded_time:0\r\nkeyspace_hits:606\r\nkeyspace_misses:4\r\npubsub_channels:1\r\npubsub_patterns:0\r\npubsubshard_channels:0\r\nlatest_fork_usec:0\r\ntotal_forks:0\r\nmigrate_cached_sockets:0\r\nslave_expires_tracked_keys:0\r\nactive_defrag_hits:0\r\nactive_defrag_misses:0\r\nactive_defrag_key_hits:0\r\nactive_defrag_key_misses:0\r\ntotal_active_defrag_time:0\r\ncurrent_active_defrag_time:0\r\ntracking_total_keys:0\r\ntracking_total_items:0\r\ntracking_total_prefixes:0\r\nunexpected_error_replies:0\r\ntotal_error_replies:13\r\ndump_payload_sanitizations:0\r\ntotal_reads_processed:380\r\ntotal_writes_processed:347\r\nio_threaded_reads_processed:0\r\nio_threaded_writes_processed:0\r\nclient_query_buffer_limit_disconnections:0\r\nclient_output_buffer_limit_disconnections:0\r\nreply_buffer_shrinks:11\r\nreply_buffer_expands:0\r\neventloop_cycles:1660\r\neventloop_duration_sum:1161266\r\neventloop_duration_cmd_sum:4876\r\ninstantaneous_eventloop_cycles_per_sec:11\r\ninstantaneous_eventloop_duration_usec:738\r\nacl_access_denied_auth:0\r\nacl_access_denied_cmd:0\r\nacl_access_denied_key:0\r\nacl_access_denied_channel:0\r\n\r\n# Replication\r\nrole:master\r\nconnected_slaves:0\r\nmaster_failover_state:no-failover\r\nmaster_replid:95d5295648a8ad2c3bc09225ad6a99955fd53a15\r\nmaster_replid2:0000000000000000000000000000000000000000\r\nmaster_repl_offset:60\r\nsecond_repl_offset:-1\r\nrepl_backlog_active:0\r\nrepl_backlog_size:1048576\r\nrepl_backlog_first_byte_offset:0\r\nrepl_backlog_histlen:0\r\n\r\n# CPU\r\nused_cpu_sys:0.200127\r\nused_cpu_user:1.034814\r\nused_cpu_sys_children:0.000466\r\nused_cpu_user_children:0.000951\r\nused_cpu_sys_main_thread:0.198850\r\nused_cpu_user_main_thread:1.034435\r\n\r\n# Modules\r\n\r\n# Errorstats\r\nerrorstat_BUSYGROUP:count=2\r\nerrorstat_ERR:count=11\r\n\r\n# Cluster\r\ncluster_enabled:0\r\n\r\n# Keyspace\r\ndb0:keys=16,expires=14,avg_ttl=2157117972,subexpiry=0\r\n&quot;
+}</pre></details><details class="archive"><summary>历史行为图与旁证</summary><h3>行为图与接口、状态、证据对应</h3><p>箭头仅表示测试客户端记录的先后顺序，不代表服务内部调用。数据库/消息旁证独立列出；无前快照、无时间戳、记录可变引用等原始限制全部保留。历史测试文件当前哈希不当作当年运行哈希。</p><details class="case"><summary>banking_transfer_http_readback · 10 个 HTTP 观测</summary><p><a href="models/banking-banking_transfer_http_readback-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="banking_transfer_http_readback" src="models/banking-banking_transfer_http_readback-p1.html"></iframe><p><a href="models/banking-banking_transfer_http_readback-p2.html">打开完整行为图</a></p><iframe loading="lazy" title="banking_transfer_http_readback" src="models/banking-banking_transfer_http_readback-p2.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/banking/events.json">/0</a></td><td>POST http://127.0.0.1:45600/api/auth/register</td><td>201</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: []
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/banking/events.json">/1</a></td><td>POST http://127.0.0.1:45600/api/auth/login</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: []
+}</pre></td></tr><tr><td>request_3<br><a href="historical-evidence/evidence/banking/events.json">/2</a></td><td>POST http://127.0.0.1:45600/api/accounts</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: &quot;d0f549f4-ed7d-429a-9b33-7819454b5f96&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/balance&quot;,
+      &quot;value&quot;: 1000
+    }
+  ]
+}</pre></td></tr><tr><td>request_4<br><a href="historical-evidence/evidence/banking/events.json">/3</a></td><td>POST http://127.0.0.1:45600/api/accounts</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: &quot;b24cafd6-fdb3-4113-865f-c85d1c4e7df0&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/balance&quot;,
+      &quot;value&quot;: 100
+    }
+  ]
+}</pre></td></tr><tr><td>request_5<br><a href="historical-evidence/evidence/banking/events.json">/4</a></td><td>POST http://127.0.0.1:45600/api/transfers</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/amount&quot;,
+      &quot;value&quot;: 25
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: &quot;bc95079c-5836-4c8d-8fdc-6852be2bca71&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/amount&quot;,
+      &quot;value&quot;: 25
+    },
+    {
+      &quot;path&quot;: &quot;/status&quot;,
+      &quot;value&quot;: &quot;Completed&quot;
+    }
+  ]
+}</pre></td></tr><tr><td>request_6<br><a href="historical-evidence/evidence/banking/events.json">/5</a></td><td>GET http://127.0.0.1:45600/api/transfers/bc95079c-5836-4c8d-8fdc-6852be2bca71</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: &quot;bc95079c-5836-4c8d-8fdc-6852be2bca71&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/amount&quot;,
+      &quot;value&quot;: 25
+    },
+    {
+      &quot;path&quot;: &quot;/status&quot;,
+      &quot;value&quot;: &quot;Completed&quot;
+    }
+  ]
+}</pre></td></tr><tr><td>request_7<br><a href="historical-evidence/evidence/banking/events.json">/6</a></td><td>GET http://127.0.0.1:45600/api/accounts/d0f549f4-ed7d-429a-9b33-7819454b5f96</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: &quot;d0f549f4-ed7d-429a-9b33-7819454b5f96&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/balance&quot;,
+      &quot;value&quot;: 975
+    }
+  ]
+}</pre></td></tr><tr><td>request_8<br><a href="historical-evidence/evidence/banking/events.json">/7</a></td><td>GET http://127.0.0.1:45600/api/transactions/account/d0f549f4-ed7d-429a-9b33-7819454b5f96</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: &quot;89530d5f-937f-4e57-8e4e-f8c04ab35b35&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/amount&quot;,
+      &quot;value&quot;: -25
+    },
+    {
+      &quot;path&quot;: &quot;/0/status&quot;,
+      &quot;value&quot;: &quot;Completed&quot;
+    }
+  ]
+}</pre></td></tr><tr><td>request_9<br><a href="historical-evidence/evidence/banking/events.json">/8</a></td><td>GET http://127.0.0.1:45600/api/accounts/b24cafd6-fdb3-4113-865f-c85d1c4e7df0</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: &quot;b24cafd6-fdb3-4113-865f-c85d1c4e7df0&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/balance&quot;,
+      &quot;value&quot;: 125
+    }
+  ]
+}</pre></td></tr><tr><td>request_10<br><a href="historical-evidence/evidence/banking/events.json">/9</a></td><td>GET http://127.0.0.1:45600/api/transactions/account/b24cafd6-fdb3-4113-865f-c85d1c4e7df0</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: &quot;1083d588-0006-4e92-9bcd-ca126e0bd8d2&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/amount&quot;,
+      &quot;value&quot;: 25
+    },
+    {
+      &quot;path&quot;: &quot;/0/status&quot;,
+      &quot;value&quot;: &quot;Completed&quot;
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>未采集成对的数据库操作前快照；每条接口与数据库读回按记录时间展示。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody><tr><td>database_read</td><td><a href="historical-evidence/evidence/banking/events.json">evidence/banking/events.json</a><br>/13</td><td>exact_identifier_join<br>区间后</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/store&quot;,
+    &quot;value&quot;: &quot;Cosmos&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/documents/0/id&quot;,
+    &quot;value&quot;: &quot;d0f549f4-ed7d-429a-9b33-7819454b5f96&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/documents/0/balance&quot;,
+    &quot;value&quot;: 975
+  },
+  {
+    &quot;path&quot;: &quot;/documents/1/id&quot;,
+    &quot;value&quot;: &quot;b24cafd6-fdb3-4113-865f-c85d1c4e7df0&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/documents/1/balance&quot;,
+    &quot;value&quot;: 125
+  },
+  {
+    &quot;path&quot;: &quot;/documents/2/id&quot;,
+    &quot;value&quot;: &quot;bc95079c-5836-4c8d-8fdc-6852be2bca71&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/documents/2/status&quot;,
+    &quot;value&quot;: &quot;Completed&quot;
+  }
+]</pre></td></tr><tr><td>middleware_read</td><td><a href="historical-evidence/evidence/banking/events.json">evidence/banking/events.json</a><br>/14</td><td>exact_identifier_join<br>区间后</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/store&quot;,
+    &quot;value&quot;: &quot;Redis Streams&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/streams/0/key&quot;,
+    &quot;value&quot;: &quot;banking-events&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/streams/0/events/0/data/amount&quot;,
+    &quot;value&quot;: 25.0
+  }
+]</pre></td></tr></tbody></table></div><p>模型：<a href="historical-evidence/models/banking/events-banking_transfer_http_readback/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/banking/events-banking_transfer_http_readback/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/banking/events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_banking_live.py">tests/test_banking_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 28,
+    &quot;text&quot;: &quot;assert status==201,(status,user)&quot;
+  },
+  {
+    &quot;line&quot;: 29,
+    &quot;text&quot;: &quot;status,auth=request(&#x27;POST&#x27;,&#x27;/api/auth/login&#x27;,dict(username=username,password=password));assert status==200,(status,auth)&quot;
+  },
+  {
+    &quot;line&quot;: 33,
+    &quot;text&quot;: &quot;status,account=request(&#x27;POST&#x27;,&#x27;/api/accounts&#x27;,dict(accountType=kind,initialBalance=balance,currency=&#x27;USD&#x27;));assert status==200,(status,account);accounts.append(account)&quot;
+  },
+  {
+    &quot;line&quot;: 36,
+    &quot;text&quot;: &quot;status,transfer=request(&#x27;POST&#x27;,&#x27;/api/transfers&#x27;,payload);assert status==201 and transfer[&#x27;status&#x27;]==&#x27;Completed&#x27;,(status,transfer)&quot;
+  },
+  {
+    &quot;line&quot;: 37,
+    &quot;text&quot;: &quot;status,read=request(&#x27;GET&#x27;,&#x27;/api/transfers/&#x27;+transfer[&#x27;id&#x27;]);assert status==200 and read[&#x27;status&#x27;]==&#x27;Completed&#x27;&quot;
+  },
+  {
+    &quot;line&quot;: 39,
+    &quot;text&quot;: &quot;status,read=request(&#x27;GET&#x27;,&#x27;/api/accounts/&#x27;+account[&#x27;id&#x27;]);assert status==200 and read[&#x27;balance&#x27;]==balance,(status,read)&quot;
+  },
+  {
+    &quot;line&quot;: 40,
+    &quot;text&quot;: &quot;status,transactions=request(&#x27;GET&#x27;,&#x27;/api/transactions/account/&#x27;+account[&#x27;id&#x27;]);assert status==200,(status,transactions)&quot;
+  },
+  {
+    &quot;line&quot;: 41,
+    &quot;text&quot;: &quot;assert any(t.get(&#x27;relatedTransactionId&#x27;)==transfer[&#x27;id&#x27;] for t in transactions),transactions&quot;
+  },
+  {
+    &quot;line&quot;: 44,
+    &quot;text&quot;: &quot;status,error=request(&#x27;POST&#x27;,&#x27;/api/transfers&#x27;,negative);assert status==400,(status,error)&quot;
+  },
+  {
+    &quot;line&quot;: 55,
+    &quot;text&quot;: &quot;assert d[&#x27;balance&#x27;]==balance,d&quot;
+  },
+  {
+    &quot;line&quot;: 60,
+    &quot;text&quot;: &quot;assert d[&#x27;status&#x27;]==&#x27;Completed&#x27;,d&quot;
+  },
+  {
+    &quot;line&quot;: 65,
+    &quot;text&quot;: &quot;assert result.returncode==0,result.stderr&quot;
+  },
+  {
+    &quot;line&quot;: 66,
+    &quot;text&quot;: &quot;docs=[json.loads(l) for l in result.stdout.splitlines() if l.startswith(&#x27;{&#x27;)];assert len(docs)==3&quot;
+  },
+  {
+    &quot;line&quot;: 82,
+    &quot;text&quot;: &quot;assert streams,&#x27;No Redis TransferInitiated event matches the tested account pair and amount&#x27;&quot;
+  }
+]</pre></details></details><details class="case"><summary>banking_reject_self_transfer · 1 个 HTTP 观测</summary><p><a href="models/banking-banking_reject_self_transfer-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="banking_reject_self_transfer" src="models/banking-banking_reject_self_transfer-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/banking/events.json">/11</a></td><td>POST http://127.0.0.1:45600/api/transfers</td><td>400</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/amount&quot;,
+      &quot;value&quot;: 25
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/status&quot;,
+      &quot;value&quot;: 400
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>未采集成对的数据库操作前快照；每条接口与数据库读回按记录时间展示。</p><p class="note">400 证明拒绝响应。关联到同账户的成功转账快照属于此前场景，缺少本次拒绝前后的成对余额查询，不能据此断言拒绝请求没有副作用。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody><tr><td>database_read</td><td><a href="historical-evidence/evidence/banking/events.json">evidence/banking/events.json</a><br>/13</td><td>exact_identifier_join<br>区间后</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/store&quot;,
+    &quot;value&quot;: &quot;Cosmos&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/documents/0/id&quot;,
+    &quot;value&quot;: &quot;d0f549f4-ed7d-429a-9b33-7819454b5f96&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/documents/0/balance&quot;,
+    &quot;value&quot;: 975
+  },
+  {
+    &quot;path&quot;: &quot;/documents/1/id&quot;,
+    &quot;value&quot;: &quot;b24cafd6-fdb3-4113-865f-c85d1c4e7df0&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/documents/1/balance&quot;,
+    &quot;value&quot;: 125
+  },
+  {
+    &quot;path&quot;: &quot;/documents/2/id&quot;,
+    &quot;value&quot;: &quot;bc95079c-5836-4c8d-8fdc-6852be2bca71&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/documents/2/status&quot;,
+    &quot;value&quot;: &quot;Completed&quot;
+  }
+]</pre></td></tr><tr><td>middleware_read</td><td><a href="historical-evidence/evidence/banking/events.json">evidence/banking/events.json</a><br>/14</td><td>exact_identifier_join<br>区间后</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/store&quot;,
+    &quot;value&quot;: &quot;Redis Streams&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/streams/0/key&quot;,
+    &quot;value&quot;: &quot;banking-events&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/streams/0/events/0/data/amount&quot;,
+    &quot;value&quot;: 25.0
+  }
+]</pre></td></tr></tbody></table></div><p>模型：<a href="historical-evidence/models/banking/events-banking_reject_self_transfer/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/banking/events-banking_reject_self_transfer/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/banking/events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_banking_live.py">tests/test_banking_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 28,
+    &quot;text&quot;: &quot;assert status==201,(status,user)&quot;
+  },
+  {
+    &quot;line&quot;: 29,
+    &quot;text&quot;: &quot;status,auth=request(&#x27;POST&#x27;,&#x27;/api/auth/login&#x27;,dict(username=username,password=password));assert status==200,(status,auth)&quot;
+  },
+  {
+    &quot;line&quot;: 33,
+    &quot;text&quot;: &quot;status,account=request(&#x27;POST&#x27;,&#x27;/api/accounts&#x27;,dict(accountType=kind,initialBalance=balance,currency=&#x27;USD&#x27;));assert status==200,(status,account);accounts.append(account)&quot;
+  },
+  {
+    &quot;line&quot;: 36,
+    &quot;text&quot;: &quot;status,transfer=request(&#x27;POST&#x27;,&#x27;/api/transfers&#x27;,payload);assert status==201 and transfer[&#x27;status&#x27;]==&#x27;Completed&#x27;,(status,transfer)&quot;
+  },
+  {
+    &quot;line&quot;: 37,
+    &quot;text&quot;: &quot;status,read=request(&#x27;GET&#x27;,&#x27;/api/transfers/&#x27;+transfer[&#x27;id&#x27;]);assert status==200 and read[&#x27;status&#x27;]==&#x27;Completed&#x27;&quot;
+  },
+  {
+    &quot;line&quot;: 39,
+    &quot;text&quot;: &quot;status,read=request(&#x27;GET&#x27;,&#x27;/api/accounts/&#x27;+account[&#x27;id&#x27;]);assert status==200 and read[&#x27;balance&#x27;]==balance,(status,read)&quot;
+  },
+  {
+    &quot;line&quot;: 40,
+    &quot;text&quot;: &quot;status,transactions=request(&#x27;GET&#x27;,&#x27;/api/transactions/account/&#x27;+account[&#x27;id&#x27;]);assert status==200,(status,transactions)&quot;
+  },
+  {
+    &quot;line&quot;: 41,
+    &quot;text&quot;: &quot;assert any(t.get(&#x27;relatedTransactionId&#x27;)==transfer[&#x27;id&#x27;] for t in transactions),transactions&quot;
+  },
+  {
+    &quot;line&quot;: 44,
+    &quot;text&quot;: &quot;status,error=request(&#x27;POST&#x27;,&#x27;/api/transfers&#x27;,negative);assert status==400,(status,error)&quot;
+  },
+  {
+    &quot;line&quot;: 55,
+    &quot;text&quot;: &quot;assert d[&#x27;balance&#x27;]==balance,d&quot;
+  },
+  {
+    &quot;line&quot;: 60,
+    &quot;text&quot;: &quot;assert d[&#x27;status&#x27;]==&#x27;Completed&#x27;,d&quot;
+  },
+  {
+    &quot;line&quot;: 65,
+    &quot;text&quot;: &quot;assert result.returncode==0,result.stderr&quot;
+  },
+  {
+    &quot;line&quot;: 66,
+    &quot;text&quot;: &quot;docs=[json.loads(l) for l in result.stdout.splitlines() if l.startswith(&#x27;{&#x27;)];assert len(docs)==3&quot;
+  },
+  {
+    &quot;line&quot;: 82,
+    &quot;text&quot;: &quot;assert streams,&#x27;No Redis TransferInitiated event matches the tested account pair and amount&#x27;&quot;
+  }
+]</pre></details></details><details class="case"><summary>banking_risk_missing_provider_baseline · 1 个 HTTP 观测</summary><p><a href="models/banking-banking_risk_missing_provider_baseline-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="banking_risk_missing_provider_baseline" src="models/banking-banking_risk_missing_provider_baseline-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/banking/risk-baseline-events.json">/0</a></td><td>POST http://127.0.0.1:45622/detect</td><td>200</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/amount&quot;,
+      &quot;value&quot;: 25
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/riskScore&quot;,
+      &quot;value&quot;: 0.0
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/banking/risk-baseline-events-banking_risk_missing_provider_baseline/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/banking/risk-baseline-events-banking_risk_missing_provider_baseline/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/banking/risk-baseline-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_banking_risk_live.py">tests/test_banking_risk_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 8,
+    &quot;text&quot;: &quot;r=session.post(&#x27;http://127.0.0.1:45600/api/auth/register&#x27;,json=dict(username=username,password=password,email=username+&#x27;@example.com&#x27;,firstName=&#x27;Research&#x27;,lastName=&#x27;RiskProbe&#x27;),timeout=30);assert r.status_code==201&quot;
+  },
+  {
+    &quot;line&quot;: 9,
+    &quot;text&quot;: &quot;r=session.post(&#x27;http://127.0.0.1:45600/api/auth/login&#x27;,json=dict(username=username,password=password),timeout=30);assert r.status_code==200&quot;
+  },
+  {
+    &quot;line&quot;: 16,
+    &quot;text&quot;: &quot;if a.baseline:assert r.status_code==200 and r.json()[&#x27;riskScore&#x27;]==0 and &#x27;no_analyzers&#x27; in r.json()[&#x27;flags&#x27;],r.text&quot;
+  },
+  {
+    &quot;line&quot;: 17,
+    &quot;text&quot;: &quot;else:assert r.status_code==503 and &#x27;riskScore&#x27; not in r.json(),r.text&quot;
+  }
+]</pre></details></details><details class="case"><summary>banking_risk_missing_provider_fixed · 1 个 HTTP 观测</summary><p><a href="models/banking-banking_risk_missing_provider_fixed-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="banking_risk_missing_provider_fixed" src="models/banking-banking_risk_missing_provider_fixed-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/banking/risk-fixed-events.json">/0</a></td><td>POST http://127.0.0.1:45622/detect</td><td>503</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/amount&quot;,
+      &quot;value&quot;: 25
+    }
+  ],
+  &quot;response&quot;: []
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/banking/risk-fixed-events-banking_risk_missing_provider_fixed/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/banking/risk-fixed-events-banking_risk_missing_provider_fixed/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/banking/risk-fixed-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_banking_risk_live.py">tests/test_banking_risk_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 8,
+    &quot;text&quot;: &quot;r=session.post(&#x27;http://127.0.0.1:45600/api/auth/register&#x27;,json=dict(username=username,password=password,email=username+&#x27;@example.com&#x27;,firstName=&#x27;Research&#x27;,lastName=&#x27;RiskProbe&#x27;),timeout=30);assert r.status_code==201&quot;
+  },
+  {
+    &quot;line&quot;: 9,
+    &quot;text&quot;: &quot;r=session.post(&#x27;http://127.0.0.1:45600/api/auth/login&#x27;,json=dict(username=username,password=password),timeout=30);assert r.status_code==200&quot;
+  },
+  {
+    &quot;line&quot;: 16,
+    &quot;text&quot;: &quot;if a.baseline:assert r.status_code==200 and r.json()[&#x27;riskScore&#x27;]==0 and &#x27;no_analyzers&#x27; in r.json()[&#x27;flags&#x27;],r.text&quot;
+  },
+  {
+    &quot;line&quot;: 17,
+    &quot;text&quot;: &quot;else:assert r.status_code==503 and &#x27;riskScore&#x27; not in r.json(),r.text&quot;
+  }
+]</pre></details></details></details><details><summary>本轮原始执行记录（含失败尝试）</summary><details><summary>test-191951-b500</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/banking/20261109-191946-00c75/test-191951-b500/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_banking_core_recovery_live.py\&quot;, line 21, in &lt;module&gt;\n    a,b=accounts;specs=[(&#x27;Accounts&#x27;,a[&#x27;id&#x27;]),(&#x27;Accounts&#x27;,b[&#x27;id&#x27;])];before=cosmos(specs,&#x27;before transfer&#x27;);assert [x[&#x27;balance&#x27;] for x in before]==[1000,100]\n                                                                          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_banking_core_recovery_live.py\&quot;, line 14, in cosmos\n    x=d.role(&#x27;account-opening-service&#x27;);r=x.exec_run([&#x27;python&#x27;,&#x27;-c&#x27;,code]);assert r.exit_code==0,r.output.decode();rows=json.loads(r.output);e.record(&#x27;database_read&#x27;,database=&#x27;Cosmos BankingDemo&#x27;,query=accounts,rows=rows,label=label);return rows\n                                                                                  ^^^^^^^^^^^^^^\nAssertionError: Traceback (most recent call last):\n  File \&quot;&lt;string&gt;\&quot;, line 3, in &lt;module&gt;\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/cosmos_client.py\&quot;, line 245, in __init__\n    self.client_connection = CosmosClientConnection(\n                             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py\&quot;, line 298, in __init__\n    database_account = self._global_endpoint_manager._GetDatabaseAccount(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_global_endpoint_manager.py\&quot;, line 214, in _GetDatabaseAccount\n    database_account = self._GetDatabaseAccountStub(self.DefaultEndpoint, **kwargs)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_global_endpoint_manager.py\&quot;, line 269, in _GetDatabaseAccountStub\n    return self.client.GetDatabaseAccount(endpoint, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py\&quot;, line 2733, in GetDatabaseAccount\n    result, last_response_headers = self.__Get(\&quot;\&quot;, request_params, headers, **kwargs)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py\&quot;, line 3058, in __Get\n    return synchronized_request.SynchronizedRequest(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py\&quot;, line 420, in SynchronizedRequest\n    return _retry_utility.Execute(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 286, in Execute\n    raise e\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 138, in Execute\n    result = ExecuteFunction(function, global_endpoint_manager, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 329, in ExecuteFunction\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py\&quot;, line 261, in _Request\n    response = _PipelineRunFunction(\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py\&quot;, line 353, in _PipelineRunFunction\n    return pipeline_client._pipeline.run(request, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 242, in run\n    return first_node.send(pipeline_request)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  [Previous line repeated 1 more time]\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 455, in send\n    raise err\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 432, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  [Previous line repeated 1 more time]\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 130, in send\n    self._sender.send(request.http_request, **request.context.options),\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/transport/_requests_basic.py\&quot;, line 428, in send\n    raise error\nazure.core.exceptions.ServiceRequestError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)\n\n&quot;</pre></details><details><summary>test-192009-fda2</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/banking/20261109-191946-00c75/test-192009-fda2/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_banking_core_recovery_live.py\&quot;, line 21, in &lt;module&gt;\n    a,b=accounts;specs=[(&#x27;Accounts&#x27;,a[&#x27;id&#x27;]),(&#x27;Accounts&#x27;,b[&#x27;id&#x27;])];before=cosmos(specs,&#x27;before transfer&#x27;);assert [x[&#x27;balance&#x27;] for x in before]==[1000,100]\n                                                                          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_banking_core_recovery_live.py\&quot;, line 14, in cosmos\n    x=d.role(&#x27;account-opening-service&#x27;);r=x.exec_run([&#x27;python&#x27;,&#x27;-c&#x27;,code]);assert r.exit_code==0,r.output.decode();rows=json.loads(r.output);e.record(&#x27;database_read&#x27;,database=&#x27;Cosmos BankingDemo&#x27;,query=accounts,rows=rows,label=label);return rows\n                                                                                  ^^^^^^^^^^^^^^\nAssertionError: Traceback (most recent call last):\n  File \&quot;&lt;string&gt;\&quot;, line 3, in &lt;module&gt;\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/cosmos_client.py\&quot;, line 245, in __init__\n    self.client_connection = CosmosClientConnection(\n                             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py\&quot;, line 298, in __init__\n    database_account = self._global_endpoint_manager._GetDatabaseAccount(**kwargs)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_global_endpoint_manager.py\&quot;, line 214, in _GetDatabaseAccount\n    database_account = self._GetDatabaseAccountStub(self.DefaultEndpoint, **kwargs)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_global_endpoint_manager.py\&quot;, line 269, in _GetDatabaseAccountStub\n    return self.client.GetDatabaseAccount(endpoint, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py\&quot;, line 2733, in GetDatabaseAccount\n    result, last_response_headers = self.__Get(\&quot;\&quot;, request_params, headers, **kwargs)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py\&quot;, line 3058, in __Get\n    return synchronized_request.SynchronizedRequest(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py\&quot;, line 420, in SynchronizedRequest\n    return _retry_utility.Execute(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 286, in Execute\n    raise e\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 138, in Execute\n    result = ExecuteFunction(function, global_endpoint_manager, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 329, in ExecuteFunction\n    return function(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py\&quot;, line 261, in _Request\n    response = _PipelineRunFunction(\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py\&quot;, line 353, in _PipelineRunFunction\n    return pipeline_client._pipeline.run(request, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 242, in run\n    return first_node.send(pipeline_request)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  [Previous line repeated 1 more time]\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 455, in send\n    raise err\n  File \&quot;/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py\&quot;, line 432, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 98, in send\n    response = self.next.send(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^\n  [Previous line repeated 1 more time]\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py\&quot;, line 130, in send\n    self._sender.send(request.http_request, **request.context.options),\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/usr/lib/python3.12/site-packages/azure/core/pipeline/transport/_requests_basic.py\&quot;, line 428, in send\n    raise error\nazure.core.exceptions.ServiceRequestError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)\n\n&quot;</pre></details><details><summary>test-192054-2abd</summary><pre>{
+  &quot;passed&quot;: true,
+  &quot;test&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_banking_core_recovery_live.py&quot;,
+  &quot;test_sha256_at_run&quot;: &quot;59802dc457faeed70a465053e7671db6b700ec17c88fcef461498407b12a19dd&quot;,
+  &quot;cases&quot;: [
+    &quot;transfer_cosmos_balances_and_redis&quot;,
+    &quot;invalid_transfer_no_balance_change&quot;,
+    &quot;account_outage_recovery_cosmos_unchanged&quot;,
+    &quot;foundry_missing_is_503_not_zero_risk&quot;
+  ],
+  &quot;real_deepseek&quot;: false,
+  &quot;foundry_accepted&quot;: false,
+  &quot;core_dependencies&quot;: true
+}</pre><p><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794223254.4683268,
+    &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+    &quot;query&quot;: [
+      [
+        &quot;Accounts&quot;,
+        &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+      ],
+      [
+        &quot;Accounts&quot;,
+        &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 1000
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 100
+      }
+    ],
+    &quot;label&quot;: &quot;before transfer&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794223255.0418172,
+    &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+    &quot;query&quot;: [
+      [
+        &quot;Accounts&quot;,
+        &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+      ],
+      [
+        &quot;Accounts&quot;,
+        &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+      ],
+      [
+        &quot;Transfers&quot;,
+        &quot;16c9b5aa-4670-49db-bd70-c718185f9daa&quot;
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      },
+      {
+        &quot;id&quot;: &quot;16c9b5aa-4670-49db-bd70-c718185f9daa&quot;,
+        &quot;fromAccountId&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;toAccountId&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;amount&quot;: 25,
+        &quot;status&quot;: &quot;Completed&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;after transfer&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794223255.291884,
+    &quot;case&quot;: &quot;transfer_cosmos_balances_and_redis&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;balance&quot;: 1000
+        },
+        {
+          &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;balance&quot;: 100
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;balance&quot;: 975
+        },
+        {
+          &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;balance&quot;: 125
+        },
+        {
+          &quot;id&quot;: &quot;16c9b5aa-4670-49db-bd70-c718185f9daa&quot;,
+          &quot;fromAccountId&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;toAccountId&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;amount&quot;: 25,
+          &quot;status&quot;: &quot;Completed&quot;
+        }
+      ],
+      &quot;transfer_id&quot;: &quot;16c9b5aa-4670-49db-bd70-c718185f9daa&quot;,
+      &quot;matching_events&quot;: [
+        {
+          &quot;stream&quot;: &quot;banking-events&quot;,
+          &quot;event&quot;: {
+            &quot;eventType&quot;: &quot;TransferInitiated&quot;,
+            &quot;timestamp&quot;: &quot;2026-11-09T11:20:54.8478205Z&quot;,
+            &quot;data&quot;: {
+              &quot;fromAccountId&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+              &quot;toAccountId&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+              &quot;amount&quot;: 25.0,
+              &quot;description&quot;: &quot;Sequential real dependency verification&quot;
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794223255.456291,
+    &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+    &quot;query&quot;: [
+      [
+        &quot;Accounts&quot;,
+        &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+      ],
+      [
+        &quot;Accounts&quot;,
+        &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;label&quot;: &quot;before rejected self-transfer&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794223255.633611,
+    &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+    &quot;query&quot;: [
+      [
+        &quot;Accounts&quot;,
+        &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+      ],
+      [
+        &quot;Accounts&quot;,
+        &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;label&quot;: &quot;after rejected self-transfer&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794223255.633903,
+    &quot;case&quot;: &quot;invalid_transfer_no_balance_change&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;balance&quot;: 975
+        },
+        {
+          &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;balance&quot;: 125
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;balance&quot;: 975
+        },
+        {
+          &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;balance&quot;: 125
+        }
+      ],
+      &quot;response&quot;: {
+        &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc9110#section-15.5.1&quot;,
+        &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+        &quot;status&quot;: 400,
+        &quot;errors&quot;: {
+          &quot;ToAccountId&quot;: [
+            &quot;ToAccountId must not equal FromAccountId (self-transfers are not allowed).&quot;
+          ]
+        },
+        &quot;traceId&quot;: &quot;00-67cc2d8e821c401c225da711f3752967-44852e537cab925c-01&quot;
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794223255.798133,
+    &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+    &quot;query&quot;: [
+      [
+        &quot;Accounts&quot;,
+        &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+      ],
+      [
+        &quot;Accounts&quot;,
+        &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;label&quot;: &quot;before account service outage&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;fault_injection&quot;,
+    &quot;time&quot;: 1794223255.889278,
+    &quot;service&quot;: &quot;account-service&quot;,
+    &quot;action&quot;: &quot;stop&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;recovery&quot;,
+    &quot;time&quot;: 1794223266.133537,
+    &quot;service&quot;: &quot;account-service&quot;,
+    &quot;action&quot;: &quot;start&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794223268.561787,
+    &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+    &quot;query&quot;: [
+      [
+        &quot;Accounts&quot;,
+        &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+      ],
+      [
+        &quot;Accounts&quot;,
+        &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;label&quot;: &quot;after account service recovery&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794223268.5621161,
+    &quot;case&quot;: &quot;account_outage_recovery_cosmos_unchanged&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;balance&quot;: 975
+        },
+        {
+          &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;balance&quot;: 125
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;balance&quot;: 975
+        },
+        {
+          &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;balance&quot;: 125
+        }
+      ],
+      &quot;api_readback&quot;: {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;userId&quot;: &quot;c4b49fcd-c376-4224-8fae-44dccf88da62&quot;,
+        &quot;accountNumber&quot;: &quot;ACC40156492&quot;,
+        &quot;accountType&quot;: &quot;Checking&quot;,
+        &quot;balance&quot;: 975,
+        &quot;currency&quot;: &quot;USD&quot;,
+        &quot;createdAt&quot;: &quot;2026-11-09T11:20:54.391614Z&quot;,
+        &quot;isActive&quot;: true
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794223268.729842,
+    &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+    &quot;query&quot;: [
+      [
+        &quot;Accounts&quot;,
+        &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+      ],
+      [
+        &quot;Accounts&quot;,
+        &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;label&quot;: &quot;before unavailable Foundry risk call&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794223268.904667,
+    &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+    &quot;query&quot;: [
+      [
+        &quot;Accounts&quot;,
+        &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+      ],
+      [
+        &quot;Accounts&quot;,
+        &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+      ]
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;label&quot;: &quot;after unavailable Foundry risk call&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794223268.9049668,
+    &quot;case&quot;: &quot;foundry_missing_is_503_not_zero_risk&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;balance&quot;: 975
+        },
+        {
+          &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;balance&quot;: 125
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+          &quot;balance&quot;: 975
+        },
+        {
+          &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+          &quot;balance&quot;: 125
+        }
+      ],
+      &quot;response&quot;: {
+        &quot;detail&quot;: &quot;Risk assessment unavailable&quot;
+      }
+    }
+  }
+]</pre></details></details></details><h3 id="banking-behavior">本轮 behavior 与状态证据</h3><p class="reading-note">展开一个场景，即可查看图、实际接口、数据库前后状态和测试代码。图中的箭头只表示客户端记录的请求顺序。</p><details class="case" data-model-source="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b"><summary>本轮 behavior：转账余额、转账单与 Redis 事件回读</summary><p class="reading-note">场景 ID：<code>transfer_cosmos_balances_and_redis</code>；来源：evidence/banking/20261109-191946-00c75/test-192054-2abd</p><p><a href="models/ai-banking-transfer_cosmos_balances_and_redis-test-192054-2abd-p1.html">打开完整行为图</a></p><iframe data-source-sha256="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b" loading="lazy" title="transfer_cosmos_balances_and_redis" src="models/ai-banking-transfer_cosmos_balances_and_redis-test-192054-2abd-p1.html"></iframe><p><a href="models/ai-banking-transfer_cosmos_balances_and_redis-test-192054-2abd-p2.html">打开完整行为图</a></p><iframe data-source-sha256="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b" loading="lazy" title="transfer_cosmos_balances_and_redis" src="models/ai-banking-transfer_cosmos_balances_and_redis-test-192054-2abd-p2.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:45600/api/auth/register</td><td>201</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/0</a></td></tr><tr><td>POST http://127.0.0.1:45600/api/auth/login</td><td>200</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/1</a></td></tr><tr><td>POST http://127.0.0.1:45600/api/accounts</td><td>200</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/2</a></td></tr><tr><td>POST http://127.0.0.1:45600/api/accounts</td><td>200</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/3</a></td></tr><tr><td>POST http://127.0.0.1:45600/api/transfers</td><td>201</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/5</a></td></tr></tbody></table></div><p><a href="models/banking/20261109-191946-00c75/test-192054-2abd/transfer_cosmos_balances_and_redis/behavior.sysml">SysML 模型</a> · <a href="models/banking/20261109-191946-00c75/test-192054-2abd/transfer_cosmos_balances_and_redis/behavior.json">模型 JSON</a> · <a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>59802dc457faeed70a465053e7671db6b700ec17c88fcef461498407b12a19dd</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/8&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 1000
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 100
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      },
+      {
+        &quot;id&quot;: &quot;16c9b5aa-4670-49db-bd70-c718185f9daa&quot;,
+        &quot;fromAccountId&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;toAccountId&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;amount&quot;: 25,
+        &quot;status&quot;: &quot;Completed&quot;
+      }
+    ],
+    &quot;transfer_id&quot;: &quot;16c9b5aa-4670-49db-bd70-c718185f9daa&quot;,
+    &quot;matching_events&quot;: [
+      {
+        &quot;stream&quot;: &quot;banking-events&quot;,
+        &quot;event&quot;: {
+          &quot;eventType&quot;: &quot;TransferInitiated&quot;,
+          &quot;timestamp&quot;: &quot;2026-11-09T11:20:54.8478205Z&quot;,
+          &quot;data&quot;: {
+            &quot;fromAccountId&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;toAccountId&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;amount&quot;: 25.0,
+            &quot;description&quot;: &quot;Sequential real dependency verification&quot;
+          }
+        }
+      }
+    ]
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/4&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794223254.4683268,
+        &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+        &quot;query&quot;: [
+          [
+            &quot;Accounts&quot;,
+            &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+          ],
+          [
+            &quot;Accounts&quot;,
+            &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+          ]
+        ],
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;balance&quot;: 1000
+          },
+          {
+            &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;balance&quot;: 100
+          }
+        ],
+        &quot;label&quot;: &quot;before transfer&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/6&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794223255.0418172,
+        &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+        &quot;query&quot;: [
+          [
+            &quot;Accounts&quot;,
+            &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+          ],
+          [
+            &quot;Accounts&quot;,
+            &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+          ],
+          [
+            &quot;Transfers&quot;,
+            &quot;16c9b5aa-4670-49db-bd70-c718185f9daa&quot;
+          ]
+        ],
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;balance&quot;: 975
+          },
+          {
+            &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;balance&quot;: 125
+          },
+          {
+            &quot;id&quot;: &quot;16c9b5aa-4670-49db-bd70-c718185f9daa&quot;,
+            &quot;fromAccountId&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;toAccountId&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;amount&quot;: 25,
+            &quot;status&quot;: &quot;Completed&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;after transfer&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/7&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;middleware_read&quot;,
+        &quot;time&quot;: 1794223255.291638,
+        &quot;store&quot;: &quot;Redis Streams&quot;,
+        &quot;matching_events&quot;: [
+          {
+            &quot;stream&quot;: &quot;banking-events&quot;,
+            &quot;event&quot;: {
+              &quot;eventType&quot;: &quot;TransferInitiated&quot;,
+              &quot;timestamp&quot;: &quot;2026-11-09T11:20:54.8478205Z&quot;,
+              &quot;data&quot;: {
+                &quot;fromAccountId&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+                &quot;toAccountId&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+                &quot;amount&quot;: 25.0,
+                &quot;description&quot;: &quot;Sequential real dependency verification&quot;
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b"><summary>本轮 behavior：非法转账未改变余额</summary><p class="reading-note">场景 ID：<code>invalid_transfer_no_balance_change</code>；来源：evidence/banking/20261109-191946-00c75/test-192054-2abd</p><p><a href="models/ai-banking-invalid_transfer_no_balance_change-test-192054-2abd-p1.html">打开完整行为图</a></p><iframe data-source-sha256="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b" loading="lazy" title="invalid_transfer_no_balance_change" src="models/ai-banking-invalid_transfer_no_balance_change-test-192054-2abd-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:45600/api/transfers</td><td>400</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/10</a></td></tr></tbody></table></div><p><a href="models/banking/20261109-191946-00c75/test-192054-2abd/invalid_transfer_no_balance_change/behavior.sysml">SysML 模型</a> · <a href="models/banking/20261109-191946-00c75/test-192054-2abd/invalid_transfer_no_balance_change/behavior.json">模型 JSON</a> · <a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>59802dc457faeed70a465053e7671db6b700ec17c88fcef461498407b12a19dd</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/12&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;response&quot;: {
+      &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc9110#section-15.5.1&quot;,
+      &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+      &quot;status&quot;: 400,
+      &quot;errors&quot;: {
+        &quot;ToAccountId&quot;: [
+          &quot;ToAccountId must not equal FromAccountId (self-transfers are not allowed).&quot;
+        ]
+      },
+      &quot;traceId&quot;: &quot;00-67cc2d8e821c401c225da711f3752967-44852e537cab925c-01&quot;
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/9&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794223255.456291,
+        &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+        &quot;query&quot;: [
+          [
+            &quot;Accounts&quot;,
+            &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+          ],
+          [
+            &quot;Accounts&quot;,
+            &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+          ]
+        ],
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;balance&quot;: 975
+          },
+          {
+            &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;balance&quot;: 125
+          }
+        ],
+        &quot;label&quot;: &quot;before rejected self-transfer&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/11&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794223255.633611,
+        &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+        &quot;query&quot;: [
+          [
+            &quot;Accounts&quot;,
+            &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+          ],
+          [
+            &quot;Accounts&quot;,
+            &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+          ]
+        ],
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;balance&quot;: 975
+          },
+          {
+            &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;balance&quot;: 125
+          }
+        ],
+        &quot;label&quot;: &quot;after rejected self-transfer&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b"><summary>本轮 behavior：账户服务恢复后 Cosmos 状态一致</summary><p class="reading-note">场景 ID：<code>account_outage_recovery_cosmos_unchanged</code>；来源：evidence/banking/20261109-191946-00c75/test-192054-2abd</p><p><a href="models/ai-banking-account_outage_recovery_cosmos_unchanged-test-192054-2abd-p1.html">打开完整行为图</a></p><iframe data-source-sha256="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b" loading="lazy" title="account_outage_recovery_cosmos_unchanged" src="models/ai-banking-account_outage_recovery_cosmos_unchanged-test-192054-2abd-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680</td><td>502</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/15</a></td></tr><tr><td>GET http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680</td><td>502</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/17</a></td></tr><tr><td>GET http://127.0.0.1:45600/api/accounts/2241499c-8aef-48b5-bb1b-0a441dd4b680</td><td>200</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/18</a></td></tr></tbody></table></div><p><a href="models/banking/20261109-191946-00c75/test-192054-2abd/account_outage_recovery_cosmos_unchanged/behavior.sysml">SysML 模型</a> · <a href="models/banking/20261109-191946-00c75/test-192054-2abd/account_outage_recovery_cosmos_unchanged/behavior.json">模型 JSON</a> · <a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>59802dc457faeed70a465053e7671db6b700ec17c88fcef461498407b12a19dd</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/20&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;api_readback&quot;: {
+      &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+      &quot;userId&quot;: &quot;c4b49fcd-c376-4224-8fae-44dccf88da62&quot;,
+      &quot;accountNumber&quot;: &quot;ACC40156492&quot;,
+      &quot;accountType&quot;: &quot;Checking&quot;,
+      &quot;balance&quot;: 975,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;createdAt&quot;: &quot;2026-11-09T11:20:54.391614Z&quot;,
+      &quot;isActive&quot;: true
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/13&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794223255.798133,
+        &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+        &quot;query&quot;: [
+          [
+            &quot;Accounts&quot;,
+            &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+          ],
+          [
+            &quot;Accounts&quot;,
+            &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+          ]
+        ],
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;balance&quot;: 975
+          },
+          {
+            &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;balance&quot;: 125
+          }
+        ],
+        &quot;label&quot;: &quot;before account service outage&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/14&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;fault_injection&quot;,
+        &quot;time&quot;: 1794223255.889278,
+        &quot;service&quot;: &quot;account-service&quot;,
+        &quot;action&quot;: &quot;stop&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/16&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;recovery&quot;,
+        &quot;time&quot;: 1794223266.133537,
+        &quot;service&quot;: &quot;account-service&quot;,
+        &quot;action&quot;: &quot;start&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/19&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794223268.561787,
+        &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+        &quot;query&quot;: [
+          [
+            &quot;Accounts&quot;,
+            &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+          ],
+          [
+            &quot;Accounts&quot;,
+            &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+          ]
+        ],
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;balance&quot;: 975
+          },
+          {
+            &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;balance&quot;: 125
+          }
+        ],
+        &quot;label&quot;: &quot;after account service recovery&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b"><summary>本轮 behavior：缺少 Foundry 返回 503，不生成默认风险分数</summary><p class="reading-note">场景 ID：<code>foundry_missing_is_503_not_zero_risk</code>；来源：evidence/banking/20261109-191946-00c75/test-192054-2abd</p><p><a href="models/ai-banking-foundry_missing_is_503_not_zero_risk-test-192054-2abd-p1.html">打开完整行为图</a></p><iframe data-source-sha256="8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b" loading="lazy" title="foundry_missing_is_503_not_zero_risk" src="models/ai-banking-foundry_missing_is_503_not_zero_risk-test-192054-2abd-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:45622/detect</td><td>503</td><td><a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json">/22</a></td></tr></tbody></table></div><p><a href="models/banking/20261109-191946-00c75/test-192054-2abd/foundry_missing_is_503_not_zero_risk/behavior.sysml">SysML 模型</a> · <a href="models/banking/20261109-191946-00c75/test-192054-2abd/foundry_missing_is_503_not_zero_risk/behavior.json">模型 JSON</a> · <a href="evidence/banking/20261109-191946-00c75/test-192054-2abd/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>59802dc457faeed70a465053e7671db6b700ec17c88fcef461498407b12a19dd</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/24&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+        &quot;balance&quot;: 975
+      },
+      {
+        &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+        &quot;balance&quot;: 125
+      }
+    ],
+    &quot;response&quot;: {
+      &quot;detail&quot;: &quot;Risk assessment unavailable&quot;
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/21&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794223268.729842,
+        &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+        &quot;query&quot;: [
+          [
+            &quot;Accounts&quot;,
+            &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+          ],
+          [
+            &quot;Accounts&quot;,
+            &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+          ]
+        ],
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;balance&quot;: 975
+          },
+          {
+            &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;balance&quot;: 125
+          }
+        ],
+        &quot;label&quot;: &quot;before unavailable Foundry risk call&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/23&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794223268.904667,
+        &quot;database&quot;: &quot;Cosmos BankingDemo&quot;,
+        &quot;query&quot;: [
+          [
+            &quot;Accounts&quot;,
+            &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;
+          ],
+          [
+            &quot;Accounts&quot;,
+            &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;
+          ]
+        ],
+        &quot;rows&quot;: [
+          {
+            &quot;id&quot;: &quot;2241499c-8aef-48b5-bb1b-0a441dd4b680&quot;,
+            &quot;balance&quot;: 975
+          },
+          {
+            &quot;id&quot;: &quot;a40ac6eb-5297-43db-aa8d-418c6e30fdbb&quot;,
+            &quot;balance&quot;: 125
+          }
+        ],
+        &quot;label&quot;: &quot;after unavailable Foundry risk call&quot;
+      }
+    }
+  ]
+}</pre></details></section><nav class="pager" aria-label="翻页"><a rel="prev" href="report-quarkus.html">上一页：Quarkus Super Heroes</a><span class="page-count">5 / 14</span><a class="next" rel="next" href="report-eshop.html">下一页：eShop</a></nav><nav class="page-numbers" aria-label="按页码跳转"><a href="report.html" aria-label="第 1 页：概览与取舍">1</a><a href="report-statistics.html" aria-label="第 2 页：规模与接口统计">2</a><a href="report-petclinic.html" aria-label="第 3 页：Spring Petclinic Microservices">3</a><a href="report-quarkus.html" aria-label="第 4 页：Quarkus Super Heroes">4</a><a href="report-banking.html" aria-label="第 5 页：Online Banking" aria-current="page">5</a><a href="report-eshop.html" aria-label="第 6 页：eShop">6</a><a href="report-otel.html" aria-label="第 7 页：Astronomy Shop">7</a><a href="report-aks-store.html" aria-label="第 8 页：AKS Store">8</a><a href="report-onyx.html" aria-label="第 9 页：Onyx">9</a><a href="report-weknora.html" aria-label="第 10 页：WeKnora">10</a><a href="report-wrenai.html" aria-label="第 11 页：WrenAI">11</a><a href="report-immich.html" aria-label="第 12 页：Immich">12</a><a href="report-findings.html" aria-label="第 13 页：问题与未验收部分">13</a><a href="report-reproduce.html" aria-label="第 14 页：清理与复现">14</a></nav><footer>实测截至 2026-11-09。排版更新：2026-11-09 19:56 CST。结论仅适用于记录中的版本和场景。</footer></main></div></body></html>

@@ -1,0 +1,27 @@
+test_01_same_request_after_gateway_timeout (__main__.PetclinicRetry.test_01_same_request_after_gateway_timeout) ... FAIL
+test_02_customers_outage_is_not_empty_success (__main__.PetclinicRetry.test_02_customers_outage_is_not_empty_success) ... ERROR
+
+======================================================================
+ERROR: test_02_customers_outage_is_not_empty_success (__main__.PetclinicRetry.test_02_customers_outage_is_not_empty_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-20/z/outputs/tests/test_petclinic_retry_live.py", line 50, in test_02_customers_outage_is_not_empty_success
+    self.lab.ready(self.base + "/api/gateway/owners/6", timeout=90)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-20/z/outputs/tests/live_support.py", line 105, in ready
+    raise RuntimeError(f"Service did not become ready: {url}: {last}")
+RuntimeError: Service did not become ready: http://127.0.0.1:28080/api/gateway/owners/6: 500
+
+======================================================================
+FAIL: test_01_same_request_after_gateway_timeout (__main__.PetclinicRetry.test_01_same_request_after_gateway_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-20/z/outputs/tests/test_petclinic_retry_live.py", line 39, in test_01_same_request_after_gateway_timeout
+    self.assertGreaterEqual(len(matches), 1, "First request never created an owner")
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than or equal to 1 : First request never created an owner
+
+----------------------------------------------------------------------
+Ran 2 tests in 356.350s
+
+FAILED (failures=1, errors=1)

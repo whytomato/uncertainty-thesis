@@ -1,0 +1,326 @@
+{
+  "scope": "Original rest-fights POST+Mongo roundtrip+Kafka Avro/Apicurio schema+original narration HTTP+real local model; UI and random fighter lookup not exercised",
+  "repository_sha": "0d5a6a32dbfc387f52be407a8f5a515881c9cf00",
+  "workflow_deviation": {
+    "repository_rule": "rest-narration/AGENTS.md lines 22 and 51 prohibit manual Maven/Gradle and require quarkus_callTool",
+    "reason": "User explicitly requested continuing actual startup and solving the previously reported missing Dev MCP blocker; no quarkus_* tools are exposed. Parent delegated actual build/test with existing Maven as the minimum reproducible route. No feature or extension was added.",
+    "tool_inventory_quarkus_match_count": 0
+  },
+  "java_home": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home",
+  "maven": "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/maven-home/wrapper/dists/apache-maven-3.9.8-bin/337e6d14/apache-maven-3.9.8/bin/mvn",
+  "maven_cache": "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/maven-repository",
+  "build_overrides": [
+    "quarkus.otel.enabled=false",
+    "aether.syncContext.named.time=300"
+  ],
+  "model_endpoint": "http://127.0.0.1:11435/v1/",
+  "model_name": "qwen3-vl:8b",
+  "business_code_modified": false,
+  "status": "complete",
+  "narration_upstream_tests": {
+    "surefire": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reports": [
+        {
+          "name": "io.quarkus.sample.superheroes.narration.service.NarrationServiceTests",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "io.quarkus.sample.superheroes.narration.mapping.NarrationMapperTests",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "io.quarkus.sample.superheroes.narration.ContractVerificationTests",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "io.quarkus.sample.superheroes.narration.service.ImageGenerationServiceTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "io.quarkus.sample.superheroes.narration.service.NarrationServiceDisabledTests",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "io.quarkus.sample.superheroes.narration.rest.NarrationResourceTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "failsafe": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "reports": [
+        {
+          "name": "io.quarkus.sample.superheroes.narration.rest.NarrationResourceIT",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "boundary": "Uses original WireMock tests; real model smoke is separate"
+  },
+  "narration_live": {
+    "real_model_calls": 2,
+    "real_model_http_statuses": [
+      200,
+      200
+    ],
+    "latency_seconds": [
+      42.556,
+      52.293
+    ],
+    "provider_failure_http_status": 200,
+    "provider_failure_returns_fixed_fallback": true,
+    "disabled_integration_http_status": 200,
+    "disabled_integration_returns_fixed_fallback": true,
+    "known_semantic_contract_expected_failure": 1,
+    "cloud_model_called": false
+  },
+  "resolved_harness_problems": [
+    "max-retries=0 violates actual Quarkus extension validation; changed to 1",
+    "Port bind without SO_REUSEADDR misread TIME_WAIT as active listener; lsof confirmed no listener and lifecycle code corrected",
+    "Moved expectedFailure setup/HTTP assertions into setUp so process errors cannot be swallowed as expected semantic defects",
+    "Full participant name assertion rejected valid Captain Sunwaffle -> Sunwaffle abbreviation. Require distinctive name token instead; first real response and original failed assertion preserved."
+  ],
+  "build_option_note": "quarkus.observability.enabled was unrecognized and ignored; quarkus.otel.enabled=false was effective. Later commands omit the unrecognized option.",
+  "fight_build_problem": "Quarkus internal concurrent protoc classifier downloads share same GAV named lock; large download exceeds 30 seconds. Resolver class confirms aether.syncContext.named.time; current build sets 300 seconds.",
+  "fight_build": {
+    "status": "success",
+    "tests_skipped": true,
+    "log": "fight-build-lock-timeout-fixed.log",
+    "resolver_lock_timeout_seconds": 300
+  },
+  "upstream_warning": "Original image-model.timeout property is logged as unrecognized/ignored. Image generation not exercised.",
+  "fight_upstream_tests": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "passed": 100,
+    "skipped_names": [
+      "helloLocationsSuccess",
+      "findRandomLocationSuccess",
+      "findRandomLocationNoLocationFound"
+    ],
+    "skip_reason": "Upstream @Disabled: Seems to be flaky",
+    "locale": "en_US explicitly pinned for hardcoded English validation-message assertions",
+    "initial_locale_result": {
+      "tests": 103,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 3,
+      "cause": "expected must not be null, actual 不能为null"
+    },
+    "boundary": "Original tests use in-memory messaging and mocked clients; separate live smoke verifies real data/event/model path",
+    "reports": "fight-upstream-reports-en-locale"
+  },
+  "mongo_environment": {
+    "initial_image": "mongo@sha256:e16e606f792ea89d2b4907b54e5e31eb86a7a23e27231dce3a982cc8f2d73cd2",
+    "failure": "MongoDB startup guard rejects uname 7.0.0-38-generic",
+    "uname": "7.0.0-38-generic",
+    "version_signature": "Ubuntu 7.0.0-38.38-generic 7.0.14",
+    "root_cause": "Ubuntu keeps release X.Y.0 while carrying upstream 7.0.14; SERVER-136848 documents false rejection by Mongo kernel guard",
+    "official_sources": [
+      "https://jira.mongodb.org/browse/SERVER-121912",
+      "https://jira.mongodb.org/browse/SERVER-136848"
+    ],
+    "resolution": "Use already downloaded official MongoDB Atlas Local 8.0.14 image, run its real mongod only as separate standalone container. No Atlas Search process. No fake database. No business code changes.",
+    "replacement_digest": "mongodb/mongodb-atlas-local@sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+    "version": "8.0.14",
+    "database": "fights_live_research",
+    "port": 38417,
+    "ping_succeeded": true,
+    "data_event_smoke_passed": true,
+    "scope": "Local research compatibility workaround, not production version recommendation"
+  },
+  "fight_default_timeout": {
+    "method_timeout_seconds": 30,
+    "max_retries": 3,
+    "http_status": 200,
+    "seconds": 120.599,
+    "fixed_fallback_returned": true,
+    "winner_in_actual_mongo_and_kafka": "Doctor Moonpickle (villains)",
+    "fallback_wrongly_claims": "clear victory for the forces of good",
+    "model_requests_logged": 4,
+    "model_responses_before_teardown": 1,
+    "first_model_response_seconds": 64.316,
+    "result": "smoke correctly failed: default timeout + retries hides model latency behind wrong HTTP200 story",
+    "artifacts": [
+      "fight-default-timeout.log",
+      "fight-live-results-default-timeout.json",
+      "fight-real-narration-default-timeout.log",
+      "fight-app-default-timeout.log"
+    ]
+  },
+  "source_diff": "git status --short empty; no upstream business source changes",
+  "completed_at": "2026-10-28",
+  "fight_adjusted_timeout": {
+    "method_timeout_seconds": 180,
+    "other_fight_retries_unchanged": true,
+    "http_status": 200,
+    "seconds": 113.681,
+    "model_requests_logged": 1,
+    "model_responses_logged": 1,
+    "transport_smoke": "pass",
+    "real_mongo_roundtrip": "pass",
+    "registered_avro_kafka_event": "pass",
+    "model_name": "qwen3-vl:8b",
+    "paragraph_count": 4,
+    "manual_semantic_review": "Captain Sunwaffle explicitly says to Moonpickle: you win the waffle-able contest. Matches persisted villain winner. Four paragraphs. Playful final sentence calls joy the winner, so do not treat this one example as general semantic reliability.",
+    "full_narration": "Maple Park’s annual \"Puzzle Palooza\" was usually a sweet, sticky affair—until Doctor Moonpickle decided to \"enhance\" the wordplay challenge. Captain Sunwaffle, soaring overhead with a sizzling stack of golden waffles, tried to \"solve\" the riddle: \"What’s the best way to eat a puzzle?\" He cheerfully announced, \"Waffle-able!\" with a grin. But Moonpickle, perched on a confetti-covered bench, just winked and declared, \"Nonsense! It’s *waffle-able*! You’re *waffle-able*!\" The park’s cheerful chatter instantly turned into a confused chorus of \"Waffle-able?!\" as Moonpickle’s confetti cannon spun into action.\n\nCaptain Sunwaffle, trying to stay airborne while juggling his waffle-making kit, attempted a playful \"waffle-able\" flip. But Moonpickle’s confetti, shaped like tiny, harmless waffles, swirled around him like a sugary snowstorm. \"You’re *waffle-able*!\" Moonpickle repeated, his words bouncing off the confetti like playful bouncy balls. Sunwaffle’s waffle-creation powers, usually so dependable, suddenly felt... *confetti-adjacent*. He tried to fly *through* the confetti, but it just gently tickled his wings and made his waffle stack wobble precariously.\n\nThe contest’s organizer, Ms. Pudding, called for a \"confetti ceasefire\" as Moonpickle’s harmless confetti formed a tiny, shimmering \"Waffle-able\" trophy. Sunwaffle, still mid-air, gently landed his waffle stack on the ground, looking slightly bewildered. \"I... I win?\" he asked, holding up a perfectly round waffle. Moonpickle beamed, \"Only if you *waffle-able*! You’re *waffle-able*!\" The park erupted in laughter, not confusion, as the confetti gently settled into a neat, waffle-shaped pile. Captain Sunwaffle just chuckled, \"Alright, Moonpickle, you win the *waffle-able* contest! Next time, maybe *waffle-able* waffles?\" \n\nThe park buzzed with renewed cheer. Moonpickle’s harmless confetti now decorated the victory cake, while Captain Sunwaffle, dusting off a single confetti-waffle, promised to bring \"waffle-able\" snacks for the next puzzle. The contest’s true winner? The sheer, sugary joy of a friendly, confetti-filled day where words, not weapons, decided the outcome. Everyone agreed: Maple Park’s best \"waffle-able\" moment was definitely *waffle-able*!",
+    "artifacts": [
+      "fight-adjusted-timeout.log",
+      "fight-live-results-adjusted-timeout.json",
+      "fight-real-narration-adjusted-timeout.log",
+      "fight-app-adjusted-timeout.log"
+    ],
+    "first_adjusted_observation": {
+      "http_status": 200,
+      "seconds": 100.725,
+      "model_completed": true,
+      "test_failed_due_to": "Overstrict full-name assertion; model used Sunwaffle instead of Captain Sunwaffle",
+      "artifact": "fight-live-results-overstrict-name.json"
+    }
+  },
+  "fallback_disabled_negative": {
+    "time": 1793176520.524262,
+    "kind": "failure_transparency_verified",
+    "direct_http_status": 500,
+    "fight_http_status": 500,
+    "configuration": {
+      "narration": {
+        "quarkus.langchain4j.openai.enable-integration": "true",
+        "quarkus.langchain4j.openai.base-url": "http://127.0.0.1:61197/v1/",
+        "quarkus.langchain4j.openai.timeout": "2s",
+        "quarkus.fault-tolerance.\"io.quarkus.sample.superheroes.narration.service.NarrationService$$QuarkusImpl/narrate\".fallback.enabled": "false"
+      },
+      "fight": {
+        "quarkus.fault-tolerance.\"io.quarkus.sample.superheroes.fight.service.FightService/narrateFight\".fallback.enabled": "false"
+      }
+    },
+    "boundary": "Real connection-refused provider, both original framework method fallbacks disabled; no replacement business response.",
+    "initial_attempt": {
+      "configuration": "Source interface NarrationService/narrate fallback.enabled=false",
+      "result": "HTTP200 fallback; ineffective because LangChain4j annotations reside on generated implementation",
+      "evidence": "narration-generated-bytecode.txt; fight-live-results-interface-key-ineffective.json"
+    }
+  },
+  "minimal_verified_recommendation": {
+    "deployment_for_this_local_model": "Set FightService/narrateFight timeout to 180 seconds; observed single real request succeeds in 113.681 seconds. This is a local lab setting, not a universal latency target.",
+    "avoid_fabricated_success": "Disable both method-specific fallback strategies, using generated NarrationService$$QuarkusImpl/narrate and FightService/narrateFight identifiers. Real connection failure now surfaces as HTTP500.",
+    "source_change_required": false,
+    "upgrade_caution": "Recheck generated implementation identifier after framework upgrades. Do not merely disable outer fallback or use ineffective interface identifier."
+  },
+  "verified_scope": [
+    "Original packaged Narration HTTP + two direct real model responses",
+    "Original Fight POST computes villain winner",
+    "Original Mongo persistence and GET by generated id",
+    "Original Kafka producer and actual binary Avro event decoded with actual Registry schema",
+    "Original Fight narration endpoint delegates to original Narration and real local model",
+    "Default30s retry/fallback failure observed",
+    "180s deployment timeout complete chain observed",
+    "Provider connection refused with default fallback and disabled fallback compared",
+    "Narration21 unit/application +7 packaged IT; Fight103 unit/application test results recorded separately"
+  ],
+  "not_verified": [
+    "Browser/UI workflow",
+    "Random hero/villain/location service lookups in distributed live system",
+    "Image generation",
+    "Full Kubernetes/OpenShift deployment",
+    "Full Fight packaged IT suite",
+    "Any cloud model or paid provider",
+    "General reliability, prompt-injection robustness or statistical semantic quality"
+  ],
+  "tool_versions": {
+    "java": "Temurin 25.0.5+8-LTS",
+    "maven": "3.9.8",
+    "quarkus": "3.40.1",
+    "docker": "29.9.2 rootless",
+    "mongo": "8.0.14",
+    "kafka": "4.2.0 native",
+    "apicurio": "3.1.7 (v2 compatibility API; startup deprecation warning preserved)",
+    "kafka_python": "3.0.12",
+    "fastavro": "1.13.1"
+  },
+  "image_pins": {
+    "mongo:8": {
+      "digest": "mongo@sha256:e16e606f792ea89d2b4907b54e5e31eb86a7a23e27231dce3a982cc8f2d73cd2",
+      "architecture": "arm64",
+      "image_id": "sha256:e16e606f792ea89d2b4907b54e5e31eb86a7a23e27231dce3a982cc8f2d73cd2"
+    },
+    "quay.io/apicurio/apicurio-registry:3.1.7": {
+      "digest": "quay.io/apicurio/apicurio-registry@sha256:3ff121c9f744d535ef770b80ff95693bc95063295316a5864b56312b6edfb4e2",
+      "architecture": "arm64",
+      "image_id": "sha256:3ff121c9f744d535ef770b80ff95693bc95063295316a5864b56312b6edfb4e2"
+    },
+    "apache/kafka-native:4.2.0": {
+      "digest": "apache/kafka-native@sha256:777f2dddec6970003f1f27922a8c317d87140567b0537e801d35669ad9a81faf",
+      "architecture": "arm64",
+      "image_id": "sha256:777f2dddec6970003f1f27922a8c317d87140567b0537e801d35669ad9a81faf"
+    },
+    "mongodb/mongodb-atlas-local:8.0.14": {
+      "digest": "mongodb/mongodb-atlas-local@sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+      "id": "sha256:5114308136934ab2df4a84ca04ef89a4832e422a7eed7b97ec1b9dab33c09afd",
+      "architecture": "arm64",
+      "purpose": "Standalone mongod only, separate container; mongo:8 exits due to Ubuntu upstream kernel version check bug SERVER-136848"
+    }
+  },
+  "reproduction_files": [
+    "outputs/prepare_quarkus_lab.py",
+    "outputs/start_quarkus_infra.py",
+    "outputs/quarkus-container-images.json",
+    "outputs/tests/test_quarkus_live.py",
+    "outputs/tests/test_quarkus_fight_live.py",
+    "outputs/README-Quarkus复现.txt"
+  ],
+  "cleanup": {
+    "own_java_processes_stopped": true,
+    "own_containers_and_anonymous_volumes_removed": true,
+    "own_network_removed": true,
+    "shared_atlas_ollama_vm_untouched": true,
+    "verification": {
+      "38482": {
+        "listening": false
+      },
+      "38487": {
+        "listening": false
+      },
+      "38417": {
+        "listening": false
+      },
+      "38486": {
+        "listening": false
+      },
+      "39092": {
+        "listening": false
+      },
+      "remaining_containers": "research-travel-atlas Up 35 minutes (healthy)\n"
+    }
+  }
+}

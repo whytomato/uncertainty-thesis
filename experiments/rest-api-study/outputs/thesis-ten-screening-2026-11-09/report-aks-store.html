@@ -1,0 +1,2677 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AKS Store｜微服务与 AI 行为实测报告</title><link rel="stylesheet" href="assets/report.css"></head><body><a class="skip" href="#main">跳到正文</a><div class="layout"><nav class="contents" aria-label="报告目录"><p class="contents-title">报告目录</p><ol><li><a href="report.html"><span class="num">1</span><span>概览与取舍</span></a></li><li><a href="report-statistics.html"><span class="num">2</span><span>规模与接口统计</span></a></li><li><a href="report-petclinic.html"><span class="num">3</span><span>Spring Petclinic Microservices</span></a></li><li><a href="report-quarkus.html"><span class="num">4</span><span>Quarkus Super Heroes</span></a></li><li><a href="report-banking.html"><span class="num">5</span><span>Online Banking</span></a></li><li><a href="report-eshop.html"><span class="num">6</span><span>eShop</span></a></li><li><a href="report-otel.html"><span class="num">7</span><span>Astronomy Shop</span></a></li><li><a href="report-aks-store.html" aria-current="page"><span class="num">8</span><span>AKS Store</span></a></li><li><a href="report-onyx.html"><span class="num">9</span><span>Onyx</span></a></li><li><a href="report-weknora.html"><span class="num">10</span><span>WeKnora</span></a></li><li><a href="report-wrenai.html"><span class="num">11</span><span>WrenAI</span></a></li><li><a href="report-immich.html"><span class="num">12</span><span>Immich</span></a></li><li><a href="report-findings.html"><span class="num">13</span><span>问题与未验收部分</span></a></li><li><a href="report-reproduce.html"><span class="num">14</span><span>清理与复现</span></a></li></ol><a class="utility" href="report-print.html">连续阅读 / 打印版</a></nav><main id="main" class="sheet"><div class="folio"><span>微服务与 AI 行为实测</span><span>第 8 / 14 页</span></div><section id="aks-store"><p class="eyebrow">官方示例/参考业务应用</p><h1 class="page-title">AKS Store</h1><div class="guide" data-guide="aks-store"><p class="subtitle">商品管理、订单队列与门店处理</p><nav class="section-links" aria-label="本页内容"><a href="#aks-store-purpose">业务用途</a><a href="#aks-store-implementation">实现方式</a><a href="#aks-store-tested">实测结论</a><a href="#aks-store-behavior">行为模型</a></nav><h3 id="aks-store-purpose">这个仓库做什么</h3><p>AKS Store 是一套门店示例应用。顾客通过 store-front 下单，店员通过 store-admin 管理商品和处理订单。它使用多种语言实现服务，可在本地 Compose 或 Kubernetes 中部署，本轮测试使用本地真实依赖。</p><h3 id="aks-store-implementation">业务怎样完成</h3><ol><li>Product 提供商品读写，AI 服务可以生成商品描述。商品目录在原版实现中保存在内存，本轮只验证实际生成、保存和接口回读，不把它描述成持久化商品库。</li><li>Order 接收订单并写入 RabbitMQ 队列，MakeLine 消费队列，将订单保存到 DocumentDB，随后更新处理状态。测试直接读取 orderdb.orders，比对状态变化。</li><li>DocumentDB 首次启动会运行内置样例初始化脚本。重复启动时脚本发生重复键错误；采用镜像原生 --skip-init-data 选项后，同一数据卷中的旧订单恢复，随后再次重启也能回读。</li></ol><div class="table"><table><thead><tr><th>组件</th><th>负责的工作</th><th>状态与依赖</th></tr></thead><tbody><tr><td>Product / AI</td><td>商品目录与模型描述</td><td>商品目录内存；外部模型</td></tr><tr><td>Order</td><td>接收顾客订单</td><td>RabbitMQ 队列</td></tr><tr><td>MakeLine</td><td>消费订单与更新处理状态</td><td>DocumentDB 的订单集合</td></tr><tr><td>Store Front / Store Admin</td><td>顾客端 / 店员端</td><td>前端界面，不另算数据库服务</td></tr></tbody></table></div><h3 id="aks-store-tested">本轮测到了哪里</h3><p>本轮完成 7 个场景，覆盖原失败运行订单的恢复、真实商品描述、队列消费、两个状态更新、AI 服务故障恢复和 DocumentDB 重启。图片生成没有验收。</p><h3>用于论文实验的理由</h3><p>适合观察队列中的订单怎样成为可查询状态，以及依赖重启后旧订单能否保留。商品内存状态和订单持久状态差异明显，可以作为状态分类的对照。</p><details class="guide-sources"><summary>介绍依据：固定源码与原始说明</summary><p>实现方式来自以下本地固定版本。实际通过项见本页测试记录；这段职责说明不增加 behavior 模型中的执行分支。</p><ul><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store/README.md">README.md</a></li><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store/docker-compose.yml">docker-compose.yml</a></li></ul></details></div><details><summary>固定版本、架构与统计依据</summary><p>保留。商品、下单、制作处理独立，RabbitMQ 消费后写入 DocumentDB；状态 0/1/2 能逐次读回，AI 商品文案也有原链路证据。</p><div class="table"><table><thead><tr><th>项目</th><th>核实内容</th></tr></thead><tbody><tr><td>架构</td><td>原项目 / 业务微服务 / 异步状态对照</td></tr><tr><td>服务边界</td><td>Product、Order、MakeLine、AI；Store Front/Admin 为前端</td></tr><tr><td>数据库与中间件</td><td>Product 目录内存；RabbitMQ 订单队列；DocumentDB（PostgreSQL Mongo 兼容接口）orderdb.orders。</td></tr><tr><td>状态、AI 与限制</td><td>原版八个角色、真实 DeepSeek 商品描述、RabbitMQ 消费、DocumentDB 订单状态与重启回读通过。商品目录仍是原版内存状态。；DocumentDB 内置 sampledb 初始化脚本重启时重复插入导致退出；使用镜像原生 --skip-init-data 后，在同一数据卷恢复原订单并再次重启通过。；图片生成未验收。首次商品描述测试误要求包含商品名，与原版提示词禁止商品名的约束冲突，已修正测试并保留失败记录。</td></tr><tr><td>固定源码</td><td><a href="https://github.com/Azure-Samples/aks-store-demo/tree/3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f">Azure-Samples/aks-store-demo</a><br>fixed research baseline + recorded local changes<br><code>3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f</code></td></tr><tr><td>Star</td><td><a href="https://api.github.com/repos/Azure-Samples/aks-store-demo">316</a> · 2026-11-09T08:34:59Z</td></tr><tr><td>本机源码</td><td><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store">/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/aks-store</a></td></tr><tr><td>接口与依赖清单</td><td><a href="evidence/interfaces/aks-store.json">evidence/interfaces/aks-store.json</a></td></tr><tr><td>本报告历史模型内的 HTTP 观测</td><td>10 条记录；7 个具体方法+URL。动态 ID 未归并；不是接口覆盖率。</td></tr></tbody></table></div><details><summary>实现代码分项与主要目录</summary><pre>{
+  &quot;implementation_split&quot;: {
+    &quot;server_or_other_implementation&quot;: 5574
+  },
+  &quot;categories&quot;: {
+    &quot;non_test_source&quot;: 5574,
+    &quot;example_or_documentation_code&quot;: 6,
+    &quot;test&quot;: 1929,
+    &quot;styles&quot;: 303
+  },
+  &quot;top_directories&quot;: [
+    [
+      &quot;src/store-admin&quot;,
+      1836
+    ],
+    [
+      &quot;src/store-front&quot;,
+      997
+    ],
+    [
+      &quot;src/makeline-service&quot;,
+      869
+    ],
+    [
+      &quot;src/product-service&quot;,
+      756
+    ],
+    [
+      &quot;src/ai-service&quot;,
+      298
+    ],
+    [
+      &quot;src/order-service&quot;,
+      178
+    ],
+    [
+      &quot;src/virtual-worker&quot;,
+      137
+    ],
+    [
+      &quot;azd-hooks/predeploy.ps1&quot;,
+      121
+    ],
+    [
+      &quot;azd-hooks/predeploy.sh&quot;,
+      120
+    ],
+    [
+      &quot;src/virtual-customer&quot;,
+      97
+    ],
+    [
+      &quot;azd-hooks/preprovision.ps1&quot;,
+      54
+    ],
+    [
+      &quot;azd-hooks/preprovision.sh&quot;,
+      54
+    ],
+    [
+      &quot;azd-hooks/postprovision.ps1&quot;,
+      19
+    ],
+    [
+      &quot;azd-hooks/postprovision.sh&quot;,
+      17
+    ],
+    [
+      &quot;.devcontainer/installMoreTools.sh&quot;,
+      11
+    ],
+    [
+      &quot;azd-hooks/postdeploy.ps1&quot;,
+      5
+    ]
+  ]
+}</pre></details><p>源码证据：<a href="https://github.com/Azure-Samples/aks-store-demo/blob/3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f/docker-compose.yml">docker-compose.yml</a></p></details><details class="archive"><summary>此前实测范围（与本轮分开）</summary><p>订单 69918 经队列写入 DB，0→1→2 每一步都独立回查。浏览器实际点击提交新订单 80407，后台显示 Pending 9.99。真实 Ollama 商品文案成功。</p><p class="note">fetch 只取 Pending，已完成订单不会出现在待办列表。原 UI 把非 0 都标为 Completed，不能据此断言中间状态含义。图片生成需 Azure，当前能力列表只开放 description。随机五位订单号有碰撞风险，未进行碰撞压力实验。</p></details><h3>本轮 AI 与业务实测</h3><div class="table"><table><thead><tr><th>项目</th><th>本轮结果</th></tr></thead><tbody><tr><td>完整通过运行中的场景数</td><td>7</td></tr><tr><td>具体方法+URL 数</td><td>8（含动态 ID，不是覆盖率）</td></tr><tr><td>已验证用例</td><td>恢复前次失败运行中的订单<br>真实商品描述生成与保存回读<br>订单消费后写入 DocumentDB<br>订单状态更新为 1<br>订单状态更新为 2<br>AI 停机与恢复期间订单保持不变<br>DocumentDB 重启后订单保留</td></tr><tr><td>边界与发现</td><td>原版八个角色、真实 DeepSeek 商品描述、RabbitMQ 消费、DocumentDB 订单状态与重启回读通过。商品目录仍是原版内存状态。<br>DocumentDB 内置 sampledb 初始化脚本重启时重复插入导致退出；使用镜像原生 --skip-init-data 后，在同一数据卷恢复原订单并再次重启通过。<br>图片生成未验收。首次商品描述测试误要求包含商品名，与原版提示词禁止商品名的约束冲突，已修正测试并保留失败记录。</td></tr></tbody></table></div><details><summary>运行、接口与数据库完整数据</summary><pre>{
+  &quot;system&quot;: &quot;aks-store&quot;,
+  &quot;accepted_runs&quot;: [
+    &quot;evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/result.json&quot;
+  ],
+  &quot;verified_cases&quot;: [
+    &quot;previous_failed_restart_data_recovered&quot;,
+    &quot;deepseek_description_and_product_readback&quot;,
+    &quot;queue_consumption_real_documentdb&quot;,
+    &quot;order_status_1&quot;,
+    &quot;order_status_2&quot;,
+    &quot;ai_outage_visible_recovery_orders_unchanged&quot;,
+    &quot;documentdb_restart_persistence&quot;
+  ],
+  &quot;case_count&quot;: 7,
+  &quot;observed_unique_concrete_method_urls&quot;: 8,
+  &quot;observed_methods_urls&quot;: [
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45309/order/57309&quot;
+    },
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45309/order/57517&quot;
+    },
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45309/order/fetch&quot;
+    },
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45380/api/products&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45312/&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45380/api/orders&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45381/api/ai/generate/description&quot;
+    },
+    {
+      &quot;method&quot;: &quot;PUT&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:45309/order&quot;
+    }
+  ],
+  &quot;runtime_contract&quot;: null,
+  &quot;deployment&quot;: &quot;evidence/aks-store/20261109-184544-5e122/deployment-events.json&quot;,
+  &quot;details&quot;: &quot;evidence/aks-store/20261109-184544-5e122/runtime-details.json&quot;,
+  &quot;database&quot;: null,
+  &quot;services&quot;: [
+    {
+      &quot;role&quot;: &quot;db&quot;,
+      &quot;container_id&quot;: &quot;312f748c7aadb792aa633c1f11132b5a43b32ca94fb35c7ae2b4ce03c10f174c&quot;,
+      &quot;image_id&quot;: &quot;sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8&quot;,
+      &quot;digests&quot;: [
+        &quot;ghcr.io/documentdb/documentdb/documentdb-local@sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: null,
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:50:42.650097534Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:50:42.553316317Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;10260/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45300&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;ai-aks-store-20261109-184544-5e122-document-data&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/ai-aks-store-20261109-184544-5e122-document-data/_data&quot;,
+          &quot;Destination&quot;: &quot;/data&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;queue&quot;,
+      &quot;container_id&quot;: &quot;ce25ac47f5b65e0e1018ffe62cba3d7b7c8c3bcacc940e0b67772a1584378390&quot;,
+      &quot;image_id&quot;: &quot;sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33&quot;,
+      &quot;digests&quot;: [
+        &quot;rabbitmq@sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: null,
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:50:23.251600238Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;15671/tcp&quot;: null,
+        &quot;15672/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45303&quot;
+          }
+        ],
+        &quot;15691/tcp&quot;: null,
+        &quot;15692/tcp&quot;: null,
+        &quot;25672/tcp&quot;: null,
+        &quot;4369/tcp&quot;: null,
+        &quot;5671/tcp&quot;: null,
+        &quot;5672/tcp&quot;: null
+      },
+      &quot;mounts&quot;: [
+        {
+          &quot;Type&quot;: &quot;volume&quot;,
+          &quot;Name&quot;: &quot;ai-aks-store-20261109-184544-5e122-rabbit-data&quot;,
+          &quot;Source&quot;: &quot;/home/whytomato.guest/.local/share/docker/volumes/ai-aks-store-20261109-184544-5e122-rabbit-data/_data&quot;,
+          &quot;Destination&quot;: &quot;/var/lib/rabbitmq&quot;,
+          &quot;Driver&quot;: &quot;local&quot;,
+          &quot;Mode&quot;: &quot;rw&quot;,
+          &quot;RW&quot;: true,
+          &quot;Propagation&quot;: &quot;&quot;
+        }
+      ],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;ai-service&quot;,
+      &quot;container_id&quot;: &quot;d15564041360d8437a29a941040d6f95c9d0922333c759ff1133bcbb3f2753b4&quot;,
+      &quot;image_id&quot;: &quot;sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a&quot;,
+      &quot;digests&quot;: [
+        &quot;research-aks-ai-service@sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-aks&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;ai-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:50:33.913257104Z&quot;,
+        &quot;FinishedAt&quot;: &quot;2026-11-09T10:50:33.818917734Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;5001/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45327&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;product-service&quot;,
+      &quot;container_id&quot;: &quot;02e3c46ca069cfe4233b61e813369b5851b520276a29dfccc69c04389135df7b&quot;,
+      &quot;image_id&quot;: &quot;sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05&quot;,
+      &quot;digests&quot;: [
+        &quot;research-aks-product-service@sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-aks&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;product-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:50:26.162881727Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;3002/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45312&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;order-service&quot;,
+      &quot;container_id&quot;: &quot;66b59cea50542a033ae0124e7c27b2d95cee9223dde5d5345a5000a94479b655&quot;,
+      &quot;image_id&quot;: &quot;sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639&quot;,
+      &quot;digests&quot;: [
+        &quot;research-aks-order-service@sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-aks&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;order-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:50:26.280724826Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;3000/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45306&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;makeline-service&quot;,
+      &quot;container_id&quot;: &quot;826f15adee2c0197607135e442de6c1d136c1f252327adb6fe77a71ac967d477&quot;,
+      &quot;image_id&quot;: &quot;sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7&quot;,
+      &quot;digests&quot;: [
+        &quot;research-aks-makeline-service@sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-aks&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;makeline-service&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:50:26.408892586Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;3001/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45309&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;store-front&quot;,
+      &quot;container_id&quot;: &quot;0c14cb411084f44f56004a94a701d24f992d96b18ee08c47e3f19b5080478f85&quot;,
+      &quot;image_id&quot;: &quot;sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7&quot;,
+      &quot;digests&quot;: [
+        &quot;research-aks-store-front@sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-aks&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;store-front&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;,
+        &quot;maintainer&quot;: &quot;NGINX Docker Maintainers &lt;docker-maint@nginx.com&gt;&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:50:26.563767731Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;80/tcp&quot;: null,
+        &quot;8080/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45380&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    },
+    {
+      &quot;role&quot;: &quot;store-admin&quot;,
+      &quot;container_id&quot;: &quot;355d1c876107011e14905bf8703d6a9badaf492307d4b45e2e17e1c71dc716fe&quot;,
+      &quot;image_id&quot;: &quot;sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb&quot;,
+      &quot;digests&quot;: [
+        &quot;research-aks-store-admin@sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb&quot;
+      ],
+      &quot;architecture&quot;: &quot;arm64&quot;,
+      &quot;image_labels&quot;: {
+        &quot;com.docker.compose.project&quot;: &quot;research-aks&quot;,
+        &quot;com.docker.compose.service&quot;: &quot;store-admin&quot;,
+        &quot;com.docker.compose.version&quot;: &quot;5.7.0&quot;,
+        &quot;maintainer&quot;: &quot;NGINX Docker Maintainers &lt;docker-maint@nginx.com&gt;&quot;
+      },
+      &quot;state&quot;: {
+        &quot;Status&quot;: &quot;running&quot;,
+        &quot;OOMKilled&quot;: false,
+        &quot;ExitCode&quot;: 0,
+        &quot;StartedAt&quot;: &quot;2026-11-09T10:50:26.718821604Z&quot;,
+        &quot;FinishedAt&quot;: &quot;0001-01-01T00:00:00Z&quot;
+      },
+      &quot;ports&quot;: {
+        &quot;80/tcp&quot;: null,
+        &quot;8081/tcp&quot;: [
+          {
+            &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+            &quot;HostPort&quot;: &quot;45381&quot;
+          }
+        ]
+      },
+      &quot;mounts&quot;: [],
+      &quot;memory_limit&quot;: 0
+    }
+  ],
+  &quot;cleanup&quot;: {
+    &quot;kind&quot;: &quot;cleanup&quot;,
+    &quot;time&quot;: 1794221448.824679,
+    &quot;errors&quot;: [],
+    &quot;preserved_volumes&quot;: [
+      &quot;ai-aks-store-20261109-184544-5e122-document-data&quot;,
+      &quot;ai-aks-store-20261109-184544-5e122-rabbit-data&quot;
+    ]
+  },
+  &quot;limits&quot;: [
+    &quot;原版八个角色、真实 DeepSeek 商品描述、RabbitMQ 消费、DocumentDB 订单状态与重启回读通过。商品目录仍是原版内存状态。&quot;,
+    &quot;DocumentDB 内置 sampledb 初始化脚本重启时重复插入导致退出；使用镜像原生 --skip-init-data 后，在同一数据卷恢复原订单并再次重启通过。&quot;,
+    &quot;图片生成未验收。首次商品描述测试误要求包含商品名，与原版提示词禁止商品名的约束冲突，已修正测试并保留失败记录。&quot;
+  ],
+  &quot;real_deepseek_executed&quot;: true,
+  &quot;defect_reproduction_cases&quot;: [],
+  &quot;positive_or_recovery_case_count&quot;: 7
+}</pre></details><p><a href="evidence/aks-store/20261109-184544-5e122/runtime-details.json">实际数据库、表结构与容器明细</a></p><details><summary>实测服务、镜像、架构、端口与内存</summary><div class="table"><table><thead><tr><th>运行角色</th><th>镜像 ID</th><th>架构</th><th>绑定端口</th><th>容器内存上限（字节）</th></tr></thead><tbody><tr><td>db</td><td>sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8</td><td>arm64</td><td><pre>{
+  &quot;10260/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45300&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>queue</td><td>sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33</td><td>arm64</td><td><pre>{
+  &quot;15671/tcp&quot;: null,
+  &quot;15672/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45303&quot;
+    }
+  ],
+  &quot;15691/tcp&quot;: null,
+  &quot;15692/tcp&quot;: null,
+  &quot;25672/tcp&quot;: null,
+  &quot;4369/tcp&quot;: null,
+  &quot;5671/tcp&quot;: null,
+  &quot;5672/tcp&quot;: null
+}</pre></td><td>0</td></tr><tr><td>ai-service</td><td>sha256:0571017e980ee1c4203bb58c4eb85a6505066191c2a94bcb75b9739e0911533a</td><td>arm64</td><td><pre>{
+  &quot;5001/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45327&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>product-service</td><td>sha256:c407187547f709e8f47125f2962629ae45c84ccbd3463ad23aff15f6ac76ef05</td><td>arm64</td><td><pre>{
+  &quot;3002/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45312&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>order-service</td><td>sha256:fd022689052af39c99ef2601a6c2ebc632c0fa284f4dab7802bb4221ff7cb639</td><td>arm64</td><td><pre>{
+  &quot;3000/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45306&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>makeline-service</td><td>sha256:aeb974a7334eb62222ad2e7b8a695c53b5474bbdc788750bd2f97b1ff8880ba7</td><td>arm64</td><td><pre>{
+  &quot;3001/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45309&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>store-front</td><td>sha256:ebc8079cc904bbe4a25cac657efda8eb72bbd13adeb4118ccb4f745a30d690c7</td><td>arm64</td><td><pre>{
+  &quot;80/tcp&quot;: null,
+  &quot;8080/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45380&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr><tr><td>store-admin</td><td>sha256:f90016d514f5da69263ff12c93582873fc33b570219b1bb0e0dfa9e4a67278fb</td><td>arm64</td><td><pre>{
+  &quot;80/tcp&quot;: null,
+  &quot;8081/tcp&quot;: [
+    {
+      &quot;HostIp&quot;: &quot;127.0.0.1&quot;,
+      &quot;HostPort&quot;: &quot;45381&quot;
+    }
+  ]
+}</pre></td><td>0</td></tr></tbody></table></div></details><details><summary>本轮实际环境与版本</summary><pre>{
+  &quot;system&quot;: &quot;aks-store&quot;,
+  &quot;prefix&quot;: &quot;ai-aks-store-20261109-184544-5e122&quot;,
+  &quot;network&quot;: &quot;7bef0268407d1796221f0f955a1aa83879e587a8c97305aa12d556fe7da68edf&quot;,
+  &quot;roles&quot;: {
+    &quot;db&quot;: &quot;312f748c7aadb792aa633c1f11132b5a43b32ca94fb35c7ae2b4ce03c10f174c&quot;,
+    &quot;queue&quot;: &quot;ce25ac47f5b65e0e1018ffe62cba3d7b7c8c3bcacc940e0b67772a1584378390&quot;,
+    &quot;ai-service&quot;: &quot;d15564041360d8437a29a941040d6f95c9d0922333c759ff1133bcbb3f2753b4&quot;,
+    &quot;product-service&quot;: &quot;02e3c46ca069cfe4233b61e813369b5851b520276a29dfccc69c04389135df7b&quot;,
+    &quot;order-service&quot;: &quot;66b59cea50542a033ae0124e7c27b2d95cee9223dde5d5345a5000a94479b655&quot;,
+    &quot;makeline-service&quot;: &quot;826f15adee2c0197607135e442de6c1d136c1f252327adb6fe77a71ac967d477&quot;,
+    &quot;store-front&quot;: &quot;0c14cb411084f44f56004a94a701d24f992d96b18ee08c47e3f19b5080478f85&quot;,
+    &quot;store-admin&quot;: &quot;355d1c876107011e14905bf8703d6a9badaf492307d4b45e2e17e1c71dc716fe&quot;
+  },
+  &quot;volumes&quot;: [
+    &quot;ai-aks-store-20261109-184544-5e122-document-data&quot;,
+    &quot;ai-aks-store-20261109-184544-5e122-rabbit-data&quot;
+  ],
+  &quot;ports&quot;: [
+    45300,
+    45303,
+    45327,
+    45312,
+    45306,
+    45309,
+    45380,
+    45381,
+    45300,
+    45303,
+    45327,
+    45312,
+    45306,
+    45309,
+    45380,
+    45381
+  ],
+  &quot;evidence_dir&quot;: &quot;evidence/aks-store/20261109-184544-5e122&quot;,
+  &quot;started&quot;: 1794221144.229719
+}</pre><p><a href="evidence/aks-store/20261109-184544-5e122/deployment-events.json">镜像摘要、配置与启动记录</a></p></details><details class="archive"><summary>历史行为图与旁证</summary><h3>行为图与接口、状态、证据对应</h3><p>箭头仅表示测试客户端记录的先后顺序，不代表服务内部调用。数据库/消息旁证独立列出；无前快照、无时间戳、记录可变引用等原始限制全部保留。历史测试文件当前哈希不当作当年运行哈希。</p><details class="case"><summary>aks_original_frontend_queue_database · 5 个 HTTP 观测</summary><p><a href="models/aks-store-aks_original_frontend_queue_database-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="aks_original_frontend_queue_database" src="models/aks-store-aks_original_frontend_queue_database-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/aks-store/events.json">/0</a></td><td>GET http://127.0.0.1:45380</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: []
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/aks-store/events.json">/1</a></td><td>GET http://127.0.0.1:45380/api/products</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/0/price&quot;,
+      &quot;value&quot;: 9.99
+    },
+    {
+      &quot;path&quot;: &quot;/1/id&quot;,
+      &quot;value&quot;: 2
+    },
+    {
+      &quot;path&quot;: &quot;/1/price&quot;,
+      &quot;value&quot;: 6.99
+    },
+    {
+      &quot;path&quot;: &quot;/2/id&quot;,
+      &quot;value&quot;: 3
+    },
+    {
+      &quot;path&quot;: &quot;/2/price&quot;,
+      &quot;value&quot;: 12.99
+    },
+    {
+      &quot;path&quot;: &quot;/3/id&quot;,
+      &quot;value&quot;: 4
+    },
+    {
+      &quot;path&quot;: &quot;/3/price&quot;,
+      &quot;value&quot;: 11.99
+    },
+    {
+      &quot;path&quot;: &quot;/4/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/4/price&quot;,
+      &quot;value&quot;: 8.99
+    },
+    {
+      &quot;path&quot;: &quot;/5/id&quot;,
+      &quot;value&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/5/price&quot;,
+      &quot;value&quot;: 14.99
+    },
+    {
+      &quot;path&quot;: &quot;/6/id&quot;,
+      &quot;value&quot;: 7
+    },
+    {
+      &quot;path&quot;: &quot;/6/price&quot;,
+      &quot;value&quot;: 19.99
+    },
+    {
+      &quot;path&quot;: &quot;/7/id&quot;,
+      &quot;value&quot;: 8
+    },
+    {
+      &quot;path&quot;: &quot;/7/price&quot;,
+      &quot;value&quot;: 7.99
+    },
+    {
+      &quot;path&quot;: &quot;/8/id&quot;,
+      &quot;value&quot;: 9
+    },
+    {
+      &quot;path&quot;: &quot;/8/price&quot;,
+      &quot;value&quot;: 3.99
+    },
+    {
+      &quot;path&quot;: &quot;/9/id&quot;,
+      &quot;value&quot;: 10
+    },
+    {
+      &quot;path&quot;: &quot;/9/price&quot;,
+      &quot;value&quot;: 5.99
+    }
+  ]
+}</pre></td></tr><tr><td>request_3<br><a href="historical-evidence/evidence/aks-store/events.json">/2</a></td><td>POST http://127.0.0.1:45380/api/orders</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/items/0/quantity&quot;,
+      &quot;value&quot;: 2
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/price&quot;,
+      &quot;value&quot;: 9.99
+    }
+  ],
+  &quot;response&quot;: []
+}</pre></td></tr><tr><td>request_4<br><a href="historical-evidence/evidence/aks-store/events.json">/3</a></td><td>GET http://127.0.0.1:45309/order/fetch</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: []
+}</pre></td></tr><tr><td>request_5<br><a href="historical-evidence/evidence/aks-store/events.json">/4</a></td><td>GET http://127.0.0.1:45309/order/fetch</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/orderId&quot;,
+      &quot;value&quot;: &quot;69918&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/items/0/quantity&quot;,
+      &quot;value&quot;: 2
+    },
+    {
+      &quot;path&quot;: &quot;/0/items/0/price&quot;,
+      &quot;value&quot;: 9.99
+    },
+    {
+      &quot;path&quot;: &quot;/0/status&quot;,
+      &quot;value&quot;: 2
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>未采集成对的数据库操作前快照；每条接口与数据库读回按记录时间展示。</p><p class="note">历史采集器保留了可变字典引用，两次 PUT 的归档请求体均变为 status=2；状态 0/1/2 的独立数据库快照仍分别保存。首次 PUT 原始请求值不从日志倒推。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/5</td><td>recorded_scenario_interval<br>区间内</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/collection&quot;,
+    &quot;value&quot;: &quot;orderdb.orders&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/status&quot;,
+    &quot;value&quot;: 0
+  }
+]</pre></td></tr><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/9</td><td>exact_identifier_join<br>区间后</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/record/status&quot;,
+    &quot;value&quot;: 1
+  }
+]</pre></td></tr><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/13</td><td>exact_identifier_join<br>区间后</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/record/status&quot;,
+    &quot;value&quot;: 2
+  }
+]</pre></td></tr></tbody></table></div><p>模型：<a href="historical-evidence/models/aks-store/events-aks_original_frontend_queue_database/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/aks-store/events-aks_original_frontend_queue_database/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/aks-store/events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_aks_live.py">tests/test_aks_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 9,
+    &quot;text&quot;: &quot;s,html=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45380&#x27;);assert s==200 and &#x27;&lt;html&#x27; in html&quot;
+  },
+  {
+    &quot;line&quot;: 10,
+    &quot;text&quot;: &quot;s,products=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45380/api/products&#x27;);assert s==200 and products,products&quot;
+  },
+  {
+    &quot;line&quot;: 13,
+    &quot;text&quot;: &quot;s,b=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:45380/api/orders&#x27;,payload);assert s==201,b&quot;
+  },
+  {
+    &quot;line&quot;: 16,
+    &quot;text&quot;: &quot;s,orders=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45309/order/fetch&#x27;);assert s==200,orders&quot;
+  },
+  {
+    &quot;line&quot;: 21,
+    &quot;text&quot;: &quot;assert len(matches)==1;order=matches[0];assert order[&#x27;status&#x27;]==0 and order[&#x27;items&#x27;]==payload[&#x27;items&#x27;]&quot;
+  },
+  {
+    &quot;line&quot;: 25,
+    &quot;text&quot;: &quot;stored=list(client.orderdb.orders.find({&#x27;customerid&#x27;:customer},{&#x27;_id&#x27;:0}));assert len(stored)==1 and stored[0][&#x27;orderid&#x27;]==order[&#x27;orderId&#x27;],stored&quot;
+  },
+  {
+    &quot;line&quot;: 29,
+    &quot;text&quot;: &quot;order[&#x27;status&#x27;]=state;s,b=e.request(&#x27;PUT&#x27;,&#x27;http://127.0.0.1:45309/order&#x27;,order);assert s==200,b&quot;
+  },
+  {
+    &quot;line&quot;: 30,
+    &quot;text&quot;: &quot;s,read=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45309/order/&#x27;+order[&#x27;orderId&#x27;]);assert s==200 and read[&#x27;status&#x27;]==state,read&quot;
+  },
+  {
+    &quot;line&quot;: 31,
+    &quot;text&quot;: &quot;persisted=client.orderdb.orders.find_one({&#x27;orderid&#x27;:order[&#x27;orderId&#x27;]},{&#x27;_id&#x27;:0});assert persisted[&#x27;status&#x27;]==state&quot;
+  }
+]</pre></details></details><details class="case"><summary>aks_order_state_1 · 2 个 HTTP 观测</summary><p><a href="models/aks-store-aks_order_state_1-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="aks_order_state_1" src="models/aks-store-aks_order_state_1-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/aks-store/events.json">/7</a></td><td>PUT http://127.0.0.1:45309/order</td><td>200</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/orderId&quot;,
+      &quot;value&quot;: &quot;69918&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/quantity&quot;,
+      &quot;value&quot;: 2
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/price&quot;,
+      &quot;value&quot;: 9.99
+    },
+    {
+      &quot;path&quot;: &quot;/status&quot;,
+      &quot;value&quot;: 2
+    }
+  ],
+  &quot;response&quot;: []
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/aks-store/events.json">/8</a></td><td>GET http://127.0.0.1:45309/order/69918</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/orderId&quot;,
+      &quot;value&quot;: &quot;69918&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/quantity&quot;,
+      &quot;value&quot;: 2
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/price&quot;,
+      &quot;value&quot;: 9.99
+    },
+    {
+      &quot;path&quot;: &quot;/status&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>未采集成对的数据库操作前快照；每条接口与数据库读回按记录时间展示。</p><p class="note">历史采集器保留了可变字典引用，两次 PUT 的归档请求体均变为 status=2；状态 0/1/2 的独立数据库快照仍分别保存。首次 PUT 原始请求值不从日志倒推。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/5</td><td>exact_identifier_join<br>区间前</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/collection&quot;,
+    &quot;value&quot;: &quot;orderdb.orders&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/status&quot;,
+    &quot;value&quot;: 0
+  }
+]</pre></td></tr><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/9</td><td>recorded_scenario_interval<br>区间内</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/record/status&quot;,
+    &quot;value&quot;: 1
+  }
+]</pre></td></tr><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/13</td><td>exact_identifier_join<br>区间后</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/record/status&quot;,
+    &quot;value&quot;: 2
+  }
+]</pre></td></tr></tbody></table></div><p>模型：<a href="historical-evidence/models/aks-store/events-aks_order_state_1/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/aks-store/events-aks_order_state_1/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/aks-store/events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_aks_live.py">tests/test_aks_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 9,
+    &quot;text&quot;: &quot;s,html=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45380&#x27;);assert s==200 and &#x27;&lt;html&#x27; in html&quot;
+  },
+  {
+    &quot;line&quot;: 10,
+    &quot;text&quot;: &quot;s,products=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45380/api/products&#x27;);assert s==200 and products,products&quot;
+  },
+  {
+    &quot;line&quot;: 13,
+    &quot;text&quot;: &quot;s,b=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:45380/api/orders&#x27;,payload);assert s==201,b&quot;
+  },
+  {
+    &quot;line&quot;: 16,
+    &quot;text&quot;: &quot;s,orders=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45309/order/fetch&#x27;);assert s==200,orders&quot;
+  },
+  {
+    &quot;line&quot;: 21,
+    &quot;text&quot;: &quot;assert len(matches)==1;order=matches[0];assert order[&#x27;status&#x27;]==0 and order[&#x27;items&#x27;]==payload[&#x27;items&#x27;]&quot;
+  },
+  {
+    &quot;line&quot;: 25,
+    &quot;text&quot;: &quot;stored=list(client.orderdb.orders.find({&#x27;customerid&#x27;:customer},{&#x27;_id&#x27;:0}));assert len(stored)==1 and stored[0][&#x27;orderid&#x27;]==order[&#x27;orderId&#x27;],stored&quot;
+  },
+  {
+    &quot;line&quot;: 29,
+    &quot;text&quot;: &quot;order[&#x27;status&#x27;]=state;s,b=e.request(&#x27;PUT&#x27;,&#x27;http://127.0.0.1:45309/order&#x27;,order);assert s==200,b&quot;
+  },
+  {
+    &quot;line&quot;: 30,
+    &quot;text&quot;: &quot;s,read=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45309/order/&#x27;+order[&#x27;orderId&#x27;]);assert s==200 and read[&#x27;status&#x27;]==state,read&quot;
+  },
+  {
+    &quot;line&quot;: 31,
+    &quot;text&quot;: &quot;persisted=client.orderdb.orders.find_one({&#x27;orderid&#x27;:order[&#x27;orderId&#x27;]},{&#x27;_id&#x27;:0});assert persisted[&#x27;status&#x27;]==state&quot;
+  }
+]</pre></details></details><details class="case"><summary>aks_order_state_2 · 2 个 HTTP 观测</summary><p><a href="models/aks-store-aks_order_state_2-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="aks_order_state_2" src="models/aks-store-aks_order_state_2-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/aks-store/events.json">/11</a></td><td>PUT http://127.0.0.1:45309/order</td><td>200</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/orderId&quot;,
+      &quot;value&quot;: &quot;69918&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/quantity&quot;,
+      &quot;value&quot;: 2
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/price&quot;,
+      &quot;value&quot;: 9.99
+    },
+    {
+      &quot;path&quot;: &quot;/status&quot;,
+      &quot;value&quot;: 2
+    }
+  ],
+  &quot;response&quot;: []
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/aks-store/events.json">/12</a></td><td>GET http://127.0.0.1:45309/order/69918</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/orderId&quot;,
+      &quot;value&quot;: &quot;69918&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/quantity&quot;,
+      &quot;value&quot;: 2
+    },
+    {
+      &quot;path&quot;: &quot;/items/0/price&quot;,
+      &quot;value&quot;: 9.99
+    },
+    {
+      &quot;path&quot;: &quot;/status&quot;,
+      &quot;value&quot;: 2
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>未采集成对的数据库操作前快照；每条接口与数据库读回按记录时间展示。</p><p class="note">历史采集器保留了可变字典引用，两次 PUT 的归档请求体均变为 status=2；状态 0/1/2 的独立数据库快照仍分别保存。首次 PUT 原始请求值不从日志倒推。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/5</td><td>exact_identifier_join<br>区间前</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/collection&quot;,
+    &quot;value&quot;: &quot;orderdb.orders&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/records/0/status&quot;,
+    &quot;value&quot;: 0
+  }
+]</pre></td></tr><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/9</td><td>exact_identifier_join<br>区间前</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/record/status&quot;,
+    &quot;value&quot;: 1
+  }
+]</pre></td></tr><tr><td>database_read</td><td><a href="historical-evidence/evidence/aks-store/events.json">evidence/aks-store/events.json</a><br>/13</td><td>recorded_scenario_interval<br>区间内</td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/database&quot;,
+    &quot;value&quot;: &quot;DocumentDB&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/orderid&quot;,
+    &quot;value&quot;: &quot;69918&quot;
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/quantity&quot;,
+    &quot;value&quot;: 2
+  },
+  {
+    &quot;path&quot;: &quot;/record/items/0/price&quot;,
+    &quot;value&quot;: 9.99
+  },
+  {
+    &quot;path&quot;: &quot;/record/status&quot;,
+    &quot;value&quot;: 2
+  }
+]</pre></td></tr></tbody></table></div><p>模型：<a href="historical-evidence/models/aks-store/events-aks_order_state_2/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/aks-store/events-aks_order_state_2/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/aks-store/events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_aks_live.py">tests/test_aks_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 9,
+    &quot;text&quot;: &quot;s,html=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45380&#x27;);assert s==200 and &#x27;&lt;html&#x27; in html&quot;
+  },
+  {
+    &quot;line&quot;: 10,
+    &quot;text&quot;: &quot;s,products=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45380/api/products&#x27;);assert s==200 and products,products&quot;
+  },
+  {
+    &quot;line&quot;: 13,
+    &quot;text&quot;: &quot;s,b=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:45380/api/orders&#x27;,payload);assert s==201,b&quot;
+  },
+  {
+    &quot;line&quot;: 16,
+    &quot;text&quot;: &quot;s,orders=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45309/order/fetch&#x27;);assert s==200,orders&quot;
+  },
+  {
+    &quot;line&quot;: 21,
+    &quot;text&quot;: &quot;assert len(matches)==1;order=matches[0];assert order[&#x27;status&#x27;]==0 and order[&#x27;items&#x27;]==payload[&#x27;items&#x27;]&quot;
+  },
+  {
+    &quot;line&quot;: 25,
+    &quot;text&quot;: &quot;stored=list(client.orderdb.orders.find({&#x27;customerid&#x27;:customer},{&#x27;_id&#x27;:0}));assert len(stored)==1 and stored[0][&#x27;orderid&#x27;]==order[&#x27;orderId&#x27;],stored&quot;
+  },
+  {
+    &quot;line&quot;: 29,
+    &quot;text&quot;: &quot;order[&#x27;status&#x27;]=state;s,b=e.request(&#x27;PUT&#x27;,&#x27;http://127.0.0.1:45309/order&#x27;,order);assert s==200,b&quot;
+  },
+  {
+    &quot;line&quot;: 30,
+    &quot;text&quot;: &quot;s,read=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45309/order/&#x27;+order[&#x27;orderId&#x27;]);assert s==200 and read[&#x27;status&#x27;]==state,read&quot;
+  },
+  {
+    &quot;line&quot;: 31,
+    &quot;text&quot;: &quot;persisted=client.orderdb.orders.find_one({&#x27;orderid&#x27;:order[&#x27;orderId&#x27;]},{&#x27;_id&#x27;:0});assert persisted[&#x27;status&#x27;]==state&quot;
+  }
+]</pre></details></details><details class="case"><summary>aks_original_ai_description · 1 个 HTTP 观测</summary><p><a href="models/aks-store-aks_original_ai_description-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="aks_original_ai_description" src="models/aks-store-aks_original_ai_description-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/aks-store/ai-events.json">/0</a></td><td>POST http://127.0.0.1:45381/api/ai/generate/description</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: []
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><p class="note">历史采集器保留了可变字典引用，两次 PUT 的归档请求体均变为 status=2；状态 0/1/2 的独立数据库快照仍分别保存。首次 PUT 原始请求值不从日志倒推。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/aks-store/ai-events-aks_original_ai_description/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/aks-store/ai-events-aks_original_ai_description/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/aks-store/ai-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_aks_ai_live.py">tests/test_aks_ai_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 9,
+    &quot;text&quot;: &quot;assert s==200 and b.get(&#x27;description&#x27;),(s,b)&quot;
+  }
+]</pre></details></details></details><details><summary>本轮原始执行记录（含失败尝试）</summary><details><summary>test-184436-de43</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/aks-store/20261109-184140-e3e78/test-184436-de43/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221076.077085,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {},
+    &quot;rows&quot;: [],
+    &quot;label&quot;: &quot;before AI description&quot;
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_aks_deepseek_live.py\&quot;, line 13, in &lt;module&gt;\n    before=db(&#x27;before AI description&#x27;);name=&#x27;Research Pet Brush &#x27;+uuid.uuid4().hex[:6];s,b=e.http(&#x27;POST&#x27;,&#x27;http://127.0.0.1:45381/api/ai/generate/description&#x27;,{&#x27;name&#x27;:name,&#x27;tags&#x27;:[&#x27;pet&#x27;,&#x27;brush&#x27;]});assert s==200 and b.get(&#x27;description&#x27;) and &#x27;brush&#x27; in b[&#x27;description&#x27;].lower(),(s,b)\n                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (200, {&#x27;description&#x27;: &#x27;Shedding season has finally met its match: a friendly little grooming tool that lifts loose fur before it redecorates your sofa. Gentle, flexible teeth glide through coats, give the skin a pleasant massage, and gather the floof in one tidy spot—no tugging, no drama, no fur-nado. Easy to clean and comfy to hold, it turns routine coat care into a quick bonding moment your furry roommate will actually line up for. Bonus: fewer hairballs, fewer lint-roller meltdowns, and more time for the truly important things—treats and naps.&#x27;})\n&quot;</pre></details><details><summary>test-184548-8a27</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/aks-store/20261109-184544-5e122/test-184548-8a27/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221148.364341,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {},
+    &quot;rows&quot;: [],
+    &quot;label&quot;: &quot;before AI description&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221152.0900989,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {},
+    &quot;rows&quot;: [],
+    &quot;label&quot;: &quot;after AI description&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221152.090518,
+    &quot;case&quot;: &quot;deepseek_description_and_product_readback&quot;,
+    &quot;facts&quot;: {
+      &quot;description&quot;: &quot;Tired of your sofa wearing more fur than your furry friend? This clever grooming tool sweeps away loose hair before it takes over the furniture, with gentle bristles that make grooming feel like a cozy spa session rather than a chore. Comfortable for them, satisfying for you—and a heroic little helper for keeping shedding season from becoming a decorating style.&quot;,
+      &quot;product&quot;: {
+        &quot;id&quot;: 11,
+        &quot;name&quot;: &quot;Research Pet Brush ca3173&quot;,
+        &quot;price&quot;: 12.5,
+        &quot;description&quot;: &quot;Tired of your sofa wearing more fur than your furry friend? This clever grooming tool sweeps away loose hair before it takes over the furniture, with gentle bristles that make grooming feel like a cozy spa session rather than a chore. Comfortable for them, satisfying for you—and a heroic little helper for keeping shedding season from becoming a decorating style.&quot;,
+        &quot;image&quot;: &quot;/placeholder.png&quot;
+      },
+      &quot;orders_unchanged&quot;: true,
+      &quot;storage_scope&quot;: &quot;product catalog is native in-memory; order database unchanged&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221152.092733,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [],
+    &quot;label&quot;: &quot;before order&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221154.119751,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 0
+      }
+    ],
+    &quot;label&quot;: &quot;order persisted&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221154.119974,
+    &quot;case&quot;: &quot;queue_consumption_real_documentdb&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 0
+        }
+      ],
+      &quot;order&quot;: {
+        &quot;orderId&quot;: &quot;57309&quot;,
+        &quot;customerId&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;productId&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 0
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221154.1209002,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 0
+      }
+    ],
+    &quot;label&quot;: &quot;before status 1&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221154.123876,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;after status 1&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221154.124028,
+    &quot;case&quot;: &quot;order_status_1&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 0
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 1
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221154.124854,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;before status 2&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221154.12719,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;after status 2&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221154.127362,
+    &quot;case&quot;: &quot;order_status_2&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221154.128132,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;before AI outage&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;fault_injection&quot;,
+    &quot;time&quot;: 1794221154.551401,
+    &quot;service&quot;: &quot;ai-service&quot;,
+    &quot;action&quot;: &quot;stop&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;recovery&quot;,
+    &quot;time&quot;: 1794221159.6506398,
+    &quot;service&quot;: &quot;ai-service&quot;,
+    &quot;action&quot;: &quot;start&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221164.461801,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;after AI outage recovery&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221164.4620879,
+    &quot;case&quot;: &quot;ai_outage_visible_recovery_orders_unchanged&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ],
+      &quot;failed_response&quot;: &quot;error sending request for url (http://ai-service:5001/generate/description)&quot;,
+      &quot;recovered&quot;: {
+        &quot;description&quot;: &quot;Meet your pet’s new favorite spa-day sidekick: a clever grooming tool designed to turn shedding season from a household crisis into a surprisingly pleasant ritual. Gentle bristles glide through the coat, lifting loose fur and leaving behind a smoother, shinier finish—while your pet gets the satisfying scratch-and-pamper session they didn’t know they needed.\n\nComfortable to hold, easy to use, and endlessly appreciated by furniture everywhere, this is the kind of everyday tool that quietly earns its place by the door. Less fur on the couch, more purrs and tail wags—what’s not to love?&quot;
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221164.4633431,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;before database restart&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;restart&quot;,
+    &quot;time&quot;: 1794221179.7842429,
+    &quot;service&quot;: &quot;documentdb&quot;
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_aks_deepseek_live.py\&quot;, line 35, in &lt;module&gt;\n    after=db(&#x27;after database restart&#x27;,customer);assert before==after;s,order=e.http(&#x27;GET&#x27;,&#x27;http://127.0.0.1:45309/order/&#x27;+after[0][&#x27;orderid&#x27;]);assert s==200 and order[&#x27;status&#x27;]==2;e.verified(&#x27;documentdb_restart_persistence&#x27;,before=before,after=after,api_readback=order)\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_aks_deepseek_live.py\&quot;, line 9, in db\n    q={} if customer is None else {&#x27;customerid&#x27;:customer};rows=list(mc.orderdb.orders.find(q,{&#x27;_id&#x27;:0}));e.record(&#x27;database_read&#x27;,database=&#x27;DocumentDB orderdb.orders&#x27;,query=q,rows=rows,label=label);return rows\n                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/cursor.py\&quot;, line 404, in __next__\n    return self.next()\n           ~~~~~~~~~^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/cursor.py\&quot;, line 383, in next\n    if len(self._data) or self._refresh():\n                          ~~~~~~~~~~~~~^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/cursor.py\&quot;, line 334, in _refresh\n    self._send_message(q)\n    ~~~~~~~~~~~~~~~~~~^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/cursor.py\&quot;, line 237, in _send_message\n    response = client._run_operation(operation, self._run_with_conn, address=self._address)\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/_csot.py\&quot;, line 126, in csot_wrapper\n    return func(self, *args, **kwargs)\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py\&quot;, line 1994, in _run_operation\n    return self._retryable_read(\n           ~~~~~~~~~~~~~~~~~~~~^\n        _cmd,\n        ^^^^^\n    ...&lt;4 lines&gt;...\n        operation=operation.name,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py\&quot;, line 2116, in _retryable_read\n    return self._retry_internal(\n           ~~~~~~~~~~~~~~~~~~~~^\n        func,\n        ^^^^^\n    ...&lt;9 lines&gt;...\n        is_aggregate_write=is_aggregate_write,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/_csot.py\&quot;, line 126, in csot_wrapper\n    return func(self, *args, **kwargs)\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py\&quot;, line 2077, in _retry_internal\n    ).run()\n      ~~~^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py\&quot;, line 2947, in run\n    res = self._read() if self._is_read else self._write()\n          ~~~~~~~~~~^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py\&quot;, line 3175, in _read\n    self._server = self._get_server()\n                   ~~~~~~~~~~~~~~~~^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py\&quot;, line 3120, in _get_server\n    return self._client._select_server(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self._server_selector,\n        ^^^^^^^^^^^^^^^^^^^^^^\n    ...&lt;4 lines&gt;...\n        operation_id=self._operation_id,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py\&quot;, line 1917, in _select_server\n    server = topology.select_server(\n        server_selector,\n    ...&lt;2 lines&gt;...\n        operation_id=operation_id,\n    )\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/topology.py\&quot;, line 357, in select_server\n    server = self._select_server(\n        selector,\n    ...&lt;4 lines&gt;...\n        operation_id=operation_id,\n    )\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/topology.py\&quot;, line 331, in _select_server\n    servers = self.select_servers(\n        selector,\n    ...&lt;4 lines&gt;...\n        deprioritized_servers,\n    )\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/topology.py\&quot;, line 249, in select_servers\n    server_descriptions = self._select_servers_loop(\n        selector,\n    ...&lt;4 lines&gt;...\n        deprioritized_servers=deprioritized_servers,\n    )\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/topology.py\&quot;, line 297, in _select_servers_loop\n    raise ServerSelectionTimeoutError(\n        f\&quot;{self._error_message(selector)}, Timeout: {timeout}s, Topology Description: {self.description!r}\&quot;\n    )\npymongo.errors.ServerSelectionTimeoutError: 127.0.0.1:45300: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 10.0s, Topology Description: &lt;TopologyDescription id: 6af1a45ca19bf19aeda5b517, topology_type: Sharded, servers: [&lt;ServerDescription (&#x27;127.0.0.1&#x27;, 45300) server_type: Unknown, rtt: None, error=AutoReconnect(&#x27;127.0.0.1:45300: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)&#x27;)&gt;]&gt;\n&quot;</pre></details><details><summary>test-185026-4ccb</summary><pre>{
+  &quot;passed&quot;: true,
+  &quot;test&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_aks_deepseek_live.py&quot;,
+  &quot;test_sha256_at_run&quot;: &quot;ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b&quot;,
+  &quot;cases&quot;: [
+    &quot;previous_failed_restart_data_recovered&quot;,
+    &quot;deepseek_description_and_product_readback&quot;,
+    &quot;queue_consumption_real_documentdb&quot;,
+    &quot;order_status_1&quot;,
+    &quot;order_status_2&quot;,
+    &quot;ai_outage_visible_recovery_orders_unchanged&quot;,
+    &quot;documentdb_restart_persistence&quot;
+  ],
+  &quot;real_deepseek&quot;: true,
+  &quot;excluded&quot;: &quot;image generation not accepted; product catalog remains in-memory&quot;
+}</pre><p><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794221426.937601,
+    &quot;source&quot;: &quot;evidence/aks-store/20261109-184544-5e122/test-184548-8a27/events.json&quot;,
+    &quot;pointer&quot;: &quot;/29&quot;,
+    &quot;description&quot;: &quot;actual before-state from prior failed restart attempt&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ]
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221426.948697,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;recovered same-volume order from failed restart&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221426.951631,
+    &quot;case&quot;: &quot;previous_failed_restart_data_recovered&quot;,
+    &quot;facts&quot;: {
+      &quot;before_source&quot;: &quot;evidence/aks-store/20261109-184544-5e122/test-184548-8a27/events.json&quot;,
+      &quot;before&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57309&quot;,
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221426.961086,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {},
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;before AI description&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221431.354031,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {},
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;after AI description&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221431.354385,
+    &quot;case&quot;: &quot;deepseek_description_and_product_readback&quot;,
+    &quot;facts&quot;: {
+      &quot;description&quot;: &quot;Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.&quot;,
+      &quot;product&quot;: {
+        &quot;id&quot;: 11,
+        &quot;name&quot;: &quot;Research Pet Brush a88ad2&quot;,
+        &quot;price&quot;: 12.5,
+        &quot;description&quot;: &quot;Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.&quot;,
+        &quot;image&quot;: &quot;/placeholder.png&quot;
+      },
+      &quot;orders_unchanged&quot;: true,
+      &quot;storage_scope&quot;: &quot;product catalog is native in-memory; order database unchanged&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221431.35566,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [],
+    &quot;label&quot;: &quot;before order&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221433.380676,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 0
+      }
+    ],
+    &quot;label&quot;: &quot;order persisted&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221433.381279,
+    &quot;case&quot;: &quot;queue_consumption_real_documentdb&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 0
+        }
+      ],
+      &quot;order&quot;: {
+        &quot;orderId&quot;: &quot;57517&quot;,
+        &quot;customerId&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;productId&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 0
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221433.38379,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 0
+      }
+    ],
+    &quot;label&quot;: &quot;before status 1&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221433.398837,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;after status 1&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221433.399241,
+    &quot;case&quot;: &quot;order_status_1&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 0
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 1
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221433.401186,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 1
+      }
+    ],
+    &quot;label&quot;: &quot;before status 2&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221433.4068758,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;after status 2&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221433.407228,
+    &quot;case&quot;: &quot;order_status_2&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 1
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221433.408625,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;before AI outage&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;fault_injection&quot;,
+    &quot;time&quot;: 1794221433.8111591,
+    &quot;service&quot;: &quot;ai-service&quot;,
+    &quot;action&quot;: &quot;stop&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;recovery&quot;,
+    &quot;time&quot;: 1794221438.904707,
+    &quot;service&quot;: &quot;ai-service&quot;,
+    &quot;action&quot;: &quot;start&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221442.445859,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;after AI outage recovery&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221442.446411,
+    &quot;case&quot;: &quot;ai_outage_visible_recovery_orders_unchanged&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ],
+      &quot;failed_response&quot;: &quot;error sending request for url (http://ai-service:5001/generate/description)&quot;,
+      &quot;recovered&quot;: {
+        &quot;description&quot;: &quot;Turn shedding season from a household crisis into a cozy ritual. This palm-friendly grooming tool glides through coats, lifts loose fur before it decorates your sofa, and leaves pets looking polished and feeling pampered. Durable, easy to clean, and gentle enough for regular use—because your furniture deserves a break, and your furry friend deserves the spa treatment.&quot;
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221442.449075,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;before database restart&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;restart&quot;,
+    &quot;time&quot;: 1794221442.654355,
+    &quot;service&quot;: &quot;documentdb&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794221446.1155488,
+    &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+    &quot;query&quot;: {
+      &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+    },
+    &quot;rows&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;label&quot;: &quot;after database restart&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794221446.1305118,
+    &quot;case&quot;: &quot;documentdb_restart_persistence&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;orderid&quot;: &quot;57517&quot;,
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+          &quot;items&quot;: [
+            {
+              &quot;product&quot;: 11,
+              &quot;quantity&quot;: 2,
+              &quot;price&quot;: 12.5
+            }
+          ],
+          &quot;status&quot;: 2
+        }
+      ],
+      &quot;api_readback&quot;: {
+        &quot;orderId&quot;: &quot;57517&quot;,
+        &quot;customerId&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;productId&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    }
+  }
+]</pre></details></details></details><h3 id="aks-store-behavior">本轮 behavior 与状态证据</h3><p class="reading-note">展开一个场景，即可查看图、实际接口、数据库前后状态和测试代码。图中的箭头只表示客户端记录的请求顺序。</p><details class="case" data-model-source="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b"><summary>本轮 behavior：恢复前次失败运行中的订单</summary><p class="reading-note">场景 ID：<code>previous_failed_restart_data_recovered</code>；来源：evidence/aks-store/20261109-184544-5e122/test-185026-4ccb</p><p><a href="models/ai-aks-store-previous_failed_restart_data_recovered-test-185026-4ccb-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b" loading="lazy" title="previous_failed_restart_data_recovered" src="models/ai-aks-store-previous_failed_restart_data_recovered-test-185026-4ccb-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:45309/order/57309</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/2</a></td></tr></tbody></table></div><p><a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/previous_failed_restart_data_recovered/behavior.sysml">SysML 模型</a> · <a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/previous_failed_restart_data_recovered/behavior.json">模型 JSON</a> · <a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/3&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before_source&quot;: &quot;evidence/aks-store/20261109-184544-5e122/test-184548-8a27/events.json&quot;,
+    &quot;before&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57309&quot;,
+        &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ]
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/0&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;state_snapshot&quot;,
+        &quot;time&quot;: 1794221426.937601,
+        &quot;source&quot;: &quot;evidence/aks-store/20261109-184544-5e122/test-184548-8a27/events.json&quot;,
+        &quot;pointer&quot;: &quot;/29&quot;,
+        &quot;description&quot;: &quot;actual before-state from prior failed restart attempt&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57309&quot;,
+            &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ]
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/1&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221426.948697,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57309&quot;,
+            &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ],
+        &quot;label&quot;: &quot;recovered same-volume order from failed restart&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b"><summary>本轮 behavior：真实商品描述生成与保存回读</summary><p class="reading-note">场景 ID：<code>deepseek_description_and_product_readback</code>；来源：evidence/aks-store/20261109-184544-5e122/test-185026-4ccb</p><p><a href="models/ai-aks-store-deepseek_description_and_product_readback-test-185026-4ccb-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b" loading="lazy" title="deepseek_description_and_product_readback" src="models/ai-aks-store-deepseek_description_and_product_readback-test-185026-4ccb-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:45380/api/products</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/5</a></td></tr><tr><td>POST http://127.0.0.1:45381/api/ai/generate/description</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/7</a></td></tr><tr><td>POST http://127.0.0.1:45312/</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/8</a></td></tr><tr><td>GET http://127.0.0.1:45380/api/products</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/9</a></td></tr></tbody></table></div><p><a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/deepseek_description_and_product_readback/behavior.sysml">SysML 模型</a> · <a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/deepseek_description_and_product_readback/behavior.json">模型 JSON</a> · <a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/11&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;description&quot;: &quot;Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.&quot;,
+    &quot;product&quot;: {
+      &quot;id&quot;: 11,
+      &quot;name&quot;: &quot;Research Pet Brush a88ad2&quot;,
+      &quot;price&quot;: 12.5,
+      &quot;description&quot;: &quot;Say goodbye to tumbleweeds of fur and hello to a happier, shinier coat. This grooming tool glides through tangles, lifts loose hair before it decorates your sofa, and turns routine upkeep into a surprisingly soothing ritual for your four-legged friend. Gentle rounded teeth massage as they work, while the ergonomic handle keeps your hand comfortable through even the floofiest sessions. Less flying fur, fewer dramatic sighs, more cuddle-ready softness—everyone wins.&quot;,
+      &quot;image&quot;: &quot;/placeholder.png&quot;
+    },
+    &quot;orders_unchanged&quot;: true,
+    &quot;storage_scope&quot;: &quot;product catalog is native in-memory; order database unchanged&quot;
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/4&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_runtime&quot;,
+        &quot;time&quot;: 1794221426.9576561,
+        &quot;build_info&quot;: {
+          &quot;version&quot;: &quot;7.0.0&quot;,
+          &quot;versionArray&quot;: [
+            7,
+            0,
+            0,
+            0
+          ],
+          &quot;bits&quot;: 64,
+          &quot;maxBsonObjectSize&quot;: 16777216,
+          &quot;ok&quot;: 1.0
+        },
+        &quot;stats&quot;: {
+          &quot;db&quot;: &quot;orderdb&quot;,
+          &quot;collections&quot;: 1,
+          &quot;views&quot;: 0,
+          &quot;objects&quot;: 0,
+          &quot;avgObjSize&quot;: 0.0,
+          &quot;dataSize&quot;: 16384.0,
+          &quot;storageSize&quot;: 16384.0,
+          &quot;indexes&quot;: 1,
+          &quot;indexSize&quot;: 16384.0,
+          &quot;totalSize&quot;: 32768.0,
+          &quot;scaleFactor&quot;: 1,
+          &quot;ok&quot;: 1
+        }
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/6&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221426.961086,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {},
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57309&quot;,
+            &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ],
+        &quot;label&quot;: &quot;before AI description&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/10&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221431.354031,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {},
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57309&quot;,
+            &quot;customerid&quot;: &quot;ai-order-3d685007186445878d3e193cbd009a69&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ],
+        &quot;label&quot;: &quot;after AI description&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b"><summary>本轮 behavior：订单消费后写入 DocumentDB</summary><p class="reading-note">场景 ID：<code>queue_consumption_real_documentdb</code>；来源：evidence/aks-store/20261109-184544-5e122/test-185026-4ccb</p><p><a href="models/ai-aks-store-queue_consumption_real_documentdb-test-185026-4ccb-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b" loading="lazy" title="queue_consumption_real_documentdb" src="models/ai-aks-store-queue_consumption_real_documentdb-test-185026-4ccb-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:45380/api/orders</td><td>201</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/13</a></td></tr><tr><td>GET http://127.0.0.1:45309/order/fetch</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/14</a></td></tr><tr><td>GET http://127.0.0.1:45309/order/fetch</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/15</a></td></tr></tbody></table></div><p><a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/queue_consumption_real_documentdb/behavior.sysml">SysML 模型</a> · <a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/queue_consumption_real_documentdb/behavior.json">模型 JSON</a> · <a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/17&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [],
+    &quot;after&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 0
+      }
+    ],
+    &quot;order&quot;: {
+      &quot;orderId&quot;: &quot;57517&quot;,
+      &quot;customerId&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;productId&quot;: 11,
+          &quot;quantity&quot;: 2,
+          &quot;price&quot;: 12.5
+        }
+      ],
+      &quot;status&quot;: 0
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/12&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221431.35566,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [],
+        &quot;label&quot;: &quot;before order&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/16&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221433.380676,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 0
+          }
+        ],
+        &quot;label&quot;: &quot;order persisted&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b"><summary>本轮 behavior：订单状态更新为 1</summary><p class="reading-note">场景 ID：<code>order_status_1</code>；来源：evidence/aks-store/20261109-184544-5e122/test-185026-4ccb</p><p><a href="models/ai-aks-store-order_status_1-test-185026-4ccb-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b" loading="lazy" title="order_status_1" src="models/ai-aks-store-order_status_1-test-185026-4ccb-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>PUT http://127.0.0.1:45309/order</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/19</a></td></tr></tbody></table></div><p><a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/order_status_1/behavior.sysml">SysML 模型</a> · <a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/order_status_1/behavior.json">模型 JSON</a> · <a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/21&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 0
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 1
+      }
+    ]
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/18&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221433.38379,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 0
+          }
+        ],
+        &quot;label&quot;: &quot;before status 1&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/20&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221433.398837,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 1
+          }
+        ],
+        &quot;label&quot;: &quot;after status 1&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b"><summary>本轮 behavior：订单状态更新为 2</summary><p class="reading-note">场景 ID：<code>order_status_2</code>；来源：evidence/aks-store/20261109-184544-5e122/test-185026-4ccb</p><p><a href="models/ai-aks-store-order_status_2-test-185026-4ccb-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b" loading="lazy" title="order_status_2" src="models/ai-aks-store-order_status_2-test-185026-4ccb-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>PUT http://127.0.0.1:45309/order</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/23</a></td></tr></tbody></table></div><p><a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/order_status_2/behavior.sysml">SysML 模型</a> · <a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/order_status_2/behavior.json">模型 JSON</a> · <a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/25&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 1
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ]
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/22&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221433.401186,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 1
+          }
+        ],
+        &quot;label&quot;: &quot;before status 2&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/24&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221433.4068758,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ],
+        &quot;label&quot;: &quot;after status 2&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b"><summary>本轮 behavior：AI 停机与恢复期间订单保持不变</summary><p class="reading-note">场景 ID：<code>ai_outage_visible_recovery_orders_unchanged</code>；来源：evidence/aks-store/20261109-184544-5e122/test-185026-4ccb</p><p><a href="models/ai-aks-store-ai_outage_visible_recovery_orders_unchanged-test-185026-4ccb-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b" loading="lazy" title="ai_outage_visible_recovery_orders_unchanged" src="models/ai-aks-store-ai_outage_visible_recovery_orders_unchanged-test-185026-4ccb-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:45381/api/ai/generate/description</td><td>500</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/28</a></td></tr><tr><td>POST http://127.0.0.1:45381/api/ai/generate/description</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/30</a></td></tr></tbody></table></div><p><a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/ai_outage_visible_recovery_orders_unchanged/behavior.sysml">SysML 模型</a> · <a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/ai_outage_visible_recovery_orders_unchanged/behavior.json">模型 JSON</a> · <a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/32&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;failed_response&quot;: &quot;error sending request for url (http://ai-service:5001/generate/description)&quot;,
+    &quot;recovered&quot;: {
+      &quot;description&quot;: &quot;Turn shedding season from a household crisis into a cozy ritual. This palm-friendly grooming tool glides through coats, lifts loose fur before it decorates your sofa, and leaves pets looking polished and feeling pampered. Durable, easy to clean, and gentle enough for regular use—because your furniture deserves a break, and your furry friend deserves the spa treatment.&quot;
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/26&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221433.408625,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ],
+        &quot;label&quot;: &quot;before AI outage&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/27&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;fault_injection&quot;,
+        &quot;time&quot;: 1794221433.8111591,
+        &quot;service&quot;: &quot;ai-service&quot;,
+        &quot;action&quot;: &quot;stop&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/29&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;recovery&quot;,
+        &quot;time&quot;: 1794221438.904707,
+        &quot;service&quot;: &quot;ai-service&quot;,
+        &quot;action&quot;: &quot;start&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/31&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221442.445859,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ],
+        &quot;label&quot;: &quot;after AI outage recovery&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b"><summary>本轮 behavior：DocumentDB 重启后订单保留</summary><p class="reading-note">场景 ID：<code>documentdb_restart_persistence</code>；来源：evidence/aks-store/20261109-184544-5e122/test-185026-4ccb</p><p><a href="models/ai-aks-store-documentdb_restart_persistence-test-185026-4ccb-p1.html">打开完整行为图</a></p><iframe data-source-sha256="a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b" loading="lazy" title="documentdb_restart_persistence" src="models/ai-aks-store-documentdb_restart_persistence-test-185026-4ccb-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:45309/order/57517</td><td>200</td><td><a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json">/36</a></td></tr></tbody></table></div><p><a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/documentdb_restart_persistence/behavior.sysml">SysML 模型</a> · <a href="models/aks-store/20261109-184544-5e122/test-185026-4ccb/documentdb_restart_persistence/behavior.json">模型 JSON</a> · <a href="evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/37&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;orderid&quot;: &quot;57517&quot;,
+        &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+        &quot;items&quot;: [
+          {
+            &quot;product&quot;: 11,
+            &quot;quantity&quot;: 2,
+            &quot;price&quot;: 12.5
+          }
+        ],
+        &quot;status&quot;: 2
+      }
+    ],
+    &quot;api_readback&quot;: {
+      &quot;orderId&quot;: &quot;57517&quot;,
+      &quot;customerId&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;productId&quot;: 11,
+          &quot;quantity&quot;: 2,
+          &quot;price&quot;: 12.5
+        }
+      ],
+      &quot;status&quot;: 2
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/33&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221442.449075,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ],
+        &quot;label&quot;: &quot;before database restart&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/34&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;restart&quot;,
+        &quot;time&quot;: 1794221442.654355,
+        &quot;service&quot;: &quot;documentdb&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/35&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794221446.1155488,
+        &quot;database&quot;: &quot;DocumentDB orderdb.orders&quot;,
+        &quot;query&quot;: {
+          &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;
+        },
+        &quot;rows&quot;: [
+          {
+            &quot;orderid&quot;: &quot;57517&quot;,
+            &quot;customerid&quot;: &quot;ai-order-02b00c3cca2f44bdaa95c3829ffad5c4&quot;,
+            &quot;items&quot;: [
+              {
+                &quot;product&quot;: 11,
+                &quot;quantity&quot;: 2,
+                &quot;price&quot;: 12.5
+              }
+            ],
+            &quot;status&quot;: 2
+          }
+        ],
+        &quot;label&quot;: &quot;after database restart&quot;
+      }
+    }
+  ]
+}</pre></details></section><nav class="pager" aria-label="翻页"><a rel="prev" href="report-otel.html">上一页：Astronomy Shop</a><span class="page-count">8 / 14</span><a class="next" rel="next" href="report-onyx.html">下一页：Onyx</a></nav><nav class="page-numbers" aria-label="按页码跳转"><a href="report.html" aria-label="第 1 页：概览与取舍">1</a><a href="report-statistics.html" aria-label="第 2 页：规模与接口统计">2</a><a href="report-petclinic.html" aria-label="第 3 页：Spring Petclinic Microservices">3</a><a href="report-quarkus.html" aria-label="第 4 页：Quarkus Super Heroes">4</a><a href="report-banking.html" aria-label="第 5 页：Online Banking">5</a><a href="report-eshop.html" aria-label="第 6 页：eShop">6</a><a href="report-otel.html" aria-label="第 7 页：Astronomy Shop">7</a><a href="report-aks-store.html" aria-label="第 8 页：AKS Store" aria-current="page">8</a><a href="report-onyx.html" aria-label="第 9 页：Onyx">9</a><a href="report-weknora.html" aria-label="第 10 页：WeKnora">10</a><a href="report-wrenai.html" aria-label="第 11 页：WrenAI">11</a><a href="report-immich.html" aria-label="第 12 页：Immich">12</a><a href="report-findings.html" aria-label="第 13 页：问题与未验收部分">13</a><a href="report-reproduce.html" aria-label="第 14 页：清理与复现">14</a></nav><footer>实测截至 2026-11-09。排版更新：2026-11-09 19:56 CST。结论仅适用于记录中的版本和场景。</footer></main></div></body></html>

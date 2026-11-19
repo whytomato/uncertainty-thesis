@@ -1,0 +1,37 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", nodesep=.22, ranksep=.45, fontname="PingFang SC"];
+node [fontname="PingFang SC",fontsize=12,color="#607887",style="filled",fillcolor="#f4f8fb"];
+edge [fontname="PingFang SC",fontsize=10,color="#54748a",arrowsize=.65,arrowhead=open];
+label="banking｜业务整体活动图（全部模型分支）";
+labelloc=t;
+"initial" [shape="circle",label="",width=".15",height=".15",fillcolor="#203746"];
+"merge_b0" [shape="diamond",label="",width=".12",height=".12"];
+"wait_b0" [shape="box",style="rounded,filled",label="«acceptEvent» 等待请求\nb0\nA 余额 = 25\nB 余额 = 0",width="2.3899999999999997"];
+"choose_b0" [shape="diamond",label="请求",width=".45",height=".28"];
+"merge_b1" [shape="diamond",label="",width=".12",height=".12"];
+"wait_b1" [shape="box",style="rounded,filled",label="«acceptEvent» 等待请求\nb1\nA 余额 = 0\nB 余额 = 25",width="2.3899999999999997"];
+"choose_b1" [shape="diamond",label="请求",width=".45",height=".28"];
+"call_0" [shape="box",style="rounded,filled",fillcolor="#e9f3ef",label="A 向 B 转账 25\nb0 → b1",tooltip="{\"http_status\": 201, \"observed\": {\"a_balance\": 0, \"b_balance\": 25}, \"transfer_status\": \"Completed\"}",URL="../activity-evidence.json",target="_blank",width="1.63"];
+"call_1" [shape="box",style="rounded,filled",fillcolor="#e9f3ef",label="B 向 A 转账 25\nb0 → b0",tooltip="{\"http_status\": 400, \"observed\": {\"a_balance\": 25, \"b_balance\": 0}, \"transfer_status\": null}",URL="../activity-evidence.json",target="_blank",width="1.63"];
+"call_2" [shape="box",style="rounded,filled",fillcolor="#e9f3ef",label="向自身转账 25\nb0 → b0",tooltip="{\"http_status\": 400, \"observed\": {\"a_balance\": 25, \"b_balance\": 0}, \"transfer_status\": null}",URL="../activity-evidence.json",target="_blank",width="1.535"];
+"call_3" [shape="box",style="rounded,filled",fillcolor="#e9f3ef",label="A 向 B 转账 25\nb1 → b1",tooltip="{\"http_status\": 400, \"observed\": {\"a_balance\": 0, \"b_balance\": 25}, \"transfer_status\": null}",URL="../activity-evidence.json",target="_blank",width="1.63"];
+"call_4" [shape="box",style="rounded,filled",fillcolor="#e9f3ef",label="B 向 A 转账 25\nb1 → b0",tooltip="{\"http_status\": 201, \"observed\": {\"a_balance\": 25, \"b_balance\": 0}, \"transfer_status\": \"Completed\"}",URL="../activity-evidence.json",target="_blank",width="1.63"];
+"call_5" [shape="box",style="rounded,filled",fillcolor="#e9f3ef",label="向自身转账 25\nb1 → b1",tooltip="{\"http_status\": 400, \"observed\": {\"a_balance\": 0, \"b_balance\": 25}, \"transfer_status\": null}",URL="../activity-evidence.json",target="_blank",width="1.535"];
+"merge_b0" -> "wait_b0";
+"wait_b0" -> "choose_b0";
+"merge_b1" -> "wait_b1";
+"wait_b1" -> "choose_b1";
+"initial" -> "merge_b0";
+"choose_b0" -> "call_0" [label="[A 向 B 转账 25]"];
+"call_0" -> "merge_b1";
+"choose_b0" -> "call_1" [label="[B 向 A 转账 25]"];
+"call_1" -> "merge_b0";
+"choose_b0" -> "call_2" [label="[向自身转账 25]"];
+"call_2" -> "merge_b0";
+"choose_b1" -> "call_3" [label="[A 向 B 转账 25]"];
+"call_3" -> "merge_b1";
+"choose_b1" -> "call_4" [label="[B 向 A 转账 25]"];
+"call_4" -> "merge_b0";
+"choose_b1" -> "call_5" [label="[向自身转账 25]"];
+"call_5" -> "merge_b1";
+}

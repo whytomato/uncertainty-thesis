@@ -1,0 +1,169 @@
+diff --git a/cars/cars-microservice/src/main/java/com/dominikcebula/spring/ai/cars/bookings/BookingsService.java b/cars/cars-microservice/src/main/java/com/dominikcebula/spring/ai/cars/bookings/BookingsService.java
+index a4b5b0c..a1d9869 100644
+--- a/cars/cars-microservice/src/main/java/com/dominikcebula/spring/ai/cars/bookings/BookingsService.java
++++ b/cars/cars-microservice/src/main/java/com/dominikcebula/spring/ai/cars/bookings/BookingsService.java
+@@ -7,6 +7,8 @@ import com.dominikcebula.spring.ai.cars.api.bookings.UpdateBookingRequest;
+ import com.dominikcebula.spring.ai.cars.api.cars.Car;
+ import com.dominikcebula.spring.ai.cars.cars.CarsService;
+ import org.springframework.stereotype.Service;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ 
+ import java.math.BigDecimal;
+ import java.time.LocalDateTime;
+@@ -38,7 +40,7 @@ public class BookingsService {
+         return bookingsRepository.findByLocationId(locationId);
+     }
+ 
+-    public Booking createBooking(CreateBookingRequest request) {
++    public synchronized Booking createBooking(CreateBookingRequest request) {
+         Car car = carsService.getCarById(request.carId())
+                 .orElseThrow(() -> new IllegalArgumentException("Car not found: " + request.carId()));
+ 
+@@ -47,7 +49,7 @@ public class BookingsService {
+         }
+ 
+         if (!car.available()) {
+-            throw new IllegalArgumentException("Car is not available: " + request.carId());
++            throw new ResponseStatusException(HttpStatus.CONFLICT, "Car is not available: " + request.carId());
+         }
+ 
+         String bookingReference = generateBookingReference();
+@@ -72,7 +74,7 @@ public class BookingsService {
+         return bookingsRepository.save(booking);
+     }
+ 
+-    public Optional<Booking> updateBooking(String bookingReference, UpdateBookingRequest request) {
++    public synchronized Optional<Booking> updateBooking(String bookingReference, UpdateBookingRequest request) {
+         return bookingsRepository.findByBookingReference(bookingReference)
+                 .filter(this::isBookingModifiable)
+                 .map(existingBooking -> {
+@@ -92,7 +94,7 @@ public class BookingsService {
+                 });
+     }
+ 
+-    public Optional<Booking> cancelBooking(String bookingReference) {
++    public synchronized Optional<Booking> cancelBooking(String bookingReference) {
+         return bookingsRepository.findByBookingReference(bookingReference)
+                 .filter(this::isBookingModifiable)
+                 .map(booking -> {
+diff --git a/cars/cars-microservice/src/main/java/com/dominikcebula/spring/ai/cars/cars/CarsRepository.java b/cars/cars-microservice/src/main/java/com/dominikcebula/spring/ai/cars/cars/CarsRepository.java
+index e73c7b1..f1d1baf 100644
+--- a/cars/cars-microservice/src/main/java/com/dominikcebula/spring/ai/cars/cars/CarsRepository.java
++++ b/cars/cars-microservice/src/main/java/com/dominikcebula/spring/ai/cars/cars/CarsRepository.java
+@@ -40,28 +40,28 @@ public class CarsRepository {
+                 .toList();
+     }
+ 
+-    public List<Car> findAllCars() {
++    public synchronized List<Car> findAllCars() {
+         return new ArrayList<>(cars.values());
+     }
+ 
+-    public Optional<Car> findCarById(String carId) {
++    public synchronized Optional<Car> findCarById(String carId) {
+         return Optional.ofNullable(cars.get(carId));
+     }
+ 
+-    public List<Car> findCarsByLocationId(String locationId) {
++    public synchronized List<Car> findCarsByLocationId(String locationId) {
+         return cars.values().stream()
+                 .filter(car -> car.locationId().equals(locationId))
+                 .toList();
+     }
+ 
+-    public List<Car> findAvailableCarsByLocationId(String locationId) {
++    public synchronized List<Car> findAvailableCarsByLocationId(String locationId) {
+         return cars.values().stream()
+                 .filter(car -> car.locationId().equals(locationId))
+                 .filter(Car::available)
+                 .toList();
+     }
+ 
+-    public Car saveCar(Car car) {
++    public synchronized Car saveCar(Car car) {
+         cars.put(car.carId(), car);
+         return car;
+     }
+diff --git a/hotels/hotels-microservice/src/main/java/com/dominikcebula/spring/ai/hotels/bookings/BookingsService.java b/hotels/hotels-microservice/src/main/java/com/dominikcebula/spring/ai/hotels/bookings/BookingsService.java
+index 68e61f4..3cce207 100644
+--- a/hotels/hotels-microservice/src/main/java/com/dominikcebula/spring/ai/hotels/bookings/BookingsService.java
++++ b/hotels/hotels-microservice/src/main/java/com/dominikcebula/spring/ai/hotels/bookings/BookingsService.java
+@@ -7,6 +7,8 @@ import com.dominikcebula.spring.ai.hotels.api.bookings.UpdateBookingRequest;
+ import com.dominikcebula.spring.ai.hotels.api.rooms.Room;
+ import com.dominikcebula.spring.ai.hotels.rooms.HotelsService;
+ import org.springframework.stereotype.Service;
++import org.springframework.http.HttpStatus;
++import org.springframework.web.server.ResponseStatusException;
+ 
+ import java.math.BigDecimal;
+ import java.time.LocalDateTime;
+@@ -38,7 +40,7 @@ public class BookingsService {
+         return bookingsRepository.findByHotelId(hotelId);
+     }
+ 
+-    public Booking createBooking(CreateBookingRequest request) {
++    public synchronized Booking createBooking(CreateBookingRequest request) {
+         Room room = hotelsService.getRoomById(request.roomId())
+                 .orElseThrow(() -> new IllegalArgumentException("Room not found: " + request.roomId()));
+ 
+@@ -47,7 +49,7 @@ public class BookingsService {
+         }
+ 
+         if (!room.available()) {
+-            throw new IllegalArgumentException("Room is not available: " + request.roomId());
++            throw new ResponseStatusException(HttpStatus.CONFLICT, "Room is not available: " + request.roomId());
+         }
+ 
+         String bookingReference = generateBookingReference();
+@@ -72,7 +74,7 @@ public class BookingsService {
+         return bookingsRepository.save(booking);
+     }
+ 
+-    public Optional<Booking> updateBooking(String bookingReference, UpdateBookingRequest request) {
++    public synchronized Optional<Booking> updateBooking(String bookingReference, UpdateBookingRequest request) {
+         return bookingsRepository.findByBookingReference(bookingReference)
+                 .filter(this::isBookingModifiable)
+                 .map(existingBooking -> {
+@@ -92,7 +94,7 @@ public class BookingsService {
+                 });
+     }
+ 
+-    public Optional<Booking> cancelBooking(String bookingReference) {
++    public synchronized Optional<Booking> cancelBooking(String bookingReference) {
+         return bookingsRepository.findByBookingReference(bookingReference)
+                 .filter(this::isBookingModifiable)
+                 .map(booking -> {
+diff --git a/hotels/hotels-microservice/src/main/java/com/dominikcebula/spring/ai/hotels/rooms/HotelsRepository.java b/hotels/hotels-microservice/src/main/java/com/dominikcebula/spring/ai/hotels/rooms/HotelsRepository.java
+index 842f614..81e8bc7 100644
+--- a/hotels/hotels-microservice/src/main/java/com/dominikcebula/spring/ai/hotels/rooms/HotelsRepository.java
++++ b/hotels/hotels-microservice/src/main/java/com/dominikcebula/spring/ai/hotels/rooms/HotelsRepository.java
+@@ -40,24 +40,24 @@ public class HotelsRepository {
+                 .toList();
+     }
+ 
+-    public Optional<Room> findRoomByRoomId(String roomId) {
++    public synchronized Optional<Room> findRoomByRoomId(String roomId) {
+         return Optional.ofNullable(rooms.get(roomId));
+     }
+ 
+-    public List<Room> findRoomsByHotelId(String hotelId) {
++    public synchronized List<Room> findRoomsByHotelId(String hotelId) {
+         return rooms.values().stream()
+                 .filter(room -> room.hotelId().equals(hotelId))
+                 .toList();
+     }
+ 
+-    public List<Room> findAvailableRoomsByHotelId(String hotelId) {
++    public synchronized List<Room> findAvailableRoomsByHotelId(String hotelId) {
+         return rooms.values().stream()
+                 .filter(room -> room.hotelId().equals(hotelId))
+                 .filter(Room::available)
+                 .toList();
+     }
+ 
+-    public Room saveRoom(Room room) {
++    public synchronized Room saveRoom(Room room) {
+         rooms.put(room.roomId(), room);
+         return room;
+     }

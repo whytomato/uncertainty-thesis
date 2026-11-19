@@ -1,0 +1,92 @@
+[
+  {
+    "run": "evidence/immich/20261109-163807-2db614",
+    "passed": false,
+    "cleanup": {
+      "time": 1794214271.811079,
+      "errors": [],
+      "port": 47001,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-immich-20261109-163807-2db614-postgres",
+        "rt-immich-20261109-163807-2db614-model-cache",
+        "rt-immich-20261109-163807-2db614-media"
+      ],
+      "remaining_owned": []
+    },
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 37, in <module>\n    s,b=l.http('GET','/api/albums/'+album);assert s==200 and any(a['id']==aid for a in b['assets']),(s,b)\n                                                                                       ~^^^^^^^^^^\nKeyError: 'assets'\n"
+  },
+  {
+    "run": "evidence/immich/20261109-165241-8c419f",
+    "passed": false,
+    "cleanup": {
+      "time": 1794214366.510607,
+      "errors": [],
+      "port": 47001,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-immich-20261109-165241-8c419f-postgres",
+        "rt-immich-20261109-165241-8c419f-model-cache",
+        "rt-immich-20261109-165241-8c419f-media"
+      ],
+      "remaining_owned": []
+    },
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 40, in <module>\n    assert sql('SELECT count(*) FROM album_asset WHERE \"albumId\"=''+album+'' AND \"assetId\"=''+aid+'';')=='1'\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 19, in sql\n    r=pg.exec_run(['psql','-U','postgres','-d','immich','-t','-A','-c',query]);assert r.exit_code==0,r.output.decode()\n                                                                                      ^^^^^^^^^^^^^^\nAssertionError: ERROR:  syntax error at or near \"AND\"\nLINE 1: ...count(*) FROM album_asset WHERE \"albumId\"=+album+ AND \"asset...\n                                                             ^\n\n"
+  },
+  {
+    "run": "evidence/immich/20261109-165307-d3f782",
+    "passed": false,
+    "cleanup": {
+      "time": 1794214392.007972,
+      "errors": [],
+      "port": 47001,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-immich-20261109-165307-d3f782-postgres",
+        "rt-immich-20261109-165307-d3f782-model-cache",
+        "rt-immich-20261109-165307-d3f782-media"
+      ],
+      "remaining_owned": []
+    },
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 17, in <module>\n    l.ready('/api/server/ping',timeout=300)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tools/lab_support.py\", line 81, in ready\n    if container.status in {'exited','dead'}:raise RuntimeError(self.system+' application exited; see retained error logs')\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: immich application exited; see retained error logs\n"
+  },
+  {
+    "run": "evidence/immich/20261109-170046-4d0057",
+    "passed": false,
+    "cleanup": {
+      "time": 1794214985.163757,
+      "errors": [],
+      "port": 47001,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-immich-20261109-170046-4d0057-postgres",
+        "rt-immich-20261109-170046-4d0057-model-cache",
+        "rt-immich-20261109-170046-4d0057-media"
+      ],
+      "remaining_owned": []
+    },
+    "failure": "Traceback (most recent call last):\n  File \"/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\", line 48, in <module>\n    time.sleep(10)\n    ~~~~~~~~~~^^^^\nKeyboardInterrupt\n"
+  },
+  {
+    "run": "evidence/immich/20261109-170339-6f9307",
+    "passed": true,
+    "cleanup": {
+      "time": 1794215168.742017,
+      "errors": [],
+      "port": 47001,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-immich-20261109-170339-6f9307-postgres",
+        "rt-immich-20261109-170339-6f9307-model-cache",
+        "rt-immich-20261109-170339-6f9307-media"
+      ],
+      "remaining_owned": []
+    },
+    "failure": null
+  }
+]

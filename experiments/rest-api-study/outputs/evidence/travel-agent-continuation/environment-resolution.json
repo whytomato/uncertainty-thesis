@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-28",
+  "original_provider": "AWS Bedrock Converse and embedding; not called",
+  "local_provider_adaptation": {
+    "profile": "local-research",
+    "chat": "Ollama native API",
+    "embedding": "nomic-embed-text",
+    "business_tools": "original MCP clients and original REST services",
+    "memory": "real Atlas Local, not replacement in-memory vector store"
+  },
+  "resolved_attempts": [
+    {
+      "issue": "No container runtime",
+      "action": "Install official Lima2.2.1 under work/runtime; isolated3CPU4GB20GB VM without host mounts; rootless Docker29.9.2"
+    },
+    {
+      "issue": "Slow Ubuntu image download",
+      "action": "Resume official image in parallel and verify SHA256 before boot",
+      "sha256": "768d6339844cb8a86c7287e9ac7b9d71ddc391531ad2521b72d22f0833660b01"
+    },
+    {
+      "issue": "Trace proxy omitted chunked request body support",
+      "action": "Read actual HTTP chunks and trailers; forwarding remains byte-for-byte and response is never fabricated",
+      "classification": "test harness"
+    },
+    {
+      "issue": "Memory extraction consumed2048 generation tokens in thinking then HTTP read timed out; booking already CONFIRMED",
+      "action": "Preserve original failed trace and REST readback; investigate real model settings",
+      "classification": "local provider configuration and post-action sequencing observation"
+    },
+    {
+      "issue": "think=false still returned thinking in real responses",
+      "action": "Remove ineffective BeanPostProcessor and build-helper plugin; select official instruct model",
+      "classification": "model compatibility; no claimed upstream Bedrock failure"
+    }
+  ],
+  "sources": [
+    "https://lima-vm.io/docs/installation/",
+    "https://www.mongodb.com/docs/search/self-managed/current/installation/quick-start/",
+    "https://ollama.com/library/qwen3-vl:8b-instruct",
+    "https://github.com/ollama/ollama/issues/14798"
+  ],
+  "model_variant_root_cause": "Ollama maintainer explains Qwen3-VL thinking and instruct are separate variants; choose instruct rather than assuming boolean switch changes model variant. Actual think=false requests still returned thinking."
+}

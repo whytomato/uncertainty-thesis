@@ -1,0 +1,177 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title weknora｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "API_48201" as API_48201
+participant "DatabaseObserver" as DatabaseObserver
+note over Client
+验证查询 8；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> API_48201 : POST /api/v1/auth/register [证据 256]
+API_48201 --> Client : 201
+Client -> API_48201 : POST /api/v1/auth/login [证据 257]
+API_48201 --> Client : 200
+Client -> API_48201 : POST /api/v1/models [证据 258]
+API_48201 --> Client : 201
+Client -> API_48201 : POST /api/v1/models [证据 259]
+API_48201 --> Client : 201
+Client -> API_48201 : POST /api/v1/knowledge-bases [证据 260]
+API_48201 --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 261]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/knowledge-bases/{id}/knowledge/file [证据 263]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 264]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 265]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 266]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 267]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 268]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 269]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : DELETE /api/v1/knowledge/{id} [证据 270]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 271]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 272]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 273]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 274]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 275]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/knowledge-bases/{id}/knowledge/file [证据 277]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 278]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 279]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 280]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 281]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 282]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 283]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 284]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/sessions [证据 285]
+API_48201 --> Client : 201
+Client -> API_48201 : POST /api/v1/knowledge-chat/{id} [证据 286]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 287]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 288]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 289]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/sessions [证据 290]
+API_48201 --> Client : 201
+Client -> API_48201 : POST /api/v1/knowledge-chat/{id} [证据 291]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 292]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 293]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 294]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : DELETE /api/v1/knowledge/{id} [证据 295]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 296]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 297]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 298]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/knowledge-bases/{id}/knowledge/file [证据 300]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 301]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 302]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 303]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 304]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 305]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 306]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : DELETE /api/v1/knowledge/{id} [证据 307]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 308]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 309]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 310]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 311]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/knowledge-bases/{id}/knowledge/file [证据 313]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 314]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 315]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 316]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 317]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 318]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 319]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 320]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/knowledge-search [证据 321]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 322]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 323]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : DELETE /api/v1/knowledge/{id} [证据 324]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 325]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 326]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 327]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 328]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/knowledge-bases/{id}/knowledge/file [证据 330]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 331]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 332]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 333]
+API_48201 --> Client : 200
+Client -> API_48201 : GET /api/v1/knowledge/{id} [证据 334]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 335]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 336]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 337]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48201 : POST /api/v1/knowledge-search [证据 338]
+API_48201 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 339]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 340]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+@enduml

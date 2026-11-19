@@ -1,0 +1,1226 @@
+{
+  "system": "immich",
+  "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/model-v1/model.json",
+  "source_sha256": "c57995f6f28274782ddaf68c89eeff8e77c47bd8d2fb99c4893a98bcb896e1ea",
+  "kind": "reactive_business_activity",
+  "initial_model_state": "b0",
+  "states": [
+    {
+      "id": "b0",
+      "observation": {
+        "album_linked": false,
+        "asset_status": null,
+        "embedding_persisted": false,
+        "selected_asset_exists": false,
+        "trashed": false
+      },
+      "original_context_sets": [
+        [
+          "s0"
+        ]
+      ]
+    },
+    {
+      "id": "b1",
+      "observation": {
+        "album_linked": false,
+        "asset_status": "active",
+        "embedding_persisted": true,
+        "selected_asset_exists": true,
+        "trashed": false
+      },
+      "original_context_sets": [
+        [
+          "s1",
+          "s2"
+        ],
+        [
+          "s2",
+          "s3"
+        ],
+        [
+          "s2",
+          "s5"
+        ],
+        [
+          "s2"
+        ]
+      ]
+    },
+    {
+      "id": "b2",
+      "observation": {
+        "album_linked": true,
+        "asset_status": "active",
+        "embedding_persisted": true,
+        "selected_asset_exists": true,
+        "trashed": false
+      },
+      "original_context_sets": [
+        [
+          "s4"
+        ],
+        [
+          "s10",
+          "s4"
+        ],
+        [
+          "s4",
+          "s7"
+        ]
+      ]
+    },
+    {
+      "id": "b3",
+      "observation": {
+        "album_linked": false,
+        "asset_status": "trashed",
+        "embedding_persisted": true,
+        "selected_asset_exists": true,
+        "trashed": true
+      },
+      "original_context_sets": [
+        [
+          "s6"
+        ],
+        [
+          "s6",
+          "s8"
+        ]
+      ]
+    },
+    {
+      "id": "b4",
+      "observation": {
+        "album_linked": true,
+        "asset_status": "trashed",
+        "embedding_persisted": true,
+        "selected_asset_exists": true,
+        "trashed": true
+      },
+      "original_context_sets": [
+        [
+          "s9"
+        ]
+      ]
+    }
+  ],
+  "alphabet": [
+    "duplicate_upload",
+    "link_album",
+    "read_original",
+    "restore",
+    "search",
+    "trash",
+    "unlink_album",
+    "upload"
+  ],
+  "nodes": [
+    {
+      "id": "initial",
+      "type": "InitialNode"
+    },
+    {
+      "id": "merge_b0",
+      "type": "MergeNode",
+      "state": "b0"
+    },
+    {
+      "id": "wait_b0",
+      "type": "AcceptEventAction",
+      "state": "b0",
+      "inputs": [
+        "upload"
+      ]
+    },
+    {
+      "id": "choose_b0",
+      "type": "DecisionNode",
+      "state": "b0"
+    },
+    {
+      "id": "merge_b1",
+      "type": "MergeNode",
+      "state": "b1"
+    },
+    {
+      "id": "wait_b1",
+      "type": "AcceptEventAction",
+      "state": "b1",
+      "inputs": [
+        "duplicate_upload",
+        "link_album",
+        "search",
+        "trash"
+      ]
+    },
+    {
+      "id": "choose_b1",
+      "type": "DecisionNode",
+      "state": "b1"
+    },
+    {
+      "id": "merge_b2",
+      "type": "MergeNode",
+      "state": "b2"
+    },
+    {
+      "id": "wait_b2",
+      "type": "AcceptEventAction",
+      "state": "b2",
+      "inputs": [
+        "read_original",
+        "search",
+        "trash",
+        "unlink_album"
+      ]
+    },
+    {
+      "id": "choose_b2",
+      "type": "DecisionNode",
+      "state": "b2"
+    },
+    {
+      "id": "merge_b3",
+      "type": "MergeNode",
+      "state": "b3"
+    },
+    {
+      "id": "wait_b3",
+      "type": "AcceptEventAction",
+      "state": "b3",
+      "inputs": [
+        "restore",
+        "search"
+      ]
+    },
+    {
+      "id": "choose_b3",
+      "type": "DecisionNode",
+      "state": "b3"
+    },
+    {
+      "id": "merge_b4",
+      "type": "MergeNode",
+      "state": "b4"
+    },
+    {
+      "id": "wait_b4",
+      "type": "AcceptEventAction",
+      "state": "b4",
+      "inputs": [
+        "restore"
+      ]
+    },
+    {
+      "id": "choose_b4",
+      "type": "DecisionNode",
+      "state": "b4"
+    },
+    {
+      "id": "call_0",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "upload",
+      "output": {
+        "observed": {
+          "album_linked": false,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        },
+        "upload_status": "created"
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 1,
+          "step_index": 2,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 4,
+          "step_index": 1,
+          "phase": "validation-v1",
+          "query_id": 4
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "upload",
+          "output": {
+            "observed": {
+              "album_linked": false,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            },
+            "upload_status": "created"
+          },
+          "to": "s1",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 1,
+              "step_index": 2,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 4,
+              "step_index": 1,
+              "phase": "validation-v1",
+              "query_id": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_1",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "duplicate_upload",
+      "output": {
+        "observed": {
+          "album_linked": false,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        },
+        "upload_status": "duplicate"
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 1,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 5,
+          "step_index": 6,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "duplicate_upload",
+          "output": {
+            "observed": {
+              "album_linked": false,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            },
+            "upload_status": "duplicate"
+          },
+          "to": "s3",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 1,
+              "step_index": 4,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 5,
+              "step_index": 6,
+              "phase": "validation-v1",
+              "query_id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_2",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "link_album",
+      "output": {
+        "observed": {
+          "album_linked": true,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        }
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 1,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 5,
+          "step_index": 4,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "link_album",
+          "output": {
+            "observed": {
+              "album_linked": true,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            }
+          },
+          "to": "s4",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 1,
+              "step_index": 6,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 5,
+              "step_index": 4,
+              "phase": "validation-v1",
+              "query_id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_3",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "search",
+      "output": {
+        "observed": {
+          "album_linked": false,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        },
+        "selected_in_results": true
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 3,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 3
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 5,
+          "step_index": 10,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "search",
+          "output": {
+            "observed": {
+              "album_linked": false,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            },
+            "selected_in_results": true
+          },
+          "to": "s5",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 3,
+              "step_index": 4,
+              "phase": "training",
+              "query_id": 3
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 5,
+              "step_index": 10,
+              "phase": "validation-v1",
+              "query_id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_4",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "trash",
+      "output": {
+        "observed": {
+          "album_linked": false,
+          "asset_status": "trashed",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": true
+        }
+      },
+      "successor": "b3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 3,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 3
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 4,
+          "step_index": 4,
+          "phase": "validation-v1",
+          "query_id": 4
+        }
+      },
+      "origins": [
+        {
+          "from": "s2",
+          "input": "trash",
+          "output": {
+            "observed": {
+              "album_linked": false,
+              "asset_status": "trashed",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": true
+            }
+          },
+          "to": "s6",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 3,
+              "step_index": 6,
+              "phase": "training",
+              "query_id": 3
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 4,
+              "step_index": 4,
+              "phase": "validation-v1",
+              "query_id": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_5",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "read_original",
+      "output": {
+        "observed": {
+          "album_linked": true,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        },
+        "original_bytes_match": true
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 1,
+          "step_index": 14,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 8,
+          "step_index": 24,
+          "phase": "validation-v1",
+          "query_id": 8
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "read_original",
+          "output": {
+            "observed": {
+              "album_linked": true,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            },
+            "original_bytes_match": true
+          },
+          "to": "s10",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 1,
+              "step_index": 14,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 8,
+              "step_index": 24,
+              "phase": "validation-v1",
+              "query_id": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_6",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "search",
+      "output": {
+        "observed": {
+          "album_linked": true,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        },
+        "selected_in_results": true
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 1,
+          "step_index": 8,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 8,
+          "step_index": 14,
+          "phase": "validation-v1",
+          "query_id": 8
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "search",
+          "output": {
+            "observed": {
+              "album_linked": true,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            },
+            "selected_in_results": true
+          },
+          "to": "s7",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 1,
+              "step_index": 8,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 8,
+              "step_index": 14,
+              "phase": "validation-v1",
+              "query_id": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_7",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "trash",
+      "output": {
+        "observed": {
+          "album_linked": true,
+          "asset_status": "trashed",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": true
+        }
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 1,
+          "step_index": 10,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 8,
+          "step_index": 22,
+          "phase": "validation-v1",
+          "query_id": 8
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "trash",
+          "output": {
+            "observed": {
+              "album_linked": true,
+              "asset_status": "trashed",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": true
+            }
+          },
+          "to": "s9",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 1,
+              "step_index": 10,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 8,
+              "step_index": 22,
+              "phase": "validation-v1",
+              "query_id": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_8",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "unlink_album",
+      "output": {
+        "observed": {
+          "album_linked": false,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        }
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 2,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 2
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 5,
+          "step_index": 5,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "unlink_album",
+          "output": {
+            "observed": {
+              "album_linked": false,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            }
+          },
+          "to": "s2",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 2,
+              "step_index": 6,
+              "phase": "training",
+              "query_id": 2
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 5,
+              "step_index": 5,
+              "phase": "validation-v1",
+              "query_id": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_9",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "restore",
+      "output": {
+        "observed": {
+          "album_linked": false,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        }
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 3,
+          "step_index": 10,
+          "phase": "training",
+          "query_id": 3
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 6,
+          "step_index": 13,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      },
+      "origins": [
+        {
+          "from": "s6",
+          "input": "restore",
+          "output": {
+            "observed": {
+              "album_linked": false,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            }
+          },
+          "to": "s2",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 3,
+              "step_index": 10,
+              "phase": "training",
+              "query_id": 3
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 6,
+              "step_index": 13,
+              "phase": "validation-v1",
+              "query_id": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_10",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "search",
+      "output": {
+        "observed": {
+          "album_linked": false,
+          "asset_status": "trashed",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": true
+        },
+        "selected_in_results": false
+      },
+      "successor": "b3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 3,
+          "step_index": 8,
+          "phase": "training",
+          "query_id": 3
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 4,
+          "step_index": 5,
+          "phase": "validation-v1",
+          "query_id": 4
+        }
+      },
+      "origins": [
+        {
+          "from": "s6",
+          "input": "search",
+          "output": {
+            "observed": {
+              "album_linked": false,
+              "asset_status": "trashed",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": true
+            },
+            "selected_in_results": false
+          },
+          "to": "s8",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 3,
+              "step_index": 8,
+              "phase": "training",
+              "query_id": 3
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 4,
+              "step_index": 5,
+              "phase": "validation-v1",
+              "query_id": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_11",
+      "type": "CallBehaviorAction",
+      "state": "b4",
+      "action": "restore",
+      "output": {
+        "observed": {
+          "album_linked": true,
+          "asset_status": "active",
+          "embedding_persisted": true,
+          "selected_asset_exists": true,
+          "trashed": false
+        }
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 1,
+          "step_index": 12,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+          "line": 8,
+          "step_index": 23,
+          "phase": "validation-v1",
+          "query_id": 8
+        }
+      },
+      "origins": [
+        {
+          "from": "s9",
+          "input": "restore",
+          "output": {
+            "observed": {
+              "album_linked": true,
+              "asset_status": "active",
+              "embedding_persisted": true,
+              "selected_asset_exists": true,
+              "trashed": false
+            }
+          },
+          "to": "s4",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 1,
+              "step_index": 12,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/immich/evidence/20261117-184204/queries.jsonl",
+              "line": 8,
+              "step_index": 23,
+              "phase": "validation-v1",
+              "query_id": 8
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "f0",
+      "source": "merge_b0",
+      "target": "wait_b0"
+    },
+    {
+      "id": "f1",
+      "source": "wait_b0",
+      "target": "choose_b0"
+    },
+    {
+      "id": "f2",
+      "source": "merge_b1",
+      "target": "wait_b1"
+    },
+    {
+      "id": "f3",
+      "source": "wait_b1",
+      "target": "choose_b1"
+    },
+    {
+      "id": "f4",
+      "source": "merge_b2",
+      "target": "wait_b2"
+    },
+    {
+      "id": "f5",
+      "source": "wait_b2",
+      "target": "choose_b2"
+    },
+    {
+      "id": "f6",
+      "source": "merge_b3",
+      "target": "wait_b3"
+    },
+    {
+      "id": "f7",
+      "source": "wait_b3",
+      "target": "choose_b3"
+    },
+    {
+      "id": "f8",
+      "source": "merge_b4",
+      "target": "wait_b4"
+    },
+    {
+      "id": "f9",
+      "source": "wait_b4",
+      "target": "choose_b4"
+    },
+    {
+      "id": "f10",
+      "source": "initial",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f11",
+      "source": "choose_b0",
+      "target": "call_0",
+      "guard": {
+        "request": "upload"
+      }
+    },
+    {
+      "id": "f12",
+      "source": "call_0",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f13",
+      "source": "choose_b1",
+      "target": "call_1",
+      "guard": {
+        "request": "duplicate_upload"
+      }
+    },
+    {
+      "id": "f14",
+      "source": "call_1",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f15",
+      "source": "choose_b1",
+      "target": "call_2",
+      "guard": {
+        "request": "link_album"
+      }
+    },
+    {
+      "id": "f16",
+      "source": "call_2",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f17",
+      "source": "choose_b1",
+      "target": "call_3",
+      "guard": {
+        "request": "search"
+      }
+    },
+    {
+      "id": "f18",
+      "source": "call_3",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f19",
+      "source": "choose_b1",
+      "target": "call_4",
+      "guard": {
+        "request": "trash"
+      }
+    },
+    {
+      "id": "f20",
+      "source": "call_4",
+      "target": "merge_b3"
+    },
+    {
+      "id": "f21",
+      "source": "choose_b2",
+      "target": "call_5",
+      "guard": {
+        "request": "read_original"
+      }
+    },
+    {
+      "id": "f22",
+      "source": "call_5",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f23",
+      "source": "choose_b2",
+      "target": "call_6",
+      "guard": {
+        "request": "search"
+      }
+    },
+    {
+      "id": "f24",
+      "source": "call_6",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f25",
+      "source": "choose_b2",
+      "target": "call_7",
+      "guard": {
+        "request": "trash"
+      }
+    },
+    {
+      "id": "f26",
+      "source": "call_7",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f27",
+      "source": "choose_b2",
+      "target": "call_8",
+      "guard": {
+        "request": "unlink_album"
+      }
+    },
+    {
+      "id": "f28",
+      "source": "call_8",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f29",
+      "source": "choose_b3",
+      "target": "call_9",
+      "guard": {
+        "request": "restore"
+      }
+    },
+    {
+      "id": "f30",
+      "source": "call_9",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f31",
+      "source": "choose_b3",
+      "target": "call_10",
+      "guard": {
+        "request": "search"
+      }
+    },
+    {
+      "id": "f32",
+      "source": "call_10",
+      "target": "merge_b3"
+    },
+    {
+      "id": "f33",
+      "source": "choose_b4",
+      "target": "call_11",
+      "guard": {
+        "request": "restore"
+      }
+    },
+    {
+      "id": "f34",
+      "source": "call_11",
+      "target": "merge_b2"
+    }
+  ],
+  "scope": "Frozen behavior at published operation granularity; read-only projection is explicitly recorded; no internal workflow inference",
+  "final_nodes": [],
+  "control_contract": "One external request at a time; guards enumerate known requests in current model context. Undefined combinations are outside this model, never default success.",
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 11,
+    "original_states": 11,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  }
+}

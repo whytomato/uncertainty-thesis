@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title onyx｜一次验证的操作记录
+start
+:上传并等待处理完成\n当前文件存在 = 是\n文件处理状态 = COMPLETED\n文件关联当前项目 = 是;
+:解除项目文件关联\n当前文件存在 = 是\n文件处理状态 = COMPLETED\n文件关联当前项目 = 否;
+:请求删除当前文件\n当前文件存在 = 否\n文件处理状态 = 无\n文件关联当前项目 = 否;
+:上传并等待处理完成\n当前文件存在 = 是\n文件处理状态 = COMPLETED\n文件关联当前项目 = 是;
+:解除项目文件关联\n当前文件存在 = 是\n文件处理状态 = COMPLETED\n文件关联当前项目 = 否;
+:请求删除当前文件\n当前文件存在 = 否\n文件处理状态 = 无\n文件关联当前项目 = 否;
+:上传并等待处理完成\n当前文件存在 = 是\n文件处理状态 = COMPLETED\n文件关联当前项目 = 是;
+:问答并核验消息保存\n当前文件存在 = 是\n文件处理状态 = COMPLETED\n文件关联当前项目 = 是;
+:问答并核验消息保存\n当前文件存在 = 是\n文件处理状态 = COMPLETED\n文件关联当前项目 = 是;
+:请求删除当前文件\n当前文件存在 = 是\n文件处理状态 = COMPLETED\n文件关联当前项目 = 是;
+stop
+note right
+按顺序记录一次测试，重复动作来自测试输入。
+此图不是业务规定的流程；操作条件与结果见各操作活动图。
+end note
+@enduml

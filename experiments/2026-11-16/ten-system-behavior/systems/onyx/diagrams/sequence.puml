@@ -1,0 +1,269 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title onyx｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "API_48101" as API_48101
+participant "DatabaseObserver" as DatabaseObserver
+note over Client
+验证查询 11；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> API_48101 : POST /user/projects/create [证据 701]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 702]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 703]
+API_48101 --> Client : 200
+Client -> API_48101 : POST /user/projects/file/upload [证据 705]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 706]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 707]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 708]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 709]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 710]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 711]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 712]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : DELETE /user/projects/11/files/{id} [证据 713]
+API_48101 --> Client : 204
+Client -> API_48101 : GET /user/projects/files/11 [证据 714]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 715]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 716]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 717]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 718]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 719]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 720]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 721]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : DELETE /user/projects/file/{id} [证据 722]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 723]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 724]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 725]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 726]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 727]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 728]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 729]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 730]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 731]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 732]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 733]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 734]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 735]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 736]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 737]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 738]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 739]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 740]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 741]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 742]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 743]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 744]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 745]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 746]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 747]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 748]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 749]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 750]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : POST /user/projects/file/upload [证据 752]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 753]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 754]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 755]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 756]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 757]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 758]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 759]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : DELETE /user/projects/11/files/{id} [证据 760]
+API_48101 --> Client : 204
+Client -> API_48101 : GET /user/projects/files/11 [证据 761]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 762]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : DELETE /user/projects/file/{id} [证据 763]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 764]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 765]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 766]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 767]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 768]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 769]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 770]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 771]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 772]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 773]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 774]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 775]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 776]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 777]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 778]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 779]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 780]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 781]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 782]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 783]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 784]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 785]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 786]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 787]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 788]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 789]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 790]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 791]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 792]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 793]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 794]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 795]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 796]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 797]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 798]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 799]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 800]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 801]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : POST /user/projects/file/upload [证据 803]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 804]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 805]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 806]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 807]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 808]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 809]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 810]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : POST /chat/create-chat-session [证据 811]
+API_48101 --> Client : 200
+Client -> API_48101 : POST /chat/send-chat-message [证据 812]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 813]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 814]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 815]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 816]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 817]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : POST /chat/create-chat-session [证据 818]
+API_48101 --> Client : 200
+Client -> API_48101 : POST /chat/send-chat-message [证据 819]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 820]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 821]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 822]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 823]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 824]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : DELETE /user/projects/file/{id} [证据 825]
+API_48101 --> Client : 200
+Client -> API_48101 : GET /user/projects/files/11 [证据 826]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 827]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48101 : GET /user/projects/files/11 [证据 828]
+API_48101 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 829]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+@enduml

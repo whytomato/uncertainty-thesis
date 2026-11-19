@@ -13,9 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / 'catalog/manifest.json').read_text(encoding='utf-8'))['files']
 NAVIGATION = ['README.md', 'AGENTS.md', 'papers/README.md', 'proposal/选题记录.md',
               'presentations/README.md', 'catalog/文件目录.md', 'catalog/归档说明.md']
+# The archived upstream READMEs link to files in their original repositories.
+UPSTREAM_EXCERPTS = [
+    ROOT / 'experiments/2026-10-08-repository-screening/work/evidence/discovery',
+    ROOT / 'experiments/2026-10-08-repository-screening/work/evidence/environment-location-discovery',
+    ROOT / 'experiments/2026-10-21-repository-screening/outputs/evidence/sources',
+    ROOT / 'experiments/rest-api-study/outputs/evidence/sources',
+]
 NAVIGATION += [str(p.relative_to(ROOT))
                for folder in ('docs', 'src', 'data', 'experiments', 'thesis')
-               for p in (ROOT / folder).rglob('*.md')]
+               for p in (ROOT / folder).rglob('*.md')
+               if not any(p.is_relative_to(root) for root in UPSTREAM_EXCERPTS)]
 SECRET_PATTERNS = {
     'private key': rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
     'GitHub token': rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})',

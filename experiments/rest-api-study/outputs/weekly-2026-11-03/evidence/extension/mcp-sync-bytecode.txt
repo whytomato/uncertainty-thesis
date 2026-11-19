@@ -1,0 +1,102 @@
+Compiled from "SyncMcpToolMethodCallback.java"
+public final class org.springaicommunity.mcp.method.tool.SyncMcpToolMethodCallback extends org.springaicommunity.mcp.method.tool.AbstractSyncMcpToolMethodCallback<io.modelcontextprotocol.server.McpSyncServerExchange, org.springaicommunity.mcp.context.McpSyncRequestContext> implements java.util.function.BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$CallToolRequest, io.modelcontextprotocol.spec.McpSchema$CallToolResult> {
+  public org.springaicommunity.mcp.method.tool.SyncMcpToolMethodCallback(org.springaicommunity.mcp.method.tool.ReturnMode, java.lang.reflect.Method, java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: ldc           #1                  // class java/lang/Exception
+         6: invokespecial #3                  // Method org/springaicommunity/mcp/method/tool/AbstractSyncMcpToolMethodCallback."<init>":(Lorg/springaicommunity/mcp/method/tool/ReturnMode;Ljava/lang/reflect/Method;Ljava/lang/Object;Ljava/lang/Class;)V
+         9: return
+
+  public org.springaicommunity.mcp.method.tool.SyncMcpToolMethodCallback(org.springaicommunity.mcp.method.tool.ReturnMode, java.lang.reflect.Method, java.lang.Object, java.lang.Class<? extends java.lang.Throwable>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: invokespecial #3                  // Method org/springaicommunity/mcp/method/tool/AbstractSyncMcpToolMethodCallback."<init>":(Lorg/springaicommunity/mcp/method/tool/ReturnMode;Ljava/lang/reflect/Method;Ljava/lang/Object;Ljava/lang/Class;)V
+         9: return
+
+  protected boolean isExchangeOrContextType(java.lang.Class<?>);
+    Code:
+         0: ldc           #9                  // class io/modelcontextprotocol/server/McpSyncServerExchange
+         2: aload_1
+         3: invokevirtual #11                 // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+         6: ifne          18
+         9: ldc           #17                 // class org/springaicommunity/mcp/context/McpSyncRequestContext
+        11: aload_1
+        12: invokevirtual #11                 // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+        15: ifeq          22
+        18: iconst_1
+        19: goto          23
+        22: iconst_0
+        23: ireturn
+
+  protected org.springaicommunity.mcp.context.McpSyncRequestContext createRequestContext(io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$CallToolRequest);
+    Code:
+         0: invokestatic  #19                 // Method org/springaicommunity/mcp/context/DefaultMcpSyncRequestContext.builder:()Lorg/springaicommunity/mcp/context/DefaultMcpSyncRequestContext$Builder;
+         3: aload_2
+         4: invokevirtual #25                 // Method org/springaicommunity/mcp/context/DefaultMcpSyncRequestContext$Builder.request:(Lio/modelcontextprotocol/spec/McpSchema$Request;)Lorg/springaicommunity/mcp/context/DefaultMcpSyncRequestContext$Builder;
+         7: aload_1
+         8: invokevirtual #31                 // Method org/springaicommunity/mcp/context/DefaultMcpSyncRequestContext$Builder.exchange:(Lio/modelcontextprotocol/server/McpSyncServerExchange;)Lorg/springaicommunity/mcp/context/DefaultMcpSyncRequestContext$Builder;
+        11: invokevirtual #35                 // Method org/springaicommunity/mcp/context/DefaultMcpSyncRequestContext$Builder.build:()Lorg/springaicommunity/mcp/context/McpSyncRequestContext;
+        14: areturn
+
+  public io.modelcontextprotocol.spec.McpSchema$CallToolResult apply(io.modelcontextprotocol.server.McpSyncServerExchange, io.modelcontextprotocol.spec.McpSchema$CallToolRequest);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: invokevirtual #39                 // Method validateSyncRequest:(Lio/modelcontextprotocol/spec/McpSchema$CallToolRequest;)V
+         5: aload_0
+         6: aload_1
+         7: aload_2
+         8: invokevirtual #45                 // Method io/modelcontextprotocol/spec/McpSchema$CallToolRequest.arguments:()Ljava/util/Map;
+        11: aload_2
+        12: invokevirtual #51                 // Method buildMethodArguments:(Ljava/lang/Object;Ljava/util/Map;Lio/modelcontextprotocol/spec/McpSchema$CallToolRequest;)[Ljava/lang/Object;
+        15: astore_3
+        16: aload_0
+        17: aload_3
+        18: invokevirtual #55                 // Method callMethod:([Ljava/lang/Object;)Ljava/lang/Object;
+        21: astore        4
+        23: aload_0
+        24: aload         4
+        26: invokevirtual #59                 // Method processResult:(Ljava/lang/Object;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+        29: areturn
+        30: astore_3
+        31: aload_0
+        32: getfield      #63                 // Field toolCallExceptionClass:Ljava/lang/Class;
+        35: aload_3
+        36: invokevirtual #67                 // Method java/lang/Class.isInstance:(Ljava/lang/Object;)Z
+        39: ifeq          48
+        42: aload_0
+        43: aload_3
+        44: invokevirtual #71                 // Method createSyncErrorResult:(Ljava/lang/Exception;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+        47: areturn
+        48: aload_3
+        49: athrow
+      Exception table:
+         from    to  target type
+             5    29    30   Class java/lang/Exception
+
+  protected org.springaicommunity.mcp.context.McpRequestContextTypes createRequestContext(java.lang.Object, io.modelcontextprotocol.spec.McpSchema$CallToolRequest);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #9                  // class io/modelcontextprotocol/server/McpSyncServerExchange
+         5: aload_2
+         6: invokevirtual #75                 // Method createRequestContext:(Lio/modelcontextprotocol/server/McpSyncServerExchange;Lio/modelcontextprotocol/spec/McpSchema$CallToolRequest;)Lorg/springaicommunity/mcp/context/McpSyncRequestContext;
+         9: areturn
+
+  public java.lang.Object apply(java.lang.Object, java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: checkcast     #9                  // class io/modelcontextprotocol/server/McpSyncServerExchange
+         5: aload_2
+         6: checkcast     #46                 // class io/modelcontextprotocol/spec/McpSchema$CallToolRequest
+         9: invokevirtual #79                 // Method apply:(Lio/modelcontextprotocol/server/McpSyncServerExchange;Lio/modelcontextprotocol/spec/McpSchema$CallToolRequest;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+        12: areturn
+}

@@ -1,0 +1,41 @@
+diff --git a/src/Catalog.API/Infrastructure/CatalogContextSeed.cs b/src/Catalog.API/Infrastructure/CatalogContextSeed.cs
+index 75f56e5..5b03d19 100644
+--- a/src/Catalog.API/Infrastructure/CatalogContextSeed.cs
++++ b/src/Catalog.API/Infrastructure/CatalogContextSeed.cs
+@@ -71,6 +71,11 @@ public partial class CatalogContextSeed(
+             await context.CatalogItems.AddRangeAsync(catalogItems);
+             logger.LogInformation("Seeded catalog with {NumItems} items", context.CatalogItems.Count());
+             await context.SaveChangesAsync();
++            // Explicit fixture IDs do not advance PostgreSQL identity sequences.
++            await context.Database.ExecuteSqlRawAsync("""
++                SELECT setval(pg_get_serial_sequence('"Catalog"', 'Id'),
++                    (SELECT MAX("Id") FROM "Catalog"));
++                """);
+         }
+     }
+ 
+diff --git a/src/eShop.AppHost/Properties/launchSettings.json b/src/eShop.AppHost/Properties/launchSettings.json
+index ec11c6f..4cec382 100644
+--- a/src/eShop.AppHost/Properties/launchSettings.json
++++ b/src/eShop.AppHost/Properties/launchSettings.json
+@@ -12,6 +12,18 @@
+         "DOTNET_DASHBOARD_OTLP_ENDPOINT_URL": "https://localhost:18076",
+         "DOTNET_RESOURCE_SERVICE_ENDPOINT_URL": "https://localhost:19076"
+       }
++    },
++    "research": {
++      "commandName": "Project",
++      "dotnetRunMessages": true,
++      "launchBrowser": false,
++      "applicationUrl": "http://127.0.0.1:45800",
++      "environmentVariables": {
++        "ASPNETCORE_ENVIRONMENT": "Development",
++        "DOTNET_ENVIRONMENT": "Development",
++        "DOTNET_DASHBOARD_OTLP_ENDPOINT_URL": "http://127.0.0.1:45801",
++        "DOTNET_RESOURCE_SERVICE_ENDPOINT_URL": "http://127.0.0.1:45802"
++      }
+     }
+   }
+-}
++}
+\ No newline at end of file

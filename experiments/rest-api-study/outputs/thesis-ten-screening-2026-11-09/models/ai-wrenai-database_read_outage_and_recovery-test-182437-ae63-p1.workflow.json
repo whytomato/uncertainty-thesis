@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "wrenai · database_read_outage_and_recovery",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-1",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "POST → 200",
+      "sublabel": "previewSql · /api/graphql",
+      "tag": "/22",
+      "width": 210
+    },
+    {
+      "id": "observed-2",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "POST → 200",
+      "sublabel": "previewSql · /api/graphql",
+      "tag": "/24",
+      "width": 210
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-1",
+      "to": "observed-2",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据范围",
+      "items": [
+        "运行：20261109-181206-cc0d9/test-182437-ae63",
+        "数据库前后状态与恢复结果见报告对应表。",
+        "仅表示外部 HTTP 观测顺序；不推断内部因果。"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-1",
+    "observed-2"
+  ]
+}

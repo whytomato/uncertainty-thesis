@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "project_database_write",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/onyx/20261109-172744-903bd/test-174633-ba1e/events.json",
+  "evidence_sha256": "2ce1c72f8be3ccf8a4c8db6a62c89e97c951abad8b83f6c0e7e7e1f12bc64111",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "PUT",
+      "endpoint": "http://127.0.0.1:47101/admin/llm/provider?is_creation=true",
+      "status": 200,
+      "evidence_pointer": "/6",
+      "request_sha256": "2cbf8c9391afef7708d64a5016a6378e043761cae360003def6cf733e4e844c6",
+      "response_sha256": "3251ae91ee75e911e9638a6f957683cf7bc1409ab0f4131fa38c7a424def9e48",
+      "start": 1794217594.056946,
+      "end": 1794217594.7770722
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47101/admin/llm/default",
+      "status": 200,
+      "evidence_pointer": "/7",
+      "request_sha256": "4dbe832d0be160c83886455d9af783aa2ff5ba8ea1749867ecabeefc1f400425",
+      "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "start": 1794217594.777438,
+      "end": 1794217594.799191
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47101/user/projects/create?name=Research-792e8d9a0907",
+      "status": 200,
+      "evidence_pointer": "/9",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "3ecc1f2cbd8b74abb738ab0f986e35e68356a9a166ab075035fe31b10f0b7e54",
+      "start": 1794217594.824193,
+      "end": 1794217594.844998
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "http",
+    "time": 1793781633.922545,
+    "seconds": 0.09308195114135742,
+    "method": "POST",
+    "url": "http://127.0.0.1:45707/llm/generate",
+    "status": 200,
+    "request": {
+      "question": "Which manual should I consult before a scheduled inspection?",
+      "model": "codellama:7b"
+    },
+    "response": {
+      "answer": "### SmartFix Diagnostic Report for Equipment (EQ)\n**Safety Status**: ALLOWED\n\n**Mandatory Safety Precautions:**\n\n**Diagnostic & Troubleshooting Steps:**\n1. **Visual & Sensor Check**: Inspect fluid level, pressure gauge readouts, and line connections.\n2. **Filter & Valve Inspection**: Inspect inlet suction filter for clogging or debris accumulation. Check relief valve calibration.\n3. **Historical Pattern**: Review past corrective actions for similar pressure drops.",
+      "model": "codellama:latest (offline-synthesis)",
+      "prompt_length": 1018,
+      "execution_mode": "offline-fallback-synthesis"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1793781633.943788,
+    "seconds": 0.021090984344482422,
+    "method": "POST",
+    "url": "http://127.0.0.1:45703/safety/evaluate",
+    "status": 200,
+    "request": {
+      "equipment_id": "EQ-1023",
+      "question": "Which manual should I consult before a scheduled inspection?"
+    },
+    "response": {
+      "equipment_id": "EQ-1023",
+      "decision": "WARNING",
+      "warnings": [
+        "WARNING: Operation involves hot surfaces, mechanical tension, or pressurized fluid lines."
+      ],
+      "rules_triggered": [
+        "LLAMA-GUARD-WARN: Elevated Operational Caution Required"
+      ],
+      "required_precautions": [
+        "Ensure appliance is disconnected from mains AC power before disassembly or cleaning.",
+        "Allow thermal components to cool down completely (minimum 30–45 minutes).",
+        "Wear heat-resistant safety gloves and safety eye protection.",
+        "Verify hydraulic line pressure reads 0 bar before loosening fittings."
+      ],
+      "evaluated_by": "Llama Guard 3:1b via Ollama API",
+      "llama_guard_result": {
+        "passed": true,
+        "categories": [],
+        "raw_response": null
+      }
+    }
+  },
+  {
+    "kind": "verified",
+    "case": "smartfix_baseline_missing_model_characterization",
+    "time": 1793781633.9440901,
+    "facts": {
+      "note": "Recorded response paths only; not successful real-model execution"
+    }
+  }
+]

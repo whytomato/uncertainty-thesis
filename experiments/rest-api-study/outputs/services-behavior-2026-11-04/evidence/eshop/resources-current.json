@@ -1,0 +1,441 @@
+[
+  {
+    "name": "basket-api-quwtmufk",
+    "displayName": "basket-api",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:5221"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "redis-aqxypsqb"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "identity-api-qdehgcja"
+      }
+    ]
+  },
+  {
+    "name": "catalog-api-hupucbvs",
+    "displayName": "catalog-api",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:5222"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "catalogdb"
+      }
+    ]
+  },
+  {
+    "name": "catalogdb",
+    "displayName": "catalogdb",
+    "resourceType": "PostgresDatabaseResource",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Parent",
+        "resourceName": "postgres-c2eb3566"
+      }
+    ]
+  },
+  {
+    "name": "eventbus-c2eb3566",
+    "displayName": "eventbus",
+    "resourceType": "Container",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "tcp",
+        "url": "tcp://localhost:29247"
+      }
+    ],
+    "volumes": [],
+    "relationships": []
+  },
+  {
+    "name": "identity-api-qdehgcja",
+    "displayName": "identity-api",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:5223"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "identitydb"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "basket-api-quwtmufk"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "ordering-api-hbrufpxj"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "webhooks-api-wxxyyjpe"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "webhooksclient-rsezapfj"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "webapp-newuhzcg"
+      }
+    ]
+  },
+  {
+    "name": "identitydb",
+    "displayName": "identitydb",
+    "resourceType": "PostgresDatabaseResource",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Parent",
+        "resourceName": "postgres-c2eb3566"
+      }
+    ]
+  },
+  {
+    "name": "mobile-bff-sstjqjmd",
+    "displayName": "mobile-bff",
+    "resourceType": "Container",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:55303"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "catalog-api-hupucbvs"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "ordering-api-hbrufpxj"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "identity-api-qdehgcja"
+      }
+    ]
+  },
+  {
+    "name": "order-processor-jakevqfv",
+    "displayName": "order-processor",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:16888"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "orderingdb"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "ordering-api-hbrufpxj"
+      }
+    ]
+  },
+  {
+    "name": "ordering-api-hbrufpxj",
+    "displayName": "ordering-api",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:5224"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "orderingdb"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "orderingdb"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "identity-api-qdehgcja"
+      }
+    ]
+  },
+  {
+    "name": "orderingdb",
+    "displayName": "orderingdb",
+    "resourceType": "PostgresDatabaseResource",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Parent",
+        "resourceName": "postgres-c2eb3566"
+      }
+    ]
+  },
+  {
+    "name": "payment-processor-ygyhvdru",
+    "displayName": "payment-processor",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:5226"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "eventbus-c2eb3566"
+      }
+    ]
+  },
+  {
+    "name": "postgres-c2eb3566",
+    "displayName": "postgres",
+    "resourceType": "Container",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "tcp",
+        "url": "tcp://localhost:29248"
+      }
+    ],
+    "volumes": [],
+    "relationships": []
+  },
+  {
+    "name": "redis-aqxypsqb",
+    "displayName": "redis",
+    "resourceType": "Container",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "tcp",
+        "url": "redis://localhost:55304"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Parent",
+        "resourceName": "basket-api-quwtmufk"
+      }
+    ]
+  },
+  {
+    "name": "webapp-newuhzcg",
+    "displayName": "webapp",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "displayName": "Online Store (http)",
+        "url": "http://localhost:5045"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "basket-api-quwtmufk"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "catalog-api-hupucbvs"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "ordering-api-hbrufpxj"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "identity-api-qdehgcja"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "identity-api-qdehgcja"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "webapp-newuhzcg"
+      }
+    ]
+  },
+  {
+    "name": "webhooks-api-wxxyyjpe",
+    "displayName": "webhooks-api",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:5227"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "WaitFor",
+        "resourceName": "eventbus-c2eb3566"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "webhooksdb"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "identity-api-qdehgcja"
+      }
+    ]
+  },
+  {
+    "name": "webhooksclient-rsezapfj",
+    "displayName": "webhooksclient",
+    "resourceType": "Project",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [
+      {
+        "name": "http",
+        "url": "http://localhost:5062"
+      }
+    ],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Reference",
+        "resourceName": "webhooks-api-wxxyyjpe"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "identity-api-qdehgcja"
+      },
+      {
+        "type": "Reference",
+        "resourceName": "webhooksclient-rsezapfj"
+      }
+    ]
+  },
+  {
+    "name": "webhooksdb",
+    "displayName": "webhooksdb",
+    "resourceType": "PostgresDatabaseResource",
+    "state": "Running",
+    "healthStatus": "Healthy",
+    "urls": [],
+    "volumes": [],
+    "relationships": [
+      {
+        "type": "Parent",
+        "resourceName": "postgres-c2eb3566"
+      }
+    ]
+  }
+]

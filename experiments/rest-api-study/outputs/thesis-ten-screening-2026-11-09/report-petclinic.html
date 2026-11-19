@@ -1,0 +1,3831 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spring Petclinic Microservices｜微服务与 AI 行为实测报告</title><link rel="stylesheet" href="assets/report.css"></head><body><a class="skip" href="#main">跳到正文</a><div class="layout"><nav class="contents" aria-label="报告目录"><p class="contents-title">报告目录</p><ol><li><a href="report.html"><span class="num">1</span><span>概览与取舍</span></a></li><li><a href="report-statistics.html"><span class="num">2</span><span>规模与接口统计</span></a></li><li><a href="report-petclinic.html" aria-current="page"><span class="num">3</span><span>Spring Petclinic Microservices</span></a></li><li><a href="report-quarkus.html"><span class="num">4</span><span>Quarkus Super Heroes</span></a></li><li><a href="report-banking.html"><span class="num">5</span><span>Online Banking</span></a></li><li><a href="report-eshop.html"><span class="num">6</span><span>eShop</span></a></li><li><a href="report-otel.html"><span class="num">7</span><span>Astronomy Shop</span></a></li><li><a href="report-aks-store.html"><span class="num">8</span><span>AKS Store</span></a></li><li><a href="report-onyx.html"><span class="num">9</span><span>Onyx</span></a></li><li><a href="report-weknora.html"><span class="num">10</span><span>WeKnora</span></a></li><li><a href="report-wrenai.html"><span class="num">11</span><span>WrenAI</span></a></li><li><a href="report-immich.html"><span class="num">12</span><span>Immich</span></a></li><li><a href="report-findings.html"><span class="num">13</span><span>问题与未验收部分</span></a></li><li><a href="report-reproduce.html"><span class="num">14</span><span>清理与复现</span></a></li></ol><a class="utility" href="report-print.html">连续阅读 / 打印版</a></nav><main id="main" class="sheet"><div class="folio"><span>微服务与 AI 行为实测</span><span>第 3 / 14 页</span></div><section id="petclinic"><p class="eyebrow">官方示例/参考业务应用</p><h1 class="page-title">Spring Petclinic Microservices</h1><div class="guide" data-guide="petclinic"><p class="subtitle">宠物诊所的客户、宠物与就诊记录</p><nav class="section-links" aria-label="本页内容"><a href="#petclinic-purpose">业务用途</a><a href="#petclinic-implementation">实现方式</a><a href="#petclinic-tested">实测结论</a><a href="#petclinic-behavior">行为模型</a></nav><h3 id="petclinic-purpose">这个仓库做什么</h3><p>Petclinic 是宠物诊所管理的示例应用。诊所人员可以登记宠物主人和宠物、查看兽医信息、记录就诊情况。它把原来的诊所应用拆成几个业务服务，业务范围较小，适合作为这组实验的对照样本。</p><h3 id="petclinic-implementation">业务怎样完成</h3><ol><li>Customers 保存主人和宠物资料，Visits 保存就诊记录，Vets 提供兽医信息。页面通过 Gateway 访问这些服务；Config 和 Eureka 分别提供配置与服务发现。</li><li>GenAI 服务把用户的自然语言请求交给模型，模型可以选择应用提供的工具。本轮测试要求模型新增一位合成宠物主人，再从 Gateway 和 HSQLDB 分别读取这条记录。</li><li>模型回复只说明它声称做了什么。是否真的新增成功，以数据库新增行、接口返回值及服务重启后的回读为准。</li></ol><div class="table"><table><thead><tr><th>组件</th><th>负责的工作</th><th>状态与依赖</th></tr></thead><tbody><tr><td>Customers</td><td>管理主人、宠物资料</td><td>本轮外置 HSQLDB 文件数据库</td></tr><tr><td>Visits / Vets</td><td>就诊记录 / 兽医信息</td><td>本轮配置为内存库；历史 Visits 文件库另有记录</td></tr><tr><td>Gateway / GenAI</td><td>聚合业务接口 / 模型工具调用</td><td>聊天失败可被转换成 HTTP 200 文本</td></tr><tr><td>Config / Eureka</td><td>配置分发 / 服务发现</td><td>支撑组件，不计作诊所业务服务</td></tr></tbody></table></div><h3 id="petclinic-tested">本轮测到了哪里</h3><p>本轮完成 3 个场景：真实 DeepSeek 工具写入、模型鉴权失败时无写入并恢复、Customers 重启后记录保留。Vets 使用原版预计算向量，本轮没有重新验证兽医向量检索。</p><h3>用于论文实验的理由</h3><p>可用来比较模型回复、HTTP 状态和实际写入是否一致。它的规模不大，但工具调用能落到真实业务表，保留它有助于和复杂系统对照。</p><details class="guide-sources"><summary>介绍依据：固定源码与原始说明</summary><p>实现方式来自以下本地固定版本。实际通过项见本页测试记录；这段职责说明不增加 behavior 模型中的执行分支。</p><ul><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/README.md">README.md</a></li></ul></details></div><details><summary>固定版本、架构与统计依据</summary><p>保留。Customers、Visits、Vets 分工明确，Gateway 聚合与 GenAI 工具访问涉及跨服务数据；Visits 有独立数据库状态。它规模较小，但不是空接口，适合检验小规模系统中的时间、工具参数与持久化差异。</p><div class="table"><table><thead><tr><th>项目</th><th>核实内容</th></tr></thead><tbody><tr><td>架构</td><td>原项目 / 业务微服务 / 小规模对照</td></tr><tr><td>服务边界</td><td>Customers、Visits、Vets；Gateway、GenAI；Config、Discovery 属支撑组件</td></tr><tr><td>数据库与中间件</td><td>本轮 Customers 使用外置 HSQLDB 2.7.3 文件库；Visits/Vets 使用内存库。Config、Eureka 均参与本轮启动。历史 Visits 文件库等配置仅属于此前运行；源码另含 MySQL 方案。</td></tr><tr><td>状态、AI 与限制</td><td>本轮真实 DeepSeek 工具写入、直接 SQL 回读、鉴权失败无写入与恢复、Customers 重启保留记录通过。原版 AI 异常仍返回 HTTP 200 文本；预计算兽医向量未重新验收。</td></tr><tr><td>固定源码</td><td><a href="https://github.com/spring-petclinic/spring-petclinic-microservices/tree/1d76b00d683e86b62867a6bf59530f8ab301244f">spring-petclinic/spring-petclinic-microservices</a><br>fixed research baseline + recorded local changes<br><code>e8b747ab522721076cacb5cf688eb8a54ba8c5c9</code></td></tr><tr><td>Star</td><td><a href="https://api.github.com/repos/spring-petclinic/spring-petclinic-microservices">2241</a> · 2026-11-09T08:35:00Z</td></tr><tr><td>本机源码</td><td><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic">/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic</a></td></tr><tr><td>接口与依赖清单</td><td><a href="evidence/interfaces/petclinic.json">evidence/interfaces/petclinic.json</a></td></tr><tr><td>本报告历史模型内的 HTTP 观测</td><td>14 条记录；4 个具体方法+URL。动态 ID 未归并；不是接口覆盖率。</td></tr></tbody></table></div><details><summary>实现代码分项与主要目录</summary><pre>{
+  &quot;implementation_split&quot;: {
+    &quot;server_or_other_implementation&quot;: 2516,
+    &quot;client_or_web&quot;: 1051
+  },
+  &quot;categories&quot;: {
+    &quot;tools&quot;: 165,
+    &quot;non_test_source&quot;: 3567,
+    &quot;styles&quot;: 9133,
+    &quot;test&quot;: 515
+  },
+  &quot;top_directories&quot;: [
+    [
+      &quot;spring-petclinic-api-gateway/src&quot;,
+      1517
+    ],
+    [
+      &quot;spring-petclinic-customers-service/src&quot;,
+      762
+    ],
+    [
+      &quot;spring-petclinic-genai-service/src&quot;,
+      555
+    ],
+    [
+      &quot;spring-petclinic-vets-service/src&quot;,
+      358
+    ],
+    [
+      &quot;spring-petclinic-visits-service/src&quot;,
+      277
+    ],
+    [
+      &quot;spring-petclinic-config-server/src&quot;,
+      41
+    ],
+    [
+      &quot;spring-petclinic-discovery-server/src&quot;,
+      29
+    ],
+    [
+      &quot;spring-petclinic-admin-server/src&quot;,
+      28
+    ]
+  ]
+}</pre></details><p>源码证据：<a href="https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-visits-service/src/main/resources/db/mysql/schema.sql">spring-petclinic-visits-service/src/main/resources/db/mysql/schema.sql</a></p></details><details class="archive"><summary>此前实测范围（与本轮分开）</summary><p>修复前提交 2027-02-15 后读回 2027-02-14。修复后用 LocalDate，上海与 UTC 时区各测闰日、普通日期、年末，共 6 次真实 HTTP/SQL 往返通过；网关提交 2027-01-01 后聚合读回一致。</p><p class="note">日期往返与文件数据库写入已验证；本次没有验证全部服务重启恢复或可选 GenAI。旧记录的日期无法由现有证据推断原始用户意图。</p></details><h3>本轮 AI 与业务实测</h3><div class="table"><table><thead><tr><th>项目</th><th>本轮结果</th></tr></thead><tbody><tr><td>完整通过运行中的场景数</td><td>3</td></tr><tr><td>具体方法+URL 数</td><td>3（含动态 ID，不是覆盖率）</td></tr><tr><td>已验证用例</td><td>模型工具写入与独立 SQL 回读<br>模型鉴权失败无写入，恢复后成功<br>Customers 重启后的 SQL 状态回读</td></tr><tr><td>边界与发现</td><td>本轮重新构建固定源码，真实 DeepSeek 工具写入外置文件 HSQLDB，并做 SQL 前后回读、模型鉴权故障与重启。<br>原版聊天控制器把模型异常转换成 HTTP 200 + unavailable 文本，已实际复现；不能仅用状态码计成功。<br>Vets 的向量数据来自原版预计算资源，本轮不将其计作新向量或兽医检索验收。Visits/Vets 的内存数据库与 Customers 持久化 HSQLDB 分开说明。</td></tr></tbody></table></div><details><summary>运行、接口与数据库完整数据</summary><pre>{
+  &quot;system&quot;: &quot;petclinic&quot;,
+  &quot;accepted_runs&quot;: [
+    &quot;evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/result.json&quot;
+  ],
+  &quot;verified_cases&quot;: [
+    &quot;deepseek_tool_write_direct_sql&quot;,
+    &quot;provider_failure_no_write_and_recovery&quot;,
+    &quot;customers_restart_direct_sql_persistence&quot;
+  ],
+  &quot;case_count&quot;: 3,
+  &quot;observed_unique_concrete_method_urls&quot;: 3,
+  &quot;observed_methods_urls&quot;: [
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:28080/api/customer/owners/11&quot;
+    },
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:28081/owners/11&quot;
+    },
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:28084/chatclient&quot;
+    }
+  ],
+  &quot;runtime_contract&quot;: null,
+  &quot;deployment&quot;: &quot;evidence/petclinic/20261109-182923-8ec0b/deployment-events.json&quot;,
+  &quot;details&quot;: &quot;evidence/petclinic/20261109-182923-8ec0b/runtime-details.json&quot;,
+  &quot;database&quot;: {
+    &quot;customers&quot;: {
+      &quot;engine&quot;: &quot;HSQLDB&quot;,
+      &quot;jar_version&quot;: &quot;2.7.3&quot;,
+      &quot;storage&quot;: &quot;external server, file-backed; actual SQL snapshots in accepted run&quot;,
+      &quot;port&quot;: 29001
+    },
+    &quot;vets_and_visits&quot;: {
+      &quot;storage&quot;: &quot;embedded in-memory for this scoped AI test; not persistent acceptance&quot;
+    }
+  },
+  &quot;services&quot;: [
+    {
+      &quot;role&quot;: &quot;hsql&quot;,
+      &quot;pid_at_start&quot;: 80905,
+      &quot;jar&quot;: &quot;/Users/whytomato/.m2/repository/org/hsqldb/hsqldb/2.7.3/hsqldb-2.7.3.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;6f2f77eedbe75cfbe26bf30d73b13de0cc57fb7cdb27a92ed8c1a012f0e2363a&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xmx128m&quot;,
+        &quot;-cp&quot;,
+        &quot;/Users/whytomato/.m2/repository/org/hsqldb/hsqldb/2.7.3/hsqldb-2.7.3.jar&quot;,
+        &quot;org.hsqldb.server.Server&quot;,
+        &quot;--address&quot;,
+        &quot;127.0.0.1&quot;,
+        &quot;--port&quot;,
+        &quot;29001&quot;,
+        &quot;--database.0&quot;,
+        &quot;file:/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/petclinic-db/ai-petclinic-20261109-182923-8ec0b/customers&quot;,
+        &quot;--dbname.0&quot;,
+        &quot;petclinic&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-config-server&quot;,
+      &quot;pid_at_start&quot;: 80906,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-config-server/target/spring-petclinic-config-server-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;87238dcd43db5b66d7e8c0197fe69c7747e179b92f5b38bfad6ac5c6a200f9b8&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-config-server/target/spring-petclinic-config-server-4.0.1.jar&quot;,
+        &quot;--server.port=18888&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;,
+        &quot;--spring.profiles.active=native&quot;,
+        &quot;--spring.cloud.config.server.native.search-locations=file:/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic-config/&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-discovery-server&quot;,
+      &quot;pid_at_start&quot;: 80907,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-discovery-server/target/spring-petclinic-discovery-server-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;c35e2882df051251edb61780119b5c4952da6f41f0b22cb1da81c02a04a12f87&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-discovery-server/target/spring-petclinic-discovery-server-4.0.1.jar&quot;,
+        &quot;--server.port=18761&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-customers-service&quot;,
+      &quot;pid_at_start&quot;: 80920,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;4e0d3abd5fcb67c2e9eb3227f268fa7740ad514fa5f19080e89febf6140e8ab6&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar&quot;,
+        &quot;--server.port=28081&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;,
+        &quot;--spring.datasource.url=jdbc:hsqldb:hsql://127.0.0.1:29001/petclinic&quot;,
+        &quot;--spring.datasource.username=sa&quot;,
+        &quot;--spring.datasource.password=&quot;,
+        &quot;--spring.sql.init.mode=always&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-visits-service&quot;,
+      &quot;pid_at_start&quot;: 80928,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;e6f6a2ca867a7aad3f7b5b61036783a555bee5f7416afd649ef1bdcf265107fc&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar&quot;,
+        &quot;--server.port=28082&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-vets-service&quot;,
+      &quot;pid_at_start&quot;: 80929,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-vets-service/target/spring-petclinic-vets-service-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;aeadfb0cc94a45e5afca62013893025502931b1e5491dab8737757bc850693ba&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-vets-service/target/spring-petclinic-vets-service-4.0.1.jar&quot;,
+        &quot;--server.port=28083&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-api-gateway&quot;,
+      &quot;pid_at_start&quot;: 80930,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-api-gateway/target/spring-petclinic-api-gateway-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;153858c358f992a8eb348561409a833f0a0a524f9f2ce89ab9f540ef53e307b7&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-api-gateway/target/spring-petclinic-api-gateway-4.0.1.jar&quot;,
+        &quot;--server.port=28080&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-genai-service&quot;,
+      &quot;pid_at_start&quot;: 80941,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;ba58c449e0a2c50a823a0ac80cca6dfd258d5b3dd8cbe45fcc88d9b7e57c3c21&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar&quot;,
+        &quot;--server.port=28084&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;,
+        &quot;--spring.ai.openai.base-url=http://127.0.0.1:47192&quot;,
+        &quot;--spring.ai.openai.api-key=research-runtime&quot;,
+        &quot;--spring.ai.openai.chat.options.model=deepseek-flash&quot;,
+        &quot;--spring.ai.openai.chat.options.temperature=0&quot;,
+        &quot;--spring.ai.retry.max-attempts=1&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-genai-service&quot;,
+      &quot;pid_at_start&quot;: 81009,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;ba58c449e0a2c50a823a0ac80cca6dfd258d5b3dd8cbe45fcc88d9b7e57c3c21&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar&quot;,
+        &quot;--server.port=28084&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;,
+        &quot;--spring.ai.openai.base-url=http://127.0.0.1:47192&quot;,
+        &quot;--spring.ai.openai.api-key=deliberately-invalid&quot;,
+        &quot;--spring.ai.openai.chat.options.model=deepseek-flash&quot;,
+        &quot;--spring.ai.openai.chat.options.temperature=0&quot;,
+        &quot;--spring.ai.retry.max-attempts=1&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-genai-service&quot;,
+      &quot;pid_at_start&quot;: 81037,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;ba58c449e0a2c50a823a0ac80cca6dfd258d5b3dd8cbe45fcc88d9b7e57c3c21&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-genai-service/target/spring-petclinic-genai-service-4.0.1.jar&quot;,
+        &quot;--server.port=28084&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;,
+        &quot;--spring.ai.openai.base-url=http://127.0.0.1:47192&quot;,
+        &quot;--spring.ai.openai.api-key=research-runtime&quot;,
+        &quot;--spring.ai.openai.chat.options.model=deepseek-flash&quot;,
+        &quot;--spring.ai.openai.chat.options.temperature=0&quot;,
+        &quot;--spring.ai.retry.max-attempts=1&quot;
+      ]
+    },
+    {
+      &quot;role&quot;: &quot;petclinic-customers-service&quot;,
+      &quot;pid_at_start&quot;: 81058,
+      &quot;jar&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar&quot;,
+      &quot;jar_sha256&quot;: &quot;4e0d3abd5fcb67c2e9eb3227f268fa7740ad514fa5f19080e89febf6140e8ab6&quot;,
+      &quot;config&quot;: [
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/jdk-25.0.5+8/Contents/Home/bin/java&quot;,
+        &quot;-Xms64m&quot;,
+        &quot;-Xmx384m&quot;,
+        &quot;-jar&quot;,
+        &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/petclinic/spring-petclinic-customers-service/target/spring-petclinic-customers-service-4.0.1.jar&quot;,
+        &quot;--server.port=28081&quot;,
+        &quot;--server.address=127.0.0.1&quot;,
+        &quot;--spring.config.import=optional:configserver:http://127.0.0.1:18888/&quot;,
+        &quot;--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/&quot;,
+        &quot;--eureka.instance.prefer-ip-address=true&quot;,
+        &quot;--eureka.instance.ip-address=127.0.0.1&quot;,
+        &quot;--eureka.instance.lease-renewal-interval-in-seconds=1&quot;,
+        &quot;--eureka.client.registry-fetch-interval-seconds=1&quot;,
+        &quot;--eureka.client.initial-instance-info-replication-interval-seconds=1&quot;,
+        &quot;--management.tracing.enabled=false&quot;,
+        &quot;--spring.datasource.url=jdbc:hsqldb:hsql://127.0.0.1:29001/petclinic&quot;,
+        &quot;--spring.datasource.username=sa&quot;,
+        &quot;--spring.datasource.password=&quot;,
+        &quot;--spring.sql.init.mode=never&quot;
+      ]
+    }
+  ],
+  &quot;cleanup&quot;: {
+    &quot;kind&quot;: &quot;cleanup&quot;,
+    &quot;time&quot;: 1794220266.972768,
+    &quot;errors&quot;: [],
+    &quot;preserved_volumes&quot;: []
+  },
+  &quot;limits&quot;: [
+    &quot;本轮重新构建固定源码，真实 DeepSeek 工具写入外置文件 HSQLDB，并做 SQL 前后回读、模型鉴权故障与重启。&quot;,
+    &quot;原版聊天控制器把模型异常转换成 HTTP 200 + unavailable 文本，已实际复现；不能仅用状态码计成功。&quot;,
+    &quot;Vets 的向量数据来自原版预计算资源，本轮不将其计作新向量或兽医检索验收。Visits/Vets 的内存数据库与 Customers 持久化 HSQLDB 分开说明。&quot;
+  ],
+  &quot;real_deepseek_executed&quot;: true,
+  &quot;defect_reproduction_cases&quot;: [],
+  &quot;positive_or_recovery_case_count&quot;: 3
+}</pre></details><p><a href="evidence/petclinic/20261109-182923-8ec0b/runtime-details.json">实际数据库、表结构与容器明细</a></p><details><summary>实测服务、镜像、架构、端口与内存</summary><div class="table"><table><thead><tr><th>运行角色</th><th>镜像 ID</th><th>架构</th><th>绑定端口</th><th>容器内存上限（字节）</th></tr></thead><tbody><tr><td>hsql</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-config-server</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-discovery-server</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-customers-service</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-visits-service</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-vets-service</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-api-gateway</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-genai-service</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-genai-service</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-genai-service</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr><tr><td>petclinic-customers-service</td><td></td><td></td><td><pre>{}</pre></td><td>0</td></tr></tbody></table></div></details><details><summary>本轮实际环境与版本</summary><pre>{
+  &quot;system&quot;: &quot;petclinic&quot;,
+  &quot;prefix&quot;: &quot;ai-petclinic-20261109-182923-8ec0b&quot;,
+  &quot;network&quot;: &quot;1238ba0dc6d11dc005fc8425e8a8f90134bd37483ec4cf7e817d9314b1480780&quot;,
+  &quot;roles&quot;: {},
+  &quot;volumes&quot;: [],
+  &quot;ports&quot;: [],
+  &quot;evidence_dir&quot;: &quot;evidence/petclinic/20261109-182923-8ec0b&quot;,
+  &quot;started&quot;: 1794220163.905588
+}</pre><p><a href="evidence/petclinic/20261109-182923-8ec0b/deployment-events.json">镜像摘要、配置与启动记录</a></p></details><p><a href="evidence/petclinic/20261109-182923-8ec0b/native-runtime-artifacts.json">native-runtime-artifacts.json</a></p><details class="archive"><summary>历史行为图与旁证</summary><h3>行为图与接口、状态、证据对应</h3><p>箭头仅表示测试客户端记录的先后顺序，不代表服务内部调用。数据库/消息旁证独立列出；无前快照、无时间戳、记录可变引用等原始限制全部保留。历史测试文件当前哈希不当作当年运行哈希。</p><details class="case"><summary>visit_date_Asia_Shanghai_2024-02-29 · 2 个 HTTP 观测</summary><p><a href="models/petclinic-visit_date_Asia_Shanghai_2024-02-29-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="visit_date_Asia_Shanghai_2024-02-29" src="models/petclinic-visit_date_Asia_Shanghai_2024-02-29-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/0</a></td><td>POST http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/1</a></td><td>GET http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/0/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_Asia_Shanghai_2024_02_29/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_Asia_Shanghai_2024_02_29/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/petclinic/date-fixed-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_petclinic_date_live.py">tests/test_petclinic_date_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 22,
+    &quot;text&quot;: &quot;s,created=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;,{&#x27;date&#x27;:date,&#x27;description&#x27;:&#x27;Research date roundtrip &#x27;+zone});assert s==201 and created[&#x27;date&#x27;]==date&quot;
+  },
+  {
+    &quot;line&quot;: 23,
+    &quot;text&quot;: &quot;s,rows=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;);stored=next(x for x in rows if x[&#x27;id&#x27;]==created[&#x27;id&#x27;]);assert s==200 and stored[&#x27;date&#x27;]==date,(zone,date,stored)&quot;
+  }
+]</pre></details></details><details class="case"><summary>visit_date_Asia_Shanghai_2026-11-04 · 2 个 HTTP 观测</summary><p><a href="models/petclinic-visit_date_Asia_Shanghai_2026-11-04-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="visit_date_Asia_Shanghai_2026-11-04" src="models/petclinic-visit_date_Asia_Shanghai_2026-11-04-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/3</a></td><td>POST http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2026-11-04&quot;
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2026-11-04&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/4</a></td><td>GET http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/0/petId&quot;,
+      &quot;value&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/1/date&quot;,
+      &quot;value&quot;: &quot;2026-11-04&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/1/id&quot;,
+      &quot;value&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/1/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_Asia_Shanghai_2026_11_04/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_Asia_Shanghai_2026_11_04/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/petclinic/date-fixed-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_petclinic_date_live.py">tests/test_petclinic_date_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 22,
+    &quot;text&quot;: &quot;s,created=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;,{&#x27;date&#x27;:date,&#x27;description&#x27;:&#x27;Research date roundtrip &#x27;+zone});assert s==201 and created[&#x27;date&#x27;]==date&quot;
+  },
+  {
+    &quot;line&quot;: 23,
+    &quot;text&quot;: &quot;s,rows=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;);stored=next(x for x in rows if x[&#x27;id&#x27;]==created[&#x27;id&#x27;]);assert s==200 and stored[&#x27;date&#x27;]==date,(zone,date,stored)&quot;
+  }
+]</pre></details></details><details class="case"><summary>visit_date_Asia_Shanghai_2026-12-31 · 2 个 HTTP 观测</summary><p><a href="models/petclinic-visit_date_Asia_Shanghai_2026-12-31-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="visit_date_Asia_Shanghai_2026-12-31" src="models/petclinic-visit_date_Asia_Shanghai_2026-12-31-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/6</a></td><td>POST http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2026-12-31&quot;
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2026-12-31&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: 7
+    },
+    {
+      &quot;path&quot;: &quot;/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/7</a></td><td>GET http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/0/petId&quot;,
+      &quot;value&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/1/date&quot;,
+      &quot;value&quot;: &quot;2026-11-04&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/1/id&quot;,
+      &quot;value&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/1/petId&quot;,
+      &quot;value&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/2/date&quot;,
+      &quot;value&quot;: &quot;2026-12-31&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/2/id&quot;,
+      &quot;value&quot;: 7
+    },
+    {
+      &quot;path&quot;: &quot;/2/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_Asia_Shanghai_2026_12_31/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_Asia_Shanghai_2026_12_31/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/petclinic/date-fixed-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_petclinic_date_live.py">tests/test_petclinic_date_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 22,
+    &quot;text&quot;: &quot;s,created=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;,{&#x27;date&#x27;:date,&#x27;description&#x27;:&#x27;Research date roundtrip &#x27;+zone});assert s==201 and created[&#x27;date&#x27;]==date&quot;
+  },
+  {
+    &quot;line&quot;: 23,
+    &quot;text&quot;: &quot;s,rows=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;);stored=next(x for x in rows if x[&#x27;id&#x27;]==created[&#x27;id&#x27;]);assert s==200 and stored[&#x27;date&#x27;]==date,(zone,date,stored)&quot;
+  }
+]</pre></details></details><details class="case"><summary>visit_date_UTC_2024-02-29 · 2 个 HTTP 观测</summary><p><a href="models/petclinic-visit_date_UTC_2024-02-29-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="visit_date_UTC_2024-02-29" src="models/petclinic-visit_date_UTC_2024-02-29-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/9</a></td><td>POST http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/10</a></td><td>GET http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/0/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_UTC_2024_02_29/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_UTC_2024_02_29/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/petclinic/date-fixed-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_petclinic_date_live.py">tests/test_petclinic_date_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 22,
+    &quot;text&quot;: &quot;s,created=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;,{&#x27;date&#x27;:date,&#x27;description&#x27;:&#x27;Research date roundtrip &#x27;+zone});assert s==201 and created[&#x27;date&#x27;]==date&quot;
+  },
+  {
+    &quot;line&quot;: 23,
+    &quot;text&quot;: &quot;s,rows=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;);stored=next(x for x in rows if x[&#x27;id&#x27;]==created[&#x27;id&#x27;]);assert s==200 and stored[&#x27;date&#x27;]==date,(zone,date,stored)&quot;
+  }
+]</pre></details></details><details class="case"><summary>visit_date_UTC_2026-11-04 · 2 个 HTTP 观测</summary><p><a href="models/petclinic-visit_date_UTC_2026-11-04-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="visit_date_UTC_2026-11-04" src="models/petclinic-visit_date_UTC_2026-11-04-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/12</a></td><td>POST http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2026-11-04&quot;
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2026-11-04&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/13</a></td><td>GET http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/0/petId&quot;,
+      &quot;value&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/1/date&quot;,
+      &quot;value&quot;: &quot;2026-11-04&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/1/id&quot;,
+      &quot;value&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/1/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_UTC_2026_11_04/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_UTC_2026_11_04/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/petclinic/date-fixed-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_petclinic_date_live.py">tests/test_petclinic_date_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 22,
+    &quot;text&quot;: &quot;s,created=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;,{&#x27;date&#x27;:date,&#x27;description&#x27;:&#x27;Research date roundtrip &#x27;+zone});assert s==201 and created[&#x27;date&#x27;]==date&quot;
+  },
+  {
+    &quot;line&quot;: 23,
+    &quot;text&quot;: &quot;s,rows=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;);stored=next(x for x in rows if x[&#x27;id&#x27;]==created[&#x27;id&#x27;]);assert s==200 and stored[&#x27;date&#x27;]==date,(zone,date,stored)&quot;
+  }
+]</pre></details></details><details class="case"><summary>visit_date_UTC_2026-12-31 · 2 个 HTTP 观测</summary><p><a href="models/petclinic-visit_date_UTC_2026-12-31-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="visit_date_UTC_2026-12-31" src="models/petclinic-visit_date_UTC_2026-12-31-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/15</a></td><td>POST http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2026-12-31&quot;
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2026-12-31&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: 7
+    },
+    {
+      &quot;path&quot;: &quot;/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/petclinic/date-fixed-events.json">/16</a></td><td>GET http://127.0.0.1:47983/owners/1/pets/1/visits</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/0/date&quot;,
+      &quot;value&quot;: &quot;2024-02-29&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/0/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/0/petId&quot;,
+      &quot;value&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/1/date&quot;,
+      &quot;value&quot;: &quot;2026-11-04&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/1/id&quot;,
+      &quot;value&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/1/petId&quot;,
+      &quot;value&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/2/date&quot;,
+      &quot;value&quot;: &quot;2026-12-31&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/2/id&quot;,
+      &quot;value&quot;: 7
+    },
+    {
+      &quot;path&quot;: &quot;/2/petId&quot;,
+      &quot;value&quot;: 1
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>该场景没有可关联的独立数据库读回。下表只显示接口观察或协议记录。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody></tbody></table></div><p>模型：<a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_UTC_2026_12_31/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/petclinic/date-fixed-events-visit_date_UTC_2026_12_31/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/petclinic/date-fixed-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tests/test_petclinic_date_live.py">tests/test_petclinic_date_live.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 22,
+    &quot;text&quot;: &quot;s,created=e.request(&#x27;POST&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;,{&#x27;date&#x27;:date,&#x27;description&#x27;:&#x27;Research date roundtrip &#x27;+zone});assert s==201 and created[&#x27;date&#x27;]==date&quot;
+  },
+  {
+    &quot;line&quot;: 23,
+    &quot;text&quot;: &quot;s,rows=e.request(&#x27;GET&#x27;,&#x27;http://127.0.0.1:47983/owners/1/pets/1/visits&#x27;);stored=next(x for x in rows if x[&#x27;id&#x27;]==created[&#x27;id&#x27;]);assert s==200 and stored[&#x27;date&#x27;]==date,(zone,date,stored)&quot;
+  }
+]</pre></details></details><details class="case"><summary>petclinic_browser_gateway_date_fixed · 2 个 HTTP 观测</summary><p><a href="models/petclinic-petclinic_browser_gateway_date_fixed-p1.html">打开完整行为图</a></p><iframe loading="lazy" title="petclinic_browser_gateway_date_fixed" src="models/petclinic-petclinic_browser_gateway_date_fixed-p1.html"></iframe><div class="table"><table><thead><tr><th>序号/证据位置</th><th>实际请求</th><th>状态码</th><th>请求状态 → 响应状态</th></tr></thead><tbody><tr><td>request_1<br><a href="historical-evidence/evidence/petclinic/gateway-fixed-events.json">/0</a></td><td>POST http://127.0.0.1:41080/api/visit/owners/11/pets/14/visits</td><td>201</td><td><pre>{
+  &quot;request&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2027-01-01&quot;
+    }
+  ],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/date&quot;,
+      &quot;value&quot;: &quot;2027-01-01&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: 7
+    },
+    {
+      &quot;path&quot;: &quot;/petId&quot;,
+      &quot;value&quot;: 14
+    }
+  ]
+}</pre></td></tr><tr><td>request_2<br><a href="historical-evidence/evidence/petclinic/gateway-fixed-events.json">/1</a></td><td>GET http://127.0.0.1:41080/api/gateway/owners/11</td><td>200</td><td><pre>{
+  &quot;request&quot;: [],
+  &quot;response&quot;: [
+    {
+      &quot;path&quot;: &quot;/id&quot;,
+      &quot;value&quot;: 11
+    },
+    {
+      &quot;path&quot;: &quot;/pets/0/id&quot;,
+      &quot;value&quot;: 14
+    },
+    {
+      &quot;path&quot;: &quot;/pets/0/visits/0/id&quot;,
+      &quot;value&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/pets/0/visits/0/petId&quot;,
+      &quot;value&quot;: 14
+    },
+    {
+      &quot;path&quot;: &quot;/pets/0/visits/0/date&quot;,
+      &quot;value&quot;: &quot;2026-11-03&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/pets/0/visits/1/id&quot;,
+      &quot;value&quot;: 7
+    },
+    {
+      &quot;path&quot;: &quot;/pets/0/visits/1/petId&quot;,
+      &quot;value&quot;: 14
+    },
+    {
+      &quot;path&quot;: &quot;/pets/0/visits/1/date&quot;,
+      &quot;value&quot;: &quot;2027-01-01&quot;
+    }
+  ]
+}</pre></td></tr></tbody></table></div><p>操作前未独立查库；创建后接口 id、petId、date 与停机文件三字段一致。</p><div class="table"><table><thead><tr><th>旁证类型</th><th>证据与位置</th><th>关联方式</th><th>实际状态</th></tr></thead><tbody><tr><td>shutdown_database_file_read</td><td><a href="historical-evidence/evidence/technical-data/offline-readback.json">evidence/technical-data/offline-readback.json</a><br>/visits/6</td><td>exact_visit_id_pet_id_and_date<br></td><td><pre>[
+  {
+    &quot;path&quot;: &quot;/id&quot;,
+    &quot;value&quot;: 7
+  },
+  {
+    &quot;path&quot;: &quot;/pet_id&quot;,
+    &quot;value&quot;: 14
+  },
+  {
+    &quot;path&quot;: &quot;/visit_date&quot;,
+    &quot;value&quot;: &quot;2027-01-01&quot;
+  }
+]</pre></td></tr></tbody></table></div><p>模型：<a href="historical-evidence/models/petclinic/gateway-fixed-events-petclinic_browser_gateway_date_fixed/behavior.sysml">SysML v2</a> · <a href="historical-evidence/models/petclinic/gateway-fixed-events-petclinic_browser_gateway_date_fixed/behavior.json">模型 JSON</a> · <a href="historical-evidence/evidence/petclinic/gateway-fixed-events.json">原始观测</a></p><details><summary><a href="historical-evidence/tools/cutover_petclinic_gateway.py">tools/cutover_petclinic_gateway.py</a>：断言对应</summary><pre>[
+  {
+    &quot;line&quot;: 15,
+    &quot;text&quot;: &quot;assert needle in source&quot;
+  },
+  {
+    &quot;line&quot;: 17,
+    &quot;text&quot;: &quot;assert \&quot;(&#x27;visits&#x27;,41083)\&quot; in source&quot;
+  }
+]</pre></details></details></details><details><summary>本轮原始执行记录（含失败尝试）</summary><details><summary>test-182732-1bae</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/petclinic/20261109-182732-e2cce/test-182732-1bae/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220084.813694,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;before AI write&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220085.391388,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;after AI write&quot;
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_petclinic_deepseek_live.py\&quot;, line 25, in &lt;module&gt;\n    before=sql(&#x27;SELECT * FROM owners ORDER BY id&#x27;,&#x27;before AI write&#x27;);nonce=&#x27;Ai&#x27;+str(int(time.time()));status,answer=e.http(&#x27;POST&#x27;,&#x27;http://127.0.0.1:28084/chatclient&#x27;,prompt(nonce));after=sql(&#x27;SELECT * FROM owners ORDER BY id&#x27;,&#x27;after AI write&#x27;);matches=[r for r in after if r[&#x27;FIRST_NAME&#x27;]==nonce];assert status==200 and len(matches)==1 and len(after)==len(before)+1,(answer,matches)\n                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (&#x27;Chat is currently unavailable. Please try again later.&#x27;, [])\n&quot;</pre></details><details><summary>test-182923-d346</summary><pre>{
+  &quot;passed&quot;: true,
+  &quot;test&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_petclinic_deepseek_live.py&quot;,
+  &quot;test_sha256_at_run&quot;: &quot;5e14ae3f8947b8a811da5320bec2c9a238dbcd8d6850de41f52197332c73bf24&quot;,
+  &quot;cases&quot;: [
+    &quot;deepseek_tool_write_direct_sql&quot;,
+    &quot;provider_failure_no_write_and_recovery&quot;,
+    &quot;customers_restart_direct_sql_persistence&quot;
+  ],
+  &quot;real_deepseek&quot;: true,
+  &quot;real_database&quot;: true,
+  &quot;embedding_scope&quot;: &quot;bundled upstream vectorstore not reaccepted&quot;
+}</pre><p><a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220204.367048,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;before AI write&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220207.493093,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;after AI write&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794220207.520092,
+    &quot;case&quot;: &quot;deepseek_tool_write_direct_sql&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;ID&quot;: &quot;1&quot;,
+          &quot;FIRST_NAME&quot;: &quot;George&quot;,
+          &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+          &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;2&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+          &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;3&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+          &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+          &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+          &quot;CITY&quot;: &quot;McFarland&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;4&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+          &quot;CITY&quot;: &quot;Windsor&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;5&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+          &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+          &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;6&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+          &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+          &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;7&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+          &quot;LAST_NAME&quot;: &quot;Black&quot;,
+          &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;8&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+          &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+          &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;9&quot;,
+          &quot;FIRST_NAME&quot;: &quot;David&quot;,
+          &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+          &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;10&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+          &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+          &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+          &quot;CITY&quot;: &quot;Waunakee&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;ID&quot;: &quot;1&quot;,
+          &quot;FIRST_NAME&quot;: &quot;George&quot;,
+          &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+          &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;2&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+          &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;3&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+          &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+          &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+          &quot;CITY&quot;: &quot;McFarland&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;4&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+          &quot;CITY&quot;: &quot;Windsor&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;5&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+          &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+          &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;6&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+          &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+          &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;7&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+          &quot;LAST_NAME&quot;: &quot;Black&quot;,
+          &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;8&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+          &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+          &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;9&quot;,
+          &quot;FIRST_NAME&quot;: &quot;David&quot;,
+          &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+          &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;10&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+          &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+          &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+          &quot;CITY&quot;: &quot;Waunakee&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;11&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        }
+      ],
+      &quot;api_readback&quot;: {
+        &quot;address&quot;: &quot;34 Test Road&quot;,
+        &quot;city&quot;: &quot;Testville&quot;,
+        &quot;firstName&quot;: &quot;Ai1794220204&quot;,
+        &quot;id&quot;: 11,
+        &quot;lastName&quot;: &quot;Research&quot;,
+        &quot;pets&quot;: [],
+        &quot;telephone&quot;: &quot;1234567890&quot;
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;fault_injection&quot;,
+    &quot;time&quot;: 1794220207.52033,
+    &quot;service&quot;: &quot;genai-provider-auth&quot;,
+    &quot;action&quot;: &quot;restart with rejected local relay credential&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220219.443328,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;before rejected model call&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220219.85864,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;after rejected model call&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;recovery&quot;,
+    &quot;time&quot;: 1794220231.3226051,
+    &quot;service&quot;: &quot;genai-provider-auth&quot;,
+    &quot;action&quot;: &quot;restore valid relay credential&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220233.974228,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;12&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;after recovery&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794220233.9747021,
+    &quot;case&quot;: &quot;provider_failure_no_write_and_recovery&quot;,
+    &quot;facts&quot;: {
+      &quot;failed_http_status&quot;: 200,
+      &quot;before&quot;: [
+        {
+          &quot;ID&quot;: &quot;1&quot;,
+          &quot;FIRST_NAME&quot;: &quot;George&quot;,
+          &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+          &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;2&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+          &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;3&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+          &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+          &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+          &quot;CITY&quot;: &quot;McFarland&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;4&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+          &quot;CITY&quot;: &quot;Windsor&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;5&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+          &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+          &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;6&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+          &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+          &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;7&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+          &quot;LAST_NAME&quot;: &quot;Black&quot;,
+          &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;8&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+          &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+          &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;9&quot;,
+          &quot;FIRST_NAME&quot;: &quot;David&quot;,
+          &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+          &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;10&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+          &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+          &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+          &quot;CITY&quot;: &quot;Waunakee&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;11&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        }
+      ],
+      &quot;failed_after&quot;: [
+        {
+          &quot;ID&quot;: &quot;1&quot;,
+          &quot;FIRST_NAME&quot;: &quot;George&quot;,
+          &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+          &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;2&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+          &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;3&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+          &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+          &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+          &quot;CITY&quot;: &quot;McFarland&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;4&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+          &quot;CITY&quot;: &quot;Windsor&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;5&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+          &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+          &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;6&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+          &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+          &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;7&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+          &quot;LAST_NAME&quot;: &quot;Black&quot;,
+          &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;8&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+          &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+          &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;9&quot;,
+          &quot;FIRST_NAME&quot;: &quot;David&quot;,
+          &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+          &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;10&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+          &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+          &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+          &quot;CITY&quot;: &quot;Waunakee&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;11&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        }
+      ],
+      &quot;recovered&quot;: [
+        {
+          &quot;ID&quot;: &quot;1&quot;,
+          &quot;FIRST_NAME&quot;: &quot;George&quot;,
+          &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+          &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;2&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+          &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;3&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+          &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+          &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+          &quot;CITY&quot;: &quot;McFarland&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;4&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+          &quot;CITY&quot;: &quot;Windsor&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;5&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+          &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+          &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;6&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+          &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+          &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;7&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+          &quot;LAST_NAME&quot;: &quot;Black&quot;,
+          &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;8&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+          &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+          &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;9&quot;,
+          &quot;FIRST_NAME&quot;: &quot;David&quot;,
+          &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+          &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;10&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+          &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+          &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+          &quot;CITY&quot;: &quot;Waunakee&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;11&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;12&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        }
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220234.323157,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;12&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;before Customers restart&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794220242.213844,
+    &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+    &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;12&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;label&quot;: &quot;after Customers restart&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794220242.2816372,
+    &quot;case&quot;: &quot;customers_restart_direct_sql_persistence&quot;,
+    &quot;facts&quot;: {
+      &quot;before&quot;: [
+        {
+          &quot;ID&quot;: &quot;1&quot;,
+          &quot;FIRST_NAME&quot;: &quot;George&quot;,
+          &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+          &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;2&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+          &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;3&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+          &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+          &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+          &quot;CITY&quot;: &quot;McFarland&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;4&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+          &quot;CITY&quot;: &quot;Windsor&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;5&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+          &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+          &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;6&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+          &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+          &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;7&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+          &quot;LAST_NAME&quot;: &quot;Black&quot;,
+          &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;8&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+          &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+          &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;9&quot;,
+          &quot;FIRST_NAME&quot;: &quot;David&quot;,
+          &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+          &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;10&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+          &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+          &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+          &quot;CITY&quot;: &quot;Waunakee&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;11&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;12&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        }
+      ],
+      &quot;after&quot;: [
+        {
+          &quot;ID&quot;: &quot;1&quot;,
+          &quot;FIRST_NAME&quot;: &quot;George&quot;,
+          &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+          &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;2&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+          &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;3&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+          &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+          &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+          &quot;CITY&quot;: &quot;McFarland&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;4&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+          &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+          &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+          &quot;CITY&quot;: &quot;Windsor&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;5&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+          &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+          &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;6&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+          &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+          &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;7&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+          &quot;LAST_NAME&quot;: &quot;Black&quot;,
+          &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+          &quot;CITY&quot;: &quot;Monona&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;8&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+          &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+          &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;9&quot;,
+          &quot;FIRST_NAME&quot;: &quot;David&quot;,
+          &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+          &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+          &quot;CITY&quot;: &quot;Madison&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;10&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+          &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+          &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+          &quot;CITY&quot;: &quot;Waunakee&quot;,
+          &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;11&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        },
+        {
+          &quot;ID&quot;: &quot;12&quot;,
+          &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+          &quot;LAST_NAME&quot;: &quot;Research&quot;,
+          &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+          &quot;CITY&quot;: &quot;Testville&quot;,
+          &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+        }
+      ],
+      &quot;api_readback&quot;: {
+        &quot;address&quot;: &quot;34 Test Road&quot;,
+        &quot;city&quot;: &quot;Testville&quot;,
+        &quot;firstName&quot;: &quot;Ai1794220204&quot;,
+        &quot;id&quot;: 11,
+        &quot;lastName&quot;: &quot;Research&quot;,
+        &quot;pets&quot;: [],
+        &quot;telephone&quot;: &quot;1234567890&quot;
+      }
+    }
+  }
+]</pre></details></details></details><h3 id="petclinic-behavior">本轮 behavior 与状态证据</h3><p class="reading-note">展开一个场景，即可查看图、实际接口、数据库前后状态和测试代码。图中的箭头只表示客户端记录的请求顺序。</p><details class="case" data-model-source="0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba"><summary>本轮 behavior：模型工具写入与独立 SQL 回读</summary><p class="reading-note">场景 ID：<code>deepseek_tool_write_direct_sql</code>；来源：evidence/petclinic/20261109-182923-8ec0b/test-182923-d346</p><p><a href="models/ai-petclinic-deepseek_tool_write_direct_sql-test-182923-d346-p1.html">打开完整行为图</a></p><iframe data-source-sha256="0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba" loading="lazy" title="deepseek_tool_write_direct_sql" src="models/ai-petclinic-deepseek_tool_write_direct_sql-test-182923-d346-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:28084/chatclient</td><td>200</td><td><a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json">/1</a></td></tr><tr><td>GET http://127.0.0.1:28080/api/customer/owners/11</td><td>200</td><td><a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json">/3</a></td></tr></tbody></table></div><p><a href="models/petclinic/20261109-182923-8ec0b/test-182923-d346/deepseek_tool_write_direct_sql/behavior.sysml">SysML 模型</a> · <a href="models/petclinic/20261109-182923-8ec0b/test-182923-d346/deepseek_tool_write_direct_sql/behavior.json">模型 JSON</a> · <a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>5e14ae3f8947b8a811da5320bec2c9a238dbcd8d6850de41f52197332c73bf24</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/4&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;api_readback&quot;: {
+      &quot;address&quot;: &quot;34 Test Road&quot;,
+      &quot;city&quot;: &quot;Testville&quot;,
+      &quot;firstName&quot;: &quot;Ai1794220204&quot;,
+      &quot;id&quot;: 11,
+      &quot;lastName&quot;: &quot;Research&quot;,
+      &quot;pets&quot;: [],
+      &quot;telephone&quot;: &quot;1234567890&quot;
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/0&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794220204.367048,
+        &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+        &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;ID&quot;: &quot;1&quot;,
+            &quot;FIRST_NAME&quot;: &quot;George&quot;,
+            &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+            &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;2&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+            &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;3&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+            &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+            &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+            &quot;CITY&quot;: &quot;McFarland&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;4&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+            &quot;CITY&quot;: &quot;Windsor&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;5&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+            &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+            &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;6&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+            &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+            &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;7&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+            &quot;LAST_NAME&quot;: &quot;Black&quot;,
+            &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;8&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+            &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+            &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;9&quot;,
+            &quot;FIRST_NAME&quot;: &quot;David&quot;,
+            &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+            &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;10&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+            &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+            &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+            &quot;CITY&quot;: &quot;Waunakee&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;before AI write&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/2&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794220207.493093,
+        &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+        &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;ID&quot;: &quot;1&quot;,
+            &quot;FIRST_NAME&quot;: &quot;George&quot;,
+            &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+            &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;2&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+            &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;3&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+            &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+            &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+            &quot;CITY&quot;: &quot;McFarland&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;4&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+            &quot;CITY&quot;: &quot;Windsor&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;5&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+            &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+            &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;6&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+            &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+            &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;7&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+            &quot;LAST_NAME&quot;: &quot;Black&quot;,
+            &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;8&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+            &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+            &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;9&quot;,
+            &quot;FIRST_NAME&quot;: &quot;David&quot;,
+            &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+            &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;10&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+            &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+            &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+            &quot;CITY&quot;: &quot;Waunakee&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;11&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;after AI write&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba"><summary>本轮 behavior：模型鉴权失败无写入，恢复后成功</summary><p class="reading-note">场景 ID：<code>provider_failure_no_write_and_recovery</code>；来源：evidence/petclinic/20261109-182923-8ec0b/test-182923-d346</p><p><a href="models/ai-petclinic-provider_failure_no_write_and_recovery-test-182923-d346-p1.html">打开完整行为图</a></p><iframe data-source-sha256="0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba" loading="lazy" title="provider_failure_no_write_and_recovery" src="models/ai-petclinic-provider_failure_no_write_and_recovery-test-182923-d346-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:28084/chatclient</td><td>200</td><td><a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json">/7</a></td></tr><tr><td>POST http://127.0.0.1:28084/chatclient</td><td>200</td><td><a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json">/11</a></td></tr></tbody></table></div><p><a href="models/petclinic/20261109-182923-8ec0b/test-182923-d346/provider_failure_no_write_and_recovery/behavior.sysml">SysML 模型</a> · <a href="models/petclinic/20261109-182923-8ec0b/test-182923-d346/provider_failure_no_write_and_recovery/behavior.json">模型 JSON</a> · <a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>5e14ae3f8947b8a811da5320bec2c9a238dbcd8d6850de41f52197332c73bf24</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/13&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;failed_http_status&quot;: 200,
+    &quot;before&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;failed_after&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;recovered&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;12&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ]
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/5&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;fault_injection&quot;,
+        &quot;time&quot;: 1794220207.52033,
+        &quot;service&quot;: &quot;genai-provider-auth&quot;,
+        &quot;action&quot;: &quot;restart with rejected local relay credential&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/6&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794220219.443328,
+        &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+        &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;ID&quot;: &quot;1&quot;,
+            &quot;FIRST_NAME&quot;: &quot;George&quot;,
+            &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+            &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;2&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+            &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;3&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+            &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+            &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+            &quot;CITY&quot;: &quot;McFarland&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;4&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+            &quot;CITY&quot;: &quot;Windsor&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;5&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+            &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+            &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;6&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+            &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+            &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;7&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+            &quot;LAST_NAME&quot;: &quot;Black&quot;,
+            &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;8&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+            &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+            &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;9&quot;,
+            &quot;FIRST_NAME&quot;: &quot;David&quot;,
+            &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+            &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;10&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+            &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+            &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+            &quot;CITY&quot;: &quot;Waunakee&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;11&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;before rejected model call&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/8&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794220219.85864,
+        &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+        &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;ID&quot;: &quot;1&quot;,
+            &quot;FIRST_NAME&quot;: &quot;George&quot;,
+            &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+            &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;2&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+            &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;3&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+            &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+            &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+            &quot;CITY&quot;: &quot;McFarland&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;4&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+            &quot;CITY&quot;: &quot;Windsor&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;5&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+            &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+            &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;6&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+            &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+            &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;7&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+            &quot;LAST_NAME&quot;: &quot;Black&quot;,
+            &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;8&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+            &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+            &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;9&quot;,
+            &quot;FIRST_NAME&quot;: &quot;David&quot;,
+            &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+            &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;10&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+            &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+            &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+            &quot;CITY&quot;: &quot;Waunakee&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;11&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;after rejected model call&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/9&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;observed_defect&quot;,
+        &quot;time&quot;: 1794220219.859154,
+        &quot;description&quot;: &quot;Original controller converts provider error into HTTP 200 text&quot;,
+        &quot;status&quot;: 200
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/10&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;recovery&quot;,
+        &quot;time&quot;: 1794220231.3226051,
+        &quot;service&quot;: &quot;genai-provider-auth&quot;,
+        &quot;action&quot;: &quot;restore valid relay credential&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/12&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794220233.974228,
+        &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+        &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;ID&quot;: &quot;1&quot;,
+            &quot;FIRST_NAME&quot;: &quot;George&quot;,
+            &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+            &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;2&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+            &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;3&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+            &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+            &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+            &quot;CITY&quot;: &quot;McFarland&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;4&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+            &quot;CITY&quot;: &quot;Windsor&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;5&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+            &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+            &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;6&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+            &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+            &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;7&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+            &quot;LAST_NAME&quot;: &quot;Black&quot;,
+            &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;8&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+            &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+            &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;9&quot;,
+            &quot;FIRST_NAME&quot;: &quot;David&quot;,
+            &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+            &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;10&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+            &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+            &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+            &quot;CITY&quot;: &quot;Waunakee&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;11&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;12&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;after recovery&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba"><summary>本轮 behavior：Customers 重启后的 SQL 状态回读</summary><p class="reading-note">场景 ID：<code>customers_restart_direct_sql_persistence</code>；来源：evidence/petclinic/20261109-182923-8ec0b/test-182923-d346</p><p><a href="models/ai-petclinic-customers_restart_direct_sql_persistence-test-182923-d346-p1.html">打开完整行为图</a></p><iframe data-source-sha256="0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba" loading="lazy" title="customers_restart_direct_sql_persistence" src="models/ai-petclinic-customers_restart_direct_sql_persistence-test-182923-d346-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:28081/owners/11</td><td>200</td><td><a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json">/16</a></td></tr></tbody></table></div><p><a href="models/petclinic/20261109-182923-8ec0b/test-182923-d346/customers_restart_direct_sql_persistence/behavior.sysml">SysML 模型</a> · <a href="models/petclinic/20261109-182923-8ec0b/test-182923-d346/customers_restart_direct_sql_persistence/behavior.json">模型 JSON</a> · <a href="evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/executed-test.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>5e14ae3f8947b8a811da5320bec2c9a238dbcd8d6850de41f52197332c73bf24</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/17&quot;,
+  &quot;database_evidence_scope&quot;: &quot;direct database/store snapshots; actual engine and query recorded per event&quot;,
+  &quot;facts&quot;: {
+    &quot;before&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;12&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;after&quot;: [
+      {
+        &quot;ID&quot;: &quot;1&quot;,
+        &quot;FIRST_NAME&quot;: &quot;George&quot;,
+        &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+        &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;2&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+        &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;3&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+        &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+        &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+        &quot;CITY&quot;: &quot;McFarland&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;4&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+        &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+        &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+        &quot;CITY&quot;: &quot;Windsor&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;5&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+        &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+        &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;6&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+        &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+        &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;7&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+        &quot;LAST_NAME&quot;: &quot;Black&quot;,
+        &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+        &quot;CITY&quot;: &quot;Monona&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;8&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+        &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+        &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;9&quot;,
+        &quot;FIRST_NAME&quot;: &quot;David&quot;,
+        &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+        &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+        &quot;CITY&quot;: &quot;Madison&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;10&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+        &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+        &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+        &quot;CITY&quot;: &quot;Waunakee&quot;,
+        &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;11&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      },
+      {
+        &quot;ID&quot;: &quot;12&quot;,
+        &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+        &quot;LAST_NAME&quot;: &quot;Research&quot;,
+        &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+        &quot;CITY&quot;: &quot;Testville&quot;,
+        &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+      }
+    ],
+    &quot;api_readback&quot;: {
+      &quot;address&quot;: &quot;34 Test Road&quot;,
+      &quot;city&quot;: &quot;Testville&quot;,
+      &quot;firstName&quot;: &quot;Ai1794220204&quot;,
+      &quot;id&quot;: 11,
+      &quot;lastName&quot;: &quot;Research&quot;,
+      &quot;pets&quot;: [],
+      &quot;telephone&quot;: &quot;1234567890&quot;
+    }
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/14&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794220234.323157,
+        &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+        &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;ID&quot;: &quot;1&quot;,
+            &quot;FIRST_NAME&quot;: &quot;George&quot;,
+            &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+            &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;2&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+            &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;3&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+            &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+            &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+            &quot;CITY&quot;: &quot;McFarland&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;4&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+            &quot;CITY&quot;: &quot;Windsor&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;5&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+            &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+            &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;6&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+            &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+            &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;7&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+            &quot;LAST_NAME&quot;: &quot;Black&quot;,
+            &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;8&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+            &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+            &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;9&quot;,
+            &quot;FIRST_NAME&quot;: &quot;David&quot;,
+            &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+            &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;10&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+            &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+            &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+            &quot;CITY&quot;: &quot;Waunakee&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;11&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;12&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;before Customers restart&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/15&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794220242.213844,
+        &quot;database&quot;: &quot;HSQLDB 2.7.3 persistent file via TCP&quot;,
+        &quot;query&quot;: &quot;SELECT * FROM owners ORDER BY id&quot;,
+        &quot;rows&quot;: [
+          {
+            &quot;ID&quot;: &quot;1&quot;,
+            &quot;FIRST_NAME&quot;: &quot;George&quot;,
+            &quot;LAST_NAME&quot;: &quot;Franklin&quot;,
+            &quot;ADDRESS&quot;: &quot;110 W. Liberty St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551023&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;2&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Betty&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;638 Cardinal Ave.&quot;,
+            &quot;CITY&quot;: &quot;Sun Prairie&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085551749&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;3&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Eduardo&quot;,
+            &quot;LAST_NAME&quot;: &quot;Rodriquez&quot;,
+            &quot;ADDRESS&quot;: &quot;2693 Commerce St.&quot;,
+            &quot;CITY&quot;: &quot;McFarland&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085558763&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;4&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Harold&quot;,
+            &quot;LAST_NAME&quot;: &quot;Davis&quot;,
+            &quot;ADDRESS&quot;: &quot;563 Friendly St.&quot;,
+            &quot;CITY&quot;: &quot;Windsor&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085553198&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;5&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Peter&quot;,
+            &quot;LAST_NAME&quot;: &quot;McTavish&quot;,
+            &quot;ADDRESS&quot;: &quot;2387 S. Fair Way&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552765&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;6&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jean&quot;,
+            &quot;LAST_NAME&quot;: &quot;Coleman&quot;,
+            &quot;ADDRESS&quot;: &quot;105 N. Lake St.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085552654&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;7&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Jeff&quot;,
+            &quot;LAST_NAME&quot;: &quot;Black&quot;,
+            &quot;ADDRESS&quot;: &quot;1450 Oak Blvd.&quot;,
+            &quot;CITY&quot;: &quot;Monona&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555387&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;8&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Maria&quot;,
+            &quot;LAST_NAME&quot;: &quot;Escobito&quot;,
+            &quot;ADDRESS&quot;: &quot;345 Maple St.&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085557683&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;9&quot;,
+            &quot;FIRST_NAME&quot;: &quot;David&quot;,
+            &quot;LAST_NAME&quot;: &quot;Schroeder&quot;,
+            &quot;ADDRESS&quot;: &quot;2749 Blackhawk Trail&quot;,
+            &quot;CITY&quot;: &quot;Madison&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085559435&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;10&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Carlos&quot;,
+            &quot;LAST_NAME&quot;: &quot;Estaban&quot;,
+            &quot;ADDRESS&quot;: &quot;2335 Independence La.&quot;,
+            &quot;CITY&quot;: &quot;Waunakee&quot;,
+            &quot;TELEPHONE&quot;: &quot;6085555487&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;11&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Ai1794220204&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          },
+          {
+            &quot;ID&quot;: &quot;12&quot;,
+            &quot;FIRST_NAME&quot;: &quot;Retry1794220231&quot;,
+            &quot;LAST_NAME&quot;: &quot;Research&quot;,
+            &quot;ADDRESS&quot;: &quot;34 Test Road&quot;,
+            &quot;CITY&quot;: &quot;Testville&quot;,
+            &quot;TELEPHONE&quot;: &quot;1234567890&quot;
+          }
+        ],
+        &quot;label&quot;: &quot;after Customers restart&quot;
+      }
+    }
+  ]
+}</pre></details></section><nav class="pager" aria-label="翻页"><a rel="prev" href="report-statistics.html">上一页：规模与接口统计</a><span class="page-count">3 / 14</span><a class="next" rel="next" href="report-quarkus.html">下一页：Quarkus Super Heroes</a></nav><nav class="page-numbers" aria-label="按页码跳转"><a href="report.html" aria-label="第 1 页：概览与取舍">1</a><a href="report-statistics.html" aria-label="第 2 页：规模与接口统计">2</a><a href="report-petclinic.html" aria-label="第 3 页：Spring Petclinic Microservices" aria-current="page">3</a><a href="report-quarkus.html" aria-label="第 4 页：Quarkus Super Heroes">4</a><a href="report-banking.html" aria-label="第 5 页：Online Banking">5</a><a href="report-eshop.html" aria-label="第 6 页：eShop">6</a><a href="report-otel.html" aria-label="第 7 页：Astronomy Shop">7</a><a href="report-aks-store.html" aria-label="第 8 页：AKS Store">8</a><a href="report-onyx.html" aria-label="第 9 页：Onyx">9</a><a href="report-weknora.html" aria-label="第 10 页：WeKnora">10</a><a href="report-wrenai.html" aria-label="第 11 页：WrenAI">11</a><a href="report-immich.html" aria-label="第 12 页：Immich">12</a><a href="report-findings.html" aria-label="第 13 页：问题与未验收部分">13</a><a href="report-reproduce.html" aria-label="第 14 页：清理与复现">14</a></nav><footer>实测截至 2026-11-09。排版更新：2026-11-09 19:56 CST。结论仅适用于记录中的版本和场景。</footer></main></div></body></html>

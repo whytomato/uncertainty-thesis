@@ -1,0 +1,32 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title quarkus｜业务状态机
+hide empty description
+state "当前角色战斗数 = 0\n当前战斗存在 = 否\n上次操作输出：\nhttp_status = 200\n(s0)" as s0
+state "当前角色战斗数 = 1\n当前战斗存在 = 是\n上次操作输出：\nhttp_status = 200\nKafka 消息 ID 一致 = 是\n统计中可见战斗结果 = 是\n(s1)" as s1
+state "当前角色战斗数 = 1\n当前战斗存在 = 是\n上次操作输出：\nhttp_status = 200\n(s2)" as s2
+state "当前角色战斗数 = 1\n当前战斗存在 = 是\n上次操作输出：\nhttp_status = 200\n叙述含败者 = 是\n段落数符合契约 = 是\n叙述含胜者 = 是\n(s3)" as s3
+state "当前角色战斗数 = 2+\n当前战斗存在 = 是\n上次操作输出：\nhttp_status = 200\nKafka 消息 ID 一致 = 是\n统计中可见战斗结果 = 是\n(s4)" as s4
+state "当前角色战斗数 = 2+\n当前战斗存在 = 是\n上次操作输出：\nhttp_status = 200\n(s5)" as s5
+state "当前角色战斗数 = 2+\n当前战斗存在 = 是\n上次操作输出：\nhttp_status = 200\n叙述含败者 = 是\n段落数符合契约 = 是\n叙述含胜者 = 是\n(s6)" as s6
+[*] --> s0
+s0 --> s1 : 战斗并核验消息和统计
+s1 --> s2 : 独立状态回读
+s2 --> s3 : 生成战斗叙述
+s2 --> s4 : 战斗并核验消息和统计
+s3 --> s2 : 独立状态回读
+s4 --> s5 : 独立状态回读
+s5 --> s6 : 生成战斗叙述
+s6 --> s5 : 独立状态回读
+legend bottom
+图中显示 8 条改变状态的转移；全部 9 条转移见表。
+状态与转移来自冻结模型。Moore 节点含上次输出，不等同于内部实体状态。
+缺少边表示未知；没有补边或默认成功。
+endlegend
+@enduml

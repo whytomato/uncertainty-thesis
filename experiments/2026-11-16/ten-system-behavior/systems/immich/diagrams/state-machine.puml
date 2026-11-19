@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title immich｜业务状态机
+hide empty description
+state "当前资产关联相册 = 否\n资产状态 = 无\n当前资产向量已保存 = 否\n当前资产存在 = 否\n资产在回收站 = 否\n(s0)" as s0
+state "当前资产关联相册 = 否\n资产状态 = active\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 否\n上次操作输出：\n上传结果 = created\n(s1)" as s1
+state "当前资产关联相册 = 否\n资产状态 = active\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 否\n(s2)" as s2
+state "当前资产关联相册 = 否\n资产状态 = active\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 否\n上次操作输出：\n上传结果 = duplicate\n(s3)" as s3
+state "当前资产关联相册 = 是\n资产状态 = active\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 否\n(s4)" as s4
+state "当前资产关联相册 = 否\n资产状态 = active\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 否\n上次操作输出：\n搜索返回当前资产 = 是\n(s5)" as s5
+state "当前资产关联相册 = 否\n资产状态 = trashed\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 是\n(s6)" as s6
+state "当前资产关联相册 = 是\n资产状态 = active\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 否\n上次操作输出：\n搜索返回当前资产 = 是\n(s7)" as s7
+state "当前资产关联相册 = 否\n资产状态 = trashed\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 是\n上次操作输出：\n搜索返回当前资产 = 否\n(s8)" as s8
+state "当前资产关联相册 = 是\n资产状态 = trashed\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 是\n(s9)" as s9
+state "当前资产关联相册 = 是\n资产状态 = active\n当前资产向量已保存 = 是\n当前资产存在 = 是\n资产在回收站 = 否\n上次操作输出：\n原文件字节一致 = 是\n(s10)" as s10
+[*] --> s0
+s0 --> s1 : 上传并等待处理完成
+s1 --> s2 : 独立状态回读
+s2 --> s3 : 重复上传相同文件
+s2 --> s4 : 加入相册
+s2 --> s5 : 语义搜索
+s2 --> s6 : 移入回收站
+s3 --> s2 : 独立状态回读
+s4 --> s2 : 移出相册
+s4 --> s7 : 语义搜索
+s4 --> s9 : 移入回收站
+s4 --> s10 : 下载原图并核验字节
+s5 --> s2 : 独立状态回读
+s6 --> s8 : 语义搜索
+s6 --> s2 : 恢复资产
+s7 --> s4 : 独立状态回读
+s8 --> s6 : 独立状态回读
+s9 --> s4 : 恢复资产
+s10 --> s4 : 独立状态回读
+legend bottom
+图中显示 18 条改变状态的转移；全部 23 条转移见表。
+状态与转移来自冻结模型。Moore 节点含上次输出，不等同于内部实体状态。
+缺少边表示未知；没有补边或默认成功。
+endlegend
+@enduml

@@ -1,0 +1,118 @@
+{
+  "system": "quarkus",
+  "model_sha256": "1dd3016a2055108f96de83f1d558a767093e0d754bd4a64f0f4c1ed1074f000c",
+  "transitions": 9,
+  "activity_nodes": 14,
+  "activity_flows": 15,
+  "undefined_state_input_pairs": [
+    {
+      "state": "s0",
+      "input": "narrate"
+    },
+    {
+      "state": "s1",
+      "input": "fight"
+    },
+    {
+      "state": "s1",
+      "input": "narrate"
+    },
+    {
+      "state": "s2",
+      "input": "observe"
+    },
+    {
+      "state": "s3",
+      "input": "fight"
+    },
+    {
+      "state": "s3",
+      "input": "narrate"
+    },
+    {
+      "state": "s4",
+      "input": "fight"
+    },
+    {
+      "state": "s4",
+      "input": "narrate"
+    },
+    {
+      "state": "s5",
+      "input": "fight"
+    },
+    {
+      "state": "s5",
+      "input": "observe"
+    },
+    {
+      "state": "s6",
+      "input": "fight"
+    },
+    {
+      "state": "s6",
+      "input": "narrate"
+    }
+  ],
+  "pair_coverage": {
+    "possible_in_model": 12,
+    "training": 11,
+    "validation": 12,
+    "observed_either": 12,
+    "not_seen_in_validation": []
+  },
+  "replayed_sequences": {
+    "training": 4,
+    "validation": 8
+  },
+  "replayed_steps": {
+    "training": 32,
+    "validation": 144
+  },
+  "raw_event_types": {
+    "http": 140,
+    "database_read": 200,
+    "message_read": 22,
+    "websocket_read": 44
+  },
+  "sources": [
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/quarkus/evidence/20261117-185100/model-v1/model.json",
+      "sha256": "1dd3016a2055108f96de83f1d558a767093e0d754bd4a64f0f4c1ed1074f000c"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/quarkus/evidence/20261117-185100/queries.jsonl",
+      "sha256": "1d2a6a7058a2cb829d898a24b45fc5b5360ddf174b6ff6480409193b6a3e8442"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/quarkus/evidence/20261117-185100/events.jsonl",
+      "sha256": "fa23023ca25382723693a6ad7aacdc427b5233df8dfebb510c7a6bd82ed1df5a"
+    }
+  ],
+  "activity_json_sha256": "9de7710d6ac9102cf47e0d592a644080c7203259226a1ea7f9c93c94b2e68bc5",
+  "internal_workflow_complete": false,
+  "translation": "exact finite-state to reactive activity translation; overview is hierarchical, not a mined test trace",
+  "live_retest_this_revision": false,
+  "business_view_states": 3,
+  "business_view_transitions": 4,
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 5,
+    "original_states": 7,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  },
+  "business_pair_coverage": {
+    "ignored_reads": [
+      "observe"
+    ],
+    "possible_in_model": 6,
+    "training": 5,
+    "validation": 6,
+    "observed_either": 6,
+    "not_seen_in_validation": [],
+    "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "agent_downstream_failure_no_write_and_recovery",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-191155-0ce5/events.json",
+  "evidence_sha256": "d728038bd1bd87396c433c313ee1a6bac78a651f236b339bce5c74fb8354e9fd",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47410/prompt",
+      "status": 200,
+      "evidence_pointer": "/12",
+      "request_sha256": "0607fea72a3a6c7212936133f8a58a8f12e482303f13128b2ebe27af5022decf",
+      "response_sha256": "c2323a8f0b909e2789122b3ea64698309ccadebf5d84070ffa84f9ad6286a5b2",
+      "start": 1794222731.0017018,
+      "end": 1794222879.350079
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47410/prompt",
+      "status": 200,
+      "evidence_pointer": "/15",
+      "request_sha256": "9151873cce8bbb0e468722e5e15893bbb67237a4e70184772d38e355ef9bcc00",
+      "response_sha256": "0beb724a14a26d066e374143f516c9d8db6957b181be7fd40b886c86c53c1abc",
+      "start": 1794222884.486145,
+      "end": 1794223022.373176
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200/api/cart?sessionId=agent-115c4bbc71d6480ba72804f4f0298ce2&currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/16",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "9540b7a08b8d020c6060e609f89b9bd5e02e5a7a6d6eee835d2c394d2681c259",
+      "start": 1794223022.375333,
+      "end": 1794223022.392189
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

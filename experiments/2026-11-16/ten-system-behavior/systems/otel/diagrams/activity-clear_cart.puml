@@ -1,0 +1,41 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title otel｜清空购物车（单次操作）
+start
+note right
+适用范围：仅包含下列已验证的模型状态。
+未列出的状态与操作组合不在本图范围内。
+条件表示操作前的观测，不代表源码内部判断。
+end note
+:清空购物车;
+note right
+前置观测（模型状态 s0 / s1 / s5）：
+购物车商品数 = 0
+购物车内用户标识 = empty
+已入账订单数 = 0
+购物车商品数 = 1
+购物车内用户标识 = selected
+已入账订单数 = 0
+购物车商品数 = 2+
+购物车内用户标识 = selected
+已入账订单数 = 0
+操作结果：
+购物车商品数 = 0
+购物车内用户标识 = empty
+已入账订单数 = 0
+HTTP 状态 = 204
+后继模型状态：s2
+end note
+stop
+note right
+结束节点表示这一次操作结束，
+不表示订单、照片或其他业务对象进入终态。
+分支及结果均有训练记录和独立验证记录。
+end note
+@enduml

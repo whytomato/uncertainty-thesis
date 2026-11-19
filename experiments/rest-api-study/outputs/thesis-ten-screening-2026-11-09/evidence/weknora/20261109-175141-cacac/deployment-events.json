@@ -1,0 +1,576 @@
+[
+  {
+    "kind": "image",
+    "time": 1794218080.8347409,
+    "ref": "paradedb/paradedb:v0.25.11-pg17",
+    "id": "sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95",
+    "digests": [
+      "paradedb/paradedb@sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "maintainer": "ParadeDB - https://paradedb.com",
+      "org.opencontainers.image.description": "Search without a second system. One Postgres for your application data, full-text search, vector retrieval, and aggregations.",
+      "org.opencontainers.image.source": "https://github.com/paradedb/paradedb"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794218080.977731,
+    "role": "db",
+    "id": "26705dd33ce46f13723feed27b54487b7c5b5c14da7336be9477fb27d94042bd",
+    "ref": "paradedb/paradedb:v0.25.11-pg17",
+    "image_id": "sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95",
+    "environment": {
+      "POSTGRES_USER": "postgres",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "weknora"
+    },
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-weknora-20261109-175141-cacac-postgres": {
+        "bind": "/var/lib/postgresql/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794218083.0595992,
+    "role": "db",
+    "command": [
+      "pg_isready",
+      "-U",
+      "postgres",
+      "-d",
+      "weknora"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794218110.46272,
+    "ref": "redis:7.0-alpine",
+    "id": "sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2",
+    "digests": [
+      "redis@sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794218110.6216419,
+    "role": "cache",
+    "id": "bae86a6581843fd10aef490e4ffd77639cf4d40d6434687093624f6586365388",
+    "ref": "redis:7.0-alpine",
+    "image_id": "sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2",
+    "environment": {},
+    "command": [
+      "redis-server",
+      "--appendonly",
+      "yes",
+      "--requirepass",
+      "ResearchCache2026Local"
+    ],
+    "port": null,
+    "volumes": {
+      "ai-weknora-20261109-175141-cacac-redis": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794218110.645347,
+    "ref": "wechatopenai/weknora-docreader:v0.9.0",
+    "id": "sha256:8c71ec3cc2e291829c3938d2c7dc5f921c1d10551c8774bf844c83bc4aa3cb84",
+    "digests": [
+      "wechatopenai/weknora-docreader@sha256:8c71ec3cc2e291829c3938d2c7dc5f921c1d10551c8774bf844c83bc4aa3cb84"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-10-29T07:04:02.842Z",
+      "org.opencontainers.image.description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7",
+      "org.opencontainers.image.source": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.title": "WeKnora",
+      "org.opencontainers.image.url": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.version": "v0.9.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794218110.766599,
+    "role": "docreader",
+    "id": "480e0b6b69ccfd644cf451e9ab8b6b30d3761f0d5e1cd47eb849abfa3075312d",
+    "ref": "wechatopenai/weknora-docreader:v0.9.0",
+    "image_id": "sha256:8c71ec3cc2e291829c3938d2c7dc5f921c1d10551c8774bf844c83bc4aa3cb84",
+    "environment": {
+      "DOCREADER_IMAGE_OUTPUT_DIR": "/tmp/docreader",
+      "LOG_LEVEL": "info"
+    },
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-weknora-20261109-175141-cacac-docreader-tmp": {
+        "bind": "/tmp/docreader",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794218110.7834408,
+    "ref": "wechatopenai/weknora-app:v0.9.0",
+    "id": "sha256:25b20959b7456f7842ef55ed4feff3694dbd0c6f8af4117c1fb3c5dec6bdf14d",
+    "digests": [
+      "wechatopenai/weknora-app@sha256:25b20959b7456f7842ef55ed4feff3694dbd0c6f8af4117c1fb3c5dec6bdf14d"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-10-29T06:59:35.178Z",
+      "org.opencontainers.image.description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7",
+      "org.opencontainers.image.source": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.title": "WeKnora",
+      "org.opencontainers.image.url": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.version": "v0.9.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794218110.970942,
+    "role": "api",
+    "id": "0536c8185adb0bf9d588ed8b3140f5739d1ca67016093568f05d09d915502a69",
+    "ref": "wechatopenai/weknora-app:v0.9.0",
+    "image_id": "sha256:25b20959b7456f7842ef55ed4feff3694dbd0c6f8af4117c1fb3c5dec6bdf14d",
+    "environment": {
+      "GIN_MODE": "release",
+      "LOG_LEVEL": "info",
+      "DB_DRIVER": "postgres",
+      "DB_HOST": "postgres",
+      "DB_PORT": "5432",
+      "DB_USER": "postgres",
+      "DB_PASSWORD": "[REDACTED]",
+      "DB_NAME": "weknora",
+      "RETRIEVE_DRIVER": "postgres",
+      "REDIS_ADDR": "redis:6379",
+      "REDIS_PASSWORD": "[REDACTED]",
+      "REDIS_DB": "0",
+      "STORAGE_TYPE": "local",
+      "LOCAL_STORAGE_BASE_DIR": "/data/files",
+      "DOCREADER_ADDR": "docreader:50051",
+      "DOCREADER_TRANSPORT": "grpc",
+      "JWT_SECRET": "[REDACTED]",
+      "OLLAMA_BASE_URL": "http://192.168.5.2:47191",
+      "SSRF_WHITELIST": "192.168.5.2",
+      "AUTO_MIGRATE": "true",
+      "WEKNORA_SANDBOX_DOCKER_ENABLED": "false",
+      "LLM_DEBUG_LOG": "false"
+    },
+    "command": null,
+    "port": [
+      47201,
+      8080
+    ],
+    "volumes": {
+      "ai-weknora-20261109-175141-cacac-files": {
+        "bind": "/data/files",
+        "mode": "rw"
+      },
+      "ai-weknora-20261109-175141-cacac-docreader-tmp": {
+        "bind": "/tmp/docreader",
+        "mode": "ro"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794218113.0910609,
+    "role": "api",
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:8080/health"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794218113.119484,
+    "ref": "wechatopenai/weknora-ui:v0.9.0",
+    "id": "sha256:df26705d866997db07f3da78dabedc4f594b383566a3996810c166a5c6bee393",
+    "digests": [
+      "wechatopenai/weknora-ui@sha256:df26705d866997db07f3da78dabedc4f594b383566a3996810c166a5c6bee393"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+      "org.opencontainers.image.created": "2026-10-29T06:59:36.828Z",
+      "org.opencontainers.image.description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7",
+      "org.opencontainers.image.source": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.title": "WeKnora",
+      "org.opencontainers.image.url": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.version": "v0.9.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794218113.354775,
+    "role": "web",
+    "id": "c68ad0b9c61801dc6e399c8256dfdddfe1a93a12acb375090d886a6a09e9ba68",
+    "ref": "wechatopenai/weknora-ui:v0.9.0",
+    "image_id": "sha256:df26705d866997db07f3da78dabedc4f594b383566a3996810c166a5c6bee393",
+    "environment": {
+      "APP_HOST": "app",
+      "APP_PORT": "8080"
+    },
+    "command": null,
+    "port": [
+      47202,
+      80
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "deployed",
+    "time": 1794218113.355263,
+    "scope": "native app, frontend, docreader gRPC, ParadeDB PostgreSQL+vectors, Redis task queue, local persistent file volume, real external chat and local embeddings"
+  },
+  {
+    "kind": "readiness",
+    "time": 1794218150.8931332,
+    "role": "db",
+    "command": [
+      "pg_isready",
+      "-U",
+      "postgres",
+      "-d",
+      "weknora"
+    ]
+  },
+  {
+    "kind": "readiness",
+    "time": 1794218153.177974,
+    "role": "api",
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:8080/health"
+    ]
+  },
+  {
+    "kind": "web_readback",
+    "time": 1794218575.2162519,
+    "url": "http://127.0.0.1:47202/",
+    "status": 200,
+    "bytes": 4657,
+    "sha256": "8f3fb6882f878e6f45c5c92665a00a180875bcfcd33e1918b7bc5611eb101e8e"
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794218576.1126678,
+    "errors": [],
+    "preserved_volumes": [
+      "ai-weknora-20261109-175141-cacac-postgres",
+      "ai-weknora-20261109-175141-cacac-redis",
+      "ai-weknora-20261109-175141-cacac-docreader-tmp",
+      "ai-weknora-20261109-175141-cacac-files"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794218920.63861,
+    "ref": "paradedb/paradedb:v0.25.11-pg17",
+    "id": "sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95",
+    "digests": [
+      "paradedb/paradedb@sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "maintainer": "ParadeDB - https://paradedb.com",
+      "org.opencontainers.image.description": "Search without a second system. One Postgres for your application data, full-text search, vector retrieval, and aggregations.",
+      "org.opencontainers.image.source": "https://github.com/paradedb/paradedb"
+    }
+  },
+  {
+    "kind": "resume_preserved_volumes",
+    "time": 1794218943.506829,
+    "volumes": [
+      "ai-weknora-20261109-175141-cacac-postgres",
+      "ai-weknora-20261109-175141-cacac-redis",
+      "ai-weknora-20261109-175141-cacac-docreader-tmp",
+      "ai-weknora-20261109-175141-cacac-files"
+    ],
+    "network": "a9ca82c31050950332db71ec0a3b087192093fdf3615597541595ca4de498b85"
+  },
+  {
+    "kind": "image",
+    "time": 1794218943.523626,
+    "ref": "paradedb/paradedb:v0.25.11-pg17",
+    "id": "sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95",
+    "digests": [
+      "paradedb/paradedb@sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "maintainer": "ParadeDB - https://paradedb.com",
+      "org.opencontainers.image.description": "Search without a second system. One Postgres for your application data, full-text search, vector retrieval, and aggregations.",
+      "org.opencontainers.image.source": "https://github.com/paradedb/paradedb"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794218943.656317,
+    "role": "db",
+    "id": "429d71e3d645eb15a3d870ebb64e243c65e9a23d1a0162563fbc77949de63daf",
+    "ref": "paradedb/paradedb:v0.25.11-pg17",
+    "image_id": "sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95",
+    "environment": {
+      "POSTGRES_USER": "postgres",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "weknora"
+    },
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-weknora-20261109-175141-cacac-postgres": {
+        "bind": "/var/lib/postgresql/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794218945.7288861,
+    "role": "db",
+    "command": [
+      "pg_isready",
+      "-U",
+      "postgres",
+      "-d",
+      "weknora"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794218945.7453172,
+    "ref": "redis:7.0-alpine",
+    "id": "sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2",
+    "digests": [
+      "redis@sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794218945.861496,
+    "role": "cache",
+    "id": "b8efc7a224bc7de05fe992b7cf25f80cbbc78adb9726f99d429f358450b93f94",
+    "ref": "redis:7.0-alpine",
+    "image_id": "sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2",
+    "environment": {},
+    "command": [
+      "redis-server",
+      "--appendonly",
+      "yes",
+      "--requirepass",
+      "ResearchCache2026Local"
+    ],
+    "port": null,
+    "volumes": {
+      "ai-weknora-20261109-175141-cacac-redis": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794218945.891118,
+    "ref": "wechatopenai/weknora-docreader:v0.9.0",
+    "id": "sha256:8c71ec3cc2e291829c3938d2c7dc5f921c1d10551c8774bf844c83bc4aa3cb84",
+    "digests": [
+      "wechatopenai/weknora-docreader@sha256:8c71ec3cc2e291829c3938d2c7dc5f921c1d10551c8774bf844c83bc4aa3cb84"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-10-29T07:04:02.842Z",
+      "org.opencontainers.image.description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7",
+      "org.opencontainers.image.source": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.title": "WeKnora",
+      "org.opencontainers.image.url": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.version": "v0.9.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794218946.002601,
+    "role": "docreader",
+    "id": "dcec83a38ddabad71dcb4214bed7d4ebc1cb7ccffb6e8620c6c1e2f5b641c7c0",
+    "ref": "wechatopenai/weknora-docreader:v0.9.0",
+    "image_id": "sha256:8c71ec3cc2e291829c3938d2c7dc5f921c1d10551c8774bf844c83bc4aa3cb84",
+    "environment": {
+      "DOCREADER_IMAGE_OUTPUT_DIR": "/tmp/docreader",
+      "LOG_LEVEL": "info"
+    },
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-weknora-20261109-175141-cacac-docreader-tmp": {
+        "bind": "/tmp/docreader",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794218946.017138,
+    "ref": "wechatopenai/weknora-app:v0.9.0",
+    "id": "sha256:25b20959b7456f7842ef55ed4feff3694dbd0c6f8af4117c1fb3c5dec6bdf14d",
+    "digests": [
+      "wechatopenai/weknora-app@sha256:25b20959b7456f7842ef55ed4feff3694dbd0c6f8af4117c1fb3c5dec6bdf14d"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-10-29T06:59:35.178Z",
+      "org.opencontainers.image.description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7",
+      "org.opencontainers.image.source": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.title": "WeKnora",
+      "org.opencontainers.image.url": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.version": "v0.9.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794218946.153557,
+    "role": "api",
+    "id": "328bd9a646d4107b102126a930e3c6ef02dec080e21200806d24b28ab8246bc4",
+    "ref": "wechatopenai/weknora-app:v0.9.0",
+    "image_id": "sha256:25b20959b7456f7842ef55ed4feff3694dbd0c6f8af4117c1fb3c5dec6bdf14d",
+    "environment": {
+      "GIN_MODE": "release",
+      "LOG_LEVEL": "info",
+      "DB_DRIVER": "postgres",
+      "DB_HOST": "postgres",
+      "DB_PORT": "5432",
+      "DB_USER": "postgres",
+      "DB_PASSWORD": "[REDACTED]",
+      "DB_NAME": "weknora",
+      "RETRIEVE_DRIVER": "postgres",
+      "REDIS_ADDR": "redis:6379",
+      "REDIS_PASSWORD": "[REDACTED]",
+      "REDIS_DB": "0",
+      "STORAGE_TYPE": "local",
+      "LOCAL_STORAGE_BASE_DIR": "/data/files",
+      "DOCREADER_ADDR": "docreader:50051",
+      "DOCREADER_TRANSPORT": "grpc",
+      "JWT_SECRET": "[REDACTED]",
+      "OLLAMA_BASE_URL": "http://192.168.5.2:47191",
+      "SSRF_WHITELIST": "192.168.5.2",
+      "AUTO_MIGRATE": "true",
+      "WEKNORA_SANDBOX_DOCKER_ENABLED": "false",
+      "LLM_DEBUG_LOG": "false"
+    },
+    "command": null,
+    "port": [
+      47201,
+      8080
+    ],
+    "volumes": {
+      "ai-weknora-20261109-175141-cacac-files": {
+        "bind": "/data/files",
+        "mode": "rw"
+      },
+      "ai-weknora-20261109-175141-cacac-docreader-tmp": {
+        "bind": "/tmp/docreader",
+        "mode": "ro"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794218948.27089,
+    "role": "api",
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:8080/health"
+    ]
+  },
+  {
+    "kind": "image",
+    "time": 1794218948.301882,
+    "ref": "wechatopenai/weknora-ui:v0.9.0",
+    "id": "sha256:df26705d866997db07f3da78dabedc4f594b383566a3996810c166a5c6bee393",
+    "digests": [
+      "wechatopenai/weknora-ui@sha256:df26705d866997db07f3da78dabedc4f594b383566a3996810c166a5c6bee393"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+      "org.opencontainers.image.created": "2026-10-29T06:59:36.828Z",
+      "org.opencontainers.image.description": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "org.opencontainers.image.licenses": "NOASSERTION",
+      "org.opencontainers.image.revision": "f17ee8a8da901bd658a4cb25f40b5fd41adbfdd7",
+      "org.opencontainers.image.source": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.title": "WeKnora",
+      "org.opencontainers.image.url": "https://github.com/Tencent/WeKnora",
+      "org.opencontainers.image.version": "v0.9.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794218948.513074,
+    "role": "web",
+    "id": "2d507dded6f8b41169f0978ef18377d5c3fee8a386ed629003860e828bd3891e",
+    "ref": "wechatopenai/weknora-ui:v0.9.0",
+    "image_id": "sha256:df26705d866997db07f3da78dabedc4f594b383566a3996810c166a5c6bee393",
+    "environment": {
+      "APP_HOST": "app",
+      "APP_PORT": "8080"
+    },
+    "command": null,
+    "port": [
+      47202,
+      80
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "deployed",
+    "time": 1794218948.5134132,
+    "scope": "native app, frontend, docreader gRPC, ParadeDB PostgreSQL+vectors, Redis task queue, local persistent file volume, real external chat and local embeddings"
+  },
+  {
+    "kind": "readiness",
+    "time": 1794218999.235114,
+    "role": "api",
+    "command": [
+      "curl",
+      "-f",
+      "http://localhost:8080/health"
+    ]
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794219068.804523,
+    "errors": [],
+    "preserved_volumes": [
+      "ai-weknora-20261109-175141-cacac-postgres",
+      "ai-weknora-20261109-175141-cacac-redis",
+      "ai-weknora-20261109-175141-cacac-docreader-tmp",
+      "ai-weknora-20261109-175141-cacac-files"
+    ]
+  }
+]

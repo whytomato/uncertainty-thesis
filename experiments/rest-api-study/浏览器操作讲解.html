@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地浏览器演示与操作说明</title><style>body{max-width:920px;margin:40px auto;padding:0 24px;font:17px/1.9 system-ui,-apple-system,"PingFang SC",sans-serif;color:#25343b;background:#f7f6f2}h1{font-size:30px}h2{margin-top:38px;font-size:23px}a{color:#12647a}code,pre{background:#e9eeeb;border-radius:4px}code{padding:2px 5px}pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.note{border-left:3px solid #9e7650;padding-left:15px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5d2;padding:10px;text-align:left}img{max-width:100%;border:1px solid #ddd}li{margin-bottom:10px}</style>
+<h1>在浏览器里自己操作</h1><p>2026 年 11 月 4 日启动并验证。下面是原项目的网页，连接正在运行的真实本地服务。演示数据留在你的电脑上，机票不会向航空公司下单。</p>
+<p><a href="http://127.0.0.1:41080" target="_blank">打开 Petclinic</a>　·　<a href="http://127.0.0.1:41580" target="_blank">打开 Travel 聊天</a>　·　<a href="outputs/weekly-2026-11-03/report.html">回到调研报告</a></p>
+<h2>先玩 Petclinic：一条看得见的数据链</h2>
+<p>它是宠物诊所样例。主人、宠物和就诊记录分别经过网关、Customers 和 Visits 服务。先用普通表单操作，更容易看清一次点击究竟改变了什么。</p>
+<ol><li>窗口较窄时，先点左上方的菜单按钮。点击 <b>REGISTER OWNER</b>，输入演示姓名、地址、城市和电话，点击 Submit。</li><li>在 <b>FIND OWNERS</b> 中搜索姓氏，点姓名进入详情。也可以直接打开已建好的 <a href="http://127.0.0.1:41080/owners/details/11">Browser Demo 示例</a>。</li><li>点击 <b>Add New Pet</b> 添加宠物。示例主人下已有一只名为 Milo 的猫。</li><li>点击宠物旁的 <b>Add Visit</b>，填写日期和描述。提交后返回主人详情，就诊记录应出现在 Pets and Visits 下。</li><li>刷新页面确认记录仍在，再点 <b>VETERINARIANS</b> 看兽医列表。若想看原始数据，打开 <a href="http://127.0.0.1:41080/api/gateway/owners/11">示例主人的聚合 JSON</a>。</li></ol>
+<p>本次通过网页创建了主人 Browser Demo、宠物 Milo，以及描述为 Browser demo checkup 的就诊记录，并从后台读回。页面右下方的 Petclinic 聊天功能未启动；这一套主要演示表单和 REST 数据，AI 对话请用 Travel。</p>
+<p class="note">手动操作又发现了一个日期问题：就诊表单显示 2026-11-04，保存后服务返回 2026-11-03，详情页也显示前一天。这已经记录在 browser-verification.json。它发生在服务返回阶段，不能只当成浏览器显示问题；当前保留实际结果，没有通过改写日期掩盖。日期字段不应因此被视为已验收正确。</p>
+<h2>再玩 Travel：让模型调用工具</h2>
+<p>聊天页 → 中央 Agent → MCP 工具 → 航班/酒店/租车 REST 服务 → 内存订单。模型生成的回复只是其中一环，最后应查看业务服务中的记录。</p>
+<ol><li>打开聊天页，在底部输入下面的话。页面顶部的 Flights、Hotels、Cars 是原 UI 的栏目文字，主要操作都在聊天框里。</li></ol>
+<pre>请查询从纽约 JFK 到洛杉矶 LAX 的可用航班，列出航班号、时间和价格，暂时不要预订。请用中文回答。</pre>
+<p>本次查询得到 AA1234、08:00 起飞、11:30 到达、342 美元；这些值已与本地航班服务核对。它们是仓库的示例数据，不是实时机票报价。模型运行在本机，回答可能要等几十秒；发送一次后等它返回。</p>
+<p>需要试预订，可以输入完整的演示资料：</p>
+<pre>请为我预订 AA1234，出行日期 2027-01-10，一位乘客。
+First name: Manual，Last name: Demo，出生日期 1990-01-15，
+护照号 DEMO56789，邮箱 manual@example.com，电话 +12025550123。
+我确认预订，请现在完成并返回订单号。</pre>
+<p>拿到订单号后，打开 <a href="http://127.0.0.1:41400/api/v1/bookings" target="_blank">航班订单 JSON</a>，用浏览器查找功能搜索订单号，核对乘客、日期和 <code>status</code>。网页验证时已经创建了 <a href="http://127.0.0.1:41400/api/v1/bookings/CBC1DD78">订单 CBC1DD78</a>，后台状态是 <code>CONFIRMED</code>。你可以直接取消这笔演示订单：</p>
+<pre>请取消订单 CBC1DD78，并告诉我结果。</pre>
+<p>随后刷新该订单的 JSON，检查状态是否变成 <code>CANCELLED</code>。这一步可以区分“模型说取消成功”和“业务服务确实保存了取消状态”。如果回复出错，就按真实错误排查，不把回复当作已经执行的凭据。</p>
+<p>也可以问“帮我找纽约的酒店，先不要预订”或“查询纽约可用的租车”。本次启动的是带并发预订和 MCP 错误转换实验修复的业务服务；中央 Agent 使用此前的本地模型、记忆补丁。</p>
+<h2>启动、停止和日志</h2>
+<table><tr><th>操作</th><th>方法</th></tr><tr><td>下次启动</td><td>双击本文件夹中的“启动浏览器演示.command”，等终端打印两个浏览器地址。</td></tr><tr><td>关闭窗口</td><td>关闭浏览器或启动脚本窗口不会停止后台服务。</td></tr><tr><td>停止演示</td><td>双击“停止浏览器演示.command”，停止本次脚本登记的进程及专用 travel-atlas 虚拟机。</td></tr><tr><td>看日志</td><td>work/browser-demo/ 下，每个服务一个 .log；processes.json 记录脚本启动的进程。</td></tr></table>
+<p>业务服务使用内存数据，停止并重新启动后，新建的主人、宠物、就诊和订单会清空。Travel 的聊天历史保存在独立的 <code>research_browser_demo</code> 数据库，可能比业务订单保留得更久；旧聊天里出现订单号，不能证明重启后订单仍存在。</p>
+<p>JDK、项目和网页构建产物在桌面文件夹内。模型使用本机已有 Ollama；Atlas 使用原研究工作区里的专用 Lima 虚拟机，启动脚本已写明绝对路径。不要删除原工作区中的 work/lima。Quarkus 本轮没有启动，报告中的既有测试与源码记录仍保留。</p>
+<p><a href="work/browser-demo/browser-verification.json">本次网页操作后的后台核对记录</a></p>
+</html>

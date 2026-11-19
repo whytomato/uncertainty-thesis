@@ -1,0 +1,165 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794214387.76648,
+    "commit": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+    "release": "v3.3.6",
+    "source_nonblank_lines": 187998,
+    "domain": "photo library with original ML",
+    "entities": [
+      "asset",
+      "album",
+      "smart_search"
+    ]
+  },
+  {
+    "kind": "executed_test",
+    "time": 1794214387.7863271,
+    "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py",
+    "sha256_at_start": "16a938b006d42f404f831cb8d8a902ac3f2d0ac41afd24db5fdbe91073b13944"
+  },
+  {
+    "kind": "image",
+    "time": 1794214387.814147,
+    "reference": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+    "id": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+    "repo_digests": [
+      "ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2025-10-07T12:08:54.320Z",
+      "org.opencontainers.image.description": "Base images for Immich containers",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "c5095615488fa07469b5df48a3c3e5cebeed7296",
+      "org.opencontainers.image.source": "https://github.com/immich-app/base-images",
+      "org.opencontainers.image.title": "base-images",
+      "org.opencontainers.image.url": "https://github.com/immich-app/base-images",
+      "org.opencontainers.image.version": "14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794214388.002469,
+    "role": "database",
+    "name": "rt-immich-20261109-165307-d3f782-database",
+    "id": "446dcc4334f35d7db816bad5bdc415f9b2a2f39752b53a6ea3dff21452bbe1b0",
+    "image_id": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+    "port": null,
+    "environment": {
+      "POSTGRES_USER": "postgres",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "immich",
+      "POSTGRES_INITDB_ARGS": "--data-checksums"
+    },
+    "volumes": {
+      "rt-immich-20261109-165307-d3f782-postgres": {
+        "bind": "/var/lib/postgresql/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794214388.011441,
+    "reference": "valkey/valkey:9",
+    "id": "sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7",
+    "repo_digests": [
+      "valkey/valkey@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.source": "https://github.com/valkey-io/valkey"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794214388.208875,
+    "role": "redis",
+    "name": "rt-immich-20261109-165307-d3f782-redis",
+    "id": "76261a2ab0b15a5f648809add38c19ec00dc81d178a1125d67bd80542a2642d4",
+    "image_id": "sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7",
+    "port": null,
+    "environment": {},
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794214388.220821,
+    "reference": "ghcr.io/immich-app/immich-machine-learning:v3.3.6",
+    "id": "sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2",
+    "repo_digests": [
+      "ghcr.io/immich-app/immich-machine-learning@sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-11-04T17:25:45.825Z",
+      "org.opencontainers.image.description": "High performance self-hosted photo and video management solution.",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+      "org.opencontainers.image.source": "https://github.com/immich-app/immich",
+      "org.opencontainers.image.title": "immich",
+      "org.opencontainers.image.url": "https://github.com/immich-app/immich",
+      "org.opencontainers.image.version": "v3.3.6"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794214388.406443,
+    "role": "ml",
+    "name": "rt-immich-20261109-165307-d3f782-ml",
+    "id": "d1928ab979e1a6c426c5eb6e2e6b9717d1f18d1e3e75ef794b6483bbab73f5fa",
+    "image_id": "sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-immich-20261109-165307-d3f782-model-cache": {
+        "bind": "/cache",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794214388.4248478,
+    "reference": "ghcr.io/immich-app/immich-server:v3.3.6",
+    "id": "sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a",
+    "repo_digests": [
+      "ghcr.io/immich-app/immich-server@sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-11-04T17:25:42.810Z",
+      "org.opencontainers.image.description": "High performance self-hosted photo and video management solution.",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+      "org.opencontainers.image.source": "https://github.com/immich-app/immich",
+      "org.opencontainers.image.title": "immich",
+      "org.opencontainers.image.url": "https://github.com/immich-app/immich",
+      "org.opencontainers.image.version": "v3.3.6"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794214388.573208,
+    "role": "app",
+    "name": "rt-immich-20261109-165307-d3f782-app",
+    "id": "3c78406914380084d67ba5add6d8c7ddba5438f8daaea10204f73bde7138f574",
+    "image_id": "sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a",
+    "port": 2283,
+    "environment": {
+      "DB_HOSTNAME": "database",
+      "DB_USERNAME": "postgres",
+      "DB_PASSWORD": "[REDACTED]",
+      "DB_DATABASE_NAME": "immich",
+      "REDIS_HOSTNAME": "redis",
+      "IMMICH_MACHINE_LEARNING_URL": "http://immich-machine-learning:3003"
+    },
+    "volumes": {
+      "rt-immich-20261109-165307-d3f782-media": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  }
+]

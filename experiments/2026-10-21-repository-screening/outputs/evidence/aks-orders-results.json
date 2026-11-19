@@ -1,0 +1,638 @@
+[
+  {
+    "time": 1792488648.7353432,
+    "kind": "process_started",
+    "name": "aks-orders-rabbit",
+    "pid": 77066,
+    "command": [
+      "/opt/homebrew/opt/rabbitmq/sbin/rabbitmq-server"
+    ]
+  },
+  {
+    "time": 1792488648.748132,
+    "kind": "process_started",
+    "name": "aks-orders-mongo",
+    "pid": 77067,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/mongodb-macos-aarch64--8.0.14/bin/mongod",
+      "--dbpath",
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/aks-orders-1792488648/mongo",
+      "--bind_ip",
+      "127.0.0.1",
+      "--port",
+      "37017"
+    ]
+  },
+  {
+    "time": 1792488656.786473,
+    "kind": "process_started",
+    "name": "aks-orders-order",
+    "pid": 77135,
+    "command": [
+      "node",
+      "node_modules/fastify-cli/cli.js",
+      "start",
+      "-l",
+      "info",
+      "-a",
+      "127.0.0.1",
+      "-p",
+      "13000",
+      "app.js"
+    ]
+  },
+  {
+    "time": 1792488657.814979,
+    "kind": "process_started",
+    "name": "aks-orders-makeline",
+    "pid": 77140,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/makeline-service"
+    ]
+  },
+  {
+    "time": 1792488658.832067,
+    "kind": "process_started",
+    "name": "aks-orders-product",
+    "pid": 77144,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/repos/aks-store/src/product-service/target/debug/product-service"
+    ]
+  },
+  {
+    "time": 1792488658.8387551,
+    "kind": "process_started",
+    "name": "aks-orders-ai",
+    "pid": 77145,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/ai-venv/bin/python",
+      "-m",
+      "uvicorn",
+      "main:app",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "15001"
+    ]
+  },
+  {
+    "time": 1792488658.844943,
+    "kind": "process_started",
+    "name": "aks-orders-store-front",
+    "pid": 77146,
+    "command": [
+      "node",
+      "node_modules/vite/bin/vite.js",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18080",
+      "--open",
+      "false"
+    ]
+  },
+  {
+    "time": 1792488658.850045,
+    "kind": "process_started",
+    "name": "aks-orders-store-admin",
+    "pid": 77147,
+    "command": [
+      "node",
+      "node_modules/vite/bin/vite.js",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18082",
+      "--open",
+      "false"
+    ]
+  },
+  {
+    "time": 1792488696.5951931,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:18082/api/ai/generate/description",
+    "request": {
+      "name": "Research Rope",
+      "tags": [
+        "cotton",
+        "dog toy"
+      ]
+    },
+    "status": 200,
+    "seconds": 34.64,
+    "response": {
+      "description": "Forget dusty textbooks and boring lectures—this isn't *your* research project, it's your dog's new obsession! Made from super-soft, durable cotton that feels like a cloud (but much more exciting for chewing), it’s the ultimate tug-of-war champion and chewy-goodness factory. Watch those paws fly, ears perk up, and tail wag like a tiny, happy tornado as they unravel the mystery of its endless knots. No academic papers required—just pure, squeak-free fun that gets them moving and you smiling. Grab it before they claim it as their personal chewy treasure map!"
+    }
+  },
+  {
+    "time": 1792488696.605621,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:18082/api/product",
+    "request": {
+      "id": 0,
+      "name": "Research Rope",
+      "price": 12.5,
+      "image": "knot.jpg",
+      "description": "Forget dusty textbooks and boring lectures—this isn't *your* research project, it's your dog's new obsession! Made from super-soft, durable cotton that feels like a cloud (but much more exciting for chewing), it’s the ultimate tug-of-war champion and chewy-goodness factory. Watch those paws fly, ears perk up, and tail wag like a tiny, happy tornado as they unravel the mystery of its endless knots. No academic papers required—just pure, squeak-free fun that gets them moving and you smiling. Grab it before they claim it as their personal chewy treasure map!"
+    },
+    "status": 200,
+    "seconds": 0.009,
+    "response": {
+      "id": 11,
+      "name": "Research Rope",
+      "price": 12.5,
+      "description": "Forget dusty textbooks and boring lectures—this isn't *your* research project, it's your dog's new obsession! Made from super-soft, durable cotton that feels like a cloud (but much more exciting for chewing), it’s the ultimate tug-of-war champion and chewy-goodness factory. Watch those paws fly, ears perk up, and tail wag like a tiny, happy tornado as they unravel the mystery of its endless knots. No academic papers required—just pure, squeak-free fun that gets them moving and you smiling. Grab it before they claim it as their personal chewy treasure map!",
+      "image": "knot.jpg"
+    }
+  },
+  {
+    "time": 1792488696.6359801,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:18080/api/products",
+    "request": null,
+    "status": 200,
+    "seconds": 0.029,
+    "response": [
+      {
+        "id": 1,
+        "name": "Contoso Catnip's Friend",
+        "price": 9.99,
+        "description": "Watch your feline friend embark on a fishing adventure with Contoso Catnip's Friend toy. Packed with irresistible catnip and dangling fish lure.",
+        "image": "/catnip.jpg"
+      },
+      {
+        "id": 2,
+        "name": "Salty Sailor's Squeaky Squid",
+        "price": 6.99,
+        "description": "Let your dog set sail with the Salty Sailor's Squeaky Squid. This interactive toy provides hours of fun, featuring multiple squeakers and crinkle tentacles.",
+        "image": "/squid.jpg"
+      },
+      {
+        "id": 3,
+        "name": "Mermaid's Mice Trio",
+        "price": 12.99,
+        "description": "Entertain your kitty with the Mermaid's Mice Trio. These adorable plush mice are dressed as mermaids and filled with catnip to captivate their curiosity.",
+        "image": "/mermaid.jpg"
+      },
+      {
+        "id": 4,
+        "name": "Ocean Explorer's Puzzle Ball",
+        "price": 11.99,
+        "description": "Challenge your pet's problem-solving skills with the Ocean Explorer's Puzzle Ball. This interactive toy features hidden compartments and treats, providing mental stimulation and entertainment.",
+        "image": "/ocean.jpg"
+      },
+      {
+        "id": 5,
+        "name": "Pirate Parrot Teaser Wand",
+        "price": 8.99,
+        "description": "Engage your cat in a playful pursuit with the Pirate Parrot Teaser Wand. The colorful feathers and jingling bells mimic the mischievous charm of a pirate's parrot.",
+        "image": "/pirate.jpg"
+      },
+      {
+        "id": 6,
+        "name": "Seafarer's Tug Rope",
+        "price": 14.99,
+        "description": "Tug-of-war meets nautical adventure with the Seafarer's Tug Rope. Made from marine-grade rope, it's perfect for interactive play and promoting dental health in dogs.",
+        "image": "/tug.jpg"
+      },
+      {
+        "id": 7,
+        "name": "Seashell Snuggle Bed",
+        "price": 19.99,
+        "description": "Give your furry friend a cozy spot to curl up with the Seashell Snuggle Bed. Shaped like a seashell, this plush bed provides comfort and relaxation for cats and small dogs.",
+        "image": "/bed.jpg"
+      },
+      {
+        "id": 8,
+        "name": "Nautical Knot Ball",
+        "price": 7.99,
+        "description": "Unleash your dog's inner sailor with the Nautical Knot Ball. Made from sturdy ropes, it's perfect for fetching, tugging, and satisfying their chewing needs.",
+        "image": "/knot.jpg"
+      },
+      {
+        "id": 9,
+        "name": "Contoso Claw's Crabby Cat Toy",
+        "price": 3.99,
+        "description": "Watch your cat go crazy for Contoso Claw's Crabby Cat Toy. This crinkly and catnip-filled toy will awaken their hunting instincts and provide endless entertainment.",
+        "image": "/crabby.jpg"
+      },
+      {
+        "id": 10,
+        "name": "Ahoy Doggy Life Jacket",
+        "price": 5.99,
+        "description": "Ensure your furry friend stays safe during water adventures with the Ahoy Doggy Life Jacket. Designed for dogs, this flotation device offers buoyancy and visibility in style.",
+        "image": "/lifejacket.jpg"
+      },
+      {
+        "id": 11,
+        "name": "Research Rope",
+        "price": 12.5,
+        "description": "Forget dusty textbooks and boring lectures—this isn't *your* research project, it's your dog's new obsession! Made from super-soft, durable cotton that feels like a cloud (but much more exciting for chewing), it’s the ultimate tug-of-war champion and chewy-goodness factory. Watch those paws fly, ears perk up, and tail wag like a tiny, happy tornado as they unravel the mystery of its endless knots. No academic papers required—just pure, squeak-free fun that gets them moving and you smiling. Grab it before they claim it as their personal chewy treasure map!",
+        "image": "knot.jpg"
+      }
+    ]
+  },
+  {
+    "time": 1792488696.6811619,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/api/orders",
+    "request": {
+      "customerId": "full-pipeline-1792488696",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ]
+    },
+    "status": 201,
+    "seconds": 0.044,
+    "response": ""
+  },
+  {
+    "time": 1792488696.698396,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:18082/api/makeline/order/fetch",
+    "request": null,
+    "status": 200,
+    "seconds": 0.015,
+    "response": null
+  },
+  {
+    "time": 1792488697.70975,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:18082/api/makeline/order/fetch",
+    "request": null,
+    "status": 200,
+    "seconds": 0.003,
+    "response": [
+      {
+        "orderId": "4627",
+        "customerId": "full-pipeline-1792488696",
+        "items": [
+          {
+            "productId": 11,
+            "quantity": 2,
+            "price": 12.5
+          }
+        ],
+        "status": 2
+      }
+    ]
+  },
+  {
+    "time": 1792488697.714477,
+    "kind": "http",
+    "method": "PUT",
+    "url": "http://127.0.0.1:18082/api/makeline/order",
+    "request": {
+      "orderId": "4627",
+      "customerId": "full-pipeline-1792488696",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ],
+      "status": 2
+    },
+    "status": 200,
+    "seconds": 0.004,
+    "response": ""
+  },
+  {
+    "time": 1792488697.715669,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:3001/order/4627",
+    "request": null,
+    "status": 200,
+    "seconds": 0.001,
+    "response": {
+      "orderId": "4627",
+      "customerId": "full-pipeline-1792488696",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ],
+      "status": 2
+    }
+  },
+  {
+    "time": 1792488697.7173572,
+    "kind": "process_stopped",
+    "name": "aks-orders-makeline",
+    "code": -15
+  },
+  {
+    "time": 1792488697.720175,
+    "kind": "process_started",
+    "name": "aks-orders-makeline",
+    "pid": 77380,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/makeline-service"
+    ]
+  },
+  {
+    "time": 1792488698.7228858,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:3001/order/4627",
+    "request": null,
+    "status": 200,
+    "seconds": 0.001,
+    "response": {
+      "orderId": "4627",
+      "customerId": "full-pipeline-1792488696",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ],
+      "status": 2
+    }
+  },
+  {
+    "time": 1792488698.7231932,
+    "kind": "assertion_passed",
+    "case": "AI -> product -> frontend -> order -> RabbitMQ -> MongoDB -> complete -> restart read",
+    "product_id": 11,
+    "order": {
+      "orderId": "4627",
+      "customerId": "full-pipeline-1792488696",
+      "items": [
+        {
+          "productId": 11,
+          "quantity": 2,
+          "price": 12.5
+        }
+      ],
+      "status": 2
+    }
+  },
+  {
+    "time": 1792488698.724861,
+    "kind": "process_stopped",
+    "name": "aks-orders-makeline",
+    "code": -15
+  },
+  {
+    "time": 1792488698.7282948,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/api/orders",
+    "request": {
+      "customerId": "queued-1792488698",
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "price": 20
+        }
+      ]
+    },
+    "status": 201,
+    "seconds": 0.003,
+    "response": ""
+  },
+  {
+    "time": 1792488698.730192,
+    "kind": "process_started",
+    "name": "aks-orders-makeline",
+    "pid": 77409,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/makeline-service"
+    ]
+  },
+  {
+    "time": 1792488699.739907,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:18082/api/makeline/order/fetch",
+    "request": null,
+    "status": 200,
+    "seconds": 0.003,
+    "response": [
+      {
+        "orderId": "35577",
+        "customerId": "queued-1792488698",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 20
+          }
+        ],
+        "status": 0
+      }
+    ]
+  },
+  {
+    "time": 1792488699.740515,
+    "kind": "assertion_passed",
+    "case": "consumer stopped; queue accepts order; restart persists order",
+    "order": {
+      "orderId": "35577",
+      "customerId": "queued-1792488698",
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "price": 20
+        }
+      ],
+      "status": 0
+    }
+  },
+  {
+    "time": 1792488699.741591,
+    "kind": "http",
+    "method": "PUT",
+    "url": "http://127.0.0.1:3001/order",
+    "request": {
+      "orderId": "not-a-number",
+      "customerId": "probe",
+      "items": [],
+      "status": 2
+    },
+    "status": 400,
+    "seconds": 0.001,
+    "response": ""
+  },
+  {
+    "time": 1792488699.743296,
+    "kind": "http",
+    "method": "PUT",
+    "url": "http://127.0.0.1:18082/api/makeline/order",
+    "request": {
+      "orderId": "not-a-number",
+      "customerId": "probe",
+      "items": [],
+      "status": 2
+    },
+    "status": 200,
+    "seconds": 0.001,
+    "response": ""
+  },
+  {
+    "time": 1792488699.743664,
+    "kind": "observed_defect",
+    "case": "Vite admin reports HTTP 200 for downstream rejected update",
+    "downstream_status": 400,
+    "downstream_response": ""
+  },
+  {
+    "time": 1792488699.751051,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/api/orders",
+    "request": {
+      "customerId": "repeat-1792488699",
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "price": 20
+        }
+      ]
+    },
+    "status": 201,
+    "seconds": 0.007,
+    "response": ""
+  },
+  {
+    "time": 1792488699.754339,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:18080/api/orders",
+    "request": {
+      "customerId": "repeat-1792488699",
+      "items": [
+        {
+          "productId": 1,
+          "quantity": 1,
+          "price": 20
+        }
+      ]
+    },
+    "status": 201,
+    "seconds": 0.003,
+    "response": ""
+  },
+  {
+    "time": 1792488699.7564769,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:18082/api/makeline/order/fetch",
+    "request": null,
+    "status": 200,
+    "seconds": 0.002,
+    "response": [
+      {
+        "orderId": "35577",
+        "customerId": "queued-1792488698",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 20
+          }
+        ],
+        "status": 0
+      },
+      {
+        "orderId": "68092",
+        "customerId": "repeat-1792488699",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 20
+          }
+        ],
+        "status": 0
+      },
+      {
+        "orderId": "6297",
+        "customerId": "repeat-1792488699",
+        "items": [
+          {
+            "productId": 1,
+            "quantity": 1,
+            "price": 20
+          }
+        ],
+        "status": 0
+      }
+    ]
+  },
+  {
+    "time": 1792488699.756938,
+    "kind": "assertion_passed",
+    "case": "identical resubmission persists two distinct orders",
+    "order_ids": [
+      "68092",
+      "6297"
+    ]
+  },
+  {
+    "time": 1792488699.757323,
+    "kind": "ui_ready",
+    "release_file": "/Users/whytomato/Documents/Codex/2026-10-20/z/work/runtime/aks-ui-finished"
+  },
+  {
+    "time": 1792488815.639092,
+    "kind": "process_stopped",
+    "name": "aks-orders-store-admin",
+    "code": 143
+  },
+  {
+    "time": 1792488815.6573892,
+    "kind": "process_stopped",
+    "name": "aks-orders-store-front",
+    "code": 143
+  },
+  {
+    "time": 1792488815.8275409,
+    "kind": "process_stopped",
+    "name": "aks-orders-ai",
+    "code": -15
+  },
+  {
+    "time": 1792488816.163588,
+    "kind": "process_stopped",
+    "name": "aks-orders-product",
+    "code": 0
+  },
+  {
+    "time": 1792488816.165163,
+    "kind": "process_stopped",
+    "name": "aks-orders-makeline",
+    "code": -15
+  },
+  {
+    "time": 1792488816.724105,
+    "kind": "process_stopped",
+    "name": "aks-orders-order",
+    "code": 1
+  },
+  {
+    "time": 1792488816.798366,
+    "kind": "process_stopped",
+    "name": "aks-orders-mongo",
+    "code": 0
+  }
+]

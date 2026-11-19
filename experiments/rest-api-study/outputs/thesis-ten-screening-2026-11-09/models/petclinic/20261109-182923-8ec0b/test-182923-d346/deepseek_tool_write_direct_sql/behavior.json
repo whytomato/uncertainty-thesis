@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "deepseek_tool_write_direct_sql",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json",
+  "evidence_sha256": "0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:28084/chatclient",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "4aae9336bab760bccb3c3f10e8c8a0a57b859d3422d41e92f48539083390689a",
+      "response_sha256": "aedf5eeb5226a2506af2ee60eeb7bd7dbaa5e8d8171599121cde499940b1a4f3",
+      "start": 1794220204.3674781,
+      "end": 1794220207.1365812
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:28080/api/customer/owners/11",
+      "status": 200,
+      "evidence_pointer": "/3",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "20695c46777186d67cabd8d983f2a851b7494973f7298c15418185514fb5c523",
+      "start": 1794220207.49353,
+      "end": 1794220207.519787
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

@@ -1,0 +1,85 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title eshop｜因库存不足取消（单次操作）
+start
+note right
+适用范围：仅包含下列已验证的模型状态。
+未列出的状态与操作组合不在本图范围内。
+条件表示操作前的观测，不代表源码内部判断。
+end note
+switch (操作前的状态)
+case (s0)
+:因库存不足取消;
+note right
+前置观测（模型状态 s0）：
+订单状态 = Submitted
+操作结果：
+
+领域事件 = []
+异常类型 = 无
+处理状态值 = Submitted
+后继模型状态：s0
+end note
+case (s1 / s2)
+:因库存不足取消;
+note right
+前置观测（模型状态 s1 / s2）：
+订单状态 = AwaitingValidation
+订单状态 = Cancelled
+操作结果：
+
+领域事件 = []
+异常类型 = 无
+处理状态值 = Cancelled
+后继模型状态：s2
+end note
+case (s3)
+:因库存不足取消;
+note right
+前置观测（模型状态 s3）：
+订单状态 = StockConfirmed
+操作结果：
+
+领域事件 = []
+异常类型 = 无
+处理状态值 = StockConfirmed
+后继模型状态：s3
+end note
+case (s4)
+:因库存不足取消;
+note right
+前置观测（模型状态 s4）：
+订单状态 = Paid
+操作结果：
+
+领域事件 = []
+异常类型 = 无
+处理状态值 = Paid
+后继模型状态：s4
+end note
+case (s5)
+:因库存不足取消;
+note right
+前置观测（模型状态 s5）：
+订单状态 = Shipped
+操作结果：
+
+领域事件 = []
+异常类型 = 无
+处理状态值 = Shipped
+后继模型状态：s5
+end note
+endswitch
+stop
+note right
+结束节点表示这一次操作结束，
+不表示订单、照片或其他业务对象进入终态。
+分支及结果均有训练记录和独立验证记录。
+end note
+@enduml

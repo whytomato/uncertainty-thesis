@@ -1,0 +1,162 @@
+[
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:38080/api/customer/owners/1000000000",
+    "request": null,
+    "status": 200,
+    "response": null,
+    "start_ns": 1794824580942467000,
+    "end_ns": 1794824580950446000
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:38080/api/gateway/owners/1000000000",
+    "request": null,
+    "status": 200,
+    "response": "",
+    "start_ns": 1794824580950466000,
+    "end_ns": 1794824580956426000
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:38080/api/customer/owners/1000000000/pets/1000000000",
+    "request": null,
+    "status": 404,
+    "response": {
+      "timestamp": "2026-11-16T10:23:00.965Z",
+      "status": 404,
+      "error": "Not Found",
+      "path": "/owners/1000000000/pets/1000000000"
+    },
+    "start_ns": 1794824580956441000,
+    "end_ns": 1794824580968703000
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:38080/api/visit/owners/1000000000/pets/1000000000/visits",
+    "request": {
+      "date": "2026-11-16",
+      "description": "ModelProbe"
+    },
+    "status": 201,
+    "response": {
+      "date": "2026-11-16",
+      "description": "ModelProbe",
+      "id": 5,
+      "petId": 1000000000
+    },
+    "start_ns": 1794824580968717000,
+    "end_ns": 1794824581001937000
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:38080/api/visit/owners/1000000000/pets/1000000000/visits",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "date": "2026-11-16",
+        "description": "ModelProbe",
+        "id": 5,
+        "petId": 1000000000
+      }
+    ],
+    "start_ns": 1794824581001952000,
+    "end_ns": 1794824581008665000
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:38080/api/customer/owners",
+    "request": {
+      "firstName": "ModelProbe",
+      "lastName": "Research",
+      "address": "1 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890"
+    },
+    "status": 201,
+    "response": {
+      "address": "1 Test Road",
+      "city": "Testville",
+      "firstName": "ModelProbe",
+      "id": 11,
+      "lastName": "Research",
+      "pets": [],
+      "telephone": "1234567890"
+    },
+    "start_ns": 1794824581008678000,
+    "end_ns": 1794824581035240000
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:38080/api/customer/owners/11/pets",
+    "request": {
+      "name": "ModelPet",
+      "birthDate": "2024-01-01",
+      "typeId": 2
+    },
+    "status": 201,
+    "response": {
+      "birthDate": "2024-01-01T00:00:00.000Z",
+      "id": 14,
+      "name": "ModelPet",
+      "type": {
+        "id": 2,
+        "name": "dog"
+      }
+    },
+    "start_ns": 1794824581035265000,
+    "end_ns": 1794824581069418000
+  },
+  {
+    "method": "POST",
+    "url": "http://127.0.0.1:38080/api/visit/owners/11/pets/14/visits",
+    "request": {
+      "date": "2026-11-16",
+      "description": "ModelProbe"
+    },
+    "status": 201,
+    "response": {
+      "date": "2026-11-16",
+      "description": "ModelProbe",
+      "id": 6,
+      "petId": 14
+    },
+    "start_ns": 1794824581069435000,
+    "end_ns": 1794824581076491000
+  },
+  {
+    "method": "GET",
+    "url": "http://127.0.0.1:38080/api/gateway/owners/11",
+    "request": null,
+    "status": 200,
+    "response": {
+      "id": 11,
+      "firstName": "ModelProbe",
+      "lastName": "Research",
+      "address": "1 Test Road",
+      "city": "Testville",
+      "telephone": "1234567890",
+      "pets": [
+        {
+          "id": 14,
+          "name": "ModelPet",
+          "birthDate": "2023-12-31T16:00:00.000Z",
+          "type": {
+            "name": "dog"
+          },
+          "visits": [
+            {
+              "id": 6,
+              "petId": 14,
+              "date": "2026-11-16",
+              "description": "ModelProbe"
+            }
+          ]
+        }
+      ]
+    },
+    "start_ns": 1794824581076505000,
+    "end_ns": 1794824581088076000
+  }
+]

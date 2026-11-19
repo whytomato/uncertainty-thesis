@@ -1,0 +1,543 @@
+[
+  {
+    "kind": "image",
+    "time": 1794219126.050646,
+    "ref": "postgres:15.2-alpine",
+    "id": "sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c",
+    "digests": [
+      "postgres@sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794219126.2777119,
+    "role": "db",
+    "id": "b7bc3ee41711f5b6e731746aa92a3c028addf897389f9dfd0b63fd1bd4aba261",
+    "ref": "postgres:15.2-alpine",
+    "image_id": "sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c",
+    "environment": {
+      "POSTGRES_USER": "postgres",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "research"
+    },
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-wrenai-20261109-181206-cc0d9-business-postgres": {
+        "bind": "/var/lib/postgresql/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "readiness",
+    "time": 1794219128.4157171,
+    "role": "db",
+    "command": [
+      "pg_isready",
+      "-U",
+      "postgres",
+      "-d",
+      "research"
+    ]
+  },
+  {
+    "kind": "dataset_setup",
+    "time": 1794219128.450301,
+    "sql": "CREATE TABLE orders (id integer PRIMARY KEY, customer text NOT NULL, amount numeric(12,2) NOT NULL, status text NOT NULL); INSERT INTO orders VALUES (1,'Alice',120.50,'paid'),(2,'Bob',80.25,'paid'),(3,'Chris',99.00,'cancelled');"
+  },
+  {
+    "kind": "image",
+    "time": 1794219128.457954,
+    "ref": "ghcr.io/canner/wren-bootstrap:0.1.5",
+    "id": "sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada",
+    "digests": [
+      "ghcr.io/canner/wren-bootstrap@sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794219128.579864,
+    "role": "bootstrap",
+    "id": "7882a87dbb623b3e0abc9d784483596b641f1505009e1385f21e4ebc906f3dff",
+    "ref": "ghcr.io/canner/wren-bootstrap:0.1.5",
+    "image_id": "sha256:731c3085cee5c87a79b07d27c9d10eb35f4830b0cac46a51ac8e9f6606698ada",
+    "environment": {
+      "DATA_PATH": "/app/data"
+    },
+    "command": [
+      "/bin/sh",
+      "/app/init.sh"
+    ],
+    "port": null,
+    "volumes": {
+      "ai-wrenai-20261109-181206-cc0d9-application-data": {
+        "bind": "/app/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794219128.6410198,
+    "ref": "ghcr.io/canner/wren-engine:0.22.0",
+    "id": "sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91",
+    "digests": [
+      "ghcr.io/canner/wren-engine@sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "maintainer": "https://www.canner.io/",
+      "org.opencontainers.image.ref.name": "ubuntu",
+      "org.opencontainers.image.version": "24.04"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794219128.755764,
+    "role": "engine",
+    "id": "3a5acbf323456873be91dee08d74fad04043ff74206a137226d5998914f97785",
+    "ref": "ghcr.io/canner/wren-engine:0.22.0",
+    "image_id": "sha256:08dd4069452935cb76986dbd090e7776fa0da53bdcc5f94120f2fd005d9ceb91",
+    "environment": {},
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-wrenai-20261109-181206-cc0d9-application-data": {
+        "bind": "/usr/src/app/etc",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794219128.7836869,
+    "ref": "ghcr.io/canner/wren-engine-ibis:0.22.0",
+    "id": "sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940",
+    "digests": [
+      "ghcr.io/canner/wren-engine-ibis@sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2025-11-19T08:34:25.962Z",
+      "org.opencontainers.image.description": "🤖 The Semantic Engine for Model Context Protocol(MCP) Clients and AI Agents 🔥",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.revision": "d759d810d24be4a75667243d7b7662b5e23e3934",
+      "org.opencontainers.image.source": "https://github.com/Canner/wren-engine",
+      "org.opencontainers.image.title": "wren-engine",
+      "org.opencontainers.image.url": "https://github.com/Canner/wren-engine",
+      "org.opencontainers.image.version": "main"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794219129.149624,
+    "role": "ibis",
+    "id": "d1f8807fc441ab5dd2bfc030d97f5322d4bf764ac4c84486b6e21840faf51c42",
+    "ref": "ghcr.io/canner/wren-engine-ibis:0.22.0",
+    "image_id": "sha256:54f1f060d64982c09d9b5f68420a95810a40e37da83449af8f68e8f25ae86940",
+    "environment": {
+      "WREN_ENGINE_ENDPOINT": "http://wren-engine:8080"
+    },
+    "command": null,
+    "port": null,
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794219129.172651,
+    "ref": "qdrant/qdrant:v1.15.0",
+    "id": "sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974",
+    "digests": [
+      "qdrant/qdrant@sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "org.opencontainers.image.description": "Official Qdrant image",
+      "org.opencontainers.image.documentation": "https://qdrant.com/docs",
+      "org.opencontainers.image.source": "https://github.com/qdrant/qdrant",
+      "org.opencontainers.image.title": "Qdrant",
+      "org.opencontainers.image.url": "https://qdrant.com/",
+      "org.opencontainers.image.vendor": "Qdrant",
+      "org.opencontainers.image.version": "v1.15.0"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794219129.68642,
+    "role": "vectors",
+    "id": "02936e117bc88f5131678a8851b1e3063f0ca0c4b75cede9b4c86fc90d2d840c",
+    "ref": "qdrant/qdrant:v1.15.0",
+    "image_id": "sha256:709bd2656bb929b745a956260f61a6395d09f8eed72c5bf2131985ae70f95974",
+    "environment": {},
+    "command": null,
+    "port": null,
+    "volumes": {
+      "ai-wrenai-20261109-181206-cc0d9-vectors": {
+        "bind": "/qdrant/storage",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794219129.705133,
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "digests": [
+      "ghcr.io/canner/wren-ai-service@sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "ghcr.io/canner/wren-ai-service": ""
+    }
+  },
+  {
+    "kind": "configuration_file",
+    "time": 1794219129.762091,
+    "role": "api",
+    "path": "/app/config.yaml",
+    "sha256": "395d1e7a517705abf09159a5bdbeaa7d035a80e8a3319ca9d52131522a6f9e14"
+  },
+  {
+    "kind": "container",
+    "time": 1794219130.057575,
+    "role": "api",
+    "id": "2f4bf2b764ccf552e0bd61813c5108c299f35787d54da4670c2c13a928a79812",
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "image_id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "environment": {
+      "CONFIG_PATH": "/app/config.yaml",
+      "PYTHONUNBUFFERED": "1",
+      "RESEARCH_LLM_KEY": "research-runtime"
+    },
+    "command": null,
+    "port": [
+      47301,
+      5555
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794219130.0775812,
+    "ref": "ghcr.io/canner/wren-ui:0.32.3",
+    "id": "sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3",
+    "digests": [
+      "ghcr.io/canner/wren-ui@sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "ghcr.io/canner/wren-ui": ""
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794219130.590213,
+    "role": "web",
+    "id": "d1fb60418ea7ca977965049f43c0a56aa4f3c495369846da7351c905a0f63bb0",
+    "ref": "ghcr.io/canner/wren-ui:0.32.3",
+    "image_id": "sha256:497d963746d682cb38c28dc109fe365d5898ed7e4456803ce16cc9a02e6a0ee3",
+    "environment": {
+      "DB_TYPE": "sqlite",
+      "SQLITE_FILE": "/app/data/db.sqlite3",
+      "WREN_ENGINE_ENDPOINT": "http://wren-engine:8080",
+      "WREN_AI_ENDPOINT": "http://wren-ai-service:5555",
+      "IBIS_SERVER_ENDPOINT": "http://ibis-server:8000",
+      "GENERATION_MODEL": "deepseek-flash",
+      "TELEMETRY_ENABLED": "false",
+      "NEXT_PUBLIC_TELEMETRY_ENABLED": "false",
+      "WREN_PRODUCT_VERSION": "0.29.2",
+      "WREN_AI_SERVICE_VERSION": "0.29.3",
+      "WREN_UI_VERSION": "0.32.3",
+      "WREN_ENGINE_VERSION": "0.22.0",
+      "WREN_ENGINE_PORT": "8080"
+    },
+    "command": null,
+    "port": [
+      47302,
+      3000
+    ],
+    "volumes": {
+      "ai-wrenai-20261109-181206-cc0d9-application-data": {
+        "bind": "/app/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "deployment_repair",
+    "time": 1794219259.728422,
+    "reason": "Official AI entrypoint additionally requires QDRANT_HOST and WREN_AI_SERVICE_PORT from .env; config.yaml alone is insufficient"
+  },
+  {
+    "kind": "image",
+    "time": 1794219259.766902,
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "digests": [
+      "ghcr.io/canner/wren-ai-service@sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "ghcr.io/canner/wren-ai-service": ""
+    }
+  },
+  {
+    "kind": "configuration_file",
+    "time": 1794219259.806038,
+    "role": "api",
+    "path": "/app/config.yaml",
+    "sha256": "395d1e7a517705abf09159a5bdbeaa7d035a80e8a3319ca9d52131522a6f9e14"
+  },
+  {
+    "kind": "container",
+    "time": 1794219259.935061,
+    "role": "api",
+    "id": "62c18c31aebcbbb49b45dba73154adb7451b4811142b6303bb69f054398d94cf",
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "image_id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "environment": {
+      "CONFIG_PATH": "/app/config.yaml",
+      "PYTHONUNBUFFERED": "1",
+      "RESEARCH_LLM_KEY": "research-runtime",
+      "PATH": "/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "LANG": "C.UTF-8",
+      "GPG_KEY": "7169605F62C751356D054A26A821E680E5FA6305",
+      "PYTHON_VERSION": "3.12.0",
+      "PYTHON_PIP_VERSION": "23.2.1",
+      "PYTHON_GET_PIP_URL": "https://github.com/pypa/get-pip/raw/4cfa4081d27285bda1220a62a5ebf5b4bd749cdb/public/get-pip.py",
+      "PYTHON_GET_PIP_SHA256": "9cc01665956d22b3bf057ae8287b035827bfd895da235bcea200ab3b811790b6",
+      "VIRTUAL_ENV": "/app/.venv",
+      "QDRANT_HOST": "qdrant",
+      "WREN_AI_SERVICE_PORT": "5555",
+      "WREN_UI_PORT": "3000",
+      "WREN_UI_ENDPOINT": "http://wren-ui:3000",
+      "SHOULD_FORCE_DEPLOY": "1"
+    },
+    "command": null,
+    "port": [
+      47301,
+      5555
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "readiness",
+    "time": 1794219270.666603,
+    "role": "api",
+    "command": [
+      "python",
+      "-c",
+      "import urllib.request;urllib.request.urlopen(\"http://localhost:5555/health\")"
+    ]
+  },
+  {
+    "kind": "deployed",
+    "time": 1794219270.66698,
+    "scope": "native UI SQLite, AI service, Java SQL engine, Ibis, Qdrant, real business PostgreSQL, DeepSeek and Nomic embedding"
+  },
+  {
+    "kind": "deployment_repair",
+    "time": 1794219710.323933,
+    "reason": "DeepSeek rejects json_schema. Use native model kwargs response_format=json_object; keep original parsing, SQL planning and actual database execution validation."
+  },
+  {
+    "kind": "image",
+    "time": 1794219710.337748,
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "digests": [
+      "ghcr.io/canner/wren-ai-service@sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "ghcr.io/canner/wren-ai-service": ""
+    }
+  },
+  {
+    "kind": "configuration_file",
+    "time": 1794219710.3736682,
+    "role": "api",
+    "path": "/app/config.yaml",
+    "sha256": "78e18dc6904d80b242ba95e1fa71a983379686750bbe93023c53d3b09dd6010a"
+  },
+  {
+    "kind": "container",
+    "time": 1794219710.475908,
+    "role": "api",
+    "id": "4b12bb988e3f456698276f25c9fd5f6d23899b401066a92a38e973499950ef45",
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "image_id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "environment": {
+      "CONFIG_PATH": "/app/config.yaml",
+      "PYTHONUNBUFFERED": "1",
+      "RESEARCH_LLM_KEY": "research-runtime",
+      "PATH": "/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "LANG": "C.UTF-8",
+      "GPG_KEY": "7169605F62C751356D054A26A821E680E5FA6305",
+      "PYTHON_VERSION": "3.12.0",
+      "PYTHON_PIP_VERSION": "23.2.1",
+      "PYTHON_GET_PIP_URL": "https://github.com/pypa/get-pip/raw/4cfa4081d27285bda1220a62a5ebf5b4bd749cdb/public/get-pip.py",
+      "PYTHON_GET_PIP_SHA256": "9cc01665956d22b3bf057ae8287b035827bfd895da235bcea200ab3b811790b6",
+      "VIRTUAL_ENV": "/app/.venv",
+      "QDRANT_HOST": "qdrant",
+      "WREN_AI_SERVICE_PORT": "5555",
+      "WREN_UI_PORT": "3000",
+      "WREN_UI_ENDPOINT": "http://wren-ui:3000",
+      "SHOULD_FORCE_DEPLOY": "1"
+    },
+    "command": null,
+    "port": [
+      47301,
+      5555
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "readiness",
+    "time": 1794219716.843329,
+    "role": "api",
+    "command": [
+      "python",
+      "-c",
+      "import urllib.request;urllib.request.urlopen(\"http://localhost:5555/health\")"
+    ]
+  },
+  {
+    "kind": "deployment_repair",
+    "time": 1794219796.020229,
+    "reason": "Global json_object breaks plain-text stages. Explicit per-schema compatibility patch preserves plain stages, appends original schema and locally validates returned JSON; no output substitution.",
+    "patch": "deepseek-json-schema-compat.patch",
+    "source_sha256": "8861aac87ca65336281b75b74450bf1ec423cbbe6932307398ee5f1f19bf264f",
+    "docs": "https://api-docs.deepseek.com/guides/json_mode/"
+  },
+  {
+    "kind": "image",
+    "time": 1794219796.036672,
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "digests": [
+      "ghcr.io/canner/wren-ai-service@sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "ghcr.io/canner/wren-ai-service": ""
+    }
+  },
+  {
+    "kind": "configuration_file",
+    "time": 1794219796.074522,
+    "role": "api",
+    "path": "/app/config.yaml",
+    "sha256": "4d4ec7bf7ebda6b8423886096e58cd3444b8763d2e42194bc2ac3d77453bf5f0"
+  },
+  {
+    "kind": "deployment_repair",
+    "time": 1794219858.88431,
+    "reason": "Global json_object breaks plain-text stages. Explicit per-schema compatibility patch preserves plain stages, appends original schema and locally validates returned JSON; no output substitution.",
+    "patch": "deepseek-json-schema-compat.patch",
+    "source_sha256": "8861aac87ca65336281b75b74450bf1ec423cbbe6932307398ee5f1f19bf264f",
+    "docs": "https://api-docs.deepseek.com/guides/json_mode/"
+  },
+  {
+    "kind": "image",
+    "time": 1794219858.895603,
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "digests": [
+      "ghcr.io/canner/wren-ai-service@sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "ghcr.io/canner/wren-ai-service": ""
+    }
+  },
+  {
+    "kind": "configuration_file",
+    "time": 1794219858.925903,
+    "role": "api",
+    "path": "/app/config.yaml",
+    "sha256": "4d4ec7bf7ebda6b8423886096e58cd3444b8763d2e42194bc2ac3d77453bf5f0"
+  },
+  {
+    "kind": "configuration_file",
+    "time": 1794219858.930194,
+    "role": "api",
+    "path": "/src/providers/llm/litellm.py",
+    "sha256": "8861aac87ca65336281b75b74450bf1ec423cbbe6932307398ee5f1f19bf264f"
+  },
+  {
+    "kind": "container",
+    "time": 1794219859.026741,
+    "role": "api",
+    "id": "a59c061e6afe9516371888279c94b1cfe4bea5666d3b9b14f413d3cc31d99334",
+    "ref": "ghcr.io/canner/wren-ai-service:0.29.3",
+    "image_id": "sha256:6afc02ce5ab696deef5a287ca3d2b71e0a9467b180dd1b276679095703b7a80f",
+    "environment": {
+      "CONFIG_PATH": "/app/config.yaml",
+      "PYTHONUNBUFFERED": "1",
+      "RESEARCH_LLM_KEY": "research-runtime",
+      "PATH": "/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "LANG": "C.UTF-8",
+      "GPG_KEY": "7169605F62C751356D054A26A821E680E5FA6305",
+      "PYTHON_VERSION": "3.12.0",
+      "PYTHON_PIP_VERSION": "23.2.1",
+      "PYTHON_GET_PIP_URL": "https://github.com/pypa/get-pip/raw/4cfa4081d27285bda1220a62a5ebf5b4bd749cdb/public/get-pip.py",
+      "PYTHON_GET_PIP_SHA256": "9cc01665956d22b3bf057ae8287b035827bfd895da235bcea200ab3b811790b6",
+      "VIRTUAL_ENV": "/app/.venv",
+      "QDRANT_HOST": "qdrant",
+      "WREN_AI_SERVICE_PORT": "5555",
+      "WREN_UI_PORT": "3000",
+      "WREN_UI_ENDPOINT": "http://wren-ui:3000",
+      "SHOULD_FORCE_DEPLOY": "1"
+    },
+    "command": null,
+    "port": [
+      47301,
+      5555
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "readiness",
+    "time": 1794219865.318059,
+    "role": "api",
+    "command": [
+      "python",
+      "-c",
+      "import urllib.request;urllib.request.urlopen(\"http://localhost:5555/health\")"
+    ]
+  },
+  {
+    "kind": "readiness",
+    "time": 1794219893.1636622,
+    "role": "db",
+    "command": [
+      "pg_isready",
+      "-U",
+      "postgres",
+      "-d",
+      "research"
+    ]
+  },
+  {
+    "kind": "runtime_limit",
+    "time": 1794219970.7375581,
+    "description": "Question recommendation background pipeline still has JSON parse errors; not counted as accepted. Explicit per-schema adapter verified selected ask SQL paths only."
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794220052.063971,
+    "errors": [],
+    "preserved_volumes": [
+      "ai-wrenai-20261109-181206-cc0d9-application-data",
+      "ai-wrenai-20261109-181206-cc0d9-vectors",
+      "ai-wrenai-20261109-181206-cc0d9-business-postgres"
+    ]
+  }
+]

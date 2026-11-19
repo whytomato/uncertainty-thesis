@@ -1,0 +1,38 @@
+diff --git a/services/knowledge-base/vector_store.py b/services/knowledge-base/vector_store.py
+index e4f6fbd..9126490 100644
+--- a/services/knowledge-base/vector_store.py
++++ b/services/knowledge-base/vector_store.py
+@@ -4,6 +4,7 @@ import logging
+ from typing import Any
+ 
+ import chromadb
++from chromadb.errors import NotFoundError
+ 
+ from config import CHROMA_COLLECTION, CHROMA_DIR, EMBEDDING_DIMENSIONS
+ 
+@@ -45,20 +46,16 @@ class VectorStore:
+     def _open_collection(self):
+         try:
+             collection = self._client.get_collection(name=CHROMA_COLLECTION)
+-        except Exception:
++        except NotFoundError:
+             return self._create_collection()
+ 
+         stored_dims = self._stored_dimensions(collection)
+         if stored_dims is not None and stored_dims != EMBEDDING_DIMENSIONS:
+-            logger.warning(
+-                "ChromaDB collection '%s' uses %d-dim vectors but expected %d. "
+-                "Resetting collection — re-ingest documents to rebuild embeddings.",
+-                CHROMA_COLLECTION,
+-                stored_dims,
+-                EMBEDDING_DIMENSIONS,
++            raise ValueError(
++                f"ChromaDB collection '{CHROMA_COLLECTION}' uses {stored_dims}-dim vectors "
++                f"but expected {EMBEDDING_DIMENSIONS}. Existing data was preserved; "
++                "restore the matching embedding configuration or migrate explicitly."
+             )
+-            self._client.delete_collection(name=CHROMA_COLLECTION)
+-            return self._create_collection()
+ 
+         return collection
+ 

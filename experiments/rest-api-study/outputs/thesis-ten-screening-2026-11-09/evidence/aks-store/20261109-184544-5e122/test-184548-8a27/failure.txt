@@ -1,0 +1,89 @@
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_aks_deepseek_live.py", line 35, in <module>
+    after=db('after database restart',customer);assert before==after;s,order=e.http('GET','http://127.0.0.1:45309/order/'+after[0]['orderid']);assert s==200 and order['status']==2;e.verified('documentdb_restart_persistence',before=before,after=after,api_readback=order)
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_aks_deepseek_live.py", line 9, in db
+    q={} if customer is None else {'customerid':customer};rows=list(mc.orderdb.orders.find(q,{'_id':0}));e.record('database_read',database='DocumentDB orderdb.orders',query=q,rows=rows,label=label);return rows
+                                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/cursor.py", line 404, in __next__
+    return self.next()
+           ~~~~~~~~~^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/cursor.py", line 383, in next
+    if len(self._data) or self._refresh():
+                          ~~~~~~~~~~~~~^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/cursor.py", line 334, in _refresh
+    self._send_message(q)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/cursor.py", line 237, in _send_message
+    response = client._run_operation(operation, self._run_with_conn, address=self._address)
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 1994, in _run_operation
+    return self._retryable_read(
+           ~~~~~~~~~~~~~~~~~~~~^
+        _cmd,
+        ^^^^^
+    ...<4 lines>...
+        operation=operation.name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2116, in _retryable_read
+    return self._retry_internal(
+           ~~~~~~~~~~~~~~~~~~~~^
+        func,
+        ^^^^^
+    ...<9 lines>...
+        is_aggregate_write=is_aggregate_write,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2077, in _retry_internal
+    ).run()
+      ~~~^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 2947, in run
+    res = self._read() if self._is_read else self._write()
+          ~~~~~~~~~~^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 3175, in _read
+    self._server = self._get_server()
+                   ~~~~~~~~~~~~~~~~^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 3120, in _get_server
+    return self._client._select_server(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._server_selector,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        operation_id=self._operation_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/mongo_client.py", line 1917, in _select_server
+    server = topology.select_server(
+        server_selector,
+    ...<2 lines>...
+        operation_id=operation_id,
+    )
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/topology.py", line 357, in select_server
+    server = self._select_server(
+        selector,
+    ...<4 lines>...
+        operation_id=operation_id,
+    )
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/topology.py", line 331, in _select_server
+    servers = self.select_servers(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers,
+    )
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/topology.py", line 249, in select_servers
+    server_descriptions = self._select_servers_loop(
+        selector,
+    ...<4 lines>...
+        deprioritized_servers=deprioritized_servers,
+    )
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/pymongo/synchronous/topology.py", line 297, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+        f"{self._error_message(selector)}, Timeout: {timeout}s, Topology Description: {self.description!r}"
+    )
+pymongo.errors.ServerSelectionTimeoutError: 127.0.0.1:45300: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 10.0s, Topology Description: <TopologyDescription id: 6af1a45ca19bf19aeda5b517, topology_type: Sharded, servers: [<ServerDescription ('127.0.0.1', 45300) server_type: Unknown, rtt: None, error=AutoReconnect('127.0.0.1:45300: [Errno 61] Connection refused (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>

@@ -1,0 +1,21 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title banking｜业务状态机
+hide empty description
+state "A 余额 = 25\nB 余额 = 0\n(s0)" as s0
+state "A 余额 = 0\nB 余额 = 25\n(s1)" as s1
+[*] --> s0
+s0 --> s1 : A 向 B 转账 25
+s1 --> s0 : B 向 A 转账 25
+legend bottom
+图中显示 2 条改变状态的转移；全部 8 条转移见表。
+状态与转移来自冻结模型。Moore 节点含上次输出，不等同于内部实体状态。
+缺少边表示未知；没有补边或默认成功。
+endlegend
+@enduml

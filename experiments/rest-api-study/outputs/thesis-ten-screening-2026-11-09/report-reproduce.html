@@ -1,0 +1,266 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>环境清理、证据与复现｜微服务与 AI 行为实测报告</title><link rel="stylesheet" href="assets/report.css"></head><body><a class="skip" href="#main">跳到正文</a><div class="layout"><nav class="contents" aria-label="报告目录"><p class="contents-title">报告目录</p><ol><li><a href="report.html"><span class="num">1</span><span>概览与取舍</span></a></li><li><a href="report-statistics.html"><span class="num">2</span><span>规模与接口统计</span></a></li><li><a href="report-petclinic.html"><span class="num">3</span><span>Spring Petclinic Microservices</span></a></li><li><a href="report-quarkus.html"><span class="num">4</span><span>Quarkus Super Heroes</span></a></li><li><a href="report-banking.html"><span class="num">5</span><span>Online Banking</span></a></li><li><a href="report-eshop.html"><span class="num">6</span><span>eShop</span></a></li><li><a href="report-otel.html"><span class="num">7</span><span>Astronomy Shop</span></a></li><li><a href="report-aks-store.html"><span class="num">8</span><span>AKS Store</span></a></li><li><a href="report-onyx.html"><span class="num">9</span><span>Onyx</span></a></li><li><a href="report-weknora.html"><span class="num">10</span><span>WeKnora</span></a></li><li><a href="report-wrenai.html"><span class="num">11</span><span>WrenAI</span></a></li><li><a href="report-immich.html"><span class="num">12</span><span>Immich</span></a></li><li><a href="report-findings.html"><span class="num">13</span><span>问题与未验收部分</span></a></li><li><a href="report-reproduce.html" aria-current="page"><span class="num">14</span><span>清理与复现</span></a></li></ol><a class="utility" href="report-print.html">连续阅读 / 打印版</a></nav><main id="main" class="sheet"><div class="folio"><span>微服务与 AI 行为实测</span><span>第 14 / 14 页</span></div><h1 class="page-title">环境清理、证据与复现</h1><section><h2>环境与复现</h2><p>原系统的历史环境明细：<a href="historical-evidence/evidence/technical-data/deployment-fields.json">部署、镜像和依赖字段</a> · <a href="historical-evidence/evidence/technical-data/host-config.json">主机配置</a> · <a href="historical-evidence/evidence/technical-data/cosmos-partitions.json">Cosmos 容器与分区键</a> · <a href="historical-evidence/evidence/technical-data/offline-readback.json">历史数据库/中间件回读</a>。这些是归档记录，不是本轮重新上线状态。</p><p>本轮对 WrenAI 增加了显式 DeepSeek JSON Schema 兼容补丁，并修正 OTel Agent 读取购物车的真实接口参数、eShop 种子数据的自增序列初始化，补丁和原始失败证据均保留；没有 PR、commit 或 push。其余新增改动主要是实验脚本、统计、smoke 用例、证据生成和环境配置。</p><p>本轮按系统顺序切换 real-business-lab、travel-atlas 和 services-lab 专用 VM。旧研究容器的自动重启配置已单独检查并关闭，避免 VM 启动时同时拉起多套系统。原始证据、源码和命名数据卷保留；实验容器和 VM 收尾后关闭。默认不为查看历史报告启动服务。</p><pre>{
+  &quot;time&quot;: 1794223845.654613,
+  &quot;actions&quot;: [
+    {
+      &quot;pid&quot;: 92043,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;pid&quot;: 92045,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;pid&quot;: 92048,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;pid&quot;: 92051,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;pid&quot;: 92052,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;pid&quot;: 92055,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;pid&quot;: 92056,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;pid&quot;: 92058,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;pid&quot;: 92073,
+      &quot;kind&quot;: &quot;owned SDK MSBuild worker&quot;,
+      &quot;signal&quot;: &quot;SIGTERM&quot;
+    },
+    {
+      &quot;vm&quot;: &quot;services-lab&quot;,
+      &quot;stop_exit&quot;: 0
+    }
+  ],
+  &quot;services_lab_running_containers&quot;: [],
+  &quot;services_lab_preserved_volume_count&quot;: 19,
+  &quot;services_lab_stopped_containers&quot;: [
+    {
+      &quot;name&quot;: &quot;research-aks-product-service-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-aks-ai-service-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-otel-load-generator-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-banking-banker-copilot-service-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-banking-account-opening-worker-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-aks-store-admin-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-aks-store-front-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-aks-documentdb-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-aks-makeline-service-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-aks-order-service-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-aks-rabbitmq-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-redis-cart-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-emailservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-paymentservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-currencyservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-checkoutservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-frontend-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-cartservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-recommendationservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-adservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-productcatalogservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    },
+    {
+      &quot;name&quot;: &quot;research-boutique-shippingservice-1&quot;,
+      &quot;restart_policy&quot;: &quot;no&quot;
+    }
+  ],
+  &quot;vms&quot;: [
+    {
+      &quot;name&quot;: &quot;real-business-lab&quot;,
+      &quot;status&quot;: &quot;Stopped&quot;,
+      &quot;cpus&quot;: 4,
+      &quot;memory&quot;: 17179869184,
+      &quot;disk&quot;: 128849018880,
+      &quot;arch&quot;: &quot;aarch64&quot;
+    },
+    {
+      &quot;name&quot;: &quot;services-lab&quot;,
+      &quot;status&quot;: &quot;Stopped&quot;,
+      &quot;cpus&quot;: 4,
+      &quot;memory&quot;: 8589934592,
+      &quot;disk&quot;: 85899345920,
+      &quot;arch&quot;: &quot;aarch64&quot;
+    },
+    {
+      &quot;name&quot;: &quot;travel-atlas&quot;,
+      &quot;status&quot;: &quot;Stopped&quot;,
+      &quot;cpus&quot;: 3,
+      &quot;memory&quot;: 4294967296,
+      &quot;disk&quot;: 21474836480,
+      &quot;arch&quot;: &quot;aarch64&quot;
+    }
+  ],
+  &quot;checked_ports&quot;: [
+    5045,
+    5062,
+    5221,
+    5222,
+    5223,
+    5224,
+    5226,
+    5227,
+    16888,
+    18761,
+    18888,
+    28080,
+    28081,
+    28082,
+    28083,
+    28084,
+    29001,
+    29247,
+    29248,
+    38417,
+    38486,
+    39092,
+    42013,
+    42014,
+    42019,
+    45200,
+    45266,
+    45300,
+    45303,
+    45306,
+    45309,
+    45312,
+    45327,
+    45380,
+    45381,
+    45600,
+    45622,
+    45800,
+    45801,
+    45802,
+    47001,
+    47101,
+    47102,
+    47190,
+    47191,
+    47192,
+    47201,
+    47202,
+    47301,
+    47302,
+    47410,
+    63299,
+    63300,
+    63301,
+    63302
+  ],
+  &quot;open_experiment_ports&quot;: [],
+  &quot;model_process_cleanup&quot;: {
+    &quot;time&quot;: 1794223780.166642,
+    &quot;processes&quot;: [
+      {
+        &quot;pid&quot;: 38588,
+        &quot;purpose&quot;: &quot;provider_gateway.py&quot;,
+        &quot;signal&quot;: &quot;SIGTERM&quot;,
+        &quot;matched_owner&quot;: true
+      },
+      {
+        &quot;pid&quot;: 80876,
+        &quot;purpose&quot;: &quot;transport_bridge.py&quot;,
+        &quot;signal&quot;: &quot;SIGTERM&quot;,
+        &quot;matched_owner&quot;: true
+      },
+      {
+        &quot;pid&quot;: 41264,
+        &quot;purpose&quot;: &quot;dedicated Ollama server&quot;,
+        &quot;descendants&quot;: [
+          41264,
+          92142
+        ],
+        &quot;signal&quot;: &quot;SIGTERM&quot;
+      }
+    ],
+    &quot;ports_closed&quot;: [
+      47190,
+      47191,
+      47192
+    ],
+    &quot;model_cache_preserved&quot;: true,
+    &quot;credential_process_terminated&quot;: true
+  },
+  &quot;data_policy&quot;: &quot;No volume/database/cache pruning; only owned runtime processes and containers stopped/removed. Sources, evidence, database volumes and downloaded model caches retained.&quot;,
+  &quot;status&quot;: &quot;cleaned_and_verified&quot;,
+  &quot;finished&quot;: 1794223848.3976278
+}</pre><p><a href="RUNBOOK.txt">复现说明</a> · <a href="selection.json">十套名单与决策数据</a> · <a href="evidence/selected-historical-correspondence.json">逐模型完整对应表</a> · <a href="evidence/figure-receipts.json">全部观测图的校验收据</a></p><p>图件通过 Archify 的确定性结构与排版检查；未进行浏览器视觉验收。</p></section><nav class="pager" aria-label="翻页"><a rel="prev" href="report-findings.html">上一页：问题与未验收部分</a><span class="page-count">14 / 14</span><a class="next" href="report.html">返回首页</a></nav><nav class="page-numbers" aria-label="按页码跳转"><a href="report.html" aria-label="第 1 页：概览与取舍">1</a><a href="report-statistics.html" aria-label="第 2 页：规模与接口统计">2</a><a href="report-petclinic.html" aria-label="第 3 页：Spring Petclinic Microservices">3</a><a href="report-quarkus.html" aria-label="第 4 页：Quarkus Super Heroes">4</a><a href="report-banking.html" aria-label="第 5 页：Online Banking">5</a><a href="report-eshop.html" aria-label="第 6 页：eShop">6</a><a href="report-otel.html" aria-label="第 7 页：Astronomy Shop">7</a><a href="report-aks-store.html" aria-label="第 8 页：AKS Store">8</a><a href="report-onyx.html" aria-label="第 9 页：Onyx">9</a><a href="report-weknora.html" aria-label="第 10 页：WeKnora">10</a><a href="report-wrenai.html" aria-label="第 11 页：WrenAI">11</a><a href="report-immich.html" aria-label="第 12 页：Immich">12</a><a href="report-findings.html" aria-label="第 13 页：问题与未验收部分">13</a><a href="report-reproduce.html" aria-label="第 14 页：清理与复现" aria-current="page">14</a></nav><footer>实测截至 2026-11-09。排版更新：2026-11-09 19:56 CST。结论仅适用于记录中的版本和场景。</footer></main></div></body></html>

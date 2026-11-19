@@ -1,0 +1,113 @@
+{
+  "run": "uml-eshop-20261117-172421-68242",
+  "system": "eshop",
+  "roles": {
+    "postgres": "41a148e157e347c4463a2d0785e1b986b6c2db67028597fdbdd2e10a8b03f163",
+    "rabbitmq": "66764b605e8efd97df1592a82caf5441a0f6564be8ae92d10b71b811d0c5e9fa",
+    "redis": "5ffb1ad95f93f41fc254c09aa29effd37258df2f9d91bd43935a1c8f668b4b1f"
+  },
+  "volumes": [
+    "uml-eshop-20261117-172421-68242-postgres-0",
+    "uml-eshop-20261117-172421-68242-rabbitmq-0",
+    "uml-eshop-20261117-172421-68242-redis-0"
+  ],
+  "ports": [
+    49232,
+    49272,
+    49273,
+    49279,
+    49223,
+    49222,
+    49221,
+    49224,
+    49226
+  ],
+  "network": "0c6ad4db94cb7c2ca2845d55eb64de69572be2e6426d893d8e4e81f034937f8a",
+  "events": [
+    {
+      "role": "postgres",
+      "image": "ankane/pgvector:latest",
+      "image_id": "sha256:956744bd14e9cbdf639c61c2a2a7c7c2c48a9c8cdd42f7de4ac034f4e96b90f8",
+      "ports": [
+        49232,
+        5432
+      ]
+    },
+    {
+      "sql": "CREATE DATABASE identitydb",
+      "database": "postgres",
+      "exit_code": 0,
+      "output": "CREATE DATABASE\n"
+    },
+    {
+      "sql": "CREATE DATABASE catalogdb",
+      "database": "postgres",
+      "exit_code": 0,
+      "output": "CREATE DATABASE\n"
+    },
+    {
+      "sql": "CREATE DATABASE orderingdb",
+      "database": "postgres",
+      "exit_code": 0,
+      "output": "CREATE DATABASE\n"
+    },
+    {
+      "role": "rabbitmq",
+      "image": "rabbitmq:4.3.2-management-alpine",
+      "image_id": "sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33",
+      "ports": [
+        49272,
+        5672
+      ]
+    },
+    {
+      "role": "redis",
+      "image": "redis:8.6",
+      "image_id": "sha256:3d89f7d15768840f509ecc050347868c8b9f5768625eae14ed7633e039ded7fb",
+      "ports": [
+        49279,
+        6379
+      ]
+    },
+    {
+      "native": "Identity.API",
+      "pid": 57440,
+      "port": 49223,
+      "dll_sha256": "5c257b83d10bce1e35e29c265b0876683890464d464b698ee7994ee45d8ab7a0",
+      "profile": "new DBs; grace 0, poll 1 second; payment simulator",
+      "overrides": {}
+    },
+    {
+      "native": "Catalog.API",
+      "pid": 57447,
+      "port": 49222,
+      "dll_sha256": "00f552df0f1b829969493f53e08e4ed09ff79eae8d807d9eb5f22f2b81490d08",
+      "profile": "new DBs; grace 0, poll 1 second; payment simulator",
+      "overrides": {}
+    },
+    {
+      "native": "Basket.API",
+      "pid": 57448,
+      "port": 49221,
+      "dll_sha256": "292e8d2384facc8aa9a0bcd933f3a407377431f6b92c79c4b8c096db77bfd623",
+      "profile": "new DBs; grace 0, poll 1 second; payment simulator",
+      "overrides": {}
+    },
+    {
+      "native": "Ordering.API",
+      "pid": 57449,
+      "port": 49224,
+      "dll_sha256": "20a75b7168add01ca35ac8fff447c914d029babb661d12c684c8aec7e48350cc",
+      "profile": "new DBs; grace 0, poll 1 second; payment simulator",
+      "overrides": {}
+    },
+    {
+      "native": "PaymentProcessor",
+      "pid": 57450,
+      "port": 49226,
+      "dll_sha256": "cc16c6fab63bf06a52baf283f055a784094937320ca5337135400cad0d2c80f0",
+      "profile": "new DBs; grace 0, poll 1 second; payment simulator",
+      "overrides": {}
+    }
+  ]
+}

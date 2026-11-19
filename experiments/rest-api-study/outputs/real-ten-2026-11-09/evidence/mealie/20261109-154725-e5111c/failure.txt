@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: http+docker://localhost/v1.56/containers/create?name=rt-mealie-20261109-154725-e5111c-app
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tests/test_mealie_live.py", line 7, in <module>
+    app=l.run('app','ghcr.io/mealie-recipes/mealie:v3.30.0',env={'DB_ENGINE':'sqlite','ALLOW_SIGNUP':'false','BASE_URL':l.base,'TZ':'UTC'},volumes={volume:{'bind':'/app/data','mode':'rw'}},port=9000)
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tools/lab_support.py", line 70, in run
+    c=self.c.containers.run(**args);self.containers.append(c)
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/models/containers.py", line 877, in run
+    container = self.create(image=image, command=command,
+                            detach=detach, **kwargs)
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/models/containers.py", line 936, in create
+    resp = self.client.api.create_container(**create_kwargs)
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/container.py", line 440, in create_container
+    return self.create_container_from_config(config, name, platform)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/container.py", line 457, in create_container_from_config
+    return self._result(res, True)
+           ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/client.py", line 281, in _result
+    self._raise_for_status(response)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/api/client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/real-ten-2026-11-09/venv/lib/python3.14/site-packages/docker/errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.APIError: 400 Client Error for http+docker://localhost/v1.56/containers/create?name=rt-mealie-20261109-154725-e5111c-app: Bad Request ("Duplicate mount point: /app/data")

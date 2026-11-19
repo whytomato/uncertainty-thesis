@@ -1,0 +1,237 @@
+{
+  "ports": {
+    "11435": {
+      "listener_present": false,
+      "output": ""
+    },
+    "11437": {
+      "listener_present": false,
+      "output": ""
+    },
+    "37017": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38100": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38101": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38200": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38201": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38300": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38301": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38500": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38482": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38487": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38417": {
+      "listener_present": false,
+      "output": ""
+    },
+    "39092": {
+      "listener_present": false,
+      "output": ""
+    },
+    "38486": {
+      "listener_present": false,
+      "output": ""
+    }
+  },
+  "lima": {
+    "name": "travel-atlas",
+    "hostname": "lima-travel-atlas",
+    "status": "Stopped",
+    "dir": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/lima/travel-atlas",
+    "vmType": "vz",
+    "arch": "aarch64",
+    "cpus": 3,
+    "memory": 4294967296,
+    "disk": 21474836480,
+    "message": "To run `docker` on the host (assumes docker-cli is installed), run the following commands:\n------\ndocker context create lima-travel-atlas --docker \"host=unix:///Users/whytomato/Documents/Codex/2026-10-28/zai/work/lima/travel-atlas/sock/docker.sock\"\ndocker context use lima-travel-atlas\ndocker run hello-world\n------",
+    "sshLocalPort": 56787,
+    "sshConfigFile": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/lima/travel-atlas/ssh.config",
+    "config": {
+      "minimumLimaVersion": "2.0.0",
+      "vmType": "vz",
+      "os": "Linux",
+      "arch": "aarch64",
+      "images": [
+        {
+          "location": "https://cloud-images.ubuntu.com/minimal/releases/resolute/release-20261002/ubuntu-26.04-minimal-cloudimg-amd64.img",
+          "arch": "x86_64",
+          "digest": "sha256:bae05f5515b205ff3689105a862884103a6bbf2a1f5eac4fd5c8f639270fee7f",
+          "variant": "minimal"
+        },
+        {
+          "location": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/runtime/ubuntu-26.04-minimal-arm64.img",
+          "arch": "aarch64",
+          "digest": "sha256:768d6339844cb8a86c7287e9ac7b9d71ddc391531ad2521b72d22f0833660b01",
+          "variant": "minimal"
+        },
+        {
+          "location": "https://cloud-images.ubuntu.com/minimal/releases/resolute/release/ubuntu-26.04-minimal-cloudimg-amd64.img",
+          "arch": "x86_64",
+          "variant": "minimal"
+        },
+        {
+          "location": "https://cloud-images.ubuntu.com/minimal/releases/resolute/release/ubuntu-26.04-minimal-cloudimg-arm64.img",
+          "arch": "aarch64",
+          "variant": "minimal"
+        }
+      ],
+      "cpus": 3,
+      "memory": "4GiB",
+      "disk": "20GiB",
+      "mountInotify": false,
+      "ssh": {
+        "localPort": 0,
+        "loadDotSSHPubKeys": false,
+        "forwardAgent": false,
+        "forwardX11": false,
+        "forwardX11Trusted": false
+      },
+      "firmware": {
+        "legacyBIOS": false
+      },
+      "audio": {
+        "device": "",
+        "interface": ""
+      },
+      "video": {
+        "display": "none"
+      },
+      "provision": [
+        {
+          "mode": "system",
+          "script": "#!/bin/sh\nsed -i 's/host.lima.internal.*/host.lima.internal host.docker.internal/' /etc/hosts\n"
+        },
+        {
+          "mode": "system",
+          "script": "#!/bin/bash\nset -eux -o pipefail\ncommand -v docker >/dev/null 2>&1 && exit 0\nexport DEBIAN_FRONTEND=noninteractive\ncurl -fsSL https://get.docker.com | sh\n# NOTE: you may remove the lines below, if you prefer to use rootful docker, not rootless\nsystemctl disable --now docker.service docker.socket containerd.service containerd.socket || true\nsystemctl mask docker.service docker.socket containerd.service containerd.socket || true\napt-get install -y uidmap dbus-user-session\n"
+        },
+        {
+          "mode": "yq",
+          "script": "",
+          "owner": "whytomato",
+          "path": "/home/whytomato.guest/.config/docker/daemon.json",
+          "permissions": "644",
+          "expression": ".features.cdi = true |\n.features.containerd-snapshotter = true\n",
+          "format": "auto"
+        },
+        {
+          "mode": "user",
+          "script": "#!/bin/bash\nset -eux -o pipefail\nsystemctl --user start dbus\ndockerd-rootless-setuptool.sh install\ndocker context use rootless\n"
+        }
+      ],
+      "upgradePackages": false,
+      "containerd": {
+        "system": false,
+        "user": false,
+        "archives": [
+          {
+            "location": "https://github.com/containerd/nerdctl/releases/download/v2.4.1/nerdctl-full-2.4.1-linux-amd64.tar.gz",
+            "arch": "x86_64",
+            "digest": "sha256:ff018f11ac2f1354bf7b3aaaca6e0b52d81139c746a89134744d0b7be3a0e62f"
+          },
+          {
+            "location": "https://github.com/containerd/nerdctl/releases/download/v2.4.1/nerdctl-full-2.4.1-linux-arm64.tar.gz",
+            "arch": "aarch64",
+            "digest": "sha256:2deffe14625f93866f90a8f265d0f59d6fa476c7dc54b98adb327b1b4613efd4"
+          }
+        ]
+      },
+      "guestInstallPrefix": "/usr/local",
+      "probes": [
+        {
+          "mode": "readiness",
+          "description": "user probe 1/1",
+          "script": "#!/bin/bash\nset -eux -o pipefail\nif ! timeout 30s bash -c \"until command -v docker >/dev/null 2>&1; do sleep 3; done\"; then\n  echo >&2 \"docker is not installed yet\"\n  exit 1\nfi\nif ! timeout 30s bash -c \"until pgrep rootlesskit; do sleep 3; done\"; then\n  echo >&2 \"rootlesskit (used by rootless docker) is not running\"\n  exit 1\nfi\n",
+          "hint": "See \"/var/log/cloud-init-output.log\" in the guest"
+        }
+      ],
+      "portForwards": [
+        {
+          "guestIPMustBeZero": false,
+          "guestIP": "127.0.0.1",
+          "guestPortRange": [
+            1,
+            65535
+          ],
+          "guestSocket": "/run/user/502/docker.sock",
+          "hostIP": "127.0.0.1",
+          "hostPortRange": [
+            0,
+            0
+          ],
+          "hostSocket": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/lima/travel-atlas/sock/docker.sock",
+          "proto": "any"
+        }
+      ],
+      "message": "To run `docker` on the host (assumes docker-cli is installed), run the following commands:\n------\ndocker context create lima-{{.Name}} --docker \"host=unix://{{.Dir}}/sock/docker.sock\"\ndocker context use lima-{{.Name}}\ndocker run hello-world\n------\n{{- if .Instance.Config.VMOpts.vz.rosetta.enabled}}\nRosetta is enabled in this VM, so you can run x86_64 containers on Apple Silicon.\nYou can use Rosetta AOT Caching with the CDI spec:\n- To run a container, add `--device=lima-vm.io/rosetta=cached` to your `docker run` command:\n  ------\n  docker run --platform=linux/amd64 --device=lima-vm.io/rosetta=cached ...\n  ------\n- To build an image, add `# syntax=docker/dockerfile:1-labs` at the top of your Dockerfile,\n  and use `--device=lima-vm.io/rosetta=cached` in the `RUN` command:\n  ------\n  # syntax=docker/dockerfile:1-labs\n  FROM ...\n  ...\n  RUN --device=lima-vm.io/rosetta=cached <your amd64 command>\n  ------\nSee: https://lima-vm.io/docs/config/multi-arch/#rosetta-aot-caching\n{{- end}}\n",
+      "param": {
+        "containerdSnapshotter": "true",
+        "internal_netplanOptional": "true"
+      },
+      "hostResolver": {
+        "enabled": true,
+        "ipv6": false,
+        "hosts": {
+          "host.docker.internal": "host.lima.internal"
+        }
+      },
+      "propagateProxyEnv": true,
+      "caCerts": {
+        "removeDefaults": false
+      },
+      "plain": false,
+      "timezone": "Asia/Shanghai",
+      "nestedVirtualization": false,
+      "user": {
+        "name": "whytomato",
+        "comment": "whytomato",
+        "home": "/home/whytomato.guest",
+        "shell": "/bin/bash",
+        "uid": 502,
+        "passwordlessSudo": true
+      },
+      "tpm": false
+    },
+    "sshAddress": "127.0.0.1",
+    "protected": false,
+    "limaVersion": "v2.2.1",
+    "param": {
+      "containerdSnapshotter": "true",
+      "internal_netplanOptional": "true"
+    },
+    "HostOS": "darwin",
+    "HostArch": "aarch64",
+    "LimaHome": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/lima",
+    "IdentityFile": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/lima/_config/user"
+  },
+  "only_task_owned_services_stopped": true,
+  "models_and_container_data_retained": true
+}

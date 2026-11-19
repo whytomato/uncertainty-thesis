@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "narration_outage_visible_and_recovery",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/quarkus/20261109-183714-bef27/test-183724-07e7/events.json",
+  "evidence_sha256": "0c253ab56da9405f54d28228fcb270b0b49bd707b9491fc4a277aa92271cf4f8",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:42002/api/fights/narrate",
+      "status": 500,
+      "evidence_pointer": "/26",
+      "request_sha256": "be322b979769d865fe9bc0c00626a099de511d90f2fc2ef8863fff8bd098b329",
+      "response_sha256": "6b199b09905c830d33e49fa3306f0b8f8e95d858a0e71933f033a4f6128fde4a",
+      "start": 1794220681.1123688,
+      "end": 1794220681.961774
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:42002/api/fights/narrate",
+      "status": 200,
+      "evidence_pointer": "/29",
+      "request_sha256": "be322b979769d865fe9bc0c00626a099de511d90f2fc2ef8863fff8bd098b329",
+      "response_sha256": "0e6c3b8363a04853f6fe5a891aec18e178e0eea3f19137f87548e4b726b28483",
+      "start": 1794220683.187566,
+      "end": 1794220696.9610791
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

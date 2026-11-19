@@ -1,0 +1,49 @@
+{
+  "run": "uml-immich-20261117-183637-3bd1f",
+  "system": "immich",
+  "roles": {
+    "db": "63c1f2c67de8d88b675db314cac37d90c1954f68e66a17eebea730bda851e873",
+    "redis": "56f316061f2461ab86cb624583b02410a7b67f4e386c07aba1a357518b78e2e4",
+    "ml": "bfed96405706bb280728e53ad110a6704c47f1eeeea60b53f21e1a364c61ce8e",
+    "app": "ef91ef10e8fcbb7ce0bd3ff16d8e6458606a4074edf38eef796b807734e68162"
+  },
+  "volumes": [
+    "uml-immich-20261117-183637-3bd1f-db-0",
+    "uml-immich-20261117-183637-3bd1f-redis-0",
+    "uml-immich-20261117-183637-3bd1f-ml-0",
+    "uml-immich-20261117-183637-3bd1f-app-0"
+  ],
+  "ports": [
+    48001
+  ],
+  "network": "f0e3e1f8a47d3403e1fa1b9f5e36eddbc94f53ce6e094077cfcdfaaa6c416873",
+  "events": [
+    {
+      "role": "db",
+      "image": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "image_id": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+      "ports": null
+    },
+    {
+      "role": "redis",
+      "image": "valkey/valkey:9",
+      "image_id": "sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7",
+      "ports": null
+    },
+    {
+      "role": "ml",
+      "image": "ghcr.io/immich-app/immich-machine-learning:v3.3.6",
+      "image_id": "sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2",
+      "ports": null
+    },
+    {
+      "role": "app",
+      "image": "ghcr.io/immich-app/immich-server:v3.3.6",
+      "image_id": "sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a",
+      "ports": [
+        48001,
+        2283
+      ]
+    }
+  ]
+}

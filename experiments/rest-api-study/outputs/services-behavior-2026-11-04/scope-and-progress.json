@@ -1,0 +1,189 @@
+{
+  "updated_at": "2026-11-04T11:21:28.238637+00:00",
+  "scope": "original ten systems, real business and dependencies",
+  "core_business_with_live_evidence": 10,
+  "all_features_and_dependencies_accepted": false,
+  "external_blockers": [
+    "Banking Foundry project and identity configuration missing; original worker and banker copilot not running",
+    "Quarkus image provider unavailable locally"
+  ],
+  "eshop_nonrunning_resources": [],
+  "known_failed_contracts": [
+    "Quarkus narration paragraph count",
+    "Shopping natural-language order tool JSON"
+  ],
+  "behavior_models_validated": 39,
+  "behavior_models_rejected": 2,
+  "systems": [
+    {
+      "id": "petclinic",
+      "name": "Petclinic",
+      "url": "http://127.0.0.1:41080",
+      "result": "主人、宠物与就诊聚合可用；日期偏移已修复",
+      "db": "Customers、Vets 使用 HSQLDB 内存库；Visits 已使用文件 HSQLDB。只迁移了 API 可见的 6 条历史就诊，保留原 ID 与返回日期，没有猜测修改历史日期。旧 41083 进程仍保留用于追溯。",
+      "services": "网关 41080；配置 41088；Customers 41082；Vets 41084；新 Visits 41093。静态服务发现；Eureka 与分布式追踪未启用。",
+      "api": "POST /api/visit/owners/{owner}/pets/{pet}/visits；GET /api/gateway/owners/{id}；Visits 原生 /owners/{owner}/pets/{pet}/visits。",
+      "proof": "修复前提交 2027-02-15 后读回 2027-02-14。修复后用 LocalDate，上海与 UTC 时区各测闰日、普通日期、年末，共 6 次真实 HTTP/SQL 往返通过；网关提交 2027-01-01 后聚合读回一致。",
+      "limits": "日期往返与文件数据库写入已验证；本次没有验证全部服务重启恢复或可选 GenAI。旧记录的日期无法由现有证据推断原始用户意图。",
+      "files": [
+        "evidence/petclinic/date-baseline-events.json",
+        "evidence/petclinic/date-fixed-events.json",
+        "evidence/petclinic/gateway-fixed-events.json"
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "url": "http://127.0.0.1:41580",
+      "result": "三类预订与中央 Agent 真实工具调用通过",
+      "db": "航班、酒店、租车订单存 Java 内存 Map；MongoDB Atlas Local 保存聊天与向量记忆。数据库 research_browser_demo，ai_chat_memory / ai_vector_store；768 维 cosine vector_index 已 READY。",
+      "services": "Agent 41500；Cars 41200/41201；Hotels 41300/41301；Flights 41400/41401（REST/MCP）。Ollama 11435；Atlas 37017。",
+      "api": "各领域 booking 的创建、查询、修改、取消；中央 Agent API 通过 MCP 调用原服务。具体已访问 URL 见接口清单。",
+      "proof": "三类预订分别完成创建→查询→修改→查询→取消→查询。中央 Agent 实际订出 AA100、2027-07-10 航班，订单 32C15CCE 经独立 REST 查实。",
+      "limits": "真实运行的是仓库中的预订业务；未连接外部航空公司。订单重启丢失是存储设计，不因 MongoDB 正常而变成持久化。向量索引就绪也不能单独证明每次记忆检索正确。",
+      "files": [
+        "evidence/travel/events.json",
+        "evidence/travel/agent-events.json",
+        "evidence/agent-memory-indexes.json"
+      ]
+    },
+    {
+      "id": "quarkus",
+      "name": "Quarkus Super Heroes",
+      "url": "http://127.0.0.1:42000",
+      "result": "对战与消息统计通过；旁白格式、图片生成功能未通过",
+      "db": "Hero/Villain 分别用 PostgreSQL 18；31 个地点来自 MariaDB 11.5；对战写 MongoDB。Kafka + Apicurio 承载 Avro 事件；Stats 聚合在内存。SQL/Mongo 使用命名卷。",
+      "services": "UI 42000；Fight 42002；Hero 42003；Villain 42004；Stats 42005；Narration 42007；Locations gRPC 42009。原七个业务进程。",
+      "api": "Hero/Villain 的 POST→GET→PUT→PATCH→DELETE→404；Fight 创建/查询；Location gRPC；Stats WebSocket；Narration。",
+      "proof": "对战 6aeaf67cfa02f449047ce4ff 经 SQL 角色/地点、Mongo 对战、Kafka offset 0 与 Stats 反派 1 胜交叉核对。Hero JVM 重启后测试记录保留。真实模型旁白耗时 31.262 秒。",
+      "limits": "最多 4 段的约束实际输出 5 段，保留失败原文；图片 provider 返回 404，业务 API 500，固定图片 fallback 已关闭。未声称 Kafka 容器重建后统计可恢复。",
+      "files": [
+        "quarkus/summary.json",
+        "quarkus/business-results.json",
+        "quarkus/precise-crud-events.json",
+        "quarkus/hero-restart-results.json",
+        "quarkus/fallback-source-inventory.json",
+        "quarkus/README.txt"
+      ]
+    },
+    {
+      "id": "banking",
+      "name": "Online Banking",
+      "url": "http://127.0.0.1:45680",
+      "result": "核心转账与真实存储通过；Foundry Agent 依赖未齐",
+      "db": "五个 .NET 核心服务已关闭 UseInMemoryDatabase，连接真实 Cosmos vNext 本地容器。按原 Terraform 建立 12 个容器并核对分区键；Redis Streams 记录事件，Go event-processor 实际消费。",
+      "services": "网关 45600；UI 45680；User 45666；Account 45618；Transaction 45654；Transfer 45658；Authority 45626；AI 45622；Redis 45650；Cosmos HTTPS 45690。开户 worker / banker copilot 因缺 Foundry 配置退出。",
+      "api": "POST /api/auth/register、/api/auth/login、/api/accounts、/api/transfers；GET /api/accounts/{id}、/api/transactions/account/{id}、/api/transfers/{id}；风控 POST /detect。",
+      "proof": "真实 JWT 登录后创建两个合成账户并转账 25：余额 1000/100→975/125，两边流水、Cosmos 独立读取与 Redis TransferInitiated 事件一致；自转账 400。网关缺尾斜杠 POST 的错误 301 已修复，未登录请求现在直接到鉴权 401。",
+      "limits": "原版 Foundry 开户、员工 copilot 以及聊天云功能未完成。Cosmos 使用正确 SAN 的本地证书与容器 CA，未关 TLS；官方本地 vNext 不强制密钥认证，不能代替 Azure 的安全和完整特性验收。初始余额是测试额度。",
+      "files": [
+        "evidence/banking/events.json",
+        "evidence/banking/cosmos-schema-source.json",
+        "evidence/banking/gateway-no-redirect.json",
+        "evidence/banking/risk-baseline-events.json",
+        "evidence/banking/risk-fixed-events.json"
+      ]
+    },
+    {
+      "id": "shopping",
+      "name": "Shopping Agent",
+      "url": "http://127.0.0.1:45580",
+      "result": "订单 REST 与明确参数 Agent 下单通过；自然语言场景失败",
+      "db": "商品与订单采用原版内存存储；Atlas research_shopping_20261104 保存会话和向量。768 维 cosine 索引已 READY。",
+      "services": "商品 45420 / MCP 45421；订单 45430 / MCP 45431；Agent 45500；原 React 页面 45580；真实 Ollama 与 MongoDB。",
+      "api": "商品查询；订单创建/查询/取消；/api/v1/agent。",
+      "proof": "REST 下单数量 2、读回、取消后状态 CANCELLED；Agent 目录查询通过。使用实际商品标识的明确参数下单生成 bf25a685-5aeb-455b-a83a-a38848316e79。",
+      "limits": "自然语言下单实际触发模型工具参数 JSON 解析错误并返回 500，没有生成订单。明确参数成功不能代表自然语言输入已稳定。没有给解析失败填默认订单参数。",
+      "files": [
+        "evidence/shopping/events.json",
+        "evidence/shopping/agent-order-events.json",
+        "evidence/shopping/agent-order-explicit-events.json"
+      ]
+    },
+    {
+      "id": "smartfix",
+      "name": "SmartFix",
+      "url": "http://127.0.0.1:45780",
+      "result": "8 个后端与真实检索、模型、安全检查、工单链路通过",
+      "db": "知识库元数据 SQLite + Chroma；原仓库 Electrolux 说明书经 nomic-embed-text 真实嵌入，160 块、768 维。设备、历史、备件是原仓库静态数据；工单是内存字典。",
+      "services": "Orchestrator 45700；RAG 45701；设备 45702；安全 45703；历史 45704；备件 45705；工单 45706；LLM 45707；原 Vue 页面 45780。",
+      "api": "原维护编排接口、RAG 检索/知识库上传、safety 判断、LLM synthesis、tickets 创建/查询。",
+      "proof": "手册上传后独立核对 SQLite、Chroma 检索；原编排依次访问全部 7 个依赖，工单 TKT-1002 生成并读回。安全模型返回真实 safe；生成器 qwen2.5-coder:1.5b 返回 done_reason=stop。",
+      "limits": "初次模型在 250 token 截断，已改为明确 502 并在本地配置使用 768；未截断文本伪装完整答案。设备与手册品牌没有强约束，检索有结果不等于维修建议正确。工单重启会丢失；未运行全部可选模型对比。",
+      "files": [
+        "evidence/smartfix/rag-events.json",
+        "evidence/smartfix/orchestration-complete-events.json",
+        "evidence/smartfix/baseline-events.json",
+        "evidence/smartfix/fixed-failure-events.json",
+        "evidence/smartfix/truncation-baseline-events.json"
+      ]
+    },
+    {
+      "id": "eshop",
+      "name": "eShop",
+      "url": "http://localhost:5045",
+      "result": "原版身份登录、购物车、订单、支付状态与 SQL 通过",
+      "db": "PostgreSQL + pgvector 保存 catalogdb、identitydb、orderingdb、webhooksdb；Redis 购物车；RabbitMQ 订单事件。Aspire 是编排工具，商店是原版 WebApp。",
+      "services": "商店 5045；Identity 5223；Basket gRPC 5221；Catalog 5222；Ordering 5224；Payment 5226；Webhooks 5227；管理面板 45800。完整资源状态见 resources-current.json。",
+      "api": "原 IdentityServer 登录/OIDC；按原 basket.proto 生成 gRPC 客户端写入并读回购物车；POST order 与 GET orders；独立 PostgreSQL 查询 ordering.orders。",
+      "proof": "原测试账号真实登录；下单商品 99、数量 2；订单 3 依次 Submitted→AwaitingValidation→StockConfirmed→Paid，购物车清空，SQL 行为 Paid。原网页 My orders 也显示订单 1、2、3 Paid。",
+      "limits": "PaymentProcessor 是原版模拟支付，未发生外部银行扣款。可选聊天配置未启用。mobile-bff 缺 Buildx 导致隧道构建失败，修复后原网关商品查询与原 API 完全一致；17 个资源均 Healthy。AppHost 重启后三笔 SQL 订单保留，未做数据库容器重建。容器生命周期持久不等于已证明容器重建后数据库仍在。",
+      "files": [
+        "evidence/eshop/events.json",
+        "evidence/eshop/resources-current.json",
+        "evidence/eshop/bff-events.json",
+        "evidence/eshop/apphost-restart-orders.json",
+        "evidence/browser/eshop-orders.png"
+      ]
+    },
+    {
+      "id": "boutique",
+      "name": "Online Boutique",
+      "url": "http://127.0.0.1:45100",
+      "result": "原版 11 个服务及购物结账链路通过",
+      "db": "Redis 保存购物车 protobuf；订单结果没有独立持久化订单库。",
+      "services": "原版 v0.10.7 的 frontend、ad、cart、checkout、currency、email、payment、productcatalog、recommendation、shipping、Redis。AMD64 镜像在 ARM VM 中通过官方 QEMU binfmt 运行。",
+      "api": "GET /；POST /cart；GET /cart；POST /cart/checkout；独立 Redis HGET。",
+      "proof": "原表单会话加入商品后 Redis 读到对应商品；结账返回确认页和订单 b35f4255-d832-11f1-abf6-32932b73e22d；Redis 与网页均证明购物车清空。",
+      "limits": "原 payment 只验证测试卡并生成流水号，email 为 mock；没有真实支付或邮件投递。负载发生器未默认运行，未做高并发容量验收。",
+      "files": [
+        "evidence/boutique/events.json"
+      ]
+    },
+    {
+      "id": "aks-store",
+      "name": "AKS Store",
+      "url": "http://127.0.0.1:45380",
+      "result": "订单队列、DocumentDB、管理状态、网页下单与真实 AI 文案通过",
+      "db": "RabbitMQ 队列→MakeLine→DocumentDB（PostgreSQL 兼容 Mongo 协议）；独立 pymongo 查 orderdb.orders。数据库 /data 与 RabbitMQ 有命名卷。商品保存在 Rust 进程内存。",
+      "services": "前台 45380；后台 45381；Product 45312；Order 45306；MakeLine 45309；AI 45327；DocumentDB TLS 45300；RabbitMQ 45304 / 管理 45303。",
+      "api": "原前台 /api/products、POST /api/orders；MakeLine /order/fetch、GET /order/{id}、PUT /order；原管理代理 /api/ai/generate/description。",
+      "proof": "订单 69918 经队列写入 DB，0→1→2 每一步都独立回查。浏览器实际点击提交新订单 80407，后台显示 Pending 9.99。真实 Ollama 商品文案成功。",
+      "limits": "fetch 只取 Pending，已完成订单不会出现在待办列表。原 UI 把非 0 都标为 Completed，不能据此断言中间状态含义。图片生成需 Azure，当前能力列表只开放 description。随机五位订单号有碰撞风险，未进行碰撞压力实验。",
+      "files": [
+        "evidence/aks-store/events.json",
+        "evidence/aks-store/ai-events.json",
+        "evidence/aks-store/health-probe-controls.json",
+        "evidence/aks-store/browser-order.json",
+        "evidence/browser/aks-ui-order.png"
+      ]
+    },
+    {
+      "id": "otel",
+      "name": "OpenTelemetry Astronomy Shop",
+      "url": "http://127.0.0.1:45200",
+      "result": "原版完整业务栈、队列记账与同订单追踪通过",
+      "db": "Valkey 购物车；PostgreSQL 商品与 accounting 订单/明细；Kafka orders；OpenSearch 日志；Prometheus 指标；Jaeger 内存追踪。",
+      "services": "28 个原版容器，包括 Collector、Jaeger、Grafana、Prometheus、OpenSearch、OpAMP、flagd 和业务服务。商店 45200；Jaeger 45266/jaeger/ui/。宿主统计明确未启用。",
+      "api": "GET /api/products；POST/GET /api/cart；POST /api/checkout；Kafka offset；PostgreSQL accounting 查询；Jaeger /jaeger/ui/api/v3/traces。",
+      "proof": "订单 72dcb6af-d83c-11f1-a86f-f2a4dd313850 完成结账、购物车清空、Kafka 发布与 accounting 入库。严格按订单所在 traceId 80bcb817081d72c75b27ab1f0520a637 核对 11 个服务，未把同批次其他追踪混进来。",
+      "limits": "支付/邮件仍是原项目模拟；Jaeger 内存数据不持久。实际 latest-* 镜像记录了两个 revision（7aa47c1、eb142ea），也有未标注 revision 的镜像，与本地固定提交 85c2cb2 不一致；源码分析与运行结果必须分别引用，不能将两者自动绑定。压力测试未运行。",
+      "files": [
+        "evidence/otel/events.json",
+        "evidence/otel/trace-readback-events.json",
+        "evidence/image-provenance.json",
+        "evidence/browser/otel-store.png"
+      ]
+    }
+  ]
+}

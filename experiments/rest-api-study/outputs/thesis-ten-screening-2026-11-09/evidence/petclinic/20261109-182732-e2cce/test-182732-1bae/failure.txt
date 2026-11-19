@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_petclinic_deepseek_live.py", line 25, in <module>
+    before=sql('SELECT * FROM owners ORDER BY id','before AI write');nonce='Ai'+str(int(time.time()));status,answer=e.http('POST','http://127.0.0.1:28084/chatclient',prompt(nonce));after=sql('SELECT * FROM owners ORDER BY id','after AI write');matches=[r for r in after if r['FIRST_NAME']==nonce];assert status==200 and len(matches)==1 and len(after)==len(before)+1,(answer,matches)
+                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Chat is currently unavailable. Please try again later.', [])

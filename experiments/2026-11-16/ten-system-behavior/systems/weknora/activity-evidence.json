@@ -1,0 +1,454 @@
+{
+  "system": "weknora",
+  "model_source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/model-v1/model.json",
+  "model_sha256": "a2d31f6fe1b8a8451c807a87a90cfe62846347c6579fdb81719d71fb9122283f",
+  "transition_count": 8,
+  "replayed_steps": 186,
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "documents": "0",
+          "parse_status": null,
+          "selected_document_exists": false
+        }
+      },
+      "to": "s0",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 0,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 0,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "upload",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        },
+        "persisted_fact_in_chunks": true
+      },
+      "to": "s1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 2,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 1,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "to": "s2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 3,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 2,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "retrieve",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        },
+        "retrieved_selected_fact": true
+      },
+      "to": "s3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 6,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "ask",
+      "output": {
+        "answer_contains_selected_fact": true,
+        "assistant_message_persisted": true,
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "to": "s4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 8,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "delete_document",
+      "output": {
+        "observed": {
+          "documents": "0",
+          "parse_status": null,
+          "selected_document_exists": false
+        }
+      },
+      "to": "s0",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 8,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 3,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s3",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "to": "s2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 5,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 7,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s4",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "documents": "1",
+          "parse_status": "completed",
+          "selected_document_exists": true
+        }
+      },
+      "to": "s2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 1,
+          "step_index": 7,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+          "line": 5,
+          "step_index": 9,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    }
+  ],
+  "view_kind": "single_operation_activity",
+  "activities": [
+    {
+      "action": "ask",
+      "label": "提交问题",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-ask.puml",
+      "source_sha256": "b5e78a17fce4ffd56e3083c3895663561513bca9f8bf641610cdc659db1a4944",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-ask.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s2"
+          ],
+          "guard_observations": [
+            {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            }
+          ],
+          "output": {
+            "answer_contains_selected_fact": true,
+            "assistant_message_persisted": true,
+            "observed": {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            }
+          },
+          "transitions": [
+            [
+              "s2",
+              "ask"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "delete_document",
+      "label": "删除当前文档",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-delete_document.puml",
+      "source_sha256": "aff5ca3546b1b9f095b25dda7d41dc5a4adceb5a810e9b0f3587bb950547c172",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-delete_document.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s2"
+          ],
+          "guard_observations": [
+            {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            }
+          ],
+          "output": {
+            "observed": {
+              "documents": "0",
+              "parse_status": null,
+              "selected_document_exists": false
+            }
+          },
+          "transitions": [
+            [
+              "s2",
+              "delete_document"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "observe",
+      "label": "查询当前状态",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-observe.puml",
+      "source_sha256": "e5650654f26d411eb5946ea7896793aa0fed687136c5babf67c00b844f30e035",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-observe.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s0"
+          ],
+          "guard_observations": [
+            {
+              "documents": "0",
+              "parse_status": null,
+              "selected_document_exists": false
+            }
+          ],
+          "output": {
+            "observed": {
+              "documents": "0",
+              "parse_status": null,
+              "selected_document_exists": false
+            }
+          },
+          "transitions": [
+            [
+              "s0",
+              "observe"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s1",
+            "s3",
+            "s4"
+          ],
+          "guard_observations": [
+            {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            }
+          ],
+          "output": {
+            "observed": {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            }
+          },
+          "transitions": [
+            [
+              "s1",
+              "observe"
+            ],
+            [
+              "s3",
+              "observe"
+            ],
+            [
+              "s4",
+              "observe"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "retrieve",
+      "label": "向量检索",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-retrieve.puml",
+      "source_sha256": "c6fce0a660ad17d93de2c005363980be19ddf406a25458efbb7e3607ec029a0d",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-retrieve.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s2"
+          ],
+          "guard_observations": [
+            {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            }
+          ],
+          "output": {
+            "observed": {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            },
+            "retrieved_selected_fact": true
+          },
+          "transitions": [
+            [
+              "s2",
+              "retrieve"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "upload",
+      "label": "上传并等待处理完成",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-upload.puml",
+      "source_sha256": "03759d5ede2e53a4faa1887ba40eaac77cb87f76a62fac3c227260584e162422",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/diagrams/activity-upload.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s0"
+          ],
+          "guard_observations": [
+            {
+              "documents": "0",
+              "parse_status": null,
+              "selected_document_exists": false
+            }
+          ],
+          "output": {
+            "observed": {
+              "documents": "1",
+              "parse_status": "completed",
+              "selected_document_exists": true
+            },
+            "persisted_fact_in_chunks": true
+          },
+          "transitions": [
+            [
+              "s0",
+              "upload"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "External operation precondition/action/result; no inference of internal workflow or mandatory sequence",
+  "notation_sources": [
+    "https://www.omg.org/spec/UML/2.5.1",
+    "https://plantuml.com/en/activity-diagram-beta"
+  ]
+}

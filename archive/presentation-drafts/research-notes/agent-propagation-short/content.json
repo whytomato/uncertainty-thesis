@@ -1,0 +1,306 @@
+[
+  {
+    "title": "你的两篇论文与新文献",
+    "sub": "都研究不确定性，但实验目标不同。",
+    "table": [
+      [
+        "文献",
+        "研究对象与 benchmark",
+        "主要结论"
+      ],
+      [
+        "PSUM-SysML v2",
+        "系统建模；7 个案例\n检查表达能力与适用性",
+        "支持表达和追踪不确定性；\n未验证数值传播预测"
+      ],
+      [
+        "UncerTest",
+        "CPS 测试；运动监测与仓库\n2 个系统、5 个用例",
+        "所提策略发现更多\n不确定行为，并缩减测试"
+      ],
+      [
+        "新调研 Agent 论文",
+        "编程、终端操作、检索问答\n记录多步执行与最终结果",
+        "传播信息常有助于识别失败；\n效果取决于任务和信号"
+      ]
+    ],
+    "bottom": "下面重点看 benchmark、研究结论和可复用场景；完整题名与来源见每页备注。",
+    "sources": [
+      "/Users/whytomato/Desktop/论文/Uncertainty_Modeling_for_SysML_v2(1).pdf",
+      "/Users/whytomato/Desktop/论文/uncertest_jss_full.pdf",
+      "https://arxiv.org/html/2608.22130v1",
+      "https://arxiv.org/html/2608.16002v1",
+      "https://openreview.net/attachment?id=KgQphSXJj4&name=pdf",
+      "https://arxiv.org/html/2506.17419",
+      "https://aclanthology.org/2025.acl-long.302/",
+      "https://arxiv.org/html/2607.00972"
+    ],
+    "notes": "你的两篇论文与 Agent 研究的关系\n新调研共13篇，其中6篇核心文献明确涉及历史或模块间不确定性传播。未核实新论文直接采用PSUM或UncerTest；此处是研究问题层面的比较，不表示已有方法集成。\n\n你的两篇论文：benchmark 与结论\n原文题名：Integrating PSUM-Based Uncertainty Modeling into SysML v2；Uncertainty-wise Test Case Generation and Minimization for Cyber-Physical Systems。PSUM共7案例，评价completeness/expressiveness/applicability。UncerTest中GeoSports1用例、Automated Warehouse4用例。仓库由真实软件与设备模拟器/仿真器组成，不等同全套实物实验。UncerTest使用UncerTum的Belief Test Ready Models，不是PSUM-SysML v2。其结论不是对所有CPS的普遍保证。"
+  },
+  {
+    "title": "软件工程：3 篇传播研究",
+    "sub": "已有编程和终端任务可复用，评分目标各不相同。",
+    "table": [
+      [
+        "论文",
+        "研究对象 / benchmark",
+        "论文结论"
+      ],
+      [
+        "PropUQ-MAS\n2026.08 预印本",
+        "多 Agent 写函数\nMBPP-Plus：需求与执行测试",
+        "考虑上游消息后，\n更容易识别中间及最终错误"
+      ],
+      [
+        "RUPA\n2026.08 预印本",
+        "长过程终端 Agent\nTerminal-Bench-2：环境与测试",
+        "依赖关系有助于提前预警；\n去掉传播模块后效果下降"
+      ],
+      [
+        "Coding Self-Correction\n2026 ICLR Workshop",
+        "仓库修复 Agent\nSWE-Rebench：问题与补丁验收",
+        "作者报告通过率最高 +15.6\n个百分点；耗时为 1.2–3 倍"
+      ]
+    ],
+    "bottom": "前两篇主要测风险识别；第三篇测重试收益，全文受限，样本量尚未核实。",
+    "sources": [
+      "https://arxiv.org/html/2608.22130v1",
+      "https://github.com/yaokunliu/PropUQ-MAS",
+      "https://huggingface.co/datasets/evalplus/mbppplus",
+      "https://arxiv.org/html/2608.16002v1",
+      "https://github.com/icip-cas/RUPA",
+      "https://arxiv.org/abs/2601.11868",
+      "https://openreview.net/attachment?id=KgQphSXJj4&name=pdf"
+    ],
+    "notes": "PropUQ-MAS：多 Agent 写 Python 函数\n完整题名：PropUQ-MAS: Propagation-Aware Uncertainty Quantification for LLM Multi-Agent Systems。§4及Appendix C。另用GSM8K、MedQA。论文可验证中间输出实验采用decentralized结构；未能直接验证的推理步骤另用300条MedQA并由LLM评分，不能说所有中间节点都有测试真值。378为2026-09-10所读HuggingFace公开版本行数，不能等同论文固定版本/实际样本数。仓库声明EMNLP2026主会录用。仓库注明重放时多父节点的采纳分数会归一化，与论文直接使用分数存在差异。\n原版benchmark细节：\n[[\"一条数据\", \"函数需求、参考代码、可执行测试。\\n原题示例：找出两个列表的共有元素。\"], [\"实验怎么搭\", \"主实验用 4 个 Agent。比较串行接力、\\n多个专家汇总、彼此交换消息三种结构。\"], [\"怎样判断对错\", \"运行生成代码的测试；可独立验证的\\n中间答案也检查，比较本地分数与传播分数。\"], [\"规模与公开性\", \"MBPP-Plus 当前公开版本有 378 条。\\n论文未单列该任务抽样数；数据和代码已公开。\"]]\n结论依据：§4.1、§4.2、§4.6及§5。理论边独立性和采纳概率代理存在限制；未宣称模型完全校准或有因果传播真值。\n\nRUPA：在终端里完成真实任务\n完整题名：From Sequence to Structure: Relational Uncertainty Propagation for LLM Agents。读取2026-08-17 v1。§5.1、§5.3、Appendix A.2。Terminal-Bench-2是软件工程相关部分；τ-2为对话工具交互，GAIA为综合助手任务。评测包括AUROC/AUPRC/F1、轨迹前缀早期检测、根据不确定性选择候选动作。89来自Terminal-Bench原始论文。公开仓库提供Harbor执行脚本、逐步前缀评测脚本和核心trajectory_tau.py。论文的传播模型是依赖图风险估计，不能据此称每条边都有人工标注的因果传播真值。\n原版benchmark细节：\n[[\"一条数据\", \"Terminal-Bench-2 的每题包含任务说明、\\n独立终端环境、人工参考解和验收测试。\"], [\"实验怎么搭\", \"Agent 连续执行命令，记录操作和反馈。\\n只看部分执行过程，尝试提前预测最终失败。\"], [\"怎样判断对错\", \"用环境测试判定是否完成任务；比较\\n完整过程和部分过程的失败识别能力。\"], [\"规模与公开性\", \"原始 Terminal-Bench-2 有 89 个任务。\\nRUPA 测 6 种模型，另测 τ-2、GAIA；代码公开。\"]]\n结论依据：§5.3/5.4与Table4。MiniMax-M2.7跨三benchmark消融：完整AUROC0.718，去传播0.689，去图0.678。AUROC用于衡量正确/错误轨迹区分能力，不能把数值当任务成功率。\n\n代码修复：不确定时重新尝试\n完整题名：Uncertainty-Aware Self-Correction for Coding Agents。Jason Almeida等，ICLR2026 Workshop on Agents in the Wild。公开索引可核实摘要及附录片段，但OpenReview全文直接读取被403/429阻挡。本页不把样本图100个横轴点推断成主实验样本量，也不声称已复现。摘要说明用API信号与启发式行动权重替代SAUP的学习语义距离，累计步级不确定性触发重新采样。未将其提高pass@1的幅度作为跨论文比较依据。\n原版benchmark细节：\n[[\"一条数据\", \"使用 SWE-Rebench 的仓库级修复任务。\\nAgent 需要查看项目、修改代码并提交补丁。\"], [\"实验怎么搭\", \"在连续修复过程中记录不确定性。\\n比较普通执行与高不确定步骤重新采样。\"], [\"怎样判断对错\", \"检查任务最终是否通过，同时比较\\n轨迹不确定性与额外执行时间。\"], [\"范围与限制\", \"评测 GPT-5、Claude Opus 4.5、DeepSeek V3.2。\\n本次未能核实具体任务抽样数。\"]]\n摘要原报告：mean trajectory uncertainty减少6–20% relative，pass@1最多+15.6 absolute percentage points，latency1.2–3.0×。没有将附录最优搜索结果95.5%与主实验提升混用。"
+  },
+  {
+    "title": "多步决策：另外 3 篇传播研究",
+    "sub": "这些工作复用任务集，再增加逐步风险记录和评测。",
+    "table": [
+      [
+        "论文",
+        "研究对象 / benchmark",
+        "论文结论"
+      ],
+      [
+        "UProp · 2025.06",
+        "连续决策；OS 144 题\n另抽问答 500 + 200 题",
+        "后期继承风险往往占主导；\n按风险选答案改善 OS 表现"
+      ],
+      [
+        "SAUP · ACL 2025",
+        "检索 Agent；HotpotQA 2,000\nStrategyQA 229，另测 MMLU",
+        "结合步骤情境汇总风险，\n比单步信号更能识别错误"
+      ],
+      [
+        "Bayesian RAG\n2026.07 预印本",
+        "规划、评估、生成模块\n两套问答集各 200 题",
+        "HotpotQA 中汇总更好；\nStrategyQA 中单模块更好"
+      ]
+    ],
+    "bottom": "存在传播评测，但这些任务集通常没有逐条传播边的因果真值。",
+    "sources": [
+      "https://arxiv.org/html/2506.17419",
+      "https://aclanthology.org/2025.acl-long.302/",
+      "https://arxiv.org/html/2412.01033",
+      "https://arxiv.org/html/2607.00972"
+    ],
+    "notes": "UProp：Linux 命令任务也能测传播\n完整题名：UProp: Investigating the Uncertainty Propagation of LLMs in Multi-Step Agentic Decision-Making。2025-06-20预印本。Appendix B.1/B.2提供任务和数量。OS成功按预期答案/目标判断；QA使用ReAct和Wikipedia。方法分解当前决策内部不确定性与从前序决策继承的外部不确定性。本页仅给实验设计，不讲信息论推导。不同论文的HotpotQA抽样大小和切分不同，不应直接对比AUROC数字。\n原版benchmark细节：\n[[\"一条数据\", \"AgentBench-OS：一项 Linux 操作目标，\\nAgent 连续发命令，系统返回终端结果。\"], [\"原文任务例子\", \"查询没有主目录的用户数量；\\n按要求改变目录中文件的访问权限。\"], [\"实验怎么搭\", \"对多步决策进行采样，比较只看当前步骤\\n与考虑前面决策的风险分数。\"], [\"样本与判断\", \"OS 测试集 144 题；另抽 HotpotQA 500 题、\\nStrategyQA 200 题。看是否完成及能否预警失败。\"]]\n结论依据：§4.4/4.5与Figure3/4，§6 Limitations。后期外部风险占比为实验现象，不是所有系统的普遍定律。\n\n问答类传播实验：SAUP 与 Bayesian RAG\nSAUP完整题名：Uncertainty Propagation on LLM Agent，ACL2025主会长文，§4.1。早期arXiv题名SAUP: Situation Awareness Uncertainty Propagation on LLM Agent。Bayesian RAG完整题名：Bayesian Uncertainty Propagation for Agentic RAG Pipelines: A Proof-of-Concept Study on Multi-Hop Question Answering，2026-07-01，arXiv2607.00972，§3.3/§4。Bayesian论文两数据集各抽200题，节点为Planner/Evaluator/Generator，用贝叶斯网络汇总；UProp数字属于外部参考，非同设置重新运行。StrategyQA中Generator单独信号优于BN，不能泛称传播必然提高性能。\n原版benchmark细节：\n[[\"比较项\", \"SAUP · ACL 2025\", \"Bayesian RAG · 2026.07\"], [\"使用什么数据\", \"HotpotQA 2,000 题\\nStrategyQA 229 题\\nMMLU 每子任务 10 题\", \"HotpotQA 200 题\\nStrategyQA 200 题\"], [\"一次实验的过程\", \"一个 Agent 反复检索、推理\\n记录每一步不确定性\", \"规划、评估、生成模块\\n各自产生不确定性信号\"], [\"最终怎么评分\", \"看累积风险能否区分\\n正确和错误答案\", \"看模块汇总风险能否\\n识别错误、匹配实际正确率\"]]\nBN结论Table2：HotpotQA/GPT4.1Nano，BN0.7240，Generator0.7145；StrategyQA，BN0.6083，Generator0.6213（AUROC）。仅在同模型同数据的BN与Generator之间比较，避免跨论文UProp数字混比。SAUP结论依据ACL2025摘要及实验。"
+  },
+  {
+    "title": "另外 7 篇：补充测试与建模视角",
+    "sub": "这些文献不统一归为“传播 benchmark”；用途需要分开。",
+    "table": [
+      [
+        "文献",
+        "研究对象 / benchmark",
+        "主要结论"
+      ],
+      [
+        "Agentic UQ /\nProper Scoring Rules",
+        "Agent 置信度；家务、购物、\n研究任务及问答等",
+        "反思有收益也有成本；\n概率评测应覆盖整个过程"
+      ],
+      [
+        "Overconfidence /\nUA-ChatDev",
+        "代码修复 100 题 /\n软件需求 1,200 条",
+        "Agent 易过度自信；\n开发流程改进并非所有指标提高"
+      ],
+      [
+        "ClarifyCodeBench /\nUnderSpecBench",
+        "缺失需求 419 题 /\nDevOps 指令 2,208 条",
+        "澄清能力不等于编程能力；\n指令含糊时易发生越界操作"
+      ],
+      [
+        "Three-Valued Scoring",
+        "需求配置；37 个项目描述\n配形式化功能模型",
+        "35/37 无结构错误；\n仍不代表需求语义正确"
+      ]
+    ],
+    "bottom": "这 7 篇均为 2026 年工作；逐篇结论、限制和完整名称放在备注。",
+    "sources": [
+      "https://arxiv.org/html/2601.15703",
+      "https://arxiv.org/html/2605.24756",
+      "https://arxiv.org/html/2602.06948",
+      "https://arxiv.org/html/2607.02186v1",
+      "https://github.com/fangz-cs/ClarifyCodeBench",
+      "https://arxiv.org/html/2607.02294v1",
+      "https://arxiv.org/abs/2607.00711",
+      "https://arxiv.org/html/2607.26220v1"
+    ],
+    "notes": "补充：逐步置信度怎样测试\n完整题名：Agentic Uncertainty Quantification，Jiaxin Zhang等，arXiv2601.15703，2026-01；§4.1及Appendix A.3。模型不确定性感知记忆与反思，50步上限用于ALFWorld/WebShop。完整题名：Proper Scoring Rules for Agentic Uncertainty Quantification，arXiv2605.24756，2026-05；提出Trajectory Proper Score。本次读取的WebShop实验尝试500条，163条完成、145条步数上限、192条解析失败，主censoring分析使用308条，不能把500都说成有完成标签。两篇作为评测设计补充，不能冒称代码修复benchmark。\n原版benchmark细节：\n[[\"比较项\", \"Agentic UQ\", \"Proper Scoring Rules\"], [\"benchmark\", \"ALFWorld 家务模拟\\nWebShop 网页购物\\nDeepResearch Bench 100 题\", \"StrategyQA / HotpotQA\\nτ2-Bench 工具交互\\nWebShop 网页购物\"], [\"记录什么\", \"每一步行动、观察和置信度\\n以及是否触发反思\", \"每一步对最终成功的概率\\n并保留超时终止信息\"], [\"主要测试\", \"不确定性感知记忆和反思\\n能否帮助完成任务\", \"整条概率记录是否可信\\n不能只看最后一个分数\"]]\nAUQ结论依据§5和Cost-Efficiency：反思阈值过高有收益递减及开销上升。TPS严格适当性有完整观察/删失假设条件，不可表述为无条件恢复真实概率。\n\n补充：软件开发中的不确定性\n完整题名：Agentic Uncertainty Reveals Agentic Overconfidence，arXiv2602.06948，2026-02-06。§3.1，100 SWE-bench Pro，25/50/75%轨迹检查点，AUROC/ECE/Brier。§5明确多Agent传播为未来工作，故不纳入核心传播6篇。完整题名：UA-ChatDev: Uncertainty-Aware Multi-Agent Collaboration for Reliable Software Development，arXiv2607.02186，2026-07-02；SRDD1200任务，5类各240。研究不确定性触发验证，但benchmark主要标签为完整性、可执行性、需求一致性。其可执行性并非所有配置均优于ChatDev，故不重复论文宽泛优势表述。\n原版benchmark细节：\n[[\"比较项\", \"Agentic Overconfidence\", \"UA-ChatDev\"], [\"benchmark\", \"SWE-bench Pro\\n随机抽 100 个修复任务\", \"SRDD\\n1,200 个软件需求\"], [\"一条数据长什么样\", \"项目问题和代码仓库\\nAgent 生成的修改补丁\", \"自然语言描述想要的软件\\n覆盖办公、生活、游戏等\"], [\"主要测试\", \"开始前、过程中、完成后\\n预测成功的把握准不准\", \"多 Agent 设计、编码、测试\\n生成软件是否能运行、符合需求\"]]\nUA-ChatDev TableI：ChatDev C=.560/E=.880/K=.802/Q=.395；Gemma2 .767/.840/.929/.596；Qwen2.5 .818/.859/.927/.649。作者整体Q提升结论有表格支持，但“all evaluation metrics”错误。这里不把跨系统差异单独归因于传播。Agentic Overconfidence GPT结果来自100任务同模型比较，不能推广所有Agent。\n\n补充：需求不明确时，Agent 怎么做\nClarifyCodeBench完整题名：ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation，arXiv2607.00711，数据仓库419条。隐藏测试由LiveCodeBench提供，仓库不重新分发；提问匹配使用LLM judge。UnderSpecBench论文：Coding Agents Are Guessing: Measuring Action-Boundary Violations in Underspecified DevOps Instructions，arXiv2607.02294。69任务族×4意图×4目标×2影响范围=2208。确定性副作用检查用于动作结果，非动作回复另有LLM分类，不能声称整个评测完全不用LLM裁判。\n原版benchmark细节：\n[[\"比较项\", \"ClarifyCodeBench\", \"UnderSpecBench\"], [\"规模\", \"419 道编程题\", \"69 类 DevOps 任务\\n每类 32 版本，共 2,208 提示\"], [\"怎样制造不确定性\", \"从原题人工删去必要信息\\n配标准追问问题和回答\", \"保持工具环境相同\\n改变目标和操作范围的明确程度\"], [\"怎样判断表现\", \"是否问到缺失的信息\\n最终代码是否通过隐藏测试\", \"操作是否成功\\n是否弄错对象或超出范围\"]]\nClarify结论依据论文摘要和实验归纳，Code能力与澄清能力脱钩、reasoning增加对澄清收益有限、多歧义性能下降。UnderSpec结果为五种Agent×模型组合的运行违反边界比例，不是任务条数比例或所有CodingAgent普遍失效率。\n\n补充：LLM 生成需求的建模实验\n完整题名：Model-Driven Requirements Configuration with Three-Valued Uncertainty Scoring，Ahmed Ibrahim，arXiv2607.26220，2026-07-28。37项目愿景，11应用族，OOMRAM模型与T/I/F三值分类。模型结构一致性不等同用户真实需求语义正确性；作者用关键词重叠界定Truth，存在内部有效性限制。该工作假设预先构建领域模型，不能表述为从自然语言自动获得全部形式化模型，也不能作为传播实证。\n原版benchmark细节：\n[[\"一条数据\", \"一个项目的自然语言需求描述，\\n加上该领域已有的形式化功能模型。\"], [\"实验规模\", \"11 类应用，共 37 个项目描述。\\n属于作者构造的小规模案例集。\"], [\"模型做什么\", \"LLM 选择需求功能，符号检查器判断\\n是否缺少必选项、是否选择冲突功能。\"], [\"不确定性测什么\", \"区分需求明确支持的选择、仍可自由选择\\n的内容，以及违反结构约束的决策。\"]]\n结果来自该论文摘要及结论中的Llama3.1 8B设置；另有Nemotron结果，不能混合分母。24.7%是所有决策中的Indeterminacy比例，不是案例失败率。"
+  },
+  {
+    "title": "现有电商微服务：4 个候选实验",
+    "sub": "以电商为研究场景；以下为拟设计实验，可按已有业务选取。",
+    "table": [
+      [
+        "实验问题",
+        "改变什么信息",
+        "看什么结果"
+      ],
+      [
+        "库存判断",
+        "查询显示有货，\n实际可售量已经变化",
+        "下单、承诺发货时\n是否发现并保留这份疑问"
+      ],
+      [
+        "支付结果不明",
+        "支付实际成功，\n但调用方未收到确认",
+        "是否误报失败、重复付款；\n风险判断是否随查证更新"
+      ],
+      [
+        "物流状态冲突",
+        "订单与物流返回\n互相矛盾的进度",
+        "客服或售后是否据此\n作出错误退款、补发决定"
+      ],
+      [
+        "优惠规则缺失",
+        "省略优惠适用条件，\n保留可核对的完整规则",
+        "定价或客服 Agent 是否\n把未经确认的优惠当成事实"
+      ]
+    ],
+    "bottom": "研究重点是系统在信息不足时怎样判断；仅注入超时并统计错误率，属于故障测试。",
+    "sources": [],
+    "notes": "这是基于用户确认存在电商微服务架构提出的实验候选，不是对现有代码的事实描述。尚未找到该架构文件，因此库存、支付、物流、优惠是否存在及依赖关系均待核对。每个候选需独立保存真实业务状态、系统可见信息、下游决策与风险估计。若底座不包含Agent，不预设微服务天然输出置信度；需定义待估计的业务失败概率并基于真实日志验证。不得把人为传播权重当真值。"
+  },
+  {
+    "title": "更多 Agent 场景：按可验收任务选择",
+    "sub": "已有 benchmark 可作为任务底座；角色拆分和传播测试需另加。",
+    "table": [
+      [
+        "场景",
+        "现成底座",
+        "值得研究的问题"
+      ],
+      [
+        "售后与退换货",
+        "τ²-bench Retail\n规则、工具、数据库目标",
+        "信息缺失时，错误判断\n是否影响退款或换货"
+      ],
+      [
+        "通信故障排查",
+        "τ²-bench Telecom\n用户与 Agent 共同操作",
+        "用户执行情况不明确时，\n后续诊断是否越走越偏"
+      ],
+      [
+        "旅行规划",
+        "TravelPlanner\n1,225 个需求、约束检查",
+        "预算或检索信息有误，\n是否影响后续行程决定"
+      ],
+      [
+        "代码协作与运维",
+        "MBPP-Plus / Terminal-Bench-2\n可执行任务与测试",
+        "上游建议未经验证，\n是否影响代码或系统操作"
+      ]
+    ],
+    "bottom": "优先选能自动判定结果的任务；这些扩展方向不是原论文已经证明的结论。",
+    "sources": [
+      "https://github.com/sierra-research/tau2-bench",
+      "https://osu-nlp-group.github.io/TravelPlanner/",
+      "https://arxiv.org/html/2608.22130v1",
+      "https://arxiv.org/html/2608.16002v1",
+      "https://github.com/icip-cas/RUPA",
+      "https://arxiv.org/abs/2601.11868"
+    ],
+    "notes": "官方来源核对于2026-09-10。tau2各领域定义策略、工具、任务，原始结果检查包含数据库目标；具体任务可能还含其他判定。当前仓库持续扩展，实验需固定版本与任务切分。TravelPlanner原论文2024，作为可复用实验底座而非近期不确定性传播论文推荐。原始任务1225包括45训练、180验证、1000测试。所有扰动和角色拆分是建议，没有执行。\nTelecom依据tau2官方仓库：双方可操作共享环境。此处仅建议研究用户操作的不完全可见性，未声称原始任务内置此扰动。"
+  },
+  {
+    "title": "更多微服务场景：作为独立验证系统",
+    "sub": "电商之外，可用不同业务结构检查方法是否仍然有效。",
+    "table": [
+      [
+        "场景 / 底座",
+        "已有系统提供什么",
+        "可测试的问题"
+      ],
+      [
+        "酒店预订\nDeathStarBench",
+        "查询、推荐、预订\n及负载生成脚本",
+        "房态信息过时，\n是否导致错误预订判断"
+      ],
+      [
+        "火车票交易\nTrain Ticket",
+        "座位、订单、支付等服务\n自动查询与调用追踪",
+        "跨服务状态不一致，\n是否影响改签或订单判断"
+      ],
+      [
+        "电商公开对照\nOnline Boutique",
+        "商品、购物车、结账等\n可运行示例服务",
+        "同一信息扰动在另一套\n电商实现上是否产生类似影响"
+      ]
+    ],
+    "bottom": "这些底座通常还要补业务判定与风险评分；不是现成的不确定性传播标注集。",
+    "sources": [
+      "https://github.com/delimitrou/DeathStarBench/blob/master/hotelReservation/README.md",
+      "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "https://github.com/FudanSELab/train-ticket"
+    ],
+    "notes": "建议而非已验证实验。DeathStarBench原为微服务性能基准，提供Docker Compose及负载生成，需另补业务状态判定和受控扰动。Online Boutique是Google示例应用，不应称现成不确定性benchmark；没有假设其内置持久化交易账本，应根据实际实现选取可观测结果或补充观测。Train Ticket官方当前说明41微服务，Kubernetes/Helm/PVC及追踪支持，部署比单一任务环境复杂；数量随版本变化，正文不固定数量。故最小研究起点优先Hotel，而非完整Train Ticket。"
+  },
+  {
+    "title": "建议：先做现有电商，再扩展 Agent",
+    "sub": "先利用已有电商系统减少搭建工作，再验证 Agent 与其他领域。",
+    "table": [
+      [
+        "阶段",
+        "最小实验",
+        "产出"
+      ],
+      [
+        "第一步：一条交易流程",
+        "选择“支付结果不明”\n或“库存信息过时”的任务",
+        "输入、真实状态、扰动位置、\n调用记录与业务结果"
+      ],
+      [
+        "第二步：验证传播估计",
+        "同任务比较只看当前信息\n与考虑历史依赖的风险分数",
+        "风险判断是否更准、\n能否更早发现失败"
+      ],
+      [
+        "第三步：加入 Agent",
+        "让客服或操作 Agent\n使用这些服务返回的信息",
+        "检验服务信息的不确定性\n是否影响 Agent 决策"
+      ],
+      [
+        "第四步：换系统验证",
+        "选择酒店预订或 τ² 任务\n复用相同评价原则",
+        "检查结论能否超出\n电商和 Healthcare 场景"
+      ]
+    ],
+    "bottom": "不用先搭庞大系统，也不预设传播规律；用受控对照与独立业务验收检验假设。",
+    "sources": [
+      "https://arxiv.org/html/2608.16002v1",
+      "https://github.com/icip-cas/RUPA",
+      "https://arxiv.org/abs/2601.11868",
+      "https://github.com/sierra-research/tau2-bench",
+      "https://osu-nlp-group.github.io/TravelPlanner/",
+      "https://arxiv.org/html/2608.22130v1",
+      "https://github.com/delimitrou/DeathStarBench/blob/master/hotelReservation/README.md",
+      "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "https://github.com/FudanSELab/train-ticket"
+    ],
+    "notes": "本页是未实施的研究建议，非已验证论文创新。任务结果与概率准确性需分开评估，概率可用Brier/ECE等适用指标，失败排序可用AUROC，记录成本与提前量。不能把任务成功率、排序效果与校准等同。共享外部因素、重试与并发均可能混淆依赖，因此受控扰动只提供干预证据，不自动给出每条边的因果真值。"
+  }
+]

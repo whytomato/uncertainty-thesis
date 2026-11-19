@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "visit_date_Asia_Shanghai_2026-12-31",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/petclinic/date-fixed-events.json",
+  "evidence_sha256": "aacabafc062beab8b81c3f0cdd1872da131b7ba2d45636a529ed6a19f29bba59",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47983/owners/1/pets/1/visits",
+      "status": 201,
+      "evidence_pointer": "/6",
+      "request_sha256": "3f8ff0dcb78e9028097bd2fc7d86cf6b6472285bdf6e822c7701d6ecd8a8d768",
+      "response_sha256": "7ce1a75036077e082e3c302faa2161a7f9e57243adeb98953a7402022c0a4dcb",
+      "start": 1793783448.589472,
+      "end": 1793783448.594723
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:47983/owners/1/pets/1/visits",
+      "status": 200,
+      "evidence_pointer": "/7",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "9f5ae2ecb42463f1f7d7d66e3fe6e39e33bdc90fb660841cfb63822f797819dc",
+      "start": 1793783448.594948,
+      "end": 1793783448.597908
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

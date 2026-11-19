@@ -1,0 +1,63 @@
+[
+  {
+    "kind": "image",
+    "time": 1794220820.909211,
+    "ref": "ghcr.io/documentdb/documentdb/documentdb-local:pg17-0.112.0",
+    "id": "sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8",
+    "digests": [
+      "ghcr.io/documentdb/documentdb/documentdb-local@sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container",
+    "time": 1794220821.025845,
+    "role": "db",
+    "id": "2ddc0ff0e19f1366d34d27e01a1ed2b71b1e4f8482a83320ee45e417bc41c79a",
+    "ref": "ghcr.io/documentdb/documentdb/documentdb-local:pg17-0.112.0",
+    "image_id": "sha256:6aafe73e0d4594655c33b982898de277b58787cce7079bb3c2b69cd93a6353d8",
+    "environment": {},
+    "command": [
+      "--username",
+      "username",
+      "--password",
+      "password"
+    ],
+    "port": [
+      45300,
+      10260
+    ],
+    "volumes": {
+      "ai-aks-store-20261109-184020-055a8-document-data": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794220821.04956,
+    "ref": "rabbitmq:4.3.2-management-alpine",
+    "id": "sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33",
+    "digests": [
+      "rabbitmq@sha256:0753b75ce99094c385483d89449d532a0544fb85e4942a478b21cc497ab66d33"
+    ],
+    "arch": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "deployment_failure",
+    "time": 1794220878.86965,
+    "reason": "Old research RabbitMQ autostart took port 45303; old research restart policies disabled, data retained"
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794220879.076878,
+    "errors": [],
+    "preserved_volumes": [
+      "ai-aks-store-20261109-184020-055a8-document-data",
+      "ai-aks-store-20261109-184020-055a8-rabbit-data"
+    ]
+  }
+]

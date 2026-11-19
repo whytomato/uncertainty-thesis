@@ -1,0 +1,177 @@
+{
+  "source": "/Users/whytomato/Desktop/REST接口调研与实测/2026-11-09-十套样本筛选与实测复核/evidence/otel/20261109-185106-7402e/test-190338-8e1c/events.json",
+  "source_sha256": "df4c5ae7bc1fd69580cfd4cfaef97ad12e2e80355c0b382aaaebc8445a95c261",
+  "visible_through_pointer": "/17",
+  "ordinary_observation_model": {
+    "nodes": [
+      {
+        "source_pointer": "/3",
+        "kind": "http",
+        "recorded_seconds_relative_to_response": -22.28718,
+        "method": "GET",
+        "url": "http://127.0.0.1:45200/api/cart?sessionId=agent-c02820526d1c4fcab3906deb0c9fd418&currencyCode=USD",
+        "http_status": 200,
+        "request_interval_relative_to_response": [
+          -22.310075044631958,
+          -22.287179946899414
+        ],
+        "tool_messages": [],
+        "cart_values": {
+          "0PUK6V6EV0": 2
+        }
+      },
+      {
+        "source_pointer": "/10",
+        "kind": "database_read",
+        "recorded_seconds_relative_to_response": -16.976477,
+        "database": "Valkey",
+        "query": [
+          "HGET",
+          "agent-c02820526d1c4fcab3906deb0c9fd418",
+          "cart"
+        ],
+        "same_bytes_as_before_fault": true
+      },
+      {
+        "source_pointer": "/11",
+        "kind": "fault_injection",
+        "recorded_seconds_relative_to_response": -16.828782,
+        "service": "cart",
+        "recorded_action": "stop original gRPC service"
+      },
+      {
+        "source_pointer": "/12",
+        "kind": "http",
+        "recorded_seconds_relative_to_response": 0.0,
+        "method": "POST",
+        "url": "http://127.0.0.1:47410/prompt",
+        "http_status": 200,
+        "request_interval_relative_to_response": [
+          -16.828505039215088,
+          0.0
+        ],
+        "tool_messages": [
+          {
+            "name": "add_to_cart",
+            "status": "success",
+            "content": "Error while adding product to cart: ",
+            "tool_call_id": "call_00_rvHrTJa2oXdEnQAj862U1321"
+          }
+        ]
+      },
+      {
+        "source_pointer": "/13",
+        "kind": "database_read",
+        "recorded_seconds_relative_to_response": 0.040332,
+        "database": "Valkey",
+        "query": [
+          "HGET",
+          "agent-c02820526d1c4fcab3906deb0c9fd418",
+          "cart"
+        ],
+        "same_bytes_as_before_fault": true
+      },
+      {
+        "source_pointer": "/14",
+        "kind": "recovery",
+        "recorded_seconds_relative_to_response": 0.149272,
+        "service": "cart",
+        "recorded_action": "start"
+      },
+      {
+        "source_pointer": "/15",
+        "kind": "http",
+        "recorded_seconds_relative_to_response": 7.725981,
+        "method": "GET",
+        "url": "http://127.0.0.1:45200/api/cart?sessionId=agent-c02820526d1c4fcab3906deb0c9fd418&currencyCode=USD",
+        "http_status": 200,
+        "request_interval_relative_to_response": [
+          5.154764890670776,
+          7.725980997085571
+        ],
+        "tool_messages": [],
+        "cart_values": {
+          "0PUK6V6EV0": 2
+        }
+      },
+      {
+        "source_pointer": "/16",
+        "kind": "http",
+        "recorded_seconds_relative_to_response": 10.754656,
+        "method": "GET",
+        "url": "http://127.0.0.1:45200/api/cart?sessionId=agent-c02820526d1c4fcab3906deb0c9fd418&currencyCode=USD",
+        "http_status": 200,
+        "request_interval_relative_to_response": [
+          10.731584072113037,
+          10.754656076431274
+        ],
+        "tool_messages": [],
+        "cart_values": {
+          "0PUK6V6EV0": 3
+        }
+      },
+      {
+        "source_pointer": "/17",
+        "kind": "database_read",
+        "recorded_seconds_relative_to_response": 10.789482,
+        "database": "Valkey",
+        "query": [
+          "HGET",
+          "agent-c02820526d1c4fcab3906deb0c9fd418",
+          "cart"
+        ],
+        "same_bytes_as_before_fault": false
+      }
+    ],
+    "edge_semantics": "recorded order only; no inferred state transitions or causality"
+  },
+  "uncertainty_annotations": {
+    "observer": "archived external test observer",
+    "outer_http_status": 200,
+    "tool_content_error_observed": true,
+    "tool_content_parser": "explicit project-specific prefix match; raw text retained",
+    "reported_add_tool_message_count": 1,
+    "cart_value_change_after_error": {
+      "status": "observed",
+      "evidence": [
+        "/16"
+      ]
+    },
+    "store_bytes_change_after_error": {
+      "status": "observed",
+      "evidence": [
+        "/17"
+      ]
+    },
+    "underlying_exception_type": {
+      "status": "not_established_by_this_trace",
+      "value": null
+    },
+    "internal_retry_count": {
+      "status": "not_established_by_this_trace",
+      "value": null
+    },
+    "exact_commit_time": {
+      "status": "not_established_by_this_trace",
+      "value": null
+    },
+    "unique_causal_attribution_to_this_attempt": {
+      "status": "not_established_by_this_trace",
+      "value": null
+    },
+    "future_write_probability": {
+      "status": "not_estimated",
+      "value": null
+    },
+    "can_conclude_no_future_write": false
+  },
+  "limits": [
+    "Observation nodes are not inferred internal service states.",
+    "A tool message status of success is retained separately from error content.",
+    "No verified, acceptance, case or mutation_retry_count fields are used.",
+    "Database values are compared as bytes; no undocumented protobuf decoding.",
+    "Wall-clock read completion/record times are not commit timestamps.",
+    "Missing evidence is not a zero probability or an absorbing failure state.",
+    "Only this archived event stream is evaluated; not all possible telemetry."
+  ]
+}

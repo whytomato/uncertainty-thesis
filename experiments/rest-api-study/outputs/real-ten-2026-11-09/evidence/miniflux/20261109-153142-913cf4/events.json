@@ -1,0 +1,537 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794209502.5035121,
+    "commit": "faecfa2fac61a91f4f69550bb1afd506c4b51749",
+    "release": "2.3.5",
+    "source_nonblank_lines": 43713,
+    "domain": "RSS 订阅阅读",
+    "entities": "user / category / feed / entry / enclosure"
+  },
+  {
+    "kind": "image",
+    "time": 1794209502.541575,
+    "reference": "postgres:18-alpine",
+    "id": "sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395",
+    "repo_digests": [
+      "postgres@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209502.7002182,
+    "role": "postgres",
+    "name": "rt-miniflux-20261109-153142-913cf4-postgres",
+    "id": "59b6f48bfe33a8965f2e59bc7ab9a0f4acef765eece6bc0e6abda883d8c85981",
+    "image_id": "sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395",
+    "port": null,
+    "environment": {
+      "POSTGRES_USER": "coverage",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "miniflux"
+    },
+    "volumes": {
+      "rt-miniflux-20261109-153142-913cf4-postgres": {
+        "bind": "/var/lib/postgresql",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794209503.771631,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209503.937162,
+    "role": "input-origin",
+    "name": "rt-miniflux-20261109-153142-913cf4-input-origin",
+    "id": "f74b046e1491468208ab514a4dbfc83ecb2d24932fe7fceaadbcdb14f2b7ea19",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {}
+  },
+  {
+    "kind": "synthetic_input_origin",
+    "time": 1794209503.937372,
+    "hostname": "origin.test",
+    "files": {
+      "feed.xml": "6fdf4166316c1a0a01d0dbb53daec11067cf7dd6c3f9dd69566a42f8cac5d7bd"
+    },
+    "purpose": "test-owned HTML/RSS input; original application fetches and persists it"
+  },
+  {
+    "kind": "image",
+    "time": 1794209503.959873,
+    "reference": "miniflux/miniflux:2.3.5",
+    "id": "sha256:8fd6c3c434ecc3d4083306f83e03c0bb74c632e0f8378da5ead7e1773b0b89c9",
+    "repo_digests": [
+      "miniflux/miniflux@sha256:8fd6c3c434ecc3d4083306f83e03c0bb74c632e0f8378da5ead7e1773b0b89c9"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.description": "Miniflux is a minimalist and opinionated feed reader",
+      "org.opencontainers.image.documentation": "https://miniflux.app/docs/",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.source": "https://github.com/miniflux/v2",
+      "org.opencontainers.image.title": "Miniflux",
+      "org.opencontainers.image.url": "https://miniflux.app",
+      "org.opencontainers.image.vendor": "Frédéric Guillot"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209504.302978,
+    "role": "app",
+    "name": "rt-miniflux-20261109-153142-913cf4-app",
+    "id": "b8eb0a583773ef45f2f52bdf5305c353bc36ca1a886f84480cf3c9167d73689a",
+    "image_id": "sha256:8fd6c3c434ecc3d4083306f83e03c0bb74c632e0f8378da5ead7e1773b0b89c9",
+    "port": 8080,
+    "environment": {
+      "DATABASE_URL": "postgres://[REDACTED]@db:5432/miniflux?sslmode=disable",
+      "RUN_MIGRATIONS": "1",
+      "CREATE_ADMIN": "1",
+      "ADMIN_USERNAME": "coverage",
+      "ADMIN_PASSWORD": "[REDACTED]",
+      "FETCHER_ALLOW_PRIVATE_NETWORKS": "1",
+      "HTTP_CLIENT_TIMEOUT": "5",
+      "POLLING_FREQUENCY": "1440",
+      "LISTEN_ADDR": "0.0.0.0:8080"
+    },
+    "volumes": {}
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209505.392749,
+    "label": "category_before",
+    "value": {
+      "categories": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "title": "All"
+        }
+      ],
+      "feeds": [],
+      "entries": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209505.442881,
+    "start": 1794209505.3929942,
+    "end": 1794209505.442855,
+    "seconds": 0.04986071586608887,
+    "method": "POST",
+    "url": "http://127.0.0.1:46904/v1/categories",
+    "status": 201,
+    "request": {
+      "title": "Research"
+    },
+    "response": {
+      "id": 2,
+      "title": "Research",
+      "user_id": 1,
+      "hide_globally": false
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209505.4886029,
+    "label": "category_after",
+    "value": {
+      "categories": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "title": "All"
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "title": "Research"
+        }
+      ],
+      "feeds": [],
+      "entries": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209505.4888499,
+    "case": "create_category",
+    "facts": {
+      "state_labels": [
+        "category_before",
+        "category_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209505.544051,
+    "start": 1794209505.488956,
+    "end": 1794209505.544033,
+    "seconds": 0.05507707595825195,
+    "method": "POST",
+    "url": "http://127.0.0.1:46904/v1/feeds",
+    "status": 201,
+    "request": {
+      "feed_url": "http://origin.test:8000/feed.xml",
+      "category_id": 2
+    },
+    "response": {
+      "feed_id": 1
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209505.589252,
+    "label": "feed_after",
+    "value": {
+      "categories": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "title": "All"
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "title": "Research"
+        }
+      ],
+      "feeds": [
+        {
+          "id": 1,
+          "category_id": 2,
+          "title": "Coverage feed",
+          "feed_url": "http://origin.test:8000/feed.xml",
+          "parsing_error_count": 0
+        }
+      ],
+      "entries": [
+        {
+          "id": 1,
+          "feed_id": 1,
+          "title": "Inspection A739",
+          "status": "unread",
+          "starred": false
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209505.58947,
+    "case": "fetch_feed_and_persist_entry",
+    "facts": {
+      "state_labels": [
+        "category_after",
+        "feed_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209505.637533,
+    "start": 1794209505.589566,
+    "end": 1794209505.6374998,
+    "seconds": 0.04793381690979004,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46904/v1/entries",
+    "status": 204,
+    "request": {
+      "entry_ids": [
+        1
+      ],
+      "status": "read"
+    },
+    "response": ""
+  },
+  {
+    "kind": "http",
+    "time": 1794209505.684717,
+    "start": 1794209505.637758,
+    "end": 1794209505.684702,
+    "seconds": 0.04694390296936035,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46904/v1/entries/1/bookmark",
+    "status": 204,
+    "request": null,
+    "response": ""
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209505.7296069,
+    "label": "read_after",
+    "value": {
+      "categories": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "title": "All"
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "title": "Research"
+        }
+      ],
+      "feeds": [
+        {
+          "id": 1,
+          "category_id": 2,
+          "title": "Coverage feed",
+          "feed_url": "http://origin.test:8000/feed.xml",
+          "parsing_error_count": 0
+        }
+      ],
+      "entries": [
+        {
+          "id": 1,
+          "feed_id": 1,
+          "title": "Inspection A739",
+          "status": "read",
+          "starred": true
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209505.729852,
+    "case": "read_and_bookmark_entry",
+    "facts": {
+      "state_labels": [
+        "feed_after",
+        "read_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209505.778262,
+    "start": 1794209505.729963,
+    "end": 1794209505.778246,
+    "seconds": 0.04828286170959473,
+    "method": "POST",
+    "url": "http://127.0.0.1:46904/v1/categories",
+    "status": 400,
+    "request": {
+      "title": ""
+    },
+    "response": {
+      "error_message": "The title is mandatory."
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209505.824696,
+    "label": "invalid_after",
+    "value": {
+      "categories": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "title": "All"
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "title": "Research"
+        }
+      ],
+      "feeds": [
+        {
+          "id": 1,
+          "category_id": 2,
+          "title": "Coverage feed",
+          "feed_url": "http://origin.test:8000/feed.xml",
+          "parsing_error_count": 0
+        }
+      ],
+      "entries": [
+        {
+          "id": 1,
+          "feed_id": 1,
+          "title": "Inspection A739",
+          "status": "read",
+          "starred": true
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209505.824964,
+    "case": "invalid_category_no_write",
+    "facts": {
+      "state_labels": [
+        "read_after",
+        "invalid_after"
+      ]
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794209508.8965929,
+    "dependency": "actual HTTP feed origin",
+    "action": "stop input server"
+  },
+  {
+    "kind": "http",
+    "time": 1794209508.951863,
+    "start": 1794209508.8968499,
+    "end": 1794209508.951849,
+    "seconds": 0.05499911308288574,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46904/v1/feeds/1/refresh",
+    "status": 500,
+    "request": null,
+    "response": {
+      "error_message": "fetcher: Get \"http://origin.test:8000/feed.xml\": dial tcp: lookup origin.test on 127.0.0.11:53: no such host"
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209508.9975371,
+    "label": "origin_failed_after",
+    "value": {
+      "categories": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "title": "All"
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "title": "Research"
+        }
+      ],
+      "feeds": [
+        {
+          "id": 1,
+          "category_id": 2,
+          "title": "Coverage feed",
+          "feed_url": "http://origin.test:8000/feed.xml",
+          "parsing_error_count": 1
+        }
+      ],
+      "entries": [
+        {
+          "id": 1,
+          "feed_id": 1,
+          "title": "Inspection A739",
+          "status": "read",
+          "starred": true
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209508.997807,
+    "case": "feed_origin_failure_retains_entries",
+    "facts": {
+      "note": "refresh HTTP 500 plus persisted parsing_error_count confirms actual fetch failure",
+      "state_labels": [
+        "invalid_after",
+        "origin_failed_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209510.1519492,
+    "start": 1794209510.067719,
+    "end": 1794209510.151932,
+    "seconds": 0.0842130184173584,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46904/v1/feeds/1/refresh",
+    "status": 204,
+    "request": null,
+    "response": ""
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209510.1981912,
+    "label": "origin_recovered_after",
+    "value": {
+      "categories": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "title": "All"
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "title": "Research"
+        }
+      ],
+      "feeds": [
+        {
+          "id": 1,
+          "category_id": 2,
+          "title": "Coverage feed",
+          "feed_url": "http://origin.test:8000/feed.xml",
+          "parsing_error_count": 0
+        }
+      ],
+      "entries": [
+        {
+          "id": 1,
+          "feed_id": 1,
+          "title": "Inspection A739",
+          "status": "read",
+          "starred": true
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209510.1984751,
+    "case": "feed_origin_recovery_without_duplicate",
+    "facts": {
+      "state_labels": [
+        "origin_failed_after",
+        "origin_recovered_after"
+      ]
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794209510.2902029,
+    "dependency": "PostgreSQL",
+    "action": "stop real database"
+  },
+  {
+    "kind": "http",
+    "time": 1794209510.292151,
+    "start": 1794209510.290442,
+    "end": 1794209510.292135,
+    "seconds": 0.0016930103302001953,
+    "method": "POST",
+    "url": "http://127.0.0.1:46904/v1/categories",
+    "status": 401,
+    "request": {
+      "title": "After database recovery"
+    },
+    "response": {
+      "error_message": "access unauthorized"
+    }
+  }
+]

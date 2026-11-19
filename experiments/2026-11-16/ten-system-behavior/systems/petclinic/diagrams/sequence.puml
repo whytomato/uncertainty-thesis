@@ -1,0 +1,141 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title petclinic｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "action" as action
+participant "observation" as observation
+note over Client
+验证查询 1256；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> observation : GET /api/customer/owners/1001256001 [证据 23982]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1001256001/pets/1001256002/visits [证据 23983]
+observation --> Client : 200
+Client -> action : POST /api/customer/owners [证据 23984]
+action --> Client : 201
+Client -> observation : GET /api/customer/owners/1456 [证据 23985]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1001256003/visits [证据 23986]
+observation --> Client : 200
+Client -> action : POST /api/customer/owners/1456/pets [证据 23987]
+action --> Client : 201
+Client -> observation : GET /api/customer/owners/1456 [证据 23988]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1605/visits [证据 23989]
+observation --> Client : 200
+Client -> action : GET /api/gateway/owners/1456 [证据 23990]
+action --> Client : 200
+Client -> observation : GET /api/customer/owners/1456 [证据 23991]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1605/visits [证据 23992]
+observation --> Client : 200
+Client -> action : POST /api/visit/owners/1456/pets/1605/visits [证据 23993]
+action --> Client : 201
+Client -> observation : GET /api/customer/owners/1456 [证据 23994]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1605/visits [证据 23995]
+observation --> Client : 200
+Client -> action : POST /api/customer/owners/1456/pets [证据 23996]
+action --> Client : 201
+Client -> observation : GET /api/customer/owners/1456 [证据 23997]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 23998]
+observation --> Client : 200
+Client -> action : POST /api/customer/owners [证据 23999]
+action --> Client : 400
+Client -> observation : GET /api/customer/owners/1456 [证据 24000]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24001]
+observation --> Client : 200
+Client -> action : GET /api/gateway/owners/1456 [证据 24002]
+action --> Client : 200
+Client -> observation : GET /api/customer/owners/1456 [证据 24003]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24004]
+observation --> Client : 200
+Client -> action : POST /api/customer/owners/1456/pets [证据 24005]
+action --> Client : 400
+Client -> observation : GET /api/customer/owners/1456 [证据 24006]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24007]
+observation --> Client : 200
+Client -> action : GET /api/gateway/owners/1456 [证据 24008]
+action --> Client : 200
+Client -> observation : GET /api/customer/owners/1456 [证据 24009]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24010]
+observation --> Client : 200
+Client -> action : POST /api/customer/owners/1456/pets [证据 24011]
+action --> Client : 400
+Client -> observation : GET /api/customer/owners/1456 [证据 24012]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24013]
+observation --> Client : 200
+Client -> action : PUT /api/customer/owners/1456/pets/1606 [证据 24014]
+action --> Client : 204
+Client -> observation : GET /api/customer/owners/1456 [证据 24015]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24016]
+observation --> Client : 200
+Client -> action : POST /api/visit/owners/1456/pets/1606/visits [证据 24017]
+action --> Client : 201
+Client -> observation : GET /api/customer/owners/1456 [证据 24018]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24019]
+observation --> Client : 200
+Client -> action : PUT /api/customer/owners/1456/pets/1606 [证据 24020]
+action --> Client : 204
+Client -> observation : GET /api/customer/owners/1456 [证据 24021]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24022]
+observation --> Client : 200
+Client -> action : GET /api/visit/owners/1456/pets/1606/visits [证据 24023]
+action --> Client : 200
+Client -> observation : GET /api/customer/owners/1456 [证据 24024]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24025]
+observation --> Client : 200
+Client -> action : POST /api/customer/owners/1456/pets [证据 24026]
+action --> Client : 400
+Client -> observation : GET /api/customer/owners/1456 [证据 24027]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24028]
+observation --> Client : 200
+Client -> action : POST /api/customer/owners/1456/pets [证据 24029]
+action --> Client : 400
+Client -> observation : GET /api/customer/owners/1456 [证据 24030]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24031]
+observation --> Client : 200
+Client -> action : GET /api/gateway/owners/1456 [证据 24032]
+action --> Client : 200
+Client -> observation : GET /api/customer/owners/1456 [证据 24033]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24034]
+observation --> Client : 200
+Client -> action : GET /api/gateway/owners/1456 [证据 24035]
+action --> Client : 200
+Client -> observation : GET /api/customer/owners/1456 [证据 24036]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24037]
+observation --> Client : 200
+Client -> action : PUT /api/customer/owners/1456/pets/1606 [证据 24038]
+action --> Client : 204
+Client -> observation : GET /api/customer/owners/1456 [证据 24039]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24040]
+observation --> Client : 200
+Client -> action : GET /api/visit/owners/1456/pets/1606/visits [证据 24041]
+action --> Client : 200
+Client -> observation : GET /api/customer/owners/1456 [证据 24042]
+observation --> Client : 200
+Client -> observation : GET /api/visit/owners/1456/pets/1606/visits [证据 24043]
+observation --> Client : 200
+@enduml

@@ -1,0 +1,709 @@
+{
+  "petclinic": {
+    "summary": "以 Java 和 Spring 实现的诊所系统。主人、就诊、兽医和 AI 分属独立服务，Gateway 提供 Vue 页面并转发 REST 请求。",
+    "services": [
+      [
+        "浏览器界面",
+        "JavaScript / Vue",
+        "主人、宠物、就诊、兽医和聊天页面；静态资源随 Gateway 发布",
+        "spring-petclinic-api-gateway/src/main/resources/static/scripts"
+      ],
+      [
+        "API Gateway",
+        "Java / Spring Cloud Gateway",
+        "REST 路由、主人详情聚合、熔断与重试；不设业务数据库",
+        "spring-petclinic-api-gateway"
+      ],
+      [
+        "Customers",
+        "Java / Spring Boot + JPA",
+        "主人与宠物 REST；本次使用独立 HSQLDB",
+        "spring-petclinic-customers-service"
+      ],
+      [
+        "Visits",
+        "Java / Spring Boot + JPA",
+        "就诊 REST；本次使用独立 HSQLDB",
+        "spring-petclinic-visits-service"
+      ],
+      [
+        "Vets",
+        "Java / Spring Boot + JPA",
+        "兽医与专长 REST；本次使用独立 HSQLDB",
+        "spring-petclinic-vets-service"
+      ],
+      [
+        "GenAI",
+        "Java / Spring AI",
+        "聊天、四个工具、SimpleVectorStore 兽医检索；通过 HTTP 调用业务服务",
+        "spring-petclinic-genai-service"
+      ],
+      [
+        "Config、Discovery、Admin（3 个进程）",
+        "Java / Spring Cloud、Eureka、Boot Admin",
+        "配置分发、服务发现和管理；Admin 未纳入本次运行",
+        "pom.xml"
+      ]
+    ],
+    "flows": [
+      [
+        "主人详情",
+        "Vue → Gateway → Customers + Visits",
+        "HTTP / REST",
+        "网关合并主人、宠物和就诊记录；Visits 调用失败会被转为空列表。"
+      ],
+      [
+        "AI 新增主人",
+        "Vue → Gateway → GenAI → LLM → GenAI 工具 → Customers",
+        "REST + OpenAI 兼容 HTTP",
+        "模型生成工具参数，由 Customers 写入数据库；写入结果可通过业务接口查询。"
+      ],
+      [
+        "兽医查询",
+        "GenAI → SimpleVectorStore / Vets",
+        "进程内向量检索 + REST",
+        "预生成向量与 embedding 模型有关；本次未测试这部分。"
+      ],
+      [
+        "服务寻址",
+        "Gateway、GenAI、业务服务 ↔ Eureka；服务 ← Config",
+        "HTTP 配置和服务发现",
+        "Eureka 提供服务发现，Config 分发配置。配置仓库也固定了提交版本。"
+      ]
+    ],
+    "storage": "各业务服务有自己的数据模型，默认使用嵌入式 HSQLDB，也支持 MySQL。本次只切换了聊天模型，未验证预生成向量与本地 embedding 是否兼容。",
+    "versions": "源码目标为 Java 17，使用 Spring Boot 4.0.1、Spring Cloud 2025.1.0；实际测试运行于 JDK 21。"
+  },
+  "heroes": {
+    "summary": "以 REST 为主的对战演示系统。对战服务向角色、地点和叙述服务发起调用；AI 负责生成叙述和图片，统计服务独立消费事件。",
+    "microservices": "Compose 将 Fights、Heroes、Villains、Narration、Locations 和 Statistics 分别部署，Fights 按服务地址调用下游。角色和对战数据分开存储，这些进程、调用和数据边界构成了业务微服务。",
+    "services": [
+      [
+        "rest-fights",
+        "Java / Quarkus",
+        "对战 REST、结果保存、下游编排和 Kafka 事件",
+        "rest-fights"
+      ],
+      [
+        "rest-heroes、rest-villains",
+        "Java / Quarkus + Hibernate",
+        "两个角色 REST 服务，各自使用 PostgreSQL",
+        "rest-heroes"
+      ],
+      [
+        "grpc-locations",
+        "Kotlin / Quarkus",
+        "地点 gRPC 服务；MariaDB",
+        "grpc-locations"
+      ],
+      [
+        "rest-narration",
+        "Java / Quarkus + LangChain4j",
+        "叙述、图片生成 REST；调用 OpenAI",
+        "rest-narration"
+      ],
+      [
+        "event-statistics",
+        "Java / Quarkus",
+        "消费 Kafka 对战事件，通过 WebSocket 提供统计",
+        "event-statistics"
+      ],
+      [
+        "ui-super-heroes",
+        "JavaScript / React；Java / Quinoa",
+        "页面和静态资源服务",
+        "ui-super-heroes"
+      ]
+    ],
+    "flows": [
+      [
+        "对战",
+        "UI → Fights → Heroes / Villains / Locations；Fights → MongoDB + Kafka → Statistics",
+        "REST + gRPC + Kafka / WebSocket",
+        "对战数据、统计事件和生成叙述属于不同步骤，需分别核对。"
+      ],
+      [
+        "生成叙述",
+        "UI → Fights /api/fights/narrate → Narration /api/narration → OpenAI",
+        "HTTP / REST + 模型 API",
+        "Narration 有固定故事兜底，Fights 调用方也配置了超时、重试和降级。返回文字不能单独证明模型调用成功。"
+      ]
+    ],
+    "storage": "Heroes、Villains 各用 PostgreSQL；Locations 用 MariaDB；Fights 用 MongoDB。Kafka 传递对战事件。AI 叙述生成与保存对战结果是两条接口路径。",
+    "versions": "源码目标 Java 25，Narration 的 Quarkus 平台版本为 3.40.1。Compose 镜像含 java25-latest 标签；后续复现需进一步固定镜像摘要。"
+  },
+  "travel": {
+    "summary": "中央 Agent 决定调用哪些工具，经租车、航班、酒店三个 MCP Server 访问各自的业务 REST 服务。",
+    "services": [
+      [
+        "agent-chat-ui",
+        "TypeScript / React",
+        "聊天页面，通过 HTTP 访问 Agent",
+        "agent-chat-ui"
+      ],
+      [
+        "agent",
+        "Java / Spring Boot + Spring AI",
+        "模型推理、MCP 工具选择、短期和长期记忆",
+        "agent"
+      ],
+      [
+        "cars-mcp-server、cars-microservice",
+        "Java / Spring",
+        "两个独立进程：租车工具适配与租车 REST",
+        "cars"
+      ],
+      [
+        "flights-mcp-server、flights-microservice",
+        "Java / Spring",
+        "两个独立进程：航班工具适配与航班 REST",
+        "flights"
+      ],
+      [
+        "hotels-mcp-server、hotels-microservice",
+        "Java / Spring",
+        "两个独立进程：酒店工具适配与酒店 REST",
+        "hotels"
+      ],
+      [
+        "MongoDB、Bedrock",
+        "外部数据库与模型服务",
+        "Agent 记忆和向量检索、Claude 推理与 Cohere embedding",
+        "compose.yaml"
+      ]
+    ],
+    "flows": [
+      [
+        "预订",
+        "React → Agent → Bedrock → Agent → MCP Server → 业务服务",
+        "HTTP → MCP Streamable HTTP → REST",
+        "模型提出工具调用，MCP 适配器执行 REST；预订状态保存在业务服务内存。"
+      ],
+      [
+        "三条业务支路",
+        "cars / flights / hotels MCP → 对应 microservice",
+        "各自独立 REST",
+        "业务端口 8010 / 8020 / 8030；MCP 端口 8011 / 8021 / 8031。"
+      ],
+      [
+        "记忆",
+        "Agent ↔ MongoDB；Agent → embedding 模型",
+        "数据库访问 + 模型 API",
+        "业务预订保存在内存中；MongoDB 保存 Agent 记忆。"
+      ]
+    ],
+    "storage": "业务服务用 ConcurrentHashMap 保存预订，重启后丢失；Agent 的短期和长期记忆存于 MongoDB。CONFIRMED 是示例状态，不涉及实际出票、支付或第三方确认。",
+    "versions": "parent/pom.xml：Java 25、Spring Boot 3.5.12、Spring AI 1.1.4；前端 React 19。尚未实际部署。"
+  },
+  "banking": {
+    "summary": "账户、交易和转账由独立 C# 服务处理；Python Agent 通过带用户身份的 HTTP 请求获取业务数据。系统还包括开户、预算和后台事件处理。",
+    "microservices": "Compose 分别构建 User、Account、Transaction、Transfer 和多个 AI 服务。TransferExecutor 向 Transaction 发出 HTTP 请求，Agent 工具也访问独立服务地址；微服务判断依据是这些进程和调用，Azure 基础设施数量不计入。",
+    "services": [
+      [
+        "user-service、account-service",
+        "C# / ASP.NET Core",
+        "两个服务：身份与账户；支持内存／Cosmos DB 配置",
+        "src/account-service"
+      ],
+      [
+        "transaction-service、transfer-service",
+        "C# / ASP.NET Core",
+        "两个服务：交易记录和转账编排",
+        "src/transfer-service"
+      ],
+      [
+        "chatbot-service",
+        "Python / FastAPI + Microsoft Agent Framework",
+        "聊天 Agent，调用账户、交易和预算 REST",
+        "src/chatbot-service"
+      ],
+      [
+        "ai-service、budget-service",
+        "Python / FastAPI",
+        "风险分析、交易分类和预算分析",
+        "src/ai-service"
+      ],
+      [
+        "account-opening-service 与 worker",
+        "Python / FastAPI",
+        "开户 API 和后台处理；含文档、身份、合规和开通步骤",
+        "src/account-opening-service"
+      ],
+      [
+        "authority-service、banker-copilot-service",
+        "C# / ASP.NET Core；Python",
+        "审批服务和银行人员助手；本轮未逐项分析其工具",
+        "src/authority-service"
+      ],
+      [
+        "event-processor",
+        "Go",
+        "消费 Redis Streams 事件",
+        "src/event-processor"
+      ],
+      [
+        "ui-app",
+        "TypeScript / React",
+        "银行页面和管理界面",
+        "src/ui-app"
+      ]
+    ],
+    "flows": [
+      [
+        "查询账户",
+        "UI → Chatbot /api/chat → Foundry Agent → get_user_accounts → Account REST",
+        "HTTP / REST + 模型 API",
+        "工具转发用户 JWT；查询失败返回错误文本，后续需检查 Agent 是否准确表达失败。"
+      ],
+      [
+        "转账",
+        "Transfer → Transaction（借记）→ Transaction（贷记）",
+        "HTTP / REST",
+        "TransferExecutor 顺序提交两次请求。适合后续核对其中一次失败时的实际状态，本轮没有复现资金不一致。"
+      ],
+      [
+        "事件处理",
+        "Transaction → Redis Streams → Event Processor",
+        "事件消息",
+        "事件路径与同步响应分别观察，不能仅凭接口返回判断后台处理完成。"
+      ]
+    ],
+    "storage": "核心业务可切换内存或 Cosmos DB；Compose 明确启用 UseInMemoryDatabase=true。Redis 承接事件，聊天记忆另有 Cosmos DB 配置且 Compose 默认关闭 CHAT_MEMORY_ENABLED。",
+    "versions": "README 仍写 .NET 9，固定源码的 account-service.csproj 已是 net10.0，按源码记录。Chatbot 镜像为 Python 3.12，依赖 agent-framework-core 1.17.0；Event Processor 的 go.mod 声明 Go 1.25.0。"
+  },
+  "shopping": {
+    "summary": "商品和订单由两个业务服务管理。中央购物 Agent 经 MCP Server 调用它们的 REST 接口，查询商品，创建、修改或取消订单。",
+    "microservices": "Compose 分开部署 Products、Orders、两个 MCP Server 和 Agent。MCP Server 用各自的 PRODUCTS_API_BASE_URI／ORDERS_API_BASE_URI 调用业务 REST，业务状态分属两个内存仓库。",
+    "services": [
+      [
+        "products-microservice",
+        "Java / Spring Boot",
+        "商品查询 REST，保存预置商品数据",
+        "products/products-microservice"
+      ],
+      [
+        "orders-microservice",
+        "Java / Spring Boot",
+        "订单 REST、状态和总额计算",
+        "orders/orders-microservice"
+      ],
+      [
+        "products-mcp-server、orders-mcp-server",
+        "Java / Spring AI MCP",
+        "两个进程，将工具调用转成各自业务 REST",
+        "orders/orders-mcp-server"
+      ],
+      [
+        "agent",
+        "Java / Spring AI",
+        "中央 Agent、Bedrock 调用和 MongoDB 记忆",
+        "agent"
+      ],
+      [
+        "agent-chat-ui",
+        "TypeScript / React",
+        "聊天界面",
+        "agent-chat-ui"
+      ]
+    ],
+    "flows": [
+      [
+        "查询与下单",
+        "React → Agent → Bedrock → Products / Orders MCP → 对应 REST 服务",
+        "HTTP → MCP Streamable HTTP → REST",
+        "模型提供订单参数；OrdersService 按请求单价乘数量计算总额。"
+      ],
+      [
+        "核对订单",
+        "createOrder → OrdersRepository；GET /api/v1/orders/{orderId} → 订单记录",
+        "REST + 进程内存储",
+        "创建时生成 UUID；本轮仅确认代码路径，未复现重复订单或错误金额。"
+      ]
+    ],
+    "storage": "商品、订单保存在内存中，OrdersRepository 使用 ConcurrentHashMap，重启后订单丢失。MongoDB 只保存 Agent 的短期和长期记忆，不保存订单。",
+    "versions": "parent/pom.xml 声明 Java 25、Spring Boot 3.5.12、Spring AI 1.1.4。Agent 配置 Bedrock Claude Opus 4.5 与 Cohere embedding；所需云权限尚未验证。"
+  },
+  "aks-store": {
+    "summary": "商品服务调用 AI 生成描述，订单通过队列送给处理服务并写入数据库。各服务使用不同语言，可分别部署。",
+    "services": [
+      [
+        "store-front",
+        "TypeScript / Vue 3 + Vite",
+        "商店、购物车和下单；开发模式由 Vite 中间件代理 REST",
+        "src/store-front"
+      ],
+      [
+        "store-admin",
+        "TypeScript / Vue 3 + Vite",
+        "商品管理、AI 描述生成、查看和完成订单",
+        "src/store-admin"
+      ],
+      [
+        "product-service",
+        "Rust / Actix Web",
+        "商品 REST、AI HTTP 代理；商品保存在进程内 RwLock",
+        "src/product-service"
+      ],
+      [
+        "ai-service",
+        "Python / FastAPI",
+        "描述和图片生成；描述支持本地 OpenAI 兼容模型",
+        "src/ai-service"
+      ],
+      [
+        "order-service",
+        "JavaScript / Node.js + Fastify",
+        "接受订单 HTTP 请求，发布 AMQP 消息",
+        "src/order-service"
+      ],
+      [
+        "makeline-service",
+        "Go / Gin",
+        "消费订单、存库、查询及更新状态",
+        "src/makeline-service"
+      ],
+      [
+        "virtual-customer、virtual-worker",
+        "Rust",
+        "自动下单和处理订单的负载程序；不属于必需业务服务",
+        "src/virtual-customer"
+      ],
+      [
+        "RabbitMQ、DocumentDB",
+        "外部基础设施",
+        "消息队列与 MongoDB API 数据库；本次使用原生 MongoDB",
+        "docker-compose.yml"
+      ]
+    ],
+    "flows": [
+      [
+        "生成并保存商品",
+        "Admin → Product → AI → LLM；Admin → Product",
+        "HTTP / REST",
+        "生成接口返回文字，客户端再提交商品保存请求。"
+      ],
+      [
+        "下单入库",
+        "Store → Order → RabbitMQ → Makeline → 数据库",
+        "REST → AMQP 1.0 → MongoDB API",
+        "HTTP 接收、消息确认、数据库持久化是不同阶段。"
+      ],
+      [
+        "完成订单",
+        "Admin → Makeline → 数据库",
+        "HTTP / REST",
+        "目标是将 Pending / Processing 更新为 Complete。是否更新成功，以后续查询为准。"
+      ]
+    ],
+    "storage": "商品保存在内存中，重启后丢失；订单支持 MongoDB API 或 Cosmos DB SQL。Compose 使用 DocumentDB，本次测试使用原生 MongoDB，DocumentDB 和 Azure 部署尚未验证。",
+    "versions": "商品使用 Rust edition 2024；订单依赖 Fastify 5；前端 Vue 3、TypeScript 5；订单处理模块声明 Go 1.26。具体安装版本以锁文件和运行记录为准。"
+  },
+  "smartfix": {
+    "summary": "维修排障应用拆为 8 个 FastAPI 服务。编排服务逐步查询设备、历史、手册和安全判断，再生成建议或创建工单；调用顺序主要由代码决定。",
+    "microservices": "Compose 为 8 个业务／AI API 配置不同的 Uvicorn 入口和端口；编排代码通过 HTTPX 访问各服务。它们共享代码仓库和通用镜像，设备数据仍较简化，属于教学型服务拆分。",
+    "services": [
+      [
+        "orchestrator",
+        "Python / FastAPI + HTTPX",
+        "请求入口，编排独立服务并记录每步调用",
+        "services/orchestrator"
+      ],
+      [
+        "equipment、history、spare-parts",
+        "Python / FastAPI",
+        "三个服务，提供预置设备、维修历史和备件数据",
+        "services/equipment"
+      ],
+      [
+        "rag-service",
+        "Python / FastAPI",
+        "手册检索，使用知识库模块、Chroma 和 SQLite",
+        "services/rag"
+      ],
+      [
+        "safety-service",
+        "Python / FastAPI",
+        "调用 Llama Guard；失败时可进入规则兜底",
+        "services/safety"
+      ],
+      [
+        "llm-service",
+        "Python / FastAPI",
+        "通过 Ollama 生成文字或比较模型；支持离线合成兜底",
+        "services/llm"
+      ],
+      [
+        "ticket-service",
+        "Python / FastAPI",
+        "创建、读取维修工单，保存在内存字典",
+        "services/tickets"
+      ],
+      [
+        "frontend",
+        "JavaScript / Vue 3 + Vite",
+        "维修和知识库页面，Compose 用 nginx 提供静态文件",
+        "frontend"
+      ]
+    ],
+    "flows": [
+      [
+        "排障",
+        "Vue → Orchestrator → Equipment → History → RAG → Safety → Spare Parts → LLM → Ollama",
+        "HTTP / REST",
+        "安全判断为 BLOCKED 时提前建单并结束，不再进入后续生成路径；其他分支还可能在生成后建单。"
+      ],
+      [
+        "工单核对",
+        "Orchestrator → POST /tickets/create；客户端 → GET /tickets/{ticket_id}",
+        "HTTP / REST",
+        "可对照答复中的 ticket_id 与工单服务实际记录，重启后的持久化尚未验证。"
+      ]
+    ],
+    "storage": "工单保存在 TICKETS_DATABASE 字典中；设备、历史和备件主要是源码中的预置数据。知识库模块使用 SQLite 和 Chroma，源码已有离线 embedding 相关配置，后续需区分导入数据、模型结果与兜底结果。",
+    "versions": "通用服务镜像为 Python 3.11；前端 package.json 声明 Vue 3.5、Vite 6。模型在运行配置中选择，本轮没有验证权重、模型可用性或生成质量。"
+  },
+  "eshop": {
+    "summary": "以 C# 实现的电商参考系统。商品和订单提供 HTTP API，购物车使用 gRPC，库存与付款通过事件衔接；Aspire AppHost 启动服务并配置依赖。",
+    "services": [
+      [
+        "WebApp",
+        "C# / Razor / Blazor",
+        "商店页面与可选购物助手，服务端调用商品和购物车",
+        "src/WebApp"
+      ],
+      [
+        "Catalog.API",
+        "C# / ASP.NET Core",
+        "商品 REST、AI 搜索和 embedding；PostgreSQL / pgvector",
+        "src/Catalog.API"
+      ],
+      [
+        "Basket.API",
+        "C# / ASP.NET Core gRPC",
+        "购物车读写；Redis",
+        "src/Basket.API"
+      ],
+      [
+        "Ordering.API",
+        "C# / ASP.NET Core",
+        "订单 REST、订单状态与事件；PostgreSQL",
+        "src/Ordering.API"
+      ],
+      [
+        "Identity.API、Webhooks.API",
+        "C# / ASP.NET Core",
+        "身份与 webhook（两个服务）；各自 PostgreSQL 数据",
+        "src/Identity.API"
+      ],
+      [
+        "OrderProcessor、PaymentProcessor",
+        "C# / .NET Worker",
+        "后台订单与演示付款处理（两个进程）",
+        "src/OrderProcessor"
+      ],
+      [
+        "AppHost、移动 BFF",
+        "C# / Aspire + YARP",
+        "启动服务、配置依赖和移动端反向代理",
+        "src/eShop.AppHost"
+      ],
+      [
+        "RabbitMQ、Redis、PostgreSQL",
+        "外部基础设施",
+        "事件总线、购物车与业务持久化",
+        "src/eShop.AppHost/AppHost.cs"
+      ]
+    ],
+    "flows": [
+      [
+        "AI 加购物车",
+        "WebApp ChatState → LLM → SearchCatalog / AddToCart → Catalog / Basket",
+        "模型 API + HTTP / gRPC",
+        "聊天工具支持商品检索和加购物车，不包含结账付款。"
+      ],
+      [
+        "订单与库存",
+        "Ordering → RabbitMQ → Catalog → RabbitMQ → Ordering",
+        "订单 REST + 异步集成事件",
+        "库存校验、订单状态更新和付款后扣减分别发生在不同阶段。"
+      ],
+      [
+        "部署",
+        "Aspire AppHost → 服务、数据库、Redis、RabbitMQ、可选模型",
+        "启动配置与依赖注入",
+        "AI 默认关闭；Ollama 开关在代码中，尚未实际配置运行。"
+      ]
+    ],
+    "storage": "PostgreSQL 保存业务数据，pgvector 支持商品向量检索，Redis 保存购物车，RabbitMQ 传递事件。库存读取和后续扣减异步进行。",
+    "versions": "global.json 固定 .NET SDK 10.0.302。主要服务与 AppHost 均为 C#；网页还有 Razor、CSS 和少量 JavaScript。尚未实际部署。"
+  },
+  "otel": {
+    "summary": "多语言购物演示系统。前端提供 HTTP API，内部业务主要走 gRPC，另有 Kafka 事件、购物 Agent 和观测组件，可用于跨协议实验。",
+    "services": [
+      [
+        "frontend",
+        "TypeScript / Next.js",
+        "购物界面及 HTTP API，向后端发起 gRPC 调用",
+        "src/frontend"
+      ],
+      [
+        "checkout、product-catalog",
+        "Go",
+        "结算编排、商品目录（两个服务）",
+        "src/checkout"
+      ],
+      [
+        "cart、accounting",
+        "C# / .NET",
+        "购物车与会计处理（两个服务）；购物车使用 Valkey",
+        "src/cart"
+      ],
+      [
+        "ad、recommendation",
+        "Java",
+        "广告与推荐（两个服务）；recommendation 使用 Java",
+        "src/recommendation"
+      ],
+      [
+        "payment",
+        "JavaScript / Node.js",
+        "演示支付处理",
+        "src/payment"
+      ],
+      [
+        "shipping",
+        "Rust",
+        "配送与运费计算调用",
+        "src/shipping"
+      ],
+      [
+        "currency",
+        "C++",
+        "汇率换算",
+        "src/currency"
+      ],
+      [
+        "email",
+        "Ruby",
+        "订单邮件示例",
+        "src/email"
+      ],
+      [
+        "quote",
+        "PHP",
+        "运费报价",
+        "src/quote"
+      ],
+      [
+        "fraud-detection",
+        "Kotlin",
+        "欺诈检测事件消费者",
+        "src/fraud-detection"
+      ],
+      [
+        "agent、mcp",
+        "Python",
+        "购物 Agent、工具和 MCP 接入；模型回放可开关",
+        "src/agent"
+      ],
+      [
+        "flagd-ui",
+        "Elixir / Phoenix",
+        "故障开关界面",
+        "src/flagd-ui"
+      ],
+      [
+        "消息、数据库与观测组件",
+        "外部基础设施",
+        "Kafka、PostgreSQL、Valkey、Collector、Jaeger、Prometheus、Grafana 等",
+        "compose.yaml"
+      ]
+    ],
+    "flows": [
+      [
+        "Agent 下单",
+        "Agent → shared checkout 工具 → Frontend /api/checkout → Checkout",
+        "工具 HTTP → REST → gRPC",
+        "测试真实模型前需关闭默认 VCR；本轮尚未部署。"
+      ],
+      [
+        "结算",
+        "Checkout → Cart / Product Catalog / Currency → Payment → Shipping / Email",
+        "主要为 gRPC",
+        "支付先于配送；任一步报错都需核对先前步骤是否已经发生。"
+      ],
+      [
+        "异步与追踪",
+        "业务服务 → Kafka 消费者；各服务 → Collector → 观测后端",
+        "事件消息 + OTLP",
+        "事件走消息通道，追踪数据走 OTLP。Trace 记录调用过程，最终业务状态还需查询确认。"
+      ]
+    ],
+    "storage": "购物车使用 Valkey，其他服务按需使用数据库和 Kafka；观测数据单独存储。各服务的数据能保留多久、何时清空，仍需逐一核查。",
+    "versions": "各服务的运行时版本见构建文件。固定提交中的 recommendation 使用 Java 21、Spring Boot 4.1.1，与旧文档中的 Python 实现不同。"
+  },
+  "boutique": {
+    "summary": "购物系统由多个独立部署的多语言服务组成，购物流程主要走 gRPC。可选 Shopping Assistant 通过 HTTP 接入前端，按房间图片和用户要求检索、推荐商品。",
+    "microservices": "Kubernetes 为业务服务分别定义 Deployment 和 Service；proto 定义购物车、商品、结算等跨服务契约。AI 助手另有独立 Deployment，前端通过配置地址向它发出 POST 请求。",
+    "services": [
+      [
+        "frontend",
+        "Go / HTTP",
+        "页面、购物操作和 AI 请求转发",
+        "src/frontend"
+      ],
+      [
+        "productcatalogservice、checkoutservice、shippingservice",
+        "Go / gRPC",
+        "商品、结算编排和演示配送（三个服务）",
+        "src/checkoutservice"
+      ],
+      [
+        "cartservice",
+        "C# / gRPC",
+        "购物车，使用 Redis",
+        "src/cartservice"
+      ],
+      [
+        "currencyservice、paymentservice",
+        "JavaScript / Node.js",
+        "货币换算与演示支付（两个服务）",
+        "src/paymentservice"
+      ],
+      [
+        "recommendationservice、emailservice",
+        "Python",
+        "传统商品推荐与演示邮件（两个服务）",
+        "src/recommendationservice"
+      ],
+      [
+        "adservice",
+        "Java",
+        "广告服务",
+        "src/adservice"
+      ],
+      [
+        "shoppingassistantservice",
+        "Python / Flask + LangChain",
+        "Gemini 图片理解、AlloyDB 检索和推荐文字",
+        "src/shoppingassistantservice"
+      ]
+    ],
+    "flows": [
+      [
+        "图片推荐",
+        "浏览器 → Frontend /bot → Shopping Assistant → Gemini → AlloyDB → Gemini",
+        "HTTP / JSON + 模型与向量数据库 API",
+        "先描述图片，再检索商品，最后生成包含商品 ID 的推荐文本；源码没有在这条路径中自动下单。"
+      ],
+      [
+        "购物结算",
+        "Frontend /cart/checkout → Checkout → Cart / Catalog / Payment / Shipping / Email",
+        "HTTP → gRPC",
+        "购物流程独立于 AI 助手，支付、配送和邮件是演示实现。"
+      ]
+    ],
+    "storage": "购物车使用 Redis，商品目录默认读取 JSON，另有 AlloyDB 等可选配置。AI 扩展依赖 AlloyDB 向量表和 Secret Manager；默认购物部署不等于已启用 AI。",
+    "versions": "多语言运行时分别由各服务构建文件确定。AI 源码固定使用 gemini-1.5-flash 和 models/embedding-001；本轮记录这些源码值，不据此断言云端仍支持它们。"
+  }
+}

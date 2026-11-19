@@ -1,0 +1,366 @@
+[
+  {
+    "kind": "image",
+    "time": 1794221551.4074082,
+    "ref": "research-otel-agent:85c2cb253ae3",
+    "id": "sha256:866408ff41fbeeb1b38dd348a1668b36ae48b6466ba296f3216ed11ec6544693",
+    "digests": [
+      "research-otel-agent@sha256:866408ff41fbeeb1b38dd348a1668b36ae48b6466ba296f3216ed11ec6544693"
+    ],
+    "arch": "arm64",
+    "labels": {
+      "research.source.commit": "85c2cb253ae3519ef2b3a02984c32614106de5ea",
+      "research.workspace": "thesis-ten-screening-2026-11-09"
+    }
+  },
+  {
+    "kind": "container",
+    "time": 1794221551.525205,
+    "role": "agent",
+    "id": "175b0c2d8d594658b6466566f8373907ec7dc6215a95e660831f79ebff58c9be",
+    "ref": "research-otel-agent:85c2cb253ae3",
+    "image_id": "sha256:866408ff41fbeeb1b38dd348a1668b36ae48b6466ba296f3216ed11ec6544693",
+    "environment": {
+      "AGENT_PORT": "8010",
+      "APPLICATION_ENDPOINT": "frontend:8080",
+      "LLM_MODEL": "deepseek-flash",
+      "LLM_BASE_URL": "http://192.168.5.2:47192/v1",
+      "API_KEY": "[REDACTED]",
+      "USE_VCR": "False",
+      "MCP_ENABLED": "False",
+      "FLAGD_HOST": "flagd",
+      "FLAGD_PORT": "8013",
+      "OTEL_SERVICE_NAME": "research-agent",
+      "OTEL_EXPORTER_OTLP_ENDPOINT": "http://otel-collector:4318",
+      "OTEL_EXPORTER_OTLP_INSECURE": "true",
+      "TRACELOOP_TELEMETRY": "false"
+    },
+    "command": null,
+    "port": [
+      47410,
+      8010
+    ],
+    "volumes": {}
+  },
+  {
+    "kind": "deployed",
+    "time": 1794221554.579836,
+    "scope": "Original shop, gRPC dependencies, Valkey, Kafka, accounting PG and observability; freshly source-built Agent, live DeepSeek, VCR=False. Existing shop image/source mismatch remains explicitly unaccepted."
+  },
+  {
+    "kind": "readiness",
+    "time": 1794221684.330963,
+    "role": "agent",
+    "command": [
+      "python",
+      "-c",
+      "import urllib.request;urllib.request.urlopen(\"http://localhost:8010/openapi.json\")"
+    ]
+  },
+  {
+    "kind": "source_repair",
+    "time": 1794221684.358316,
+    "reason": "Actual tool returned empty userId/items despite nonempty Valkey: get_cart used user_id but frontend requires sessionId. Pass sessionId and explicit optional currency_code=USD.",
+    "patch": "agent-cart-parameter.patch",
+    "loaded_tools_sha256": "4d7451cb40750f5109a0449bcec5b281f2f2b36821cf4e1c38adfaaa24cdf7b4"
+  },
+  {
+    "kind": "unexpected_dependency_exit",
+    "time": 1794222300.603953,
+    "role": "kafka",
+    "state": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": true,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 137,
+      "Error": "",
+      "StartedAt": "2026-11-09T10:52:03.268470629Z",
+      "FinishedAt": "2026-11-09T11:04:33.994917886Z",
+      "Health": {
+        "Status": "unhealthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-11-09T19:04:09.056473741+08:00",
+            "End": "2026-11-09T19:04:09.081847349+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:04:14.082435701+08:00",
+            "End": "2026-11-09T19:04:14.114262807+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:04:18.96095398+08:00",
+            "End": "2026-11-09T19:04:19.008363147+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:04:24.009284694+08:00",
+            "End": "2026-11-09T19:04:24.048965745+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:04:29.049291443+08:00",
+            "End": "2026-11-09T19:04:29.069640636+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kind": "resource_repair",
+    "time": 1794222398.0832,
+    "role": "kafka",
+    "before_memory": 650117120,
+    "oom_state": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": true,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 137,
+      "Error": "",
+      "StartedAt": "2026-11-09T11:05:00.682763464Z",
+      "FinishedAt": "2026-11-09T11:06:02.666029286Z",
+      "Health": {
+        "Status": "unhealthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-11-09T19:05:40.498578342+08:00",
+            "End": "2026-11-09T19:05:40.528944668+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:05:45.359454042+08:00",
+            "End": "2026-11-09T19:05:45.388738711+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:05:50.389897977+08:00",
+            "End": "2026-11-09T19:05:50.403852997+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:05:55.404437364+08:00",
+            "End": "2026-11-09T19:05:55.432286192+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:06:00.433226716+08:00",
+            "End": "2026-11-09T19:06:00.460206625+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          }
+        ]
+      }
+    },
+    "after_memory": 1610612736,
+    "reason": "620 MiB limit insufficient for broker plus administrative JVM; retain same volume"
+  },
+  {
+    "kind": "resource_repair",
+    "time": 1794222537.411865,
+    "role": "checkout",
+    "before_memory": 20971520,
+    "after_memory": 268435456,
+    "state": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": true,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 137,
+      "Error": "",
+      "StartedAt": "2026-11-09T10:52:23.790019021Z",
+      "FinishedAt": "2026-11-09T11:06:05.933026127Z",
+      "Health": {
+        "Status": "unhealthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-11-09T19:05:40.918588942+08:00",
+            "End": "2026-11-09T19:05:40.935124438+08:00",
+            "ExitCode": -1,
+            "Output": "OCI runtime exec failed: exec failed: unable to start container process: procReady not received (possibly OOM-killed)"
+          },
+          {
+            "Start": "2026-11-09T19:05:45.766089097+08:00",
+            "End": "2026-11-09T19:05:45.779570906+08:00",
+            "ExitCode": -1,
+            "Output": "OCI runtime exec failed: exec failed: unable to start container process: procReady not received (possibly OOM-killed)"
+          },
+          {
+            "Start": "2026-11-09T19:05:50.779882455+08:00",
+            "End": "2026-11-09T19:05:50.793370646+08:00",
+            "ExitCode": -1,
+            "Output": "OCI runtime exec failed: exec failed: unable to start container process: procReady not received (possibly OOM-killed)"
+          },
+          {
+            "Start": "2026-11-09T19:05:55.794661828+08:00",
+            "End": "2026-11-09T19:05:55.80481264+08:00",
+            "ExitCode": -1,
+            "Output": "OCI runtime exec failed: exec failed: unable to start container process: procReady not received (possibly OOM-killed)"
+          },
+          {
+            "Start": "2026-11-09T19:06:00.80612788+08:00",
+            "End": "2026-11-09T19:06:01.079022637+08:00",
+            "ExitCode": 0,
+            "Output": "status: SERVING\n"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kind": "resource_repair",
+    "time": 1794222537.514338,
+    "role": "shipping",
+    "before_memory": 20971520,
+    "after_memory": 268435456,
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": true,
+      "Dead": false,
+      "Pid": 36276,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-09T10:52:14.733903095Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "Health": {
+        "Status": "healthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-11-09T19:08:34.385909006+08:00",
+            "End": "2026-11-09T19:08:34.418880676+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:08:39.41915299+08:00",
+            "End": "2026-11-09T19:08:39.465420465+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:08:44.466036215+08:00",
+            "End": "2026-11-09T19:08:44.495630582+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:08:49.343323065+08:00",
+            "End": "2026-11-09T19:08:49.384634438+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:08:54.385757449+08:00",
+            "End": "2026-11-09T19:08:54.420086657+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kind": "resource_repair",
+    "time": 1794222537.5344288,
+    "role": "currency",
+    "before_memory": 20971520,
+    "after_memory": 268435456,
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": true,
+      "Dead": false,
+      "Pid": 35745,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-09T10:52:13.848276155Z",
+      "FinishedAt": "0001-01-01T00:00:00Z",
+      "Health": {
+        "Status": "healthy",
+        "FailingStreak": 0,
+        "Log": [
+          {
+            "Start": "2026-11-09T19:08:34.374402638+08:00",
+            "End": "2026-11-09T19:08:34.409334161+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:08:39.409651482+08:00",
+            "End": "2026-11-09T19:08:39.448546837+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:08:44.45054158+08:00",
+            "End": "2026-11-09T19:08:44.484366382+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:08:49.332716516+08:00",
+            "End": "2026-11-09T19:08:49.378320504+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          },
+          {
+            "Start": "2026-11-09T19:08:54.37894717+08:00",
+            "End": "2026-11-09T19:08:54.419007856+08:00",
+            "ExitCode": 0,
+            "Output": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kind": "resource_configuration",
+    "time": 1794222730.3077812,
+    "role": "kafka",
+    "memory_limit": 2147483648,
+    "reason": "strict original smoke also spawns broker administrative JVM; retained evidence and volumes"
+  },
+  {
+    "kind": "cleanup",
+    "time": 1794223186.034836,
+    "errors": [],
+    "preserved_volumes": [
+      "42aaa893e0573aa58f971fcc59479208ee36e500944e2cea6b115c8a1bb58b7f",
+      "1bb4753aded7bf0b670fa35ac386d9bad5d2bc10bea696febfffc47613eec9c9",
+      "27a56ebdfeb1c0d267d740c3fd49aac07bf2c67800c73c6feb18f8a814aae17e",
+      "9011b036f43965385b0bc9b19e9792e36f67323afcc1bfd7019db9774af4793f",
+      "df0f4def738fb6571dc59bff60712ada1d679e0fc4acdb0614f6988438d4de15",
+      "75cf745f1475550c7cfc932c7feb862de1df695a962959d1f021fde3af1c67fd"
+    ]
+  }
+]

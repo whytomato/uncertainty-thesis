@@ -1,0 +1,1090 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794210308.128618,
+    "commit": "101145742f4762164202cb4858c9126258bdc463",
+    "release": "v0.64.2",
+    "source_nonblank_lines": 110370,
+    "domain": "音乐库与流媒体",
+    "entities": "user / library / media file / album / playlist / annotation"
+  },
+  {
+    "kind": "image",
+    "time": 1794210308.181673,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210308.309484,
+    "role": "storage-init",
+    "name": "rt-navidrome-20261109-154508-5fd67c-storage-init",
+    "id": "7c3f8d43ab1883a1ff2b370076b356abcb24243402eaf7fb8bcee8b06af41140",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-navidrome-20261109-154508-5fd67c-data": {
+        "bind": "/data",
+        "mode": "rw"
+      },
+      "rt-navidrome-20261109-154508-5fd67c-music": {
+        "bind": "/music",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794210344.933501,
+    "reference": "deluan/navidrome:0.64.2",
+    "id": "sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52",
+    "repo_digests": [
+      "deluan/navidrome@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "maintainer": "deluan@navidrome.org",
+      "org.opencontainers.image.created": "2026-09-24T23:05:28.460Z",
+      "org.opencontainers.image.description": "🎧 Your Personal Streaming Service",
+      "org.opencontainers.image.licenses": "GPL-3.0",
+      "org.opencontainers.image.revision": "101145742f4762164202cb4858c9126258bdc463",
+      "org.opencontainers.image.source": "https://github.com/navidrome/navidrome",
+      "org.opencontainers.image.title": "navidrome",
+      "org.opencontainers.image.url": "https://github.com/navidrome/navidrome",
+      "org.opencontainers.image.version": "0.64.2"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210345.047196,
+    "role": "app",
+    "name": "rt-navidrome-20261109-154508-5fd67c-app",
+    "id": "b3bf8f43a0cbbc617276a073107f18a83990082654e17c66274ec63a3c69a031",
+    "image_id": "sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52",
+    "port": 4533,
+    "environment": {
+      "ND_DATAFOLDER": "/data",
+      "ND_MUSICFOLDER": "/music",
+      "ND_ENABLEINSIGHTSCOLLECTOR": "false",
+      "ND_SCANNER_SCHEDULE": "0"
+    },
+    "volumes": {
+      "rt-navidrome-20261109-154508-5fd67c-data": {
+        "bind": "/data",
+        "mode": "rw"
+      },
+      "rt-navidrome-20261109-154508-5fd67c-music": {
+        "bind": "/music",
+        "mode": "ro"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210346.0672462,
+    "start": 1794210346.0612512,
+    "end": 1794210346.067159,
+    "seconds": 0.005907773971557617,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/auth/createAdmin",
+    "status": 200,
+    "request": {
+      "username": "coverage",
+      "password": "[REDACTED]"
+    },
+    "response": {
+      "id": "0mMvwX8c4GZXthQQbulwEA",
+      "isAdmin": true,
+      "name": "Coverage",
+      "subsonicSalt": "8a049a",
+      "subsonicToken": "[REDACTED]",
+      "token": "[REDACTED]",
+      "username": "coverage"
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210346.067756,
+    "case": "create_administrator",
+    "facts": {}
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210346.096014,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210346.2486432,
+    "label": "scan_before",
+    "value": {
+      "media": [],
+      "playlist": [],
+      "playlist_tracks": [],
+      "annotation": []
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794210346.261207,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210346.372365,
+    "role": "audio-input",
+    "name": "rt-navidrome-20261109-154508-5fd67c-audio-input",
+    "id": "d350b8f256817d5245e0d16a15a7bebf0dca1a40f7adc56a17d42a34284d3081",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-navidrome-20261109-154508-5fd67c-music": {
+        "bind": "/music",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "synthetic_audio_input",
+    "time": 1794210346.4496891,
+    "waveform": "440Hz sine, 1 second, PCM16 mono 8kHz",
+    "sha256": "6063f0d8595023d73404d3499b70c798fbb76c40f51287a1e5d6d7b20fb4ba7f"
+  },
+  {
+    "kind": "http",
+    "time": 1794210346.452339,
+    "start": 1794210346.449873,
+    "end": 1794210346.452302,
+    "seconds": 0.0024290084838867188,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/rest/startScan.view",
+    "status": 200,
+    "request": {
+      "u": "coverage",
+      "p": "[REDACTED]",
+      "v": "1.16.1",
+      "c": "coverage",
+      "f": "json"
+    },
+    "response": {
+      "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "type": "navidrome",
+        "serverVersion": "0.64.2 (10114574)",
+        "openSubsonic": true,
+        "scanStatus": {
+          "scanning": true,
+          "count": 0,
+          "folderCount": 0,
+          "lastScan": "0001-01-01T00:00:00Z"
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210346.4664588,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210347.6261818,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210347.771622,
+    "label": "scan_after",
+    "value": {
+      "media": [
+        {
+          "id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "title": "research-tone",
+          "path": "research-tone.wav"
+        }
+      ],
+      "playlist": [],
+      "playlist_tracks": [],
+      "annotation": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210347.771808,
+    "case": "scan_real_audio_into_database",
+    "facts": {
+      "state_labels": [
+        "scan_before",
+        "scan_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210347.774579,
+    "start": 1794210347.771956,
+    "end": 1794210347.7744792,
+    "seconds": 0.002523183822631836,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/rest/createPlaylist.view",
+    "status": 200,
+    "request": {
+      "u": "coverage",
+      "p": "[REDACTED]",
+      "v": "1.16.1",
+      "c": "coverage",
+      "f": "json",
+      "name": "Research playlist",
+      "songId": "3PpF5wyCjtIIiDXQXhr3jl"
+    },
+    "response": {
+      "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "type": "navidrome",
+        "serverVersion": "0.64.2 (10114574)",
+        "openSubsonic": true,
+        "playlist": {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "songCount": 1,
+          "duration": 1,
+          "owner": "coverage",
+          "created": "2026-11-09T07:45:47.798430249Z",
+          "changed": "2026-11-09T07:45:47.79858647Z",
+          "coverArt": "pl-3TFV1LnPgYmLBEUsAQ9fzP",
+          "readonly": false,
+          "entry": [
+            {
+              "id": "3PpF5wyCjtIIiDXQXhr3jl",
+              "parent": "69IwB2p7tQDejD3lowUIFo",
+              "isDir": false,
+              "title": "research-tone",
+              "album": "[Unknown Album]",
+              "artist": "[Unknown Artist]",
+              "coverArt": "al-69IwB2p7tQDejD3lowUIFo",
+              "size": 16044,
+              "contentType": "audio/x-wav",
+              "suffix": "wav",
+              "duration": 1,
+              "bitRate": 128,
+              "path": "[Unknown Artist]/[Unknown Album]/research-tone.wav",
+              "created": "2026-11-09T07:45:46.642164041Z",
+              "albumId": "69IwB2p7tQDejD3lowUIFo",
+              "artistId": "6QiT23Pg8GAJHZop58uMKH",
+              "type": "music",
+              "bpm": 0,
+              "comment": "",
+              "sortName": "research-tone",
+              "mediaType": "song",
+              "musicBrainzId": "",
+              "isrc": [],
+              "genres": [],
+              "replayGain": {},
+              "channelCount": 1,
+              "samplingRate": 8000,
+              "bitDepth": 16,
+              "moods": [],
+              "artists": [
+                {
+                  "id": "6QiT23Pg8GAJHZop58uMKH",
+                  "name": "[Unknown Artist]"
+                }
+              ],
+              "displayArtist": "[Unknown Artist]",
+              "albumArtists": [
+                {
+                  "id": "6QiT23Pg8GAJHZop58uMKH",
+                  "name": "[Unknown Artist]"
+                }
+              ],
+              "displayAlbumArtist": "[Unknown Artist]",
+              "contributors": [],
+              "displayComposer": "",
+              "explicitStatus": "",
+              "groupings": [],
+              "works": [],
+              "movements": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210347.789322,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210347.926629,
+    "label": "playlist_after",
+    "value": {
+      "media": [
+        {
+          "id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "title": "research-tone",
+          "path": "research-tone.wav"
+        }
+      ],
+      "playlist": [
+        {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 1
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "id": 1,
+          "playlist_id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "media_file_id": "3PpF5wyCjtIIiDXQXhr3jl"
+        }
+      ],
+      "annotation": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210347.926856,
+    "case": "create_playlist_with_track",
+    "facts": {
+      "state_labels": [
+        "scan_after",
+        "playlist_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210347.929518,
+    "start": 1794210347.926986,
+    "end": 1794210347.9294899,
+    "seconds": 0.0025038719177246094,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/rest/star.view",
+    "status": 200,
+    "request": {
+      "u": "coverage",
+      "p": "[REDACTED]",
+      "v": "1.16.1",
+      "c": "coverage",
+      "f": "json",
+      "id": "3PpF5wyCjtIIiDXQXhr3jl"
+    },
+    "response": {
+      "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "type": "navidrome",
+        "serverVersion": "0.64.2 (10114574)",
+        "openSubsonic": true
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210347.941607,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210348.07458,
+    "label": "star_after",
+    "value": {
+      "media": [
+        {
+          "id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "title": "research-tone",
+          "path": "research-tone.wav"
+        }
+      ],
+      "playlist": [
+        {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 1
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "id": 1,
+          "playlist_id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "media_file_id": "3PpF5wyCjtIIiDXQXhr3jl"
+        }
+      ],
+      "annotation": [
+        {
+          "user_id": "0mMvwX8c4GZXthQQbulwEA",
+          "item_id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "item_type": "media_file",
+          "starred": 1,
+          "play_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210348.074806,
+    "case": "star_song",
+    "facts": {
+      "state_labels": [
+        "playlist_after",
+        "star_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210348.077016,
+    "start": 1794210348.074944,
+    "end": 1794210348.076981,
+    "seconds": 0.00203704833984375,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/rest/download.view",
+    "status": 200,
+    "request": {
+      "u": "coverage",
+      "p": "[REDACTED]",
+      "v": "1.16.1",
+      "c": "coverage",
+      "f": "json",
+      "id": "3PpF5wyCjtIIiDXQXhr3jl"
+    },
+    "response": {
+      "binary_summary": true,
+      "length": 16044,
+      "sha256": "6063f0d8595023d73404d3499b70c798fbb76c40f51287a1e5d6d7b20fb4ba7f",
+      "content_type": "audio/x-wav"
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210348.07723,
+    "case": "download_exact_original_audio",
+    "facts": {
+      "binary_sha256": "6063f0d8595023d73404d3499b70c798fbb76c40f51287a1e5d6d7b20fb4ba7f",
+      "limit": "original file delivery, not transcoding or audio device playback"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210348.0893261,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210348.217777,
+    "label": "invalid_before",
+    "value": {
+      "media": [
+        {
+          "id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "title": "research-tone",
+          "path": "research-tone.wav"
+        }
+      ],
+      "playlist": [
+        {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 1
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "id": 1,
+          "playlist_id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "media_file_id": "3PpF5wyCjtIIiDXQXhr3jl"
+        }
+      ],
+      "annotation": [
+        {
+          "user_id": "0mMvwX8c4GZXthQQbulwEA",
+          "item_id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "item_type": "media_file",
+          "starred": 1,
+          "play_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210348.219567,
+    "start": 1794210348.217998,
+    "end": 1794210348.2195358,
+    "seconds": 0.0015377998352050781,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/rest/updatePlaylist.view",
+    "status": 200,
+    "request": {
+      "u": "coverage",
+      "p": "[REDACTED]",
+      "v": "1.16.1",
+      "c": "coverage",
+      "f": "json",
+      "playlistId": "missing-playlist",
+      "name": "Must fail"
+    },
+    "response": {
+      "subsonic-response": {
+        "status": "failed",
+        "version": "1.16.1",
+        "type": "navidrome",
+        "serverVersion": "0.64.2 (10114574)",
+        "openSubsonic": true,
+        "error": {
+          "code": 70,
+          "message": "data not found"
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210348.231372,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210348.3591628,
+    "label": "invalid_after",
+    "value": {
+      "media": [
+        {
+          "id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "title": "research-tone",
+          "path": "research-tone.wav"
+        }
+      ],
+      "playlist": [
+        {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 1
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "id": 1,
+          "playlist_id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "media_file_id": "3PpF5wyCjtIIiDXQXhr3jl"
+        }
+      ],
+      "annotation": [
+        {
+          "user_id": "0mMvwX8c4GZXthQQbulwEA",
+          "item_id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "item_type": "media_file",
+          "starred": 1,
+          "play_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210348.359403,
+    "case": "nonexistent_playlist_rejected",
+    "facts": {
+      "state_labels": [
+        "invalid_before",
+        "invalid_after"
+      ]
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794210348.371316,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210348.474171,
+    "role": "db-lock",
+    "name": "rt-navidrome-20261109-154508-5fd67c-db-lock",
+    "id": "b4f703f36efce9a38c597ccfbcc227a4aec4228745ef14963d941768dea9c4cd",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-navidrome-20261109-154508-5fd67c-data": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794210348.686198,
+    "dependency": "SQLite",
+    "action": "BEGIN IMMEDIATE external write lock",
+    "container": "b4f703f36efce9a38c597ccfbcc227a4aec4228745ef14963d941768dea9c4cd"
+  },
+  {
+    "kind": "http",
+    "time": 1794210394.6888242,
+    "start": 1794210348.686923,
+    "end": 1794210394.688693,
+    "seconds": 46.00177001953125,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/rest/createPlaylist.view",
+    "status": 200,
+    "request": {
+      "u": "coverage",
+      "p": "[REDACTED]",
+      "v": "1.16.1",
+      "c": "coverage",
+      "f": "json",
+      "name": "Recovery playlist"
+    },
+    "response": {
+      "subsonic-response": {
+        "status": "failed",
+        "version": "1.16.1",
+        "type": "navidrome",
+        "serverVersion": "0.64.2 (10114574)",
+        "openSubsonic": true,
+        "error": {
+          "code": 0,
+          "message": "Internal Server Error: database is locked"
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210394.719403,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210394.862219,
+    "label": "locked_after",
+    "value": {
+      "media": [
+        {
+          "id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "title": "research-tone",
+          "path": "research-tone.wav"
+        }
+      ],
+      "playlist": [
+        {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 1
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "id": 1,
+          "playlist_id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "media_file_id": "3PpF5wyCjtIIiDXQXhr3jl"
+        }
+      ],
+      "annotation": [
+        {
+          "user_id": "0mMvwX8c4GZXthQQbulwEA",
+          "item_id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "item_type": "media_file",
+          "starred": 1,
+          "play_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794210396.936435,
+    "dependency": "SQLite",
+    "action": "external lock process stopped; rollback releases lock"
+  },
+  {
+    "kind": "verified",
+    "time": 1794210396.936705,
+    "case": "database_lock_business_failure",
+    "facts": {
+      "state_labels": [
+        "invalid_after",
+        "locked_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210396.9399638,
+    "start": 1794210396.936888,
+    "end": 1794210396.939919,
+    "seconds": 0.003031015396118164,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/rest/createPlaylist.view",
+    "status": 200,
+    "request": {
+      "u": "coverage",
+      "p": "[REDACTED]",
+      "v": "1.16.1",
+      "c": "coverage",
+      "f": "json",
+      "name": "Recovery playlist"
+    },
+    "response": {
+      "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "type": "navidrome",
+        "serverVersion": "0.64.2 (10114574)",
+        "openSubsonic": true,
+        "playlist": {
+          "id": "6SWHsMj8Iif5Ou5mxVAxD4",
+          "name": "Recovery playlist",
+          "songCount": 0,
+          "duration": 0,
+          "owner": "coverage",
+          "created": "2026-11-09T07:46:37.043326572Z",
+          "changed": "2026-11-09T07:46:37.043494823Z",
+          "coverArt": "pl-6SWHsMj8Iif5Ou5mxVAxD4",
+          "readonly": false
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210396.958688,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210397.096479,
+    "label": "recovery_after",
+    "value": {
+      "media": [
+        {
+          "id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "title": "research-tone",
+          "path": "research-tone.wav"
+        }
+      ],
+      "playlist": [
+        {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 1
+        },
+        {
+          "id": "6SWHsMj8Iif5Ou5mxVAxD4",
+          "name": "Recovery playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 0
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "id": 1,
+          "playlist_id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "media_file_id": "3PpF5wyCjtIIiDXQXhr3jl"
+        }
+      ],
+      "annotation": [
+        {
+          "user_id": "0mMvwX8c4GZXthQQbulwEA",
+          "item_id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "item_type": "media_file",
+          "starred": 1,
+          "play_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210397.096757,
+    "case": "database_lock_recovery",
+    "facts": {
+      "state_labels": [
+        "locked_after",
+        "recovery_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210398.273864,
+    "start": 1794210398.267623,
+    "end": 1794210398.273636,
+    "seconds": 0.006013154983520508,
+    "method": "POST",
+    "url": "http://127.0.0.1:46907/rest/getPlaylist.view",
+    "status": 200,
+    "request": {
+      "u": "coverage",
+      "p": "[REDACTED]",
+      "v": "1.16.1",
+      "c": "coverage",
+      "f": "json",
+      "id": "3TFV1LnPgYmLBEUsAQ9fzP"
+    },
+    "response": {
+      "subsonic-response": {
+        "status": "ok",
+        "version": "1.16.1",
+        "type": "navidrome",
+        "serverVersion": "0.64.2 (10114574)",
+        "openSubsonic": true,
+        "playlist": {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "songCount": 1,
+          "duration": 1,
+          "owner": "coverage",
+          "created": "2026-11-09T07:45:47.798430249Z",
+          "changed": "2026-11-09T07:45:47.79858647Z",
+          "readonly": false,
+          "entry": [
+            {
+              "id": "3PpF5wyCjtIIiDXQXhr3jl",
+              "parent": "69IwB2p7tQDejD3lowUIFo",
+              "isDir": false,
+              "title": "research-tone",
+              "album": "[Unknown Album]",
+              "artist": "[Unknown Artist]",
+              "size": 16044,
+              "contentType": "audio/x-wav",
+              "suffix": "wav",
+              "starred": "2026-11-09T07:45:47.958335441Z",
+              "duration": 1,
+              "bitRate": 128,
+              "path": "[Unknown Artist]/[Unknown Album]/research-tone.wav",
+              "created": "2026-11-09T07:45:46.642164041Z",
+              "albumId": "69IwB2p7tQDejD3lowUIFo",
+              "artistId": "6QiT23Pg8GAJHZop58uMKH",
+              "type": "music",
+              "bpm": 0,
+              "comment": "",
+              "sortName": "research-tone",
+              "mediaType": "song",
+              "musicBrainzId": "",
+              "isrc": [],
+              "genres": [],
+              "replayGain": {},
+              "channelCount": 1,
+              "samplingRate": 8000,
+              "bitDepth": 16,
+              "moods": [],
+              "artists": [
+                {
+                  "id": "6QiT23Pg8GAJHZop58uMKH",
+                  "name": "[Unknown Artist]"
+                }
+              ],
+              "displayArtist": "[Unknown Artist]",
+              "albumArtists": [
+                {
+                  "id": "6QiT23Pg8GAJHZop58uMKH",
+                  "name": "[Unknown Artist]"
+                }
+              ],
+              "displayAlbumArtist": "[Unknown Artist]",
+              "contributors": [],
+              "displayComposer": "",
+              "explicitStatus": "",
+              "groupings": [],
+              "works": [],
+              "movements": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210398.30075,
+    "engine": "SQLite",
+    "volume": "rt-navidrome-20261109-154508-5fd67c-data",
+    "file": "navidrome.db",
+    "queries": {
+      "media": "select id,title,path from media_file order by id",
+      "playlist": "select id,name,owner_id,song_count from playlist order by id",
+      "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+      "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210398.437875,
+    "label": "restart_after",
+    "value": {
+      "media": [
+        {
+          "id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "title": "research-tone",
+          "path": "research-tone.wav"
+        }
+      ],
+      "playlist": [
+        {
+          "id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "name": "Research playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 1
+        },
+        {
+          "id": "6SWHsMj8Iif5Ou5mxVAxD4",
+          "name": "Recovery playlist",
+          "owner_id": "0mMvwX8c4GZXthQQbulwEA",
+          "song_count": 0
+        }
+      ],
+      "playlist_tracks": [
+        {
+          "id": 1,
+          "playlist_id": "3TFV1LnPgYmLBEUsAQ9fzP",
+          "media_file_id": "3PpF5wyCjtIIiDXQXhr3jl"
+        }
+      ],
+      "annotation": [
+        {
+          "user_id": "0mMvwX8c4GZXthQQbulwEA",
+          "item_id": "3PpF5wyCjtIIiDXQXhr3jl",
+          "item_type": "media_file",
+          "starred": 1,
+          "play_count": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210398.4382029,
+    "case": "restart_persistence",
+    "facts": {
+      "state_labels": [
+        "recovery_after",
+        "restart_after"
+      ]
+    }
+  }
+]

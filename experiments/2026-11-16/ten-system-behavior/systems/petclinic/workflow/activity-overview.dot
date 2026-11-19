@@ -1,0 +1,36 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", nodesep=.22, ranksep=.45, fontname="PingFang SC"];
+node [fontname="PingFang SC",fontsize=12,color="#607887",style="filled",fillcolor="#f4f8fb"];
+edge [fontname="PingFang SC",fontsize=10,color="#54748a",arrowsize=.65,arrowhead=open];
+rankdir=LR;
+nodesep=.45;
+ranksep=.7;
+label="petclinic｜业务整体活动图（分层总览）";
+labelloc=t;
+initial [shape=circle,label="",width=.15,fillcolor="#203746"];
+merge [shape=diamond,label="",width=.16,height=.16];
+wait [shape=box,style="rounded,filled",width=3.7,height=.8,label="接收下一业务请求
+保留前次操作后的上下文"];
+choice [shape=diamond,width=2.3,height=.7,label="请求与当前状态"];
+initial -> merge;
+merge -> wait;
+wait -> choice;
+a0 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="添加并选中宠物\n18 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-add_pet.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17"];
+choice -> a0 [label="[对应请求及已验证状态]"];
+a0 -> merge;
+a1 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="登记就诊\n18 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-add_visit.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17"];
+choice -> a1 [label="[对应请求及已验证状态]"];
+a1 -> merge;
+a2 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="无效主人输入\n18 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-invalid_owner.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17"];
+choice -> a2 [label="[对应请求及已验证状态]"];
+a2 -> merge;
+a3 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="无效宠物输入\n18 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-invalid_pet.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17"];
+choice -> a3 [label="[对应请求及已验证状态]"];
+a3 -> merge;
+a4 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="创建并选中主人\n18 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-new_owner.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17"];
+choice -> a4 [label="[对应请求及已验证状态]"];
+a4 -> merge;
+a5 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="改名\n18 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-rename_pet.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17"];
+choice -> a5 [label="[对应请求及已验证状态]"];
+a5 -> merge;
+}

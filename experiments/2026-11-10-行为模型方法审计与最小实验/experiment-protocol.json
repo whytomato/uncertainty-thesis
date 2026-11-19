@@ -1,0 +1,115 @@
+{
+  "status": "proposed; no new live runs or learned models in this delivery",
+  "date": "2026-11-10",
+  "question": "Does post-response observation improve held-out persistent-effect prediction without manual model repair?",
+  "scope": "single business operation per measured window, original agent/tool chain; no claim of full distributed causality",
+  "historical_data_role": "development and counterexample discovery only; never confirmatory test",
+  "cells": [
+    {
+      "system": "otel",
+      "condition": "normal_cart_add"
+    },
+    {
+      "system": "otel",
+      "condition": "cart_unavailable_restore_5s_after_outer_return"
+    },
+    {
+      "system": "otel",
+      "condition": "cart_unavailable_restore_30s_after_outer_return"
+    },
+    {
+      "system": "petclinic",
+      "condition": "normal_owner_create"
+    },
+    {
+      "system": "petclinic",
+      "condition": "provider_auth_rejected"
+    },
+    {
+      "system": "petclinic",
+      "condition": "provider_restored_then_fresh_owner_create"
+    }
+  ],
+  "pilot": {
+    "episodes_per_cell": 2,
+    "total": 12,
+    "included_in_final_test": false
+  },
+  "confirmatory": {
+    "episodes_per_cell": 12,
+    "total": 72,
+    "train_per_cell": 4,
+    "validation_per_cell": 2,
+    "test_per_cell": 6,
+    "train_total": 24,
+    "validation_total": 12,
+    "test_total": 36
+  },
+  "split": "freeze episode/block allocation before outcome inspection; no request-level splitting; all attempts and retries remain in the same episode",
+  "observation": {
+    "origin": "outer client return or local timeout, including failures",
+    "scheduled_seconds": [
+      0,
+      5,
+      15,
+      30,
+      60,
+      120
+    ],
+    "prediction_cutoffs_seconds": [
+      0,
+      30
+    ],
+    "horizon_seconds": 120,
+    "clock": "monotonic duration plus wall-clock timestamp"
+  },
+  "target": "persistent business-state delta read at 120s: unchanged / intended_delta / other_delta; observer failure is unavailable, never unchanged",
+  "semantics": "unchanged_at_120s is finite-window evidence, not proof of no future effect; no terminal failure inferred from silence",
+  "shared_training_target": "same held-out-target definition for all encodings; final outcome exposed only in training/validation, never in test prefixes",
+  "baselines": {
+    "R0": "existing observed HTTP recorder; provenance reference only, not a predictive learner",
+    "B1": "ordinary automatic learner; HTTP/tool I/O prefix, common action/fault schedule, shared training target",
+    "B2": "same learner and B1 plus immediate database observation",
+    "B3": "same learner and B2 plus timed follow-up observations available by prediction cutoff; explicit missing/censored observations"
+  },
+  "learner": {
+    "first_choice": "AALpy nondeterministic k-tails",
+    "k_candidates": [
+      1,
+      2
+    ],
+    "selection": "validation only, identical budget per encoding, prefer smaller k on ties",
+    "implementation_version": "pin exact commit before pilot",
+    "no_claim": "no new learning algorithm; no calibrated probabilities from this small sample"
+  },
+  "prediction": "enumerate finite-horizon continuations consistent with the known action/observation schedule; return a set of target values; unseen prefixes abstain; no hand-added edges",
+  "metrics": [
+    "singleton_prediction_error_count_and_rate",
+    "singleton_prediction_coverage",
+    "target_set_coverage_and_mean_set_size",
+    "false_unchanged_at_H_predictions",
+    "unavailable_observer_rate",
+    "held_out_trace_acceptance",
+    "state_and_edge_count",
+    "all_execution_costs",
+    "unsupported_observation_claim_count"
+  ],
+  "analysis": "per-system/per-condition counts first; paired comparison on same episodes; dependent 0s/30s predictions not independent samples; block-aware uncertainty estimates only when enough blocks exist",
+  "gates": [
+    "any manual topology repair invalidates that model result",
+    "all-unknown is not a successful predictive model",
+    "no reproduced delayed effects in the frozen pilot means feasibility not established; retain negative result and redesign before confirmatory collection",
+    "no predictive gain over B2 means no need for a more elaborate learner",
+    "no active-query innovation claim without an equally informed fixed/random/coverage baseline and fresh execution budget"
+  ],
+  "prohibited": [
+    "using verified/case/acceptance labels as learner features",
+    "dropping failed/conflicting attempts to force determinism",
+    "treating unknown as success or a self-loop",
+    "filling missing spans or database facts from prose or LLM guesses",
+    "asserting retry_count=0 without per-layer evidence",
+    "tuning against held-out test outcomes",
+    "equating HTTP 200 with business success"
+  ],
+  "next_stage_only_if_needed": "same learner and evidence schema; compare conflict-directed follow-up selection with fixed, random, and least-observed-prefix policies under equal real execution budgets; eShop as additional asynchronous system"
+}

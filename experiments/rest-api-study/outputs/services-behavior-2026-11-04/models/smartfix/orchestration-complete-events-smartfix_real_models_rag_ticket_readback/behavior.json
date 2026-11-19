@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "smartfix_real_models_rag_ticket_readback",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/smartfix/orchestration-complete-events.json",
+  "evidence_sha256": "a1f393348261a8f11da70ab21fe1556346d718e2f4f332d3b72975a58094ad0e",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45700/ask",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "382e8e7e961c35eef34cc15a7f932a1b4f8a5f0dea89b3f8fa7083de4a3191b6",
+      "response_sha256": "7ef99575c63f1a3576d1a4f87cd13211186015c17d219a5cc6ee141f7d8fa44a",
+      "start": 1793787391.283293,
+      "end": 1793787399.780659
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45706/tickets/TKT-1002",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "5ea1fdc11979cc5f79cc8c34fc400f1e3086bc75ed308a24ee2e3247d457b792",
+      "start": 1793787399.781204,
+      "end": 1793787399.7822049
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

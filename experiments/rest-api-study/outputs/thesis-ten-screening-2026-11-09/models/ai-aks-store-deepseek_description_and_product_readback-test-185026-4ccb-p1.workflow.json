@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "aks-store · deepseek_description_and_product_readback",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-1",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/products",
+      "tag": "/5",
+      "width": 210
+    },
+    {
+      "id": "observed-2",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "POST → 200",
+      "sublabel": "/api/ai/generate/description",
+      "tag": "/7",
+      "width": 210
+    },
+    {
+      "id": "observed-3",
+      "lane": "observations",
+      "col": 2,
+      "type": "backend",
+      "label": "POST → 200",
+      "sublabel": "/",
+      "tag": "/8",
+      "width": 210
+    },
+    {
+      "id": "observed-4",
+      "lane": "observations",
+      "col": 3,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/products",
+      "tag": "/9",
+      "width": 210
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-1",
+      "to": "observed-2",
+      "role": "main"
+    },
+    {
+      "id": "order-1",
+      "from": "observed-2",
+      "to": "observed-3",
+      "role": "main"
+    },
+    {
+      "id": "order-2",
+      "from": "observed-3",
+      "to": "observed-4",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据范围",
+      "items": [
+        "运行：20261109-184544-5e122/test-185026-4ccb",
+        "数据库前后状态与恢复结果见报告对应表。",
+        "仅表示外部 HTTP 观测顺序；不推断内部因果。"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-1",
+    "observed-2",
+    "observed-3",
+    "observed-4"
+  ]
+}

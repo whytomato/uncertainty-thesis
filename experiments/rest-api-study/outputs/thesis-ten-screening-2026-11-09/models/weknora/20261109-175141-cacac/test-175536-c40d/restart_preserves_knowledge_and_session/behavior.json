@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "restart_preserves_knowledge_and_session",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/weknora/20261109-175141-cacac/test-175536-c40d/events.json",
+  "evidence_sha256": "17f374643f57b0125e077fc880b6897e7e57163d70d0e4ca54d819c10495db7b",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:47201/api/v1/sessions/4d6776c7-aa93-4b31-af55-2f73d97b2d5a",
+      "status": 200,
+      "evidence_pointer": "/33",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "aee038013c99d5d463a53fde83251f8724d0f3b7a262f7b8b5d8524a73c71f89",
+      "start": 1794218153.178404,
+      "end": 1794218153.190542
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47201/api/v1/knowledge-search",
+      "status": 200,
+      "evidence_pointer": "/34",
+      "request_sha256": "1ae738d93c39e10a05f0f2fc226780ef25fb56e590409e5c4355ccc8b2b8856b",
+      "response_sha256": "66bacd71dd72216a22ccca371c088c852cfeb73674d2e67339db0f536c471fd2",
+      "start": 1794218153.1916559,
+      "end": 1794218153.245858
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

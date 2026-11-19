@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "register_and_login",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/evidence/vikunja/20261109-152406-23ed55/events.json",
+  "evidence_sha256": "fb4280890a7f5106af2660133a3d7991412ad8598855a467077ab350ae3f3d33",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46901/api/v1/register",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "42548e49b23a2ebe1d3083edf486885160743f17a8a4ec34ffe46f1cd3988b60",
+      "response_sha256": "3d680df3c4d3dfc9f7a5aace11e47fc56358aefd0435066a3edf5598901961d9",
+      "start": 1794209047.58141,
+      "end": 1794209047.702244
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46901/api/v1/login",
+      "status": 200,
+      "evidence_pointer": "/6",
+      "request_sha256": "9b1699e9ee1bfc30776bf6dcb1d9a26fdcead072d74a2d6dffec56ecbe07f17f",
+      "response_sha256": "ff957f853ef81e584faf5cbcb706a92509dd384ae2138fee6ce130425d60f9ec",
+      "start": 1794209047.702541,
+      "end": 1794209047.793261
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

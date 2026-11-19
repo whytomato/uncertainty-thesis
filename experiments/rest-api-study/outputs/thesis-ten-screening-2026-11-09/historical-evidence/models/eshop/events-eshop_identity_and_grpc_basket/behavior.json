@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "eshop_identity_and_grpc_basket",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/eshop/events.json",
+  "evidence_sha256": "707f00228c314b5f0ab37d212d9d90cc080b39d1e9bca1d882f597d89a141c61",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://localhost:5223/connect/authorize",
+      "status": 302,
+      "evidence_pointer": "/0",
+      "request_sha256": "3186d71d57d53bdc71c4b3a91092722865498ab05ef4dd794bfaeceb0b8a9dcc",
+      "response_sha256": "696b2ba078af609141246b9d7c5e9cf00b3c9e5c67d7d046e0214504d95a2e8e",
+      "start": 1793787395.717917,
+      "end": 1793787395.7299452
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://localhost:5223/Account/Login",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "3186d71d57d53bdc71c4b3a91092722865498ab05ef4dd794bfaeceb0b8a9dcc",
+      "response_sha256": "dae549d59e37f6098024c818351197764d58eb3f58908f598e862bfec844708c",
+      "start": 1793787395.730171,
+      "end": 1793787395.740244
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://localhost:5223/Account/Login",
+      "status": 302,
+      "evidence_pointer": "/2",
+      "request_sha256": "3186d71d57d53bdc71c4b3a91092722865498ab05ef4dd794bfaeceb0b8a9dcc",
+      "response_sha256": "696b2ba078af609141246b9d7c5e9cf00b3c9e5c67d7d046e0214504d95a2e8e",
+      "start": 1793787395.740872,
+      "end": 1793787395.7878761
+    },
+    {
+      "id": "request_4",
+      "method": "GET",
+      "endpoint": "http://localhost:5223/connect/authorize/callback",
+      "status": 302,
+      "evidence_pointer": "/3",
+      "request_sha256": "3186d71d57d53bdc71c4b3a91092722865498ab05ef4dd794bfaeceb0b8a9dcc",
+      "response_sha256": "696b2ba078af609141246b9d7c5e9cf00b3c9e5c67d7d046e0214504d95a2e8e",
+      "start": 1793787395.788181,
+      "end": 1793787395.794105
+    },
+    {
+      "id": "request_5",
+      "method": "GET",
+      "endpoint": "http://localhost:5223/connect/authorize",
+      "status": 302,
+      "evidence_pointer": "/4",
+      "request_sha256": "3186d71d57d53bdc71c4b3a91092722865498ab05ef4dd794bfaeceb0b8a9dcc",
+      "response_sha256": "696b2ba078af609141246b9d7c5e9cf00b3c9e5c67d7d046e0214504d95a2e8e",
+      "start": 1793787395.7945,
+      "end": 1793787395.7997482
+    },
+    {
+      "id": "request_6",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items?api-version=1.0",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "7b9afc8801fe516c8f5db8e6c0d22dfa04f0e08565480b518268d13635819f2a",
+      "start": 1793787395.800033,
+      "end": 1793787395.837051
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

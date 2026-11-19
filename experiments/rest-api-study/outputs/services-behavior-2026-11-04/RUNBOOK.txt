@@ -1,0 +1,54 @@
+十套原业务系统：本机复现入口（2026-11-04）
+
+工作区：/Users/whytomato/Documents/Codex/2026-10-28/zai
+以下命令都从这个目录执行。桌面报告是交付副本，运行依赖仍在工作区。
+
+1. 查看当前进程、端口、真实容器与卷
+cd /Users/whytomato/Documents/Codex/2026-10-28/zai
+work/services-behavior-2026-11-04/venv/bin/python outputs/services-behavior-2026-11-04/tools/lab.py status
+输出：evidence/runtime-snapshot.json。页面 200 不等于业务通过。
+
+2. 启动已在本机构建好的系统
+work/services-behavior-2026-11-04/venv/bin/python outputs/services-behavior-2026-11-04/tools/lab.py start
+也可加 --system travel / banking / otel 等，只启动指定系统。脚本不清空数据、不重建数据库；不是从零安装全新电脑的脚本。它复用已有镜像、JAR、Python 环境、模型和证书。启动前检查磁盘和内存；两台 Lima VM 合计 12 GiB 配额，services-lab 配有 4 GiB 交换空间。
+Banking 启动明确保留 Foundry worker / banker copilot 缺配置状态，绝不以确定性规则替代真实 Agent。已有云配置时需重新部署并验收，而不是只取消状态标记。
+
+3. 实测一个系统（会创建合成测试数据）
+work/services-behavior-2026-11-04/venv/bin/python outputs/services-behavior-2026-11-04/tools/lab.py smoke --system banking
+可选系统：petclinic travel quarkus boutique aks-store banking eshop otel shopping smartfix。
+不加 --system 会顺序实测，避免共享 Ollama 并发争抢。前次证据先归档，再生成本次结果。失败会返回非零状态，不能忽略。
+Shopping 的自然语言下单已知不稳定，额外复现：
+work/services-behavior-2026-11-04/venv/bin/python outputs/services-behavior-2026-11-04/tests/test_shopping_agent_order_live.py
+加 --explicit 使用从真实商品接口拿到的明确参数；这只能证明明确参数场景。
+Quarkus 完整说明：quarkus/README.txt。旁白格式负例独立执行 quarkus/tests/test_narration_contract_readback.py，当前预期失败，不代表基础对战链路失败。
+
+4. 重新生成 behavior（禁止手工填写流程）
+work/services-behavior-2026-11-04/venv/bin/python outputs/services-behavior-2026-11-04/tools/lab.py models
+输入清单：evidence/accepted-model-sources.json；输出：models/index.json、每个场景的 behavior.sysml / behavior.json。
+旧尝试记录不计入当前模型总数。JSON 含原始证据 SHA256、JSON Pointer、请求响应摘要和时间区间。只建模已观察的外部 HTTP 顺序；gRPC、SQL、Kafka 的回读是旁证，不能擅自补成内部因果流程。OpenSysML 校验只证明语法，不证明业务正确。含并发或舍入歧义的日志会被拒绝。
+
+5. 浏览器怎么操作
+Petclinic http://127.0.0.1:41080：Owners 查找主人，进入宠物信息后 Add Visit；日期修复已部署。只用测试主人/宠物，勿改已有研究记录。
+Travel http://127.0.0.1:41580：先询问真实航班，再给出航班、日期、乘客信息订票；每次必须再查订单。订单存内存，Agent 对话/向量存 MongoDB，不能混为一谈。
+Quarkus http://127.0.0.1:42000：随机选择双方并对战；统计页 http://127.0.0.1:42005。本地模型图片生成失败，旁白段数约束也有失败记录。
+Online Boutique http://127.0.0.1:45100：商品→购物车→Checkout。仅用原项目测试卡；无真实扣款或邮件投递。
+Astronomy Shop http://127.0.0.1:45200：商品→Add to Cart→Checkout；Jaeger http://127.0.0.1:45266/jaeger/ui/。订单经 Kafka 进入 PostgreSQL accounting 表，Jaeger 只保存内存追踪。
+AKS Store http://127.0.0.1:45380：Add to Cart→Cart→Proceed to Checkout。后台 http://127.0.0.1:45381 可看 Pending 订单。fetch 接口只返回 Pending，完成后列表消失不等于数据库记录被删。网页实测新订单 80407 保留待处理，供自行操作。
+Shopping http://127.0.0.1:45580：询问目录后给出明确商品标识、数量、用户；核对订单，不把模型文字当订单证据。
+Banking http://127.0.0.1:45680：自行注册测试用户后建立账户、转账、看流水。初始余额是项目的测试额度。开户 Agent、聊天、员工 copilot 等云功能未完成验收。风控无模型已改为 503，不再默认 0 分；旧的错误评分证据保留在 Redis 和报告中。
+SmartFix http://127.0.0.1:45780：原版维护页面。已导入原仓库真实说明书并建立 160 个向量块；默认模型 qwen2.5-coder:1.5b，安全模型 llama-guard3:1b。工单只在内存；手册品牌与设备匹配尚未受约束，回答不等于维修结论。
+eShop http://localhost:5045：网页显示原版测试账号登录提示；登录后购物车→Checkout→My orders。请保留 localhost，不要换成 127.0.0.1，原 OIDC 回调按 localhost 配置。支付处理器为原版模拟支付。45800 是 Aspire 管理面板，不是商店入口。
+
+6. 数据、镜像与配置位置
+运行配置：work/services-behavior-2026-11-04/config；原业务源码：work/services-behavior-2026-11-04/repos。
+原始测试日志：work/services-behavior-2026-11-04/logs；交付证据：本目录 evidence、quarkus。
+当前所有 Docker 端口与命名卷：evidence/runtime-snapshot.json。不要执行 docker compose down -v 或删除 Lima VM。
+SmartFix SQLite/Chroma：work/services-behavior-2026-11-04/smartfix-data。
+Petclinic Visits 文件 HSQLDB：work/services-behavior-2026-11-04/petclinic-data；旧 41083 进程仍保留供原记录追溯，网关已切 41093。
+Banking Cosmos 本地 CA 在 work/.../certs，有效期 30 天，仅挂到本任务容器，未加入系统信任；到期应重新生成和部署，不能关闭 TLS 验证。官方本地 Cosmos vNext 不强制账户密钥认证，不可据此宣称云安全或全部 Cosmos 特性通过。
+宿主 Docker 控制 socket 未挂到 OTel collector；采集器 UID 10001，只采集应用/数据库/中间件遥测，Docker/宿主统计未启用。
+
+7. 审查范围
+根工作区没有 PR。patches/index.json 对照各仓库固定基线记录 diff 和新增文件；未 commit、未 push。运行配置也属于变更，不能只检查 git diff。
+此前先尝试安装 wget 修健康检查，遇到构建 DNS；最终取消包修改，使用镜像已有 Bash 发真实 HTTP 请求并检查 200。tests/test_aks_product_health_live.py 包含真实 200/404 正负例。旧构建日志保留，不能误认为最终依赖增加。
+本次生成的模型、运行状态和报告均为时间点记录，重跑测试后请重新生成模型与报告。

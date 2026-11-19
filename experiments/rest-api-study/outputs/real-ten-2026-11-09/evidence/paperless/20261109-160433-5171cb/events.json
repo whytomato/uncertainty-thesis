@@ -1,0 +1,1616 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794211473.288532,
+    "commit": "d939d873e11dd14896d1bfe23f65b1baa6513ba7",
+    "release": "v3.4.2",
+    "source_nonblank_lines": 90711,
+    "domain": "文档管理与异步识别",
+    "entities": "document / tag / correspondent / document type / workflow / task"
+  },
+  {
+    "kind": "image",
+    "time": 1794211473.3449569,
+    "reference": "postgres:18-alpine",
+    "id": "sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395",
+    "repo_digests": [
+      "postgres@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794211473.54664,
+    "role": "postgres",
+    "name": "rt-paperless-20261109-160433-5171cb-postgres",
+    "id": "9b3e8ef13595046393ddf4566ec330f6e79a5f2800d7655e1510608727538487",
+    "image_id": "sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395",
+    "port": null,
+    "environment": {
+      "POSTGRES_USER": "paperless",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "paperless"
+    },
+    "volumes": {
+      "rt-paperless-20261109-160433-5171cb-postgres": {
+        "bind": "/var/lib/postgresql",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794211474.6326988,
+    "reference": "valkey/valkey:9-alpine",
+    "id": "sha256:bf09d58e96d6b4524a15396b65b242bbe18beebbcc15a04d8ee75ddac62fae0b",
+    "repo_digests": [
+      "valkey/valkey@sha256:bf09d58e96d6b4524a15396b65b242bbe18beebbcc15a04d8ee75ddac62fae0b"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.source": "https://github.com/valkey-io/valkey"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794211474.791871,
+    "role": "broker",
+    "name": "rt-paperless-20261109-160433-5171cb-broker",
+    "id": "72a33d7473bf1c18fd0465ed76655ca3212a0140c30d4cc61a1f12f925243f1e",
+    "image_id": "sha256:bf09d58e96d6b4524a15396b65b242bbe18beebbcc15a04d8ee75ddac62fae0b",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-paperless-20261109-160433-5171cb-valkey": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794211474.8081322,
+    "reference": "ghcr.io/paperless-ngx/paperless-ngx:3.4.2",
+    "id": "sha256:d704e84f88300eb6ab001ab15720a2330ff99169cf9f94d6b8fcc44b63a84c84",
+    "repo_digests": [
+      "ghcr.io/paperless-ngx/paperless-ngx@sha256:d704e84f88300eb6ab001ab15720a2330ff99169cf9f94d6b8fcc44b63a84c84"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.authors": "paperless-ngx team <hello@paperless-ngx.com>",
+      "org.opencontainers.image.created": "2026-11-03T21:39:52.942Z",
+      "org.opencontainers.image.description": "A community-supported supercharged document management system: scan, index and archive all your documents",
+      "org.opencontainers.image.documentation": "https://docs.paperless-ngx.com/",
+      "org.opencontainers.image.licenses": "GPL-3.0",
+      "org.opencontainers.image.revision": "d939d873e11dd14896d1bfe23f65b1baa6513ba7",
+      "org.opencontainers.image.source": "https://github.com/paperless-ngx/paperless-ngx",
+      "org.opencontainers.image.title": "paperless-ngx",
+      "org.opencontainers.image.url": "https://github.com/paperless-ngx/paperless-ngx",
+      "org.opencontainers.image.version": "3.4.2"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794211474.928261,
+    "role": "app",
+    "name": "rt-paperless-20261109-160433-5171cb-app",
+    "id": "e3eb791622e7575ea2758de849a8967a58443fd8aab48a2644e153fad2ef9054",
+    "image_id": "sha256:d704e84f88300eb6ab001ab15720a2330ff99169cf9f94d6b8fcc44b63a84c84",
+    "port": 8000,
+    "environment": {
+      "PAPERLESS_REDIS": "redis://broker:6379",
+      "PAPERLESS_DBHOST": "db",
+      "PAPERLESS_DBENGINE": "postgresql",
+      "PAPERLESS_DBNAME": "paperless",
+      "PAPERLESS_DBUSER": "paperless",
+      "PAPERLESS_DBPASS": "[REDACTED]",
+      "PAPERLESS_ADMIN_USER": "coverage",
+      "PAPERLESS_ADMIN_PASSWORD": "[REDACTED]",
+      "PAPERLESS_ADMIN_MAIL": "coverage@example.invalid",
+      "PAPERLESS_SECRET_KEY": "[REDACTED]",
+      "PAPERLESS_URL": "http://127.0.0.1:46909",
+      "PAPERLESS_OCR_LANGUAGE": "eng",
+      "PAPERLESS_TIME_ZONE": "UTC",
+      "PAPERLESS_CONSUMER_DELETE_DUPLICATES": "true",
+      "PAPERLESS_TASK_WORKERS": "1",
+      "PAPERLESS_THREADS_PER_WORKER": "1"
+    },
+    "volumes": {
+      "rt-paperless-20261109-160433-5171cb-data": {
+        "bind": "/usr/src/paperless/data",
+        "mode": "rw"
+      },
+      "rt-paperless-20261109-160433-5171cb-media": {
+        "bind": "/usr/src/paperless/media",
+        "mode": "rw"
+      },
+      "rt-paperless-20261109-160433-5171cb-consume": {
+        "bind": "/usr/src/paperless/consume",
+        "mode": "rw"
+      },
+      "rt-paperless-20261109-160433-5171cb-export": {
+        "bind": "/usr/src/paperless/export",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794211486.1475468,
+    "start": 1794211486.05014,
+    "end": 1794211486.14751,
+    "seconds": 0.09737014770507812,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/token/",
+    "status": 200,
+    "request": {
+      "username": "coverage",
+      "password": "[REDACTED]"
+    },
+    "response": {
+      "token": "[REDACTED]"
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211486.1478,
+    "case": "original_service_login",
+    "facts": {}
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211486.2159328,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211486.216161,
+    "label": "metadata_before",
+    "value": {
+      "documents": [],
+      "tags": [],
+      "correspondents": [],
+      "document_tags": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794211486.2347798,
+    "start": 1794211486.216363,
+    "end": 1794211486.234742,
+    "seconds": 0.01837897300720215,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/tags/",
+    "status": 201,
+    "request": {
+      "name": "Research"
+    },
+    "response": {
+      "id": 1,
+      "slug": "research",
+      "name": "Research",
+      "color": "#a6cee3",
+      "text_color": "#000000",
+      "match": "",
+      "matching_algorithm": 1,
+      "is_insensitive": true,
+      "is_inbox_tag": false,
+      "owner": 2,
+      "user_can_change": true,
+      "parent": null,
+      "children": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794211486.246871,
+    "start": 1794211486.235049,
+    "end": 1794211486.2468429,
+    "seconds": 0.011793851852416992,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/correspondents/",
+    "status": 201,
+    "request": {
+      "name": "Synthetic Supplier"
+    },
+    "response": {
+      "id": 1,
+      "slug": "synthetic-supplier",
+      "name": "Synthetic Supplier",
+      "match": "",
+      "matching_algorithm": 1,
+      "is_insensitive": true,
+      "owner": 2,
+      "user_can_change": true
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211486.3194711,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211486.319725,
+    "label": "metadata_after",
+    "value": {
+      "documents": [],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211486.3198872,
+    "case": "create_tag_and_correspondent",
+    "facts": {
+      "state_labels": [
+        "metadata_before",
+        "metadata_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794211486.396482,
+    "start": 1794211486.320035,
+    "end": 1794211486.396425,
+    "seconds": 0.07639002799987793,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/documents/post_document/",
+    "status": 200,
+    "request": {
+      "form": {
+        "title": "Research invoice",
+        "tags": "1",
+        "correspondent": "1"
+      },
+      "files": {
+        "document": {
+          "filename": "research.pdf",
+          "sha256": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4"
+        }
+      }
+    },
+    "response": "a0ee1b14-e391-4305-9ae7-89ad86988734"
+  },
+  {
+    "kind": "http",
+    "time": 1794211486.407425,
+    "start": 1794211486.3968031,
+    "end": 1794211486.407386,
+    "seconds": 0.010582923889160156,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=a0ee1b14-e391-4305-9ae7-89ad86988734",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "task_id": "a0ee1b14-e391-4305-9ae7-89ad86988734",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "STARTED",
+        "date_created": "2026-11-09T08:04:46.427796Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211487.423473,
+    "start": 1794211487.412744,
+    "end": 1794211487.423428,
+    "seconds": 0.010684013366699219,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=a0ee1b14-e391-4305-9ae7-89ad86988734",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "task_id": "a0ee1b14-e391-4305-9ae7-89ad86988734",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "STARTED",
+        "date_created": "2026-11-09T08:04:46.427796Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211488.4545338,
+    "start": 1794211488.428896,
+    "end": 1794211488.454462,
+    "seconds": 0.02556610107421875,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=a0ee1b14-e391-4305-9ae7-89ad86988734",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "task_id": "a0ee1b14-e391-4305-9ae7-89ad86988734",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "STARTED",
+        "date_created": "2026-11-09T08:04:46.427796Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211489.4805062,
+    "start": 1794211489.4573078,
+    "end": 1794211489.480437,
+    "seconds": 0.02312922477722168,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=a0ee1b14-e391-4305-9ae7-89ad86988734",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 1,
+        "task_id": "a0ee1b14-e391-4305-9ae7-89ad86988734",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "SUCCESS",
+        "date_created": "2026-11-09T08:04:46.427796Z",
+        "date_done": "2026-11-09T08:04:48.991936Z",
+        "result": "Success. New document id 1 created",
+        "acknowledged": false,
+        "related_document": 1,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "task_database_snapshot",
+    "time": 1794211489.505423,
+    "query": "select task_id,status from documents_paperlesstask where task_id='a0ee1b14-e391-4305-9ae7-89ad86988734'",
+    "rows": [
+      {
+        "task_id": "a0ee1b14-e391-4305-9ae7-89ad86988734",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211489.531307,
+    "start": 1794211489.505772,
+    "end": 1794211489.531242,
+    "seconds": 0.02546977996826172,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/documents/1/",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 1,
+      "correspondent": 1,
+      "document_type": null,
+      "storage_path": null,
+      "title": "Research invoice",
+      "content": "Research invoice A739 amber pump 42 dollars",
+      "tags": [
+        1
+      ],
+      "created": "2026-11-09",
+      "created_date": "2026-11-09",
+      "modified": "2026-11-09T08:04:48.987443Z",
+      "added": "2026-11-09T08:04:48.954085Z",
+      "deleted_at": null,
+      "archive_serial_number": null,
+      "original_file_name": "research.pdf",
+      "archived_file_name": "2026-11-09 Synthetic Supplier Research invoice.pdf",
+      "duplicate_documents": [],
+      "owner": 2,
+      "user_can_change": true,
+      "is_shared_by_requester": false,
+      "notes": [],
+      "custom_fields": [],
+      "page_count": 1,
+      "mime_type": "application/pdf",
+      "root_document": null,
+      "versions": [
+        {
+          "id": 1,
+          "added": "2026-11-09T08:04:48.954085Z",
+          "version_label": null,
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "is_root": true
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211489.594271,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211489.59456,
+    "label": "consume_after",
+    "value": {
+      "documents": [
+        {
+          "id": 1,
+          "title": "Research invoice",
+          "content": "Research invoice A739 amber pump 42 dollars",
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "correspondent_id": 1
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "tag_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211489.59479,
+    "case": "upload_queue_extract_and_persist_document",
+    "facts": {
+      "task_id": "a0ee1b14-e391-4305-9ae7-89ad86988734",
+      "limit": "PDF embedded text extraction; no claim of scanned-image OCR accuracy",
+      "state_labels": [
+        "metadata_after",
+        "consume_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794211489.616439,
+    "start": 1794211489.5949252,
+    "end": 1794211489.6163998,
+    "seconds": 0.021474599838256836,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/documents/post_document/",
+    "status": 200,
+    "request": {
+      "form": {
+        "title": "Duplicate invoice",
+        "tags": "1",
+        "correspondent": "1"
+      },
+      "files": {
+        "document": {
+          "filename": "research.pdf",
+          "sha256": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4"
+        }
+      }
+    },
+    "response": "5a0275bb-3946-4143-b92f-422198e587d9"
+  },
+  {
+    "kind": "http",
+    "time": 1794211489.626137,
+    "start": 1794211489.616776,
+    "end": 1794211489.626103,
+    "seconds": 0.009326934814453125,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=5a0275bb-3946-4143-b92f-422198e587d9",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 2,
+        "task_id": "5a0275bb-3946-4143-b92f-422198e587d9",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:04:49.674216Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211490.685389,
+    "start": 1794211490.6314409,
+    "end": 1794211490.68535,
+    "seconds": 0.0539090633392334,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=5a0275bb-3946-4143-b92f-422198e587d9",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 2,
+        "task_id": "5a0275bb-3946-4143-b92f-422198e587d9",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:04:49.674216Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211491.712126,
+    "start": 1794211491.6908002,
+    "end": 1794211491.7120588,
+    "seconds": 0.02125859260559082,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=5a0275bb-3946-4143-b92f-422198e587d9",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 2,
+        "task_id": "5a0275bb-3946-4143-b92f-422198e587d9",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "FAILURE",
+        "date_created": "2026-11-09T08:04:49.674216Z",
+        "date_done": "2026-11-09T08:04:50.785914Z",
+        "result": "Not consuming: It is a duplicate of document #1",
+        "acknowledged": false,
+        "related_document": 1,
+        "duplicate_documents": [
+          {
+            "id": 1,
+            "title": "Research invoice",
+            "deleted_at": null
+          }
+        ],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "task_database_snapshot",
+    "time": 1794211491.7374332,
+    "query": "select task_id,status from documents_paperlesstask where task_id='5a0275bb-3946-4143-b92f-422198e587d9'",
+    "rows": [
+      {
+        "task_id": "5a0275bb-3946-4143-b92f-422198e587d9",
+        "status": "failure"
+      }
+    ]
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211491.801706,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211491.80203,
+    "label": "duplicate_after",
+    "value": {
+      "documents": [
+        {
+          "id": 1,
+          "title": "Research invoice",
+          "content": "Research invoice A739 amber pump 42 dollars",
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "correspondent_id": 1
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "tag_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211491.802253,
+    "case": "duplicate_document_async_failure_no_duplicate",
+    "facts": {
+      "state_labels": [
+        "consume_after",
+        "duplicate_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794211491.8236392,
+    "start": 1794211491.8024,
+    "end": 1794211491.823612,
+    "seconds": 0.021211862564086914,
+    "method": "PATCH",
+    "url": "http://127.0.0.1:46909/api/documents/1/",
+    "status": 400,
+    "request": {
+      "tags": [
+        99999999
+      ]
+    },
+    "response": {
+      "tags": [
+        "Invalid pk \"99999999\" - object does not exist."
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211491.886477,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211491.88681,
+    "label": "invalid_after",
+    "value": {
+      "documents": [
+        {
+          "id": 1,
+          "title": "Research invoice",
+          "content": "Research invoice A739 amber pump 42 dollars",
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "correspondent_id": 1
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "tag_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211491.886985,
+    "case": "invalid_tag_no_write",
+    "facts": {
+      "state_labels": [
+        "duplicate_after",
+        "invalid_after"
+      ]
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794211492.021698,
+    "dependency": "Valkey broker",
+    "action": "stop actual broker"
+  },
+  {
+    "kind": "http",
+    "time": 1794211511.053962,
+    "start": 1794211492.021964,
+    "end": 1794211511.053826,
+    "seconds": 19.031862020492554,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/documents/post_document/",
+    "status": 500,
+    "request": {
+      "form": {
+        "title": "Recovery invoice",
+        "tags": "1",
+        "correspondent": "1"
+      },
+      "files": {
+        "document": {
+          "filename": "research.pdf",
+          "sha256": "6fd61649320227d3f48c347296b854cf4d97eee2d1fdfadfb172c7ae3f9ef267"
+        }
+      }
+    },
+    "response": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211511.143541,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211511.143856,
+    "label": "broker_failed_after",
+    "value": {
+      "documents": [
+        {
+          "id": 1,
+          "title": "Research invoice",
+          "content": "Research invoice A739 amber pump 42 dollars",
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "correspondent_id": 1
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "tag_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211511.1440692,
+    "case": "broker_outage_no_document_commit",
+    "facts": {
+      "state_labels": [
+        "invalid_after",
+        "broker_failed_after"
+      ]
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794211511.238971,
+    "dependency": "Valkey",
+    "action": "broker restarted and PING verified"
+  },
+  {
+    "kind": "http",
+    "time": 1794211514.303516,
+    "start": 1794211514.244852,
+    "end": 1794211514.303444,
+    "seconds": 0.05859184265136719,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/documents/post_document/",
+    "status": 200,
+    "request": {
+      "form": {
+        "title": "Recovery invoice",
+        "tags": "1",
+        "correspondent": "1"
+      },
+      "files": {
+        "document": {
+          "filename": "research.pdf",
+          "sha256": "6fd61649320227d3f48c347296b854cf4d97eee2d1fdfadfb172c7ae3f9ef267"
+        }
+      }
+    },
+    "response": "6ffd9e60-6488-49e3-87d4-323704984fac"
+  },
+  {
+    "kind": "http",
+    "time": 1794211514.315361,
+    "start": 1794211514.3039958,
+    "end": 1794211514.3153138,
+    "seconds": 0.011317968368530273,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211515.3476539,
+    "start": 1794211515.320755,
+    "end": 1794211515.347585,
+    "seconds": 0.026829957962036133,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211516.38314,
+    "start": 1794211516.3534012,
+    "end": 1794211516.38306,
+    "seconds": 0.029658794403076172,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211517.416239,
+    "start": 1794211517.3888938,
+    "end": 1794211517.416161,
+    "seconds": 0.0272672176361084,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211518.451573,
+    "start": 1794211518.4219918,
+    "end": 1794211518.451491,
+    "seconds": 0.029499292373657227,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211519.48591,
+    "start": 1794211519.457592,
+    "end": 1794211519.485837,
+    "seconds": 0.028244972229003906,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211520.518513,
+    "start": 1794211520.491791,
+    "end": 1794211520.518431,
+    "seconds": 0.026639938354492188,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211521.553665,
+    "start": 1794211521.524599,
+    "end": 1794211521.553594,
+    "seconds": 0.028995037078857422,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "PENDING",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211522.569333,
+    "start": 1794211522.5593631,
+    "end": 1794211522.5692952,
+    "seconds": 0.00993204116821289,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "STARTED",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211523.5857642,
+    "start": 1794211523.574774,
+    "end": 1794211523.585723,
+    "seconds": 0.010948896408081055,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "STARTED",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": null,
+        "result": null,
+        "acknowledged": false,
+        "related_document": null,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "http",
+    "time": 1794211524.616022,
+    "start": 1794211524.589677,
+    "end": 1794211524.615961,
+    "seconds": 0.026283979415893555,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/tasks/?task_id=6ffd9e60-6488-49e3-87d4-323704984fac",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "id": 5,
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "task_name": "consume_file",
+        "task_file_name": "research.pdf",
+        "type": "manual_task",
+        "status": "SUCCESS",
+        "date_created": "2026-11-09T08:05:14.337272Z",
+        "date_done": "2026-11-09T08:05:24.406444Z",
+        "result": "Success. New document id 2 created",
+        "acknowledged": false,
+        "related_document": 2,
+        "duplicate_documents": [],
+        "owner": 2
+      }
+    ]
+  },
+  {
+    "kind": "task_database_snapshot",
+    "time": 1794211524.639015,
+    "query": "select task_id,status from documents_paperlesstask where task_id='6ffd9e60-6488-49e3-87d4-323704984fac'",
+    "rows": [
+      {
+        "task_id": "6ffd9e60-6488-49e3-87d4-323704984fac",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211524.705662,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211524.706018,
+    "label": "broker_recovery_after",
+    "value": {
+      "documents": [
+        {
+          "id": 1,
+          "title": "Research invoice",
+          "content": "Research invoice A739 amber pump 42 dollars",
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "correspondent_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Recovery invoice",
+          "content": "Recovery invoice B941 blue valve 17 dollars",
+          "checksum": "6fd61649320227d3f48c347296b854cf4d97eee2d1fdfadfb172c7ae3f9ef267",
+          "correspondent_id": 1
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "tag_id": 1
+        },
+        {
+          "id": 2,
+          "document_id": 2,
+          "tag_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211524.706242,
+    "case": "broker_recovery_consumes_exactly_one",
+    "facts": {
+      "state_labels": [
+        "broker_failed_after",
+        "broker_recovery_after"
+      ]
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794211524.820508,
+    "dependency": "PostgreSQL",
+    "action": "stop actual database"
+  },
+  {
+    "kind": "http",
+    "time": 1794211524.828681,
+    "start": 1794211524.820842,
+    "end": 1794211524.8286479,
+    "seconds": 0.007805824279785156,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/tags/",
+    "status": 500,
+    "request": {
+      "name": "After database recovery"
+    },
+    "response": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Server Error (500)</title>\n</head>\n<body>\n  <h1>Server Error (500)</h1><p></p>\n</body>\n</html>\n"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211526.041043,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211526.041402,
+    "label": "db_restarted_before_retry",
+    "value": {
+      "documents": [
+        {
+          "id": 1,
+          "title": "Research invoice",
+          "content": "Research invoice A739 amber pump 42 dollars",
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "correspondent_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Recovery invoice",
+          "content": "Recovery invoice B941 blue valve 17 dollars",
+          "checksum": "6fd61649320227d3f48c347296b854cf4d97eee2d1fdfadfb172c7ae3f9ef267",
+          "correspondent_id": 1
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "tag_id": 1
+        },
+        {
+          "id": 2,
+          "document_id": 2,
+          "tag_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211526.041635,
+    "case": "database_outage_no_business_write",
+    "facts": {
+      "state_labels": [
+        "broker_recovery_after",
+        "db_restarted_before_retry"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794211526.0625632,
+    "start": 1794211526.041842,
+    "end": 1794211526.062527,
+    "seconds": 0.02068495750427246,
+    "method": "POST",
+    "url": "http://127.0.0.1:46909/api/tags/",
+    "status": 201,
+    "request": {
+      "name": "After database recovery"
+    },
+    "response": {
+      "id": 2,
+      "slug": "after-database-recovery",
+      "name": "After database recovery",
+      "color": "#a6cee3",
+      "text_color": "#000000",
+      "match": "",
+      "matching_algorithm": 1,
+      "is_insensitive": true,
+      "is_inbox_tag": false,
+      "owner": 2,
+      "user_can_change": true,
+      "parent": null,
+      "children": []
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211526.124426,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211526.12482,
+    "label": "db_recovery_after",
+    "value": {
+      "documents": [
+        {
+          "id": 1,
+          "title": "Research invoice",
+          "content": "Research invoice A739 amber pump 42 dollars",
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "correspondent_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Recovery invoice",
+          "content": "Recovery invoice B941 blue valve 17 dollars",
+          "checksum": "6fd61649320227d3f48c347296b854cf4d97eee2d1fdfadfb172c7ae3f9ef267",
+          "correspondent_id": 1
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        },
+        {
+          "id": 2,
+          "name": "After database recovery"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "tag_id": 1
+        },
+        {
+          "id": 2,
+          "document_id": 2,
+          "tag_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211526.125046,
+    "case": "database_recovery",
+    "facts": {
+      "state_labels": [
+        "db_restarted_before_retry",
+        "db_recovery_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794211538.7331,
+    "start": 1794211538.70802,
+    "end": 1794211538.733024,
+    "seconds": 0.025003910064697266,
+    "method": "GET",
+    "url": "http://127.0.0.1:46909/api/documents/1/",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 1,
+      "correspondent": 1,
+      "document_type": null,
+      "storage_path": null,
+      "title": "Research invoice",
+      "content": "Research invoice A739 amber pump 42 dollars",
+      "tags": [
+        1
+      ],
+      "created": "2026-11-09",
+      "created_date": "2026-11-09",
+      "modified": "2026-11-09T08:04:48.987443Z",
+      "added": "2026-11-09T08:04:48.954085Z",
+      "deleted_at": null,
+      "archive_serial_number": null,
+      "original_file_name": "research.pdf",
+      "archived_file_name": "2026-11-09 Synthetic Supplier Research invoice.pdf",
+      "duplicate_documents": [],
+      "owner": 2,
+      "user_can_change": true,
+      "is_shared_by_requester": false,
+      "notes": [],
+      "custom_fields": [],
+      "page_count": 1,
+      "mime_type": "application/pdf",
+      "root_document": null,
+      "versions": [
+        {
+          "id": 1,
+          "added": "2026-11-09T08:04:48.954085Z",
+          "version_label": null,
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "is_root": true
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794211538.797059,
+    "engine": "PostgreSQL",
+    "queries": {
+      "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+      "tags": "select id,name from documents_tag order by id",
+      "correspondents": "select id,name from documents_correspondent order by id",
+      "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+    },
+    "volume": "rt-paperless-20261109-160433-5171cb-postgres"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794211538.797485,
+    "label": "restart_after",
+    "value": {
+      "documents": [
+        {
+          "id": 1,
+          "title": "Research invoice",
+          "content": "Research invoice A739 amber pump 42 dollars",
+          "checksum": "382778806e426e7c90eb92cdd89ed9289066fa0d245770cba165476e5a6b47e4",
+          "correspondent_id": 1
+        },
+        {
+          "id": 2,
+          "title": "Recovery invoice",
+          "content": "Recovery invoice B941 blue valve 17 dollars",
+          "checksum": "6fd61649320227d3f48c347296b854cf4d97eee2d1fdfadfb172c7ae3f9ef267",
+          "correspondent_id": 1
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "Research"
+        },
+        {
+          "id": 2,
+          "name": "After database recovery"
+        }
+      ],
+      "correspondents": [
+        {
+          "id": 1,
+          "name": "Synthetic Supplier"
+        }
+      ],
+      "document_tags": [
+        {
+          "id": 1,
+          "document_id": 1,
+          "tag_id": 1
+        },
+        {
+          "id": 2,
+          "document_id": 2,
+          "tag_id": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794211538.7977269,
+    "case": "restart_persistence",
+    "facts": {
+      "state_labels": [
+        "db_recovery_after",
+        "restart_after"
+      ]
+    }
+  }
+]

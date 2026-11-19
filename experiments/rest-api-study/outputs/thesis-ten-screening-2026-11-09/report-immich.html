@@ -1,0 +1,1825 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Immich｜微服务与 AI 行为实测报告</title><link rel="stylesheet" href="assets/report.css"></head><body><a class="skip" href="#main">跳到正文</a><div class="layout"><nav class="contents" aria-label="报告目录"><p class="contents-title">报告目录</p><ol><li><a href="report.html"><span class="num">1</span><span>概览与取舍</span></a></li><li><a href="report-statistics.html"><span class="num">2</span><span>规模与接口统计</span></a></li><li><a href="report-petclinic.html"><span class="num">3</span><span>Spring Petclinic Microservices</span></a></li><li><a href="report-quarkus.html"><span class="num">4</span><span>Quarkus Super Heroes</span></a></li><li><a href="report-banking.html"><span class="num">5</span><span>Online Banking</span></a></li><li><a href="report-eshop.html"><span class="num">6</span><span>eShop</span></a></li><li><a href="report-otel.html"><span class="num">7</span><span>Astronomy Shop</span></a></li><li><a href="report-aks-store.html"><span class="num">8</span><span>AKS Store</span></a></li><li><a href="report-onyx.html"><span class="num">9</span><span>Onyx</span></a></li><li><a href="report-weknora.html"><span class="num">10</span><span>WeKnora</span></a></li><li><a href="report-wrenai.html"><span class="num">11</span><span>WrenAI</span></a></li><li><a href="report-immich.html" aria-current="page"><span class="num">12</span><span>Immich</span></a></li><li><a href="report-findings.html"><span class="num">13</span><span>问题与未验收部分</span></a></li><li><a href="report-reproduce.html"><span class="num">14</span><span>清理与复现</span></a></li></ol><a class="utility" href="report-print.html">连续阅读 / 打印版</a></nav><main id="main" class="sheet"><div class="folio"><span>微服务与 AI 行为实测</span><span>第 12 / 14 页</span></div><section id="immich"><p class="eyebrow">独立业务产品应用</p><h1 class="page-title">Immich</h1><div class="guide" data-guide="immich"><p class="subtitle">照片与视频管理、相册及语义搜索</p><nav class="section-links" aria-label="本页内容"><a href="#immich-purpose">业务用途</a><a href="#immich-implementation">实现方式</a><a href="#immich-tested">实测结论</a><a href="#immich-behavior">行为模型</a></nav><h3 id="immich-purpose">这个仓库做什么</h3><p>Immich 是可自行部署的照片和视频管理应用。用户上传媒体、管理相册并搜索内容。它以主应用和异步任务为中心，另有独立机器学习服务；本报告按这个结构描述，不把所有模块都称为独立业务微服务。</p><h3 id="immich-implementation">业务怎样完成</h3><ol><li>上传接口保存媒体文件，并在 PostgreSQL 建立资产记录。相册通过数据库关系关联资产，文件是否完整还要通过实际内容哈希回读检查。</li><li>后台任务处理媒体，独立机器学习服务计算图像或文本向量。语义搜索把查询向量与数据库中的资产向量比较。本轮实际执行了 CLIP 嵌入和搜索，没有依赖 LLM 文本回答。</li><li>数据库停机和应用重启会影响资产操作。本轮在故障前后读取资产、相册、向量和文件状态；启动时遇到的时钟回拨与迁移顺序问题另有原始日志和修复记录。</li></ol><div class="table"><table><thead><tr><th>组件</th><th>负责的工作</th><th>状态与依赖</th></tr></thead><tbody><tr><td>Server / Web / 移动端</td><td>媒体、相册与搜索接口</td><td>PostgreSQL 资产和相册状态</td></tr><tr><td>异步任务 / Valkey</td><td>后台处理与任务调度</td><td>队列和处理状态</td></tr><tr><td>Machine learning</td><td>图像与文本嵌入</td><td>真实 CLIP 模型及缓存</td></tr><tr><td>媒体卷 / 向量扩展</td><td>保存原文件 / 执行向量查询</td><td>文件哈希、VectorChord / pgvector</td></tr></tbody></table></div><h3 id="immich-tested">本轮测到了哪里</h3><p>最终通过运行包含 7 个场景：上传、重复上传处理、相册关联、文件哈希、真实向量和语义搜索、数据库故障恢复、应用重启。之前的失败运行另行保留，不能把其中重复执行的场景再加进这 7 项。</p><h3>用于论文实验的理由</h3><p>它提供不依赖聊天模型的 AI 样本，可以观察文件、数据库记录和向量任务是否同步完成，以及服务恢复后这些状态能否一致。</p><details class="guide-sources"><summary>介绍依据：固定源码与原始说明</summary><p>实现方式来自以下本地固定版本。实际通过项见本页测试记录；这段职责说明不增加 behavior 模型中的执行分支。</p><ul><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/README.md">README.md</a></li><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/docker/docker-compose.yml">docker/docker-compose.yml</a></li><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/services/smart-info.service.ts">server/src/services/smart-info.service.ts</a></li><li><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich/server/src/services/search.service.ts">server/src/services/search.service.ts</a></li></ul></details></div><details><summary>固定版本、架构与统计依据</summary><p>补入。资产、相册、文件、队列、图像嵌入与语义检索具有真实持久状态，补充非 LLM 的模型不确定性。它不是多 Agent 系统，主 API 与 worker 共享业务代码。</p><div class="table"><table><thead><tr><th>项目</th><th>核实内容</th></tr></thead><tbody><tr><td>架构</td><td>新增产品 / 主应用、异步 worker 与 ML 服务</td></tr><tr><td>服务边界</td><td>Immich server/API 与异步任务；独立 machine-learning HTTP 服务；客户端</td></tr><tr><td>数据库与中间件</td><td>固定 v3.3.6 部署镜像含 PostgreSQL 14 / VectorChord；本轮实际查询 PostgreSQL 14.19、vchord 0.4.3、vector 0.8.1；Valkey 9（镜像摘要已记录）；原始媒体卷和模型缓存卷。镜像名中的 pgvectors0.2.0 不等于本轮已加载该扩展。</td></tr><tr><td>状态、AI 与限制</td><td>asset、album、smart_search；真实 encodeImage/encodeText 和向量查询。模型维度变化与数据库维度校验、队列失败和重试值得实验。</td></tr><tr><td>固定源码</td><td><a href="https://github.com/immich-app/immich/tree/587f549f46f1cd1822a06e16dcccecef04ea4565">immich-app/immich</a><br>v3.3.6<br><code>587f549f46f1cd1822a06e16dcccecef04ea4565</code></td></tr><tr><td>Star</td><td><a href="https://api.github.com/repos/immich-app/immich">118593</a> · 2026-11-09T08:17:16Z</td></tr><tr><td>本机源码</td><td><a href="/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich">/Users/whytomato/Documents/Codex/2026-10-28/zai/work/thesis-ten-screening-2026-11-09/repos/immich</a></td></tr><tr><td>接口与依赖清单</td><td><a href="evidence/interfaces/immich.json">evidence/interfaces/immich.json</a></td></tr><tr><td>本报告历史模型内的 HTTP 观测</td><td>0 条记录；0 个具体方法+URL。动态 ID 未归并；不是接口覆盖率。</td></tr></tbody></table></div><details><summary>实现代码分项与主要目录</summary><pre>{
+  &quot;implementation_split&quot;: {
+    &quot;server_or_other_implementation&quot;: 64863,
+    &quot;client_or_web&quot;: 123135
+  },
+  &quot;categories&quot;: {
+    &quot;non_test_source&quot;: 187998,
+    &quot;excluded_generated_or_minified&quot;: 517,
+    &quot;example_or_documentation_code&quot;: 340,
+    &quot;styles&quot;: 260,
+    &quot;test&quot;: 86314,
+    &quot;test_fixture&quot;: 1413,
+    &quot;localization&quot;: 131702,
+    &quot;tools&quot;: 757,
+    &quot;excluded_dependency_or_generated&quot;: 719,
+    &quot;generated_or_sdk_separate&quot;: 8749,
+    &quot;schema_migrations&quot;: 4583
+  },
+  &quot;top_directories&quot;: [
+    [
+      &quot;server/src&quot;,
+      59295
+    ],
+    [
+      &quot;mobile/lib&quot;,
+      59142
+    ],
+    [
+      &quot;web/src&quot;,
+      53612
+    ],
+    [
+      &quot;mobile/android&quot;,
+      4334
+    ],
+    [
+      &quot;mobile/ios&quot;,
+      3344
+    ],
+    [
+      &quot;machine-learning/immich_ml&quot;,
+      2706
+    ],
+    [
+      &quot;mobile/packages&quot;,
+      2058
+    ],
+    [
+      &quot;packages/cli&quot;,
+      1095
+    ],
+    [
+      &quot;machine-learning/ann&quot;,
+      401
+    ],
+    [
+      &quot;packages/plugin-sdk&quot;,
+      372
+    ],
+    [
+      &quot;mobile/pigeon&quot;,
+      340
+    ],
+    [
+      &quot;packages/plugin-core&quot;,
+      230
+    ],
+    [
+      &quot;packages/e2e-auth-server&quot;,
+      224
+    ],
+    [
+      &quot;web/eslint.config.js&quot;,
+      190
+    ],
+    [
+      &quot;machine-learning/conftest.py&quot;,
+      180
+    ],
+    [
+      &quot;server/eslint.config.mjs&quot;,
+      110
+    ]
+  ]
+}</pre></details><p>源码证据：<a href="https://github.com/immich-app/immich/blob/587f549f46f1cd1822a06e16dcccecef04ea4565/server/src/services/smart-info.service.ts">server/src/services/smart-info.service.ts</a> · <a href="https://github.com/immich-app/immich/blob/587f549f46f1cd1822a06e16dcccecef04ea4565/docker/docker-compose.yml">docker/docker-compose.yml</a> · <a href="https://github.com/immich-app/immich/blob/587f549f46f1cd1822a06e16dcccecef04ea4565/server/src/services/search.service.ts">server/src/services/search.service.ts</a> · <a href="https://github.com/immich-app/immich/blob/587f549f46f1cd1822a06e16dcccecef04ea4565/server/src/schema/tables/smart-search.table.ts">server/src/schema/tables/smart-search.table.ts</a></p></details><h3>失败尝试如何归因</h3><pre>{
+  &quot;verified_current_cases&quot;: 7,
+  &quot;first_four_attempts&quot;: [
+    {
+      &quot;run&quot;: &quot;20261109-163807-2db614&quot;,
+      &quot;classification&quot;: &quot;测试契约错误&quot;,
+      &quot;cause&quot;: &quot;测试误以为 v3 相册详情有 assets 数组；当前原版使用 assetCount 等元数据，已补 SQL album_asset 关联断言。&quot;
+    },
+    {
+      &quot;run&quot;: &quot;20261109-165241-8c419f&quot;,
+      &quot;classification&quot;: &quot;测试 SQL 引号错误&quot;,
+      &quot;cause&quot;: &quot;测试拼接 SQL 的引号错误；不归因于产品。&quot;
+    },
+    {
+      &quot;run&quot;: &quot;20261109-165307-d3f782&quot;,
+      &quot;classification&quot;: &quot;环境诱发的迁移顺序拒绝&quot;,
+      &quot;cause&quot;: &quot;Lima 校时回拨叠加 chrony 速率校正；迁移时间戳顺序反转。数据保留，未跳过校验。&quot;
+    },
+    {
+      &quot;run&quot;: &quot;20261109-170046-4d0057&quot;,
+      &quot;classification&quot;: &quot;原应用 worker 就绪竞态；人工停止无效等待&quot;,
+      &quot;cause&quot;: &quot;API ping 先就绪，worker ML repository 尚未 setup；SmartSearch 任务失败。保留失败队列，后续用原生 run-jobs 接口重试。&quot;
+    }
+  ],
+  &quot;passed_run&quot;: &quot;20261109-170339-6f9307&quot;,
+  &quot;limits&quot;: [
+    &quot;1 张合成红色图片仅验证推理、向量持久化和搜索回读，不评价视觉语义准确率。&quot;,
+    &quot;未测试 OCR/人脸识别质量、OAuth 或多用户权限。&quot;,
+    &quot;数据库故障时未插入幽灵相册；成功恢复不外推为所有事务具备原子性。&quot;
+  ],
+  &quot;source_code_modified&quot;: false
+}</pre><details><summary>本轮镜像、摘要、架构与源码版本对应</summary><pre>[
+  {
+    &quot;run&quot;: &quot;20261109-163807-2db614&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;id&quot;: &quot;sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;
+    ],
+    &quot;declared_version&quot;: &quot;14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0&quot;,
+    &quot;declared_revision&quot;: &quot;c5095615488fa07469b5df48a3c3e5cebeed7296&quot;,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-163807-2db614&quot;,
+    &quot;reference&quot;: &quot;valkey/valkey:9&quot;,
+    &quot;id&quot;: &quot;sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;valkey/valkey@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;
+    ],
+    &quot;declared_version&quot;: null,
+    &quot;declared_revision&quot;: null,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-163807-2db614&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-machine-learning:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-machine-learning@sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-163807-2db614&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-server:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-server@sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-165241-8c419f&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;id&quot;: &quot;sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;
+    ],
+    &quot;declared_version&quot;: &quot;14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0&quot;,
+    &quot;declared_revision&quot;: &quot;c5095615488fa07469b5df48a3c3e5cebeed7296&quot;,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-165241-8c419f&quot;,
+    &quot;reference&quot;: &quot;valkey/valkey:9&quot;,
+    &quot;id&quot;: &quot;sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;valkey/valkey@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;
+    ],
+    &quot;declared_version&quot;: null,
+    &quot;declared_revision&quot;: null,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-165241-8c419f&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-machine-learning:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-machine-learning@sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-165241-8c419f&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-server:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-server@sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-165307-d3f782&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;id&quot;: &quot;sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;
+    ],
+    &quot;declared_version&quot;: &quot;14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0&quot;,
+    &quot;declared_revision&quot;: &quot;c5095615488fa07469b5df48a3c3e5cebeed7296&quot;,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-165307-d3f782&quot;,
+    &quot;reference&quot;: &quot;valkey/valkey:9&quot;,
+    &quot;id&quot;: &quot;sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;valkey/valkey@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;
+    ],
+    &quot;declared_version&quot;: null,
+    &quot;declared_revision&quot;: null,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-165307-d3f782&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-machine-learning:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-machine-learning@sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-165307-d3f782&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-server:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-server@sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-170046-4d0057&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;id&quot;: &quot;sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;
+    ],
+    &quot;declared_version&quot;: &quot;14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0&quot;,
+    &quot;declared_revision&quot;: &quot;c5095615488fa07469b5df48a3c3e5cebeed7296&quot;,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-170046-4d0057&quot;,
+    &quot;reference&quot;: &quot;valkey/valkey:9&quot;,
+    &quot;id&quot;: &quot;sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;valkey/valkey@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;
+    ],
+    &quot;declared_version&quot;: null,
+    &quot;declared_revision&quot;: null,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-170046-4d0057&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-machine-learning:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-machine-learning@sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-170046-4d0057&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-server:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-server@sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-170339-6f9307&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;id&quot;: &quot;sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23&quot;
+    ],
+    &quot;declared_version&quot;: &quot;14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0&quot;,
+    &quot;declared_revision&quot;: &quot;c5095615488fa07469b5df48a3c3e5cebeed7296&quot;,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-170339-6f9307&quot;,
+    &quot;reference&quot;: &quot;valkey/valkey:9&quot;,
+    &quot;id&quot;: &quot;sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;valkey/valkey@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7&quot;
+    ],
+    &quot;declared_version&quot;: null,
+    &quot;declared_revision&quot;: null,
+    &quot;matches_fixed_app_commit&quot;: null,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-170339-6f9307&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-machine-learning:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-machine-learning@sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  },
+  {
+    &quot;run&quot;: &quot;20261109-170339-6f9307&quot;,
+    &quot;reference&quot;: &quot;ghcr.io/immich-app/immich-server:v3.3.6&quot;,
+    &quot;id&quot;: &quot;sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;,
+    &quot;architecture&quot;: &quot;arm64&quot;,
+    &quot;repo_digests&quot;: [
+      &quot;ghcr.io/immich-app/immich-server@sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a&quot;
+    ],
+    &quot;declared_version&quot;: &quot;v3.3.6&quot;,
+    &quot;declared_revision&quot;: &quot;587f549f46f1cd1822a06e16dcccecef04ea4565&quot;,
+    &quot;matches_fixed_app_commit&quot;: true,
+    &quot;limit&quot;: &quot;OCI 声明与摘要可复核，但不是独立可复现构建证明。&quot;
+  }
+]</pre></details><details><summary>本轮原始执行记录（含失败尝试）</summary><details><summary>20261109-163807-2db614</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/immich/20261109-163807-2db614/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214271.0187242,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 0, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214271.018979,
+    &quot;label&quot;: &quot;before_upload&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 0,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214271.092893,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214271.093163,
+    &quot;label&quot;: &quot;after_upload&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794214271.093302,
+    &quot;case&quot;: &quot;upload_asset_sql_readback&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;7c8b51db-3ff7-4c16-b4fd-74e7bfd26be5&quot;,
+      &quot;sha256&quot;: &quot;a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa&quot;,
+      &quot;state_labels&quot;: [
+        &quot;before_upload&quot;,
+        &quot;after_upload&quot;
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214271.148489,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214271.148934,
+    &quot;label&quot;: &quot;after_duplicate&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794214271.149214,
+    &quot;case&quot;: &quot;duplicate_upload_no_extra_row&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;7c8b51db-3ff7-4c16-b4fd-74e7bfd26be5&quot;
+    }
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\&quot;, line 37, in &lt;module&gt;\n    s,b=l.http(&#x27;GET&#x27;,&#x27;/api/albums/&#x27;+album);assert s==200 and any(a[&#x27;id&#x27;]==aid for a in b[&#x27;assets&#x27;]),(s,b)\n                                                                                       ~^^^^^^^^^^\nKeyError: &#x27;assets&#x27;\n&quot;</pre></details><details><summary>20261109-165241-8c419f</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/immich/20261109-165241-8c419f/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214365.575107,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 0, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214365.5753741,
+    &quot;label&quot;: &quot;before_upload&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 0,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214365.701827,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214365.702101,
+    &quot;label&quot;: &quot;after_upload&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794214365.702344,
+    &quot;case&quot;: &quot;upload_asset_sql_readback&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;4456fb8c-517c-4cf0-8e81-5f16f5c122e6&quot;,
+      &quot;sha256&quot;: &quot;a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa&quot;,
+      &quot;state_labels&quot;: [
+        &quot;before_upload&quot;,
+        &quot;after_upload&quot;
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214365.8214772,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214365.82178,
+    &quot;label&quot;: &quot;after_duplicate&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794214365.8219929,
+    &quot;case&quot;: &quot;duplicate_upload_no_extra_row&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;4456fb8c-517c-4cf0-8e81-5f16f5c122e6&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214365.858391,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM album_asset;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\&quot;, line 40, in &lt;module&gt;\n    assert sql(&#x27;SELECT count(*) FROM album_asset WHERE \&quot;albumId\&quot;=&#x27;&#x27;+album+&#x27;&#x27; AND \&quot;assetId\&quot;=&#x27;&#x27;+aid+&#x27;&#x27;;&#x27;)==&#x27;1&#x27;\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\&quot;, line 19, in sql\n    r=pg.exec_run([&#x27;psql&#x27;,&#x27;-U&#x27;,&#x27;postgres&#x27;,&#x27;-d&#x27;,&#x27;immich&#x27;,&#x27;-t&#x27;,&#x27;-A&#x27;,&#x27;-c&#x27;,query]);assert r.exit_code==0,r.output.decode()\n                                                                                      ^^^^^^^^^^^^^^\nAssertionError: ERROR:  syntax error at or near \&quot;AND\&quot;\nLINE 1: ...count(*) FROM album_asset WHERE \&quot;albumId\&quot;=+album+ AND \&quot;asset...\n                                                             ^\n\n&quot;</pre></details><details><summary>20261109-165307-d3f782</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/immich/20261109-165307-d3f782/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\&quot;, line 17, in &lt;module&gt;\n    l.ready(&#x27;/api/server/ping&#x27;,timeout=300)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/tools/lab_support.py\&quot;, line 81, in ready\n    if container.status in {&#x27;exited&#x27;,&#x27;dead&#x27;}:raise RuntimeError(self.system+&#x27; application exited; see retained error logs&#x27;)\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: immich application exited; see retained error logs\n&quot;</pre></details><details><summary>20261109-170046-4d0057</summary><pre>{
+  &quot;passed&quot;: false,
+  &quot;reason&quot;: &quot;未完成验收；查看执行记录/失败日志&quot;
+}</pre><p><a href="evidence/immich/20261109-170046-4d0057/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214850.203705,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 0, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214850.204114,
+    &quot;label&quot;: &quot;before_upload&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 0,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214850.30048,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214850.300726,
+    &quot;label&quot;: &quot;after_upload&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794214850.30086,
+    &quot;case&quot;: &quot;upload_asset_sql_readback&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;c4b53d3d-3b70-4de0-97d4-85e4f9c9f6e4&quot;,
+      &quot;sha256&quot;: &quot;a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa&quot;,
+      &quot;state_labels&quot;: [
+        &quot;before_upload&quot;,
+        &quot;after_upload&quot;
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214850.350255,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214850.350525,
+    &quot;label&quot;: &quot;after_duplicate&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794214850.350664,
+    &quot;case&quot;: &quot;duplicate_upload_no_extra_row&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;c4b53d3d-3b70-4de0-97d4-85e4f9c9f6e4&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214850.3833148,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM album_asset;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214850.512208,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM album_asset WHERE \&quot;albumId\&quot;=&#x27;70f9dc81-a76d-486b-a6a2-865120f2662b&#x27; AND \&quot;assetId\&quot;=&#x27;c4b53d3d-3b70-4de0-97d4-85e4f9c9f6e4&#x27;;&quot;,
+    &quot;result&quot;: &quot;1&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214850.5582452,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 1, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794214850.5588858,
+    &quot;label&quot;: &quot;after_album&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 1,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794214850.559065,
+    &quot;case&quot;: &quot;album_membership_sql_readback&quot;,
+    &quot;facts&quot;: {
+      &quot;album_id&quot;: &quot;70f9dc81-a76d-486b-a6a2-865120f2662b&quot;,
+      &quot;asset_id&quot;: &quot;c4b53d3d-3b70-4de0-97d4-85e4f9c9f6e4&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794214850.568117,
+    &quot;case&quot;: &quot;original_file_integrity&quot;,
+    &quot;facts&quot;: {}
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214850.608157,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214860.690142,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214870.754379,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214880.819364,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214890.893743,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214900.950539,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214911.0157042,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214921.074778,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214931.157922,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214941.22799,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214951.2979681,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214961.355466,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214971.438617,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794214981.4993348,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  }
+]</pre></details><pre>&quot;Traceback (most recent call last):\n  File \&quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py\&quot;, line 48, in &lt;module&gt;\n    time.sleep(10)\n    ~~~~~~~~~~^^^^\nKeyboardInterrupt\n&quot;</pre></details><details><summary>20261109-170339-6f9307</summary><pre>{
+  &quot;passed&quot;: true,
+  &quot;system&quot;: &quot;immich&quot;,
+  &quot;cases&quot;: [
+    &quot;upload_asset_sql_readback&quot;,
+    &quot;duplicate_upload_no_extra_row&quot;,
+    &quot;album_membership_sql_readback&quot;,
+    &quot;original_file_integrity&quot;,
+    &quot;real_ml_vector_and_semantic_search&quot;,
+    &quot;database_failure_no_phantom_album_and_recovery&quot;,
+    &quot;restart_preserves_asset_album&quot;
+  ],
+  &quot;test&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py&quot;,
+  &quot;test_sha256&quot;: &quot;85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d&quot;,
+  &quot;ml_verified&quot;: true,
+  &quot;limitations&quot;: &quot;Synthetic square tests actual inference and persistence, not semantic accuracy; face recognition/OAuth/external integrations untested.&quot;
+}</pre><p><a href="evidence/immich/20261109-170339-6f9307/events.json">原始事件</a></p><details><summary>数据库前后状态、失败与恢复记录</summary><pre>[
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215023.946285,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 0, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794215023.947202,
+    &quot;label&quot;: &quot;before_upload&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 0,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215024.011234,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794215024.011523,
+    &quot;label&quot;: &quot;after_upload&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794215024.0116632,
+    &quot;case&quot;: &quot;upload_asset_sql_readback&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;,
+      &quot;sha256&quot;: &quot;a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa&quot;,
+      &quot;state_labels&quot;: [
+        &quot;before_upload&quot;,
+        &quot;after_upload&quot;
+      ]
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215024.0671349,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794215024.067439,
+    &quot;label&quot;: &quot;after_duplicate&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 0,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794215024.0675771,
+    &quot;case&quot;: &quot;duplicate_upload_no_extra_row&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215024.1044438,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM album_asset;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215024.225572,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM album_asset WHERE \&quot;albumId\&quot;=&#x27;87392bd2-55b4-482c-9dd0-f77a51307f2a&#x27; AND \&quot;assetId\&quot;=&#x27;0aad5211-8084-4db6-9add-dab384e3f4d1&#x27;;&quot;,
+    &quot;result&quot;: &quot;1&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215024.270627,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 1, \&quot;vectors\&quot; : 0}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794215024.271266,
+    &quot;label&quot;: &quot;after_album&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 1,
+      &quot;vectors&quot;: 0
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794215024.2716002,
+    &quot;case&quot;: &quot;album_membership_sql_readback&quot;,
+    &quot;facts&quot;: {
+      &quot;album_id&quot;: &quot;87392bd2-55b4-482c-9dd0-f77a51307f2a&quot;,
+      &quot;asset_id&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794215024.279823,
+    &quot;case&quot;: &quot;original_file_integrity&quot;,
+    &quot;facts&quot;: {}
+  },
+  {
+    &quot;kind&quot;: &quot;recovery&quot;,
+    &quot;time&quot;: 1794215030.355027,
+    &quot;dependency&quot;: &quot;ML worker queue&quot;,
+    &quot;action&quot;: &quot;original run-jobs endpoint requeues unprocessed assets; failed jobs retained&quot;,
+    &quot;initial_queue&quot;: {
+      &quot;name&quot;: &quot;smartSearch&quot;,
+      &quot;isPaused&quot;: false,
+      &quot;statistics&quot;: {
+        &quot;active&quot;: 0,
+        &quot;completed&quot;: 0,
+        &quot;failed&quot;: 0,
+        &quot;delayed&quot;: 0,
+        &quot;waiting&quot;: 0,
+        &quot;paused&quot;: 0
+      }
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215030.387102,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215040.4527,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215050.526337,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215060.6043332,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215070.680495,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215080.77139,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215090.833073,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215100.900023,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215110.941532,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215121.0121942,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215131.052115,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215141.090538,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215151.1333911,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;0&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215161.198221,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+    &quot;result&quot;: &quot;1&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794215162.3607,
+    &quot;case&quot;: &quot;real_ml_vector_and_semantic_search&quot;,
+    &quot;facts&quot;: {
+      &quot;asset_id&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;fault_injection&quot;,
+    &quot;time&quot;: 1794215162.653174,
+    &quot;dependency&quot;: &quot;PostgreSQL&quot;,
+    &quot;action&quot;: &quot;stop owned database container&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;recovery&quot;,
+    &quot;time&quot;: 1794215162.742219,
+    &quot;dependency&quot;: &quot;PostgreSQL&quot;,
+    &quot;action&quot;: &quot;start same database with preserved volume&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215164.829618,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 1, \&quot;vectors\&quot; : 1}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794215164.8301282,
+    &quot;label&quot;: &quot;after_database_recovery&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 1,
+      &quot;vectors&quot;: 1
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794215164.8303812,
+    &quot;case&quot;: &quot;database_failure_no_phantom_album_and_recovery&quot;,
+    &quot;facts&quot;: {
+      &quot;album_id&quot;: &quot;87392bd2-55b4-482c-9dd0-f77a51307f2a&quot;
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;restart&quot;,
+    &quot;time&quot;: 1794215165.0221179,
+    &quot;component&quot;: &quot;original Immich server&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215168.151846,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT count(*) FROM album_asset WHERE \&quot;albumId\&quot;=&#x27;87392bd2-55b4-482c-9dd0-f77a51307f2a&#x27; AND \&quot;assetId\&quot;=&#x27;0aad5211-8084-4db6-9add-dab384e3f4d1&#x27;;&quot;,
+    &quot;result&quot;: &quot;1&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;database_read&quot;,
+    &quot;time&quot;: 1794215168.179445,
+    &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+    &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+    &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 1, \&quot;vectors\&quot; : 1}&quot;
+  },
+  {
+    &quot;kind&quot;: &quot;state_snapshot&quot;,
+    &quot;time&quot;: 1794215168.179751,
+    &quot;label&quot;: &quot;after_app_restart&quot;,
+    &quot;value&quot;: {
+      &quot;assets&quot;: 1,
+      &quot;albums&quot;: 1,
+      &quot;vectors&quot;: 1
+    }
+  },
+  {
+    &quot;kind&quot;: &quot;verified&quot;,
+    &quot;time&quot;: 1794215168.17994,
+    &quot;case&quot;: &quot;restart_preserves_asset_album&quot;,
+    &quot;facts&quot;: {}
+  }
+]</pre></details><h4>收尾前独立数据库只读回查</h4><pre>{
+  &quot;vectors&quot;: {
+    &quot;sql&quot;: &quot;SELECT \&quot;assetId\&quot;,vector_dims(embedding) AS dimensions FROM smart_search&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;assetId&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;,
+        &quot;dimensions&quot;: 512
+      }
+    ],
+    &quot;server_notices&quot;: &quot;&quot;
+  },
+  &quot;album_memberships&quot;: {
+    &quot;sql&quot;: &quot;SELECT \&quot;albumId\&quot;,\&quot;assetId\&quot; FROM album_asset&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;albumId&quot;: &quot;87392bd2-55b4-482c-9dd0-f77a51307f2a&quot;,
+        &quot;assetId&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;
+      }
+    ],
+    &quot;server_notices&quot;: &quot;&quot;
+  },
+  &quot;counts&quot;: {
+    &quot;sql&quot;: &quot;SELECT (SELECT count(*) FROM asset) AS assets,(SELECT count(*) FROM album) AS albums,(SELECT count(*) FROM smart_search) AS vectors&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;assets&quot;: 1,
+        &quot;albums&quot;: 1,
+        &quot;vectors&quot;: 1
+      }
+    ],
+    &quot;server_notices&quot;: &quot;&quot;
+  },
+  &quot;database&quot;: {
+    &quot;sql&quot;: &quot;SELECT current_database() AS name,version() AS version,pg_database_size(current_database()) AS bytes&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;name&quot;: &quot;immich&quot;,
+        &quot;version&quot;: &quot;PostgreSQL 14.19 (Debian 14.19-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit&quot;,
+        &quot;bytes&quot;: 151823139
+      }
+    ],
+    &quot;server_notices&quot;: &quot;&quot;
+  },
+  &quot;extensions&quot;: {
+    &quot;sql&quot;: &quot;SELECT extname,extversion FROM pg_extension ORDER BY extname&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;extname&quot;: &quot;cube&quot;,
+        &quot;extversion&quot;: &quot;1.5&quot;
+      },
+      {
+        &quot;extname&quot;: &quot;earthdistance&quot;,
+        &quot;extversion&quot;: &quot;1.1&quot;
+      },
+      {
+        &quot;extname&quot;: &quot;pg_trgm&quot;,
+        &quot;extversion&quot;: &quot;1.6&quot;
+      },
+      {
+        &quot;extname&quot;: &quot;plpgsql&quot;,
+        &quot;extversion&quot;: &quot;1.0&quot;
+      },
+      {
+        &quot;extname&quot;: &quot;unaccent&quot;,
+        &quot;extversion&quot;: &quot;1.1&quot;
+      },
+      {
+        &quot;extname&quot;: &quot;uuid-ossp&quot;,
+        &quot;extversion&quot;: &quot;1.1&quot;
+      },
+      {
+        &quot;extname&quot;: &quot;vchord&quot;,
+        &quot;extversion&quot;: &quot;0.4.3&quot;
+      },
+      {
+        &quot;extname&quot;: &quot;vector&quot;,
+        &quot;extversion&quot;: &quot;0.8.1&quot;
+      }
+    ],
+    &quot;server_notices&quot;: &quot;&quot;
+  },
+  &quot;migrations&quot;: {
+    &quot;sql&quot;: &quot;SELECT count(*) AS total,min(timestamp) AS first_recorded,max(timestamp) AS last_recorded FROM kysely_migrations&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;total&quot;: 101,
+        &quot;first_recorded&quot;: &quot;2026-11-09T09:03:42.411Z&quot;,
+        &quot;last_recorded&quot;: &quot;2026-11-09T09:03:42.620Z&quot;
+      }
+    ],
+    &quot;server_notices&quot;: &quot;&quot;
+  },
+  &quot;schema&quot;: {
+    &quot;sql&quot;: &quot;SELECT table_name,column_name,data_type FROM information_schema.columns WHERE table_schema=&#x27;public&#x27; AND table_name IN (&#x27;asset&#x27;,&#x27;album&#x27;,&#x27;album_asset&#x27;,&#x27;smart_search&#x27;) ORDER BY table_name,ordinal_position&quot;,
+    &quot;rows&quot;: [
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;id&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;albumName&quot;,
+        &quot;data_type&quot;: &quot;character varying&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;createdAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;albumThumbnailAssetId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;updatedAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;description&quot;,
+        &quot;data_type&quot;: &quot;text&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;deletedAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;isActivityEnabled&quot;,
+        &quot;data_type&quot;: &quot;boolean&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;order&quot;,
+        &quot;data_type&quot;: &quot;character varying&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album&quot;,
+        &quot;column_name&quot;: &quot;updateId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album_asset&quot;,
+        &quot;column_name&quot;: &quot;albumId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album_asset&quot;,
+        &quot;column_name&quot;: &quot;assetId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album_asset&quot;,
+        &quot;column_name&quot;: &quot;createdAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album_asset&quot;,
+        &quot;column_name&quot;: &quot;updatedAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;album_asset&quot;,
+        &quot;column_name&quot;: &quot;updateId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;id&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;ownerId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;type&quot;,
+        &quot;data_type&quot;: &quot;character varying&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;originalPath&quot;,
+        &quot;data_type&quot;: &quot;character varying&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;fileCreatedAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;fileModifiedAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;isFavorite&quot;,
+        &quot;data_type&quot;: &quot;boolean&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;duration&quot;,
+        &quot;data_type&quot;: &quot;integer&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;checksum&quot;,
+        &quot;data_type&quot;: &quot;bytea&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;livePhotoVideoId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;updatedAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;createdAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;originalFileName&quot;,
+        &quot;data_type&quot;: &quot;character varying&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;thumbhash&quot;,
+        &quot;data_type&quot;: &quot;bytea&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;isOffline&quot;,
+        &quot;data_type&quot;: &quot;boolean&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;libraryId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;isExternal&quot;,
+        &quot;data_type&quot;: &quot;boolean&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;deletedAt&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;localDateTime&quot;,
+        &quot;data_type&quot;: &quot;timestamp with time zone&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;stackId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;duplicateId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;status&quot;,
+        &quot;data_type&quot;: &quot;USER-DEFINED&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;updateId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;visibility&quot;,
+        &quot;data_type&quot;: &quot;USER-DEFINED&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;width&quot;,
+        &quot;data_type&quot;: &quot;integer&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;height&quot;,
+        &quot;data_type&quot;: &quot;integer&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;isEdited&quot;,
+        &quot;data_type&quot;: &quot;boolean&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;asset&quot;,
+        &quot;column_name&quot;: &quot;checksumAlgorithm&quot;,
+        &quot;data_type&quot;: &quot;USER-DEFINED&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;smart_search&quot;,
+        &quot;column_name&quot;: &quot;assetId&quot;,
+        &quot;data_type&quot;: &quot;uuid&quot;
+      },
+      {
+        &quot;table_name&quot;: &quot;smart_search&quot;,
+        &quot;column_name&quot;: &quot;embedding&quot;,
+        &quot;data_type&quot;: &quot;USER-DEFINED&quot;
+      }
+    ],
+    &quot;server_notices&quot;: &quot;&quot;
+  }
+}</pre><p><a href="evidence/immich/20261109-170339-6f9307/final-database-details.json">数据库、扩展、schema 与部署详情</a></p></details></details><h3 id="immich-behavior">本轮 behavior 与状态证据</h3><p class="reading-note">展开一个场景，即可查看图、实际接口、数据库前后状态和测试代码。图中的箭头只表示客户端记录的请求顺序。</p><details class="case" data-model-source="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018"><summary>本轮 behavior：上传资产并回读数据库</summary><p class="reading-note">场景 ID：<code>upload_asset_sql_readback</code>；来源：evidence/immich/20261109-170339-6f9307</p><p><a href="models/immich-upload_asset_sql_readback-20261109-170339-6f9307-p1.html">打开完整行为图</a></p><iframe data-source-sha256="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018" loading="lazy" title="upload_asset_sql_readback" src="models/immich-upload_asset_sql_readback-20261109-170339-6f9307-p1.html"></iframe><p><a href="models/immich-upload_asset_sql_readback-20261109-170339-6f9307-p2.html">打开完整行为图</a></p><iframe data-source-sha256="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018" loading="lazy" title="upload_asset_sql_readback" src="models/immich-upload_asset_sql_readback-20261109-170339-6f9307-p2.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:47001/api/auth/admin-sign-up</td><td>201</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/10</a></td></tr><tr><td>POST http://127.0.0.1:47001/api/auth/login</td><td>201</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/11</a></td></tr><tr><td>GET http://127.0.0.1:47001/api/users/me</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/12</a></td></tr><tr><td>POST http://127.0.0.1:47001/api/assets</td><td>201</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/15</a></td></tr><tr><td>GET http://127.0.0.1:47001/api/assets/0aad5211-8084-4db6-9add-dab384e3f4d1</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/16</a></td></tr></tbody></table></div><p><a href="models/immich/20261109-170339-6f9307/upload_asset_sql_readback/behavior.sysml">SysML 模型</a> · <a href="models/immich/20261109-170339-6f9307/upload_asset_sql_readback/behavior.json">模型 JSON</a> · <a href="tests/test_immich_live.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/19&quot;,
+  &quot;database_evidence_scope&quot;: &quot;见原始旁证&quot;,
+  &quot;facts&quot;: {
+    &quot;asset_id&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;,
+    &quot;sha256&quot;: &quot;a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa&quot;,
+    &quot;state_labels&quot;: [
+      &quot;before_upload&quot;,
+      &quot;after_upload&quot;
+    ]
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/13&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215023.946285,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+        &quot;result&quot;: &quot;{\&quot;assets\&quot; : 0, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/14&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;state_snapshot&quot;,
+        &quot;time&quot;: 1794215023.947202,
+        &quot;label&quot;: &quot;before_upload&quot;,
+        &quot;value&quot;: {
+          &quot;assets&quot;: 0,
+          &quot;albums&quot;: 0,
+          &quot;vectors&quot;: 0
+        }
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/17&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215024.011234,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+        &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/18&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;state_snapshot&quot;,
+        &quot;time&quot;: 1794215024.011523,
+        &quot;label&quot;: &quot;after_upload&quot;,
+        &quot;value&quot;: {
+          &quot;assets&quot;: 1,
+          &quot;albums&quot;: 0,
+          &quot;vectors&quot;: 0
+        }
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018"><summary>本轮 behavior：重复上传没有增加资产行</summary><p class="reading-note">场景 ID：<code>duplicate_upload_no_extra_row</code>；来源：evidence/immich/20261109-170339-6f9307</p><p><a href="models/immich-duplicate_upload_no_extra_row-20261109-170339-6f9307-p1.html">打开完整行为图</a></p><iframe data-source-sha256="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018" loading="lazy" title="duplicate_upload_no_extra_row" src="models/immich-duplicate_upload_no_extra_row-20261109-170339-6f9307-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:47001/api/assets</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/20</a></td></tr></tbody></table></div><p><a href="models/immich/20261109-170339-6f9307/duplicate_upload_no_extra_row/behavior.sysml">SysML 模型</a> · <a href="models/immich/20261109-170339-6f9307/duplicate_upload_no_extra_row/behavior.json">模型 JSON</a> · <a href="tests/test_immich_live.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/23&quot;,
+  &quot;database_evidence_scope&quot;: &quot;见原始旁证&quot;,
+  &quot;facts&quot;: {
+    &quot;asset_id&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/21&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215024.0671349,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+        &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 0, \&quot;vectors\&quot; : 0}&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/22&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;state_snapshot&quot;,
+        &quot;time&quot;: 1794215024.067439,
+        &quot;label&quot;: &quot;after_duplicate&quot;,
+        &quot;value&quot;: {
+          &quot;assets&quot;: 1,
+          &quot;albums&quot;: 0,
+          &quot;vectors&quot;: 0
+        }
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018"><summary>本轮 behavior：相册关联写入数据库</summary><p class="reading-note">场景 ID：<code>album_membership_sql_readback</code>；来源：evidence/immich/20261109-170339-6f9307</p><p><a href="models/immich-album_membership_sql_readback-20261109-170339-6f9307-p1.html">打开完整行为图</a></p><iframe data-source-sha256="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018" loading="lazy" title="album_membership_sql_readback" src="models/immich-album_membership_sql_readback-20261109-170339-6f9307-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:47001/api/albums</td><td>201</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/25</a></td></tr><tr><td>GET http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/26</a></td></tr></tbody></table></div><p><a href="models/immich/20261109-170339-6f9307/album_membership_sql_readback/behavior.sysml">SysML 模型</a> · <a href="models/immich/20261109-170339-6f9307/album_membership_sql_readback/behavior.json">模型 JSON</a> · <a href="tests/test_immich_live.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/30&quot;,
+  &quot;database_evidence_scope&quot;: &quot;见原始旁证&quot;,
+  &quot;facts&quot;: {
+    &quot;album_id&quot;: &quot;87392bd2-55b4-482c-9dd0-f77a51307f2a&quot;,
+    &quot;asset_id&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/24&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215024.1044438,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM album_asset;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/27&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215024.225572,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM album_asset WHERE \&quot;albumId\&quot;=&#x27;87392bd2-55b4-482c-9dd0-f77a51307f2a&#x27; AND \&quot;assetId\&quot;=&#x27;0aad5211-8084-4db6-9add-dab384e3f4d1&#x27;;&quot;,
+        &quot;result&quot;: &quot;1&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/28&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215024.270627,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+        &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 1, \&quot;vectors\&quot; : 0}&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/29&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;state_snapshot&quot;,
+        &quot;time&quot;: 1794215024.271266,
+        &quot;label&quot;: &quot;after_album&quot;,
+        &quot;value&quot;: {
+          &quot;assets&quot;: 1,
+          &quot;albums&quot;: 1,
+          &quot;vectors&quot;: 0
+        }
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018"><summary>本轮 behavior：原文件哈希一致</summary><p class="reading-note">场景 ID：<code>original_file_integrity</code>；来源：evidence/immich/20261109-170339-6f9307</p><p><a href="models/immich-original_file_integrity-20261109-170339-6f9307-p1.html">打开完整行为图</a></p><iframe data-source-sha256="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018" loading="lazy" title="original_file_integrity" src="models/immich-original_file_integrity-20261109-170339-6f9307-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:47001/api/assets/0aad5211-8084-4db6-9add-dab384e3f4d1/original</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/31</a></td></tr></tbody></table></div><p><a href="models/immich/20261109-170339-6f9307/original_file_integrity/behavior.sysml">SysML 模型</a> · <a href="models/immich/20261109-170339-6f9307/original_file_integrity/behavior.json">模型 JSON</a> · <a href="tests/test_immich_live.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/32&quot;,
+  &quot;database_evidence_scope&quot;: &quot;见原始旁证&quot;,
+  &quot;facts&quot;: {},
+  &quot;database_fault_recovery&quot;: []
+}</pre></details><details class="case" data-model-source="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018"><summary>本轮 behavior：真实嵌入与语义搜索</summary><p class="reading-note">场景 ID：<code>real_ml_vector_and_semantic_search</code>；来源：evidence/immich/20261109-170339-6f9307</p><p><a href="models/immich-real_ml_vector_and_semantic_search-20261109-170339-6f9307-p1.html">打开完整行为图</a></p><iframe data-source-sha256="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018" loading="lazy" title="real_ml_vector_and_semantic_search" src="models/immich-real_ml_vector_and_semantic_search-20261109-170339-6f9307-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:47001/api/queues/smartSearch</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/33</a></td></tr><tr><td>PUT http://127.0.0.1:47001/api/jobs/smartSearch</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/35</a></td></tr><tr><td>POST http://127.0.0.1:47001/api/search/smart</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/51</a></td></tr></tbody></table></div><p><a href="models/immich/20261109-170339-6f9307/real_ml_vector_and_semantic_search/behavior.sysml">SysML 模型</a> · <a href="models/immich/20261109-170339-6f9307/real_ml_vector_and_semantic_search/behavior.json">模型 JSON</a> · <a href="tests/test_immich_live.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/52&quot;,
+  &quot;database_evidence_scope&quot;: &quot;见原始旁证&quot;,
+  &quot;facts&quot;: {
+    &quot;asset_id&quot;: &quot;0aad5211-8084-4db6-9add-dab384e3f4d1&quot;
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/36&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;recovery&quot;,
+        &quot;time&quot;: 1794215030.355027,
+        &quot;dependency&quot;: &quot;ML worker queue&quot;,
+        &quot;action&quot;: &quot;original run-jobs endpoint requeues unprocessed assets; failed jobs retained&quot;,
+        &quot;initial_queue&quot;: {
+          &quot;name&quot;: &quot;smartSearch&quot;,
+          &quot;isPaused&quot;: false,
+          &quot;statistics&quot;: {
+            &quot;active&quot;: 0,
+            &quot;completed&quot;: 0,
+            &quot;failed&quot;: 0,
+            &quot;delayed&quot;: 0,
+            &quot;waiting&quot;: 0,
+            &quot;paused&quot;: 0
+          }
+        }
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/37&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215030.387102,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/38&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215040.4527,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/39&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215050.526337,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/40&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215060.6043332,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/41&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215070.680495,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/42&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215080.77139,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/43&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215090.833073,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/44&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215100.900023,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/45&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215110.941532,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/46&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215121.0121942,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/47&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215131.052115,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/48&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215141.090538,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/49&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215151.1333911,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;0&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/50&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215161.198221,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM smart_search;&quot;,
+        &quot;result&quot;: &quot;1&quot;
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018"><summary>本轮 behavior：数据库故障时未创建虚假相册，恢复后成功</summary><p class="reading-note">场景 ID：<code>database_failure_no_phantom_album_and_recovery</code>；来源：evidence/immich/20261109-170339-6f9307</p><p><a href="models/immich-database_failure_no_phantom_album_and_recovery-20261109-170339-6f9307-p1.html">打开完整行为图</a></p><iframe data-source-sha256="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018" loading="lazy" title="database_failure_no_phantom_album_and_recovery" src="models/immich-database_failure_no_phantom_album_and_recovery-20261109-170339-6f9307-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>POST http://127.0.0.1:47001/api/albums</td><td>500</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/54</a></td></tr><tr><td>GET http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a</td><td>500</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/56</a></td></tr><tr><td>GET http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/57</a></td></tr></tbody></table></div><p><a href="models/immich/20261109-170339-6f9307/database_failure_no_phantom_album_and_recovery/behavior.sysml">SysML 模型</a> · <a href="models/immich/20261109-170339-6f9307/database_failure_no_phantom_album_and_recovery/behavior.json">模型 JSON</a> · <a href="tests/test_immich_live.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/60&quot;,
+  &quot;database_evidence_scope&quot;: &quot;见原始旁证&quot;,
+  &quot;facts&quot;: {
+    &quot;album_id&quot;: &quot;87392bd2-55b4-482c-9dd0-f77a51307f2a&quot;
+  },
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/53&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;fault_injection&quot;,
+        &quot;time&quot;: 1794215162.653174,
+        &quot;dependency&quot;: &quot;PostgreSQL&quot;,
+        &quot;action&quot;: &quot;stop owned database container&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/55&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;recovery&quot;,
+        &quot;time&quot;: 1794215162.742219,
+        &quot;dependency&quot;: &quot;PostgreSQL&quot;,
+        &quot;action&quot;: &quot;start same database with preserved volume&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/58&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215164.829618,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+        &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 1, \&quot;vectors\&quot; : 1}&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/59&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;state_snapshot&quot;,
+        &quot;time&quot;: 1794215164.8301282,
+        &quot;label&quot;: &quot;after_database_recovery&quot;,
+        &quot;value&quot;: {
+          &quot;assets&quot;: 1,
+          &quot;albums&quot;: 1,
+          &quot;vectors&quot;: 1
+        }
+      }
+    }
+  ]
+}</pre></details><details class="case" data-model-source="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018"><summary>本轮 behavior：重启后资产与相册保留</summary><p class="reading-note">场景 ID：<code>restart_preserves_asset_album</code>；来源：evidence/immich/20261109-170339-6f9307</p><p><a href="models/immich-restart_preserves_asset_album-20261109-170339-6f9307-p1.html">打开完整行为图</a></p><iframe data-source-sha256="7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018" loading="lazy" title="restart_preserves_asset_album" src="models/immich-restart_preserves_asset_album-20261109-170339-6f9307-p1.html"></iframe><div class="table"><table><thead><tr><th>HTTP 请求</th><th>响应码</th><th>原始事件位置</th></tr></thead><tbody><tr><td>GET http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a</td><td>200</td><td><a href="evidence/immich/20261109-170339-6f9307/events.json">/62</a></td></tr></tbody></table></div><p><a href="models/immich/20261109-170339-6f9307/restart_preserves_asset_album/behavior.sysml">SysML 模型</a> · <a href="models/immich/20261109-170339-6f9307/restart_preserves_asset_album/behavior.json">模型 JSON</a> · <a href="tests/test_immich_live.py">实际测试代码</a></p><p>执行时测试 SHA256：<code>85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d</code></p><pre>{
+  &quot;verification_pointer&quot;: &quot;/66&quot;,
+  &quot;database_evidence_scope&quot;: &quot;见原始旁证&quot;,
+  &quot;facts&quot;: {},
+  &quot;database_fault_recovery&quot;: [
+    {
+      &quot;pointer&quot;: &quot;/61&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;restart&quot;,
+        &quot;time&quot;: 1794215165.0221179,
+        &quot;component&quot;: &quot;original Immich server&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/63&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215168.151846,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT count(*) FROM album_asset WHERE \&quot;albumId\&quot;=&#x27;87392bd2-55b4-482c-9dd0-f77a51307f2a&#x27; AND \&quot;assetId\&quot;=&#x27;0aad5211-8084-4db6-9add-dab384e3f4d1&#x27;;&quot;,
+        &quot;result&quot;: &quot;1&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/64&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;database_read&quot;,
+        &quot;time&quot;: 1794215168.179445,
+        &quot;engine&quot;: &quot;PostgreSQL14+VectorChord&quot;,
+        &quot;query&quot;: &quot;SELECT json_build_object(&#x27;assets&#x27;,(SELECT count(*) FROM asset),&#x27;albums&#x27;,(SELECT count(*) FROM album),&#x27;vectors&#x27;,(SELECT count(*) FROM smart_search));&quot;,
+        &quot;result&quot;: &quot;{\&quot;assets\&quot; : 1, \&quot;albums\&quot; : 1, \&quot;vectors\&quot; : 1}&quot;
+      }
+    },
+    {
+      &quot;pointer&quot;: &quot;/65&quot;,
+      &quot;event&quot;: {
+        &quot;kind&quot;: &quot;state_snapshot&quot;,
+        &quot;time&quot;: 1794215168.179751,
+        &quot;label&quot;: &quot;after_app_restart&quot;,
+        &quot;value&quot;: {
+          &quot;assets&quot;: 1,
+          &quot;albums&quot;: 1,
+          &quot;vectors&quot;: 1
+        }
+      }
+    }
+  ]
+}</pre></details></section><nav class="pager" aria-label="翻页"><a rel="prev" href="report-wrenai.html">上一页：WrenAI</a><span class="page-count">12 / 14</span><a class="next" rel="next" href="report-findings.html">下一页：问题与未验收部分</a></nav><nav class="page-numbers" aria-label="按页码跳转"><a href="report.html" aria-label="第 1 页：概览与取舍">1</a><a href="report-statistics.html" aria-label="第 2 页：规模与接口统计">2</a><a href="report-petclinic.html" aria-label="第 3 页：Spring Petclinic Microservices">3</a><a href="report-quarkus.html" aria-label="第 4 页：Quarkus Super Heroes">4</a><a href="report-banking.html" aria-label="第 5 页：Online Banking">5</a><a href="report-eshop.html" aria-label="第 6 页：eShop">6</a><a href="report-otel.html" aria-label="第 7 页：Astronomy Shop">7</a><a href="report-aks-store.html" aria-label="第 8 页：AKS Store">8</a><a href="report-onyx.html" aria-label="第 9 页：Onyx">9</a><a href="report-weknora.html" aria-label="第 10 页：WeKnora">10</a><a href="report-wrenai.html" aria-label="第 11 页：WrenAI">11</a><a href="report-immich.html" aria-label="第 12 页：Immich" aria-current="page">12</a><a href="report-findings.html" aria-label="第 13 页：问题与未验收部分">13</a><a href="report-reproduce.html" aria-label="第 14 页：清理与复现">14</a></nav><footer>实测截至 2026-11-09。排版更新：2026-11-09 19:56 CST。结论仅适用于记录中的版本和场景。</footer></main></div></body></html>

@@ -1,0 +1,2198 @@
+[
+  {
+    "system": "smartfix",
+    "case": "missing_diagnostic_model",
+    "model": "models/smartfix/missing_diagnostic_model/behavior.json",
+    "sysml": "models/smartfix/missing_diagnostic_model/behavior.sysml",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "evidence_sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "test_sha256_at_run": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+    "verification_pointer": "/3",
+    "facts": {
+      "original_source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/smartfix/fixed-failure-events.json",
+      "original_pointer": "/0"
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:45707/llm/generate",
+        "status": 503,
+        "evidence_pointer": "/2",
+        "request_sha256": "37aa5283ea6877b9fe758448deffecca2dfd2d8a008cabbbbcd5c1232121d7e7",
+        "response_sha256": "93b49f07caf64c8417d966f7700c0b6151960a23e57ddb901e8eb87bcf8ef791",
+        "start": 1794206452.033481,
+        "end": 1794206452.070942
+      }
+    ],
+    "states": [],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "smartfix",
+    "case": "missing_safety_model",
+    "model": "models/smartfix/missing_safety_model/behavior.json",
+    "sysml": "models/smartfix/missing_safety_model/behavior.sysml",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "evidence_sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "test_sha256_at_run": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+    "verification_pointer": "/5",
+    "facts": {
+      "original_source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/smartfix/fixed-failure-events.json",
+      "original_pointer": "/2"
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:45703/safety/evaluate",
+        "status": 503,
+        "evidence_pointer": "/4",
+        "request_sha256": "e3824950a95d575bde5f610381df0d725037f3cb7c3055efd6e8876735f385f3",
+        "response_sha256": "554fbd763b97a3d63f20e1b452d19e1df6bce8493f338e00bad5b66bff274a5f",
+        "start": 1794206452.0714,
+        "end": 1794206452.094424
+      }
+    ],
+    "states": [],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "smartfix",
+    "case": "safety_model_restored",
+    "model": "models/smartfix/safety_model_restored/behavior.json",
+    "sysml": "models/smartfix/safety_model_restored/behavior.sysml",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "evidence_sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "test_sha256_at_run": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+    "verification_pointer": "/7",
+    "facts": {
+      "assertion": "original real llama-guard3:1b returned evaluation; no default verdict"
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:45703/safety/evaluate",
+        "status": 200,
+        "evidence_pointer": "/6",
+        "request_sha256": "e3824950a95d575bde5f610381df0d725037f3cb7c3055efd6e8876735f385f3",
+        "response_sha256": "9429a5e0024da6a91058619bc667a0e8672ed94c35ae8f2fbfaa4faca3857799",
+        "start": 1794206453.6586728,
+        "end": 1794206455.076565
+      }
+    ],
+    "states": [],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "smartfix",
+    "case": "provider_truncation",
+    "model": "models/smartfix/provider_truncation/behavior.json",
+    "sysml": "models/smartfix/provider_truncation/behavior.sysml",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "evidence_sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "test_sha256_at_run": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+    "verification_pointer": "/9",
+    "facts": {
+      "original_source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/smartfix/truncation-baseline-events.json",
+      "original_pointer": "/0"
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:11435/api/generate",
+        "status": 200,
+        "evidence_pointer": "/8",
+        "request_sha256": "4918c2192f200e8a8aa405eb9e122262f7c7e121e3f817211b1f47a8d0d04534",
+        "response_sha256": "8d53c6a4abdc0f0e0fb259cbd61ebcdd04606f58e7179980e6c7c21b490e4d58",
+        "start": 1794206455.077385,
+        "end": 1794206459.028068
+      }
+    ],
+    "states": [],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "smartfix",
+    "case": "unsupported_upload_no_state_change",
+    "model": "models/smartfix/unsupported_upload_no_state_change/behavior.json",
+    "sysml": "models/smartfix/unsupported_upload_no_state_change/behavior.sysml",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "evidence_sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "test_sha256_at_run": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+    "verification_pointer": "/13",
+    "facts": {
+      "state_labels": [
+        "upload_before",
+        "invalid_extension_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:45701/documents/upload",
+        "status": 400,
+        "evidence_pointer": "/11",
+        "request_sha256": "fabab0f1274d4f4304ec231c24ee0705c77049a3ae38e57a2eed1a2b6ea7ee30",
+        "response_sha256": "8beafc860c731d7de7384823d4008d3a637f24bff874aa8432b82b425e4c6f99",
+        "start": 1794206460.449383,
+        "end": 1794206460.451606
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/10",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "upload_before",
+          "time": 1794206460.448989,
+          "value": {
+            "sqlite_documents": [],
+            "sqlite_chunks": [],
+            "chroma": {
+              "count": 0,
+              "ids": [],
+              "metadata": []
+            }
+          }
+        }
+      },
+      {
+        "pointer": "/12",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "invalid_extension_after",
+          "time": 1794206460.706881,
+          "value": {
+            "sqlite_documents": [],
+            "sqlite_chunks": [],
+            "chroma": {
+              "count": 0,
+              "ids": [],
+              "metadata": []
+            }
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "smartfix",
+    "case": "embedding_outage_retains_error_record",
+    "model": "models/smartfix/embedding_outage_retains_error_record/behavior.json",
+    "sysml": "models/smartfix/embedding_outage_retains_error_record/behavior.sysml",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "evidence_sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "test_sha256_at_run": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+    "verification_pointer": "/17",
+    "facts": {
+      "state_labels": [
+        "upload_before",
+        "provider_failure_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:45701/documents/upload",
+        "status": 500,
+        "evidence_pointer": "/15",
+        "request_sha256": "8291b5df73fc60c60187cac9f1d013ccef50892280fe0c6cb0163cfafd8a3893",
+        "response_sha256": "b38c40fb5e00a2b8df9afcab27f6745fb8e3949aea26b53a0f4e5c0379573161",
+        "start": 1794206460.930271,
+        "end": 1794206460.965098
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/10",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "upload_before",
+          "time": 1794206460.448989,
+          "value": {
+            "sqlite_documents": [],
+            "sqlite_chunks": [],
+            "chroma": {
+              "count": 0,
+              "ids": [],
+              "metadata": []
+            }
+          }
+        }
+      },
+      {
+        "pointer": "/16",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "provider_failure_after",
+          "time": 1794206461.230806,
+          "value": {
+            "sqlite_documents": [
+              {
+                "id": "6ed9e9b1-6b90-422a-b81f-fc5d42d382b2",
+                "filename": "recovery.txt",
+                "file_type": ".txt",
+                "file_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt",
+                "status": "error",
+                "extracted_text_length": null,
+                "chunk_count": 0,
+                "error_message": "Ollama embedding failed: ConnectError",
+                "created_at": "2026-11-09T06:41:00.933398+00:00",
+                "processed_at": null
+              }
+            ],
+            "sqlite_chunks": [],
+            "chroma": {
+              "count": 0,
+              "ids": [],
+              "metadata": []
+            }
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "smartfix",
+    "case": "embedding_restored_new_document",
+    "model": "models/smartfix/embedding_restored_new_document/behavior.json",
+    "sysml": "models/smartfix/embedding_restored_new_document/behavior.sysml",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "evidence_sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "test_sha256_at_run": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+    "verification_pointer": "/22",
+    "facts": {
+      "state_labels": [
+        "provider_failure_after",
+        "provider_recovered_after"
+      ],
+      "finding": "retry creates a second document; old error record persists, not idempotent"
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:45701/documents/upload",
+        "status": 200,
+        "evidence_pointer": "/19",
+        "request_sha256": "8291b5df73fc60c60187cac9f1d013ccef50892280fe0c6cb0163cfafd8a3893",
+        "response_sha256": "2053e328fbab3a54d7c96c4ced9851c267af92faa56ffef98b3f773fdfeac387",
+        "start": 1794206461.345334,
+        "end": 1794206461.640893
+      },
+      {
+        "id": "request_2",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:45701/documents/8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+        "status": 200,
+        "evidence_pointer": "/21",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "2053e328fbab3a54d7c96c4ced9851c267af92faa56ffef98b3f773fdfeac387",
+        "start": 1794206461.9010198,
+        "end": 1794206461.902671
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/16",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "provider_failure_after",
+          "time": 1794206461.230806,
+          "value": {
+            "sqlite_documents": [
+              {
+                "id": "6ed9e9b1-6b90-422a-b81f-fc5d42d382b2",
+                "filename": "recovery.txt",
+                "file_type": ".txt",
+                "file_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt",
+                "status": "error",
+                "extracted_text_length": null,
+                "chunk_count": 0,
+                "error_message": "Ollama embedding failed: ConnectError",
+                "created_at": "2026-11-09T06:41:00.933398+00:00",
+                "processed_at": null
+              }
+            ],
+            "sqlite_chunks": [],
+            "chroma": {
+              "count": 0,
+              "ids": [],
+              "metadata": []
+            }
+          }
+        }
+      },
+      {
+        "pointer": "/20",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "provider_recovered_after",
+          "time": 1794206461.900627,
+          "value": {
+            "sqlite_documents": [
+              {
+                "id": "6ed9e9b1-6b90-422a-b81f-fc5d42d382b2",
+                "filename": "recovery.txt",
+                "file_type": ".txt",
+                "file_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt",
+                "status": "error",
+                "extracted_text_length": null,
+                "chunk_count": 0,
+                "error_message": "Ollama embedding failed: ConnectError",
+                "created_at": "2026-11-09T06:41:00.933398+00:00",
+                "processed_at": null
+              },
+              {
+                "id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+                "filename": "recovery.txt",
+                "file_type": ".txt",
+                "file_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt",
+                "status": "processed",
+                "extracted_text_length": 111,
+                "chunk_count": 1,
+                "error_message": null,
+                "created_at": "2026-11-09T06:41:01.346631+00:00",
+                "processed_at": null
+              }
+            ],
+            "sqlite_chunks": [
+              {
+                "id": "abcc83d2-92ed-4964-abb1-1468dc3271d5",
+                "document_id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+                "chunk_index": 0,
+                "text": "Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.",
+                "char_start": 0,
+                "char_end": 111,
+                "embedding_model": "nomic-embed-text",
+                "embedding_dimensions": 768,
+                "vector_id": "vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0",
+                "created_at": "2026-11-09T06:41:01.639228+00:00"
+              }
+            ],
+            "chroma": {
+              "count": 1,
+              "ids": [
+                "vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0"
+              ],
+              "metadata": [
+                {
+                  "document_id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+                  "filename": "recovery.txt",
+                  "chunk_index": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "smartfix",
+    "case": "rag_restart_persists_and_retrieves",
+    "model": "models/smartfix/rag_restart_persists_and_retrieves/behavior.json",
+    "sysml": "models/smartfix/rag_restart_persists_and_retrieves/behavior.sysml",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "evidence_sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "test_sha256_at_run": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+    "verification_pointer": "/25",
+    "facts": {
+      "state_labels": [
+        "provider_recovered_after",
+        "rag_restart_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:45701/rag/retrieve",
+        "status": 200,
+        "evidence_pointer": "/24",
+        "request_sha256": "2aaed4e9cdd8cef40a353b9e4a6f7e31b756f7600f9095f43189b716d7353f62",
+        "response_sha256": "1d872f7ace60bfa133832f36ab6d0e611e5d60808474fc6e7640840fc6f54017",
+        "start": 1794206463.748945,
+        "end": 1794206463.7929962
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/20",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "provider_recovered_after",
+          "time": 1794206461.900627,
+          "value": {
+            "sqlite_documents": [
+              {
+                "id": "6ed9e9b1-6b90-422a-b81f-fc5d42d382b2",
+                "filename": "recovery.txt",
+                "file_type": ".txt",
+                "file_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt",
+                "status": "error",
+                "extracted_text_length": null,
+                "chunk_count": 0,
+                "error_message": "Ollama embedding failed: ConnectError",
+                "created_at": "2026-11-09T06:41:00.933398+00:00",
+                "processed_at": null
+              },
+              {
+                "id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+                "filename": "recovery.txt",
+                "file_type": ".txt",
+                "file_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt",
+                "status": "processed",
+                "extracted_text_length": 111,
+                "chunk_count": 1,
+                "error_message": null,
+                "created_at": "2026-11-09T06:41:01.346631+00:00",
+                "processed_at": null
+              }
+            ],
+            "sqlite_chunks": [
+              {
+                "id": "abcc83d2-92ed-4964-abb1-1468dc3271d5",
+                "document_id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+                "chunk_index": 0,
+                "text": "Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.",
+                "char_start": 0,
+                "char_end": 111,
+                "embedding_model": "nomic-embed-text",
+                "embedding_dimensions": 768,
+                "vector_id": "vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0",
+                "created_at": "2026-11-09T06:41:01.639228+00:00"
+              }
+            ],
+            "chroma": {
+              "count": 1,
+              "ids": [
+                "vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0"
+              ],
+              "metadata": [
+                {
+                  "document_id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+                  "filename": "recovery.txt",
+                  "chunk_index": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "pointer": "/23",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "rag_restart_after",
+          "time": 1794206463.748539,
+          "value": {
+            "sqlite_documents": [
+              {
+                "id": "6ed9e9b1-6b90-422a-b81f-fc5d42d382b2",
+                "filename": "recovery.txt",
+                "file_type": ".txt",
+                "file_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt",
+                "status": "error",
+                "extracted_text_length": null,
+                "chunk_count": 0,
+                "error_message": "Ollama embedding failed: ConnectError",
+                "created_at": "2026-11-09T06:41:00.933398+00:00",
+                "processed_at": null
+              },
+              {
+                "id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+                "filename": "recovery.txt",
+                "file_type": ".txt",
+                "file_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt",
+                "status": "processed",
+                "extracted_text_length": 111,
+                "chunk_count": 1,
+                "error_message": null,
+                "created_at": "2026-11-09T06:41:01.346631+00:00",
+                "processed_at": null
+              }
+            ],
+            "sqlite_chunks": [
+              {
+                "id": "abcc83d2-92ed-4964-abb1-1468dc3271d5",
+                "document_id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b",
+                "chunk_index": 0,
+                "text": "Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.",
+                "char_start": 0,
+                "char_end": 111,
+                "embedding_model": "nomic-embed-text",
+                "embedding_dimensions": 768,
+                "vector_id": "vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0",
+                "created_at": "2026-11-09T06:41:01.639228+00:00"
+              }
+            ],
+            "chroma": {
+              "count": 1,
+              "ids": [
+                "vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0"
+              ],
+              "metadata": [
+                {
+                  "chunk_index": 0,
+                  "filename": "recovery.txt",
+                  "document_id": "8e29f7a4-5d9a-4534-978a-1e9c1c572e5b"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "create_repository",
+    "model": "models/gitea/create_repository/behavior.json",
+    "sysml": "models/gitea/create_repository/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/4",
+    "facts": {
+      "state_labels": [
+        "repository_before",
+        "repository_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/user/repos",
+        "status": 201,
+        "evidence_pointer": "/2",
+        "request_sha256": "50a9ce2722ea23af4e6f16d0e323970275e9dec780b7663ac338876004d52055",
+        "response_sha256": "f5dfe1f2de8002d26fe568c460756e1a6b3b2a0506f942c6633e26c5eabfccc1",
+        "start": 1794206700.217032,
+        "end": 1794206703.000004
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/1",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "repository_before",
+          "time": 1794206700.2167318,
+          "value": {
+            "repository": [],
+            "issue": [],
+            "comment": [],
+            "label": [],
+            "issue_label": [],
+            "issue_index": []
+          }
+        }
+      },
+      {
+        "pointer": "/3",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "repository_after",
+          "time": 1794206703.001057,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 0,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [],
+            "comment": [],
+            "label": [],
+            "issue_label": [],
+            "issue_index": []
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "duplicate_repository_no_change",
+    "model": "models/gitea/duplicate_repository_no_change/behavior.json",
+    "sysml": "models/gitea/duplicate_repository_no_change/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/8",
+    "facts": {
+      "state_labels": [
+        "duplicate_repository_before",
+        "duplicate_repository_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/user/repos",
+        "status": 409,
+        "evidence_pointer": "/6",
+        "request_sha256": "45288880a8c8bcb4c031ed2805997eec3aba355f2da34f587f241c28d5c0b8a6",
+        "response_sha256": "a6f02aed08a22a9fc6ddd1d298f70d111a337c25f6131afc468fa4d784e9ca1c",
+        "start": 1794206703.001964,
+        "end": 1794206703.011523
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/5",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "duplicate_repository_before",
+          "time": 1794206703.001895,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 0,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [],
+            "comment": [],
+            "label": [],
+            "issue_label": [],
+            "issue_index": []
+          }
+        }
+      },
+      {
+        "pointer": "/7",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "duplicate_repository_after",
+          "time": 1794206703.012397,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 0,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [],
+            "comment": [],
+            "label": [],
+            "issue_label": [],
+            "issue_index": []
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "create_issue",
+    "model": "models/gitea/create_issue/behavior.json",
+    "sysml": "models/gitea/create_issue/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/12",
+    "facts": {
+      "state_labels": [
+        "issue_before",
+        "issue_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues",
+        "status": 201,
+        "evidence_pointer": "/10",
+        "request_sha256": "303f51bc9136e7e9abf12839204ef752ce374141edd0bfe8a06a3069b1eb11c5",
+        "response_sha256": "40fc49b01d9ea1dd8852c68e11148ee969da9b4eddb1802a8a116c510a532440",
+        "start": 1794206703.0132852,
+        "end": 1794206703.0259311
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/9",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "issue_before",
+          "time": 1794206703.013216,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 0,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [],
+            "comment": [],
+            "label": [],
+            "issue_label": [],
+            "issue_index": []
+          }
+        }
+      },
+      {
+        "pointer": "/11",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "issue_after",
+          "time": 1794206703.026936,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 0
+              }
+            ],
+            "comment": [],
+            "label": [],
+            "issue_label": [],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "create_comment",
+    "model": "models/gitea/create_comment/behavior.json",
+    "sysml": "models/gitea/create_comment/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/16",
+    "facts": {
+      "state_labels": [
+        "comment_before",
+        "comment_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/comments",
+        "status": 201,
+        "evidence_pointer": "/14",
+        "request_sha256": "1641b4bcc34870bd8a65551f497427ed4e08780f03d4e44dea329512bdae532b",
+        "response_sha256": "a08962836960d96e60a4ab057ef0b789c562728a42db7d87ae5ac02e6950038a",
+        "start": 1794206703.0278752,
+        "end": 1794206703.038869
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/13",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "comment_before",
+          "time": 1794206703.0277781,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 0
+              }
+            ],
+            "comment": [],
+            "label": [],
+            "issue_label": [],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pointer": "/15",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "comment_after",
+          "time": 1794206703.039742,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              }
+            ],
+            "label": [],
+            "issue_label": [],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "associate_issue_label",
+    "model": "models/gitea/associate_issue_label/behavior.json",
+    "sysml": "models/gitea/associate_issue_label/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/21",
+    "facts": {
+      "state_labels": [
+        "label_before",
+        "label_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/labels",
+        "status": 201,
+        "evidence_pointer": "/18",
+        "request_sha256": "b913480041d4404682bdeb784c093e5d955a572f94e05ada5e22175693062eb4",
+        "response_sha256": "c91b714c2b7e052d9e964345f2e7a77bce963d09e587b8690b157efa1979bfed",
+        "start": 1794206703.040684,
+        "end": 1794206703.0509188
+      },
+      {
+        "id": "request_2",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/labels",
+        "status": 200,
+        "evidence_pointer": "/19",
+        "request_sha256": "8a0f87097151547f468fc8db0cc3ae6b6161e053d3a9dfa6d4db253a244663f8",
+        "response_sha256": "eac240ff1b86a63a1e4fc852c44910b0a3ad683a02893390ea0eae18931e5e69",
+        "start": 1794206703.0510552,
+        "end": 1794206703.061172
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/17",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "label_before",
+          "time": 1794206703.040591,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              }
+            ],
+            "label": [],
+            "issue_label": [],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pointer": "/20",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "label_after",
+          "time": 1794206703.062044,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "invalid_issue_no_change",
+    "model": "models/gitea/invalid_issue_no_change/behavior.json",
+    "sysml": "models/gitea/invalid_issue_no_change/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/25",
+    "facts": {
+      "state_labels": [
+        "invalid_before",
+        "invalid_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues",
+        "status": 422,
+        "evidence_pointer": "/23",
+        "request_sha256": "b3d048a13e9ce1c199cf4e101e0b3d582f3d43b2f2634b32ca195caaf8ebbfa3",
+        "response_sha256": "850d74322ff1b324e7e7b011025877bdd9476b48f403741f618a54dcd1b4d905",
+        "start": 1794206703.062996,
+        "end": 1794206703.072224
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/22",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "invalid_before",
+          "time": 1794206703.062896,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pointer": "/24",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "invalid_after",
+          "time": 1794206703.073,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "unauthorized_issue_no_change",
+    "model": "models/gitea/unauthorized_issue_no_change/behavior.json",
+    "sysml": "models/gitea/unauthorized_issue_no_change/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/29",
+    "facts": {
+      "state_labels": [
+        "unauthorized_before",
+        "unauthorized_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues",
+        "status": 401,
+        "evidence_pointer": "/27",
+        "request_sha256": "eaf0eb2cf93ce4e24a801f2334c79f34da359174b7c2d2f4ffce5f63a6fd636b",
+        "response_sha256": "bf979102dcd3748ebf018da0a99788527bcf0ebbcd914096a7b2869ca832bae9",
+        "start": 1794206703.07393,
+        "end": 1794206703.0751019
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/26",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "unauthorized_before",
+          "time": 1794206703.0738251,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pointer": "/28",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "unauthorized_after",
+          "time": 1794206703.075892,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "database_lock_failure_no_partial_write",
+    "model": "models/gitea/database_lock_failure_no_partial_write/behavior.json",
+    "sysml": "models/gitea/database_lock_failure_no_partial_write/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/35",
+    "facts": {
+      "state_labels": [
+        "locked_before",
+        "locked_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues",
+        "status": 500,
+        "evidence_pointer": "/32",
+        "request_sha256": "87796733cb9c4612b5bc7269f631edeec52a44f269c47010247d84e1130596fb",
+        "response_sha256": "0b0399f15ee8f212d4c93c9bf2668bc9ac494da16bf341fcdd320b2ecb99b548",
+        "start": 1794206703.0769868,
+        "end": 1794206703.63785
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/30",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "locked_before",
+          "time": 1794206703.076708,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pointer": "/33",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "locked_after",
+          "time": 1794206703.640298,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "database_lock_recovery",
+    "model": "models/gitea/database_lock_recovery/behavior.json",
+    "sysml": "models/gitea/database_lock_recovery/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/39",
+    "facts": {
+      "state_labels": [
+        "retry_before",
+        "retry_after"
+      ],
+      "limit": "one failed attempt then one successful retry; does not establish general request idempotency"
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "POST",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues",
+        "status": 201,
+        "evidence_pointer": "/37",
+        "request_sha256": "87796733cb9c4612b5bc7269f631edeec52a44f269c47010247d84e1130596fb",
+        "response_sha256": "8d38159225e65bf461f3de5fec6cf54a99bcf2cb625b8e01e42398abab31583d",
+        "start": 1794206703.648931,
+        "end": 1794206703.669476
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/36",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "retry_before",
+          "time": 1794206703.6477509,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pointer": "/38",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "retry_after",
+          "time": 1794206703.670955,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 2,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              },
+              {
+                "id": 2,
+                "repo_id": 1,
+                "index": 2,
+                "title": "Recovered after real SQLite write lock",
+                "content": "Exactly one successful write after lock release",
+                "is_closed": 0,
+                "num_comments": 0
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "close_issue_updates_related_counts",
+    "model": "models/gitea/close_issue_updates_related_counts/behavior.json",
+    "sysml": "models/gitea/close_issue_updates_related_counts/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/43",
+    "facts": {
+      "state_labels": [
+        "close_before",
+        "close_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "PATCH",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1",
+        "status": 201,
+        "evidence_pointer": "/41",
+        "request_sha256": "ab454a149fe1cc5678c153886b65372176ee96740f175eb7893c4a152bfdaeaa",
+        "response_sha256": "4264d1c0e4c00ed55b23438fd5721b51de051fb42ae677b603e041c60069d3f0",
+        "start": 1794206703.672697,
+        "end": 1794206703.6871219
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/40",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "close_before",
+          "time": 1794206703.6724632,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 2,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 0,
+                "num_comments": 1
+              },
+              {
+                "id": 2,
+                "repo_id": 1,
+                "index": 2,
+                "title": "Recovered after real SQLite write lock",
+                "content": "Exactly one successful write after lock release",
+                "is_closed": 0,
+                "num_comments": 0
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 0
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pointer": "/42",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "close_after",
+          "time": 1794206703.688425,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 2,
+                "num_closed_issues": 1
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 1,
+                "num_comments": 1
+              },
+              {
+                "id": 2,
+                "repo_id": 1,
+                "index": 2,
+                "title": "Recovered after real SQLite write lock",
+                "content": "Exactly one successful write after lock release",
+                "is_closed": 0,
+                "num_comments": 0
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              },
+              {
+                "id": 3,
+                "type": 2,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": ""
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 1
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  },
+  {
+    "system": "gitea",
+    "case": "restart_persists_issue_comment_label",
+    "model": "models/gitea/restart_persists_issue_comment_label/behavior.json",
+    "sysml": "models/gitea/restart_persists_issue_comment_label/behavior.sysml",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "evidence_sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "test_sha256_at_run": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+    "verification_pointer": "/47",
+    "facts": {
+      "state_labels": [
+        "close_after",
+        "restart_after"
+      ]
+    },
+    "steps": [
+      {
+        "id": "request_1",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1",
+        "status": 200,
+        "evidence_pointer": "/45",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "4264d1c0e4c00ed55b23438fd5721b51de051fb42ae677b603e041c60069d3f0",
+        "start": 1794206704.829623,
+        "end": 1794206704.8536232
+      },
+      {
+        "id": "request_2",
+        "method": "GET",
+        "endpoint": "http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/comments",
+        "status": 200,
+        "evidence_pointer": "/46",
+        "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "response_sha256": "a660e06e4d67722ae5a6c15f308e3e148885f054abad967ada4a81490f6e5452",
+        "start": 1794206704.85432,
+        "end": 1794206704.8686998
+      }
+    ],
+    "states": [
+      {
+        "pointer": "/42",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "close_after",
+          "time": 1794206703.688425,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 2,
+                "num_closed_issues": 1
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 1,
+                "num_comments": 1
+              },
+              {
+                "id": 2,
+                "repo_id": 1,
+                "index": 2,
+                "title": "Recovered after real SQLite write lock",
+                "content": "Exactly one successful write after lock release",
+                "is_closed": 0,
+                "num_comments": 0
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              },
+              {
+                "id": 3,
+                "type": 2,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": ""
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 1
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 2
+              }
+            ]
+          }
+        }
+      },
+      {
+        "pointer": "/44",
+        "snapshot": {
+          "kind": "state_snapshot",
+          "label": "restart_after",
+          "time": 1794206704.828786,
+          "value": {
+            "repository": [
+              {
+                "id": 1,
+                "owner_id": 1,
+                "name": "database-recovery",
+                "num_issues": 2,
+                "num_closed_issues": 1
+              }
+            ],
+            "issue": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "index": 1,
+                "title": "Persistent issue",
+                "content": "Acceptance payload",
+                "is_closed": 1,
+                "num_comments": 1
+              },
+              {
+                "id": 2,
+                "repo_id": 1,
+                "index": 2,
+                "title": "Recovered after real SQLite write lock",
+                "content": "Exactly one successful write after lock release",
+                "is_closed": 0,
+                "num_comments": 0
+              }
+            ],
+            "comment": [
+              {
+                "id": 1,
+                "type": 0,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "Independent database witness"
+              },
+              {
+                "id": 2,
+                "type": 7,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": "1"
+              },
+              {
+                "id": 3,
+                "type": 2,
+                "poster_id": 1,
+                "issue_id": 1,
+                "content": ""
+              }
+            ],
+            "label": [
+              {
+                "id": 1,
+                "repo_id": 1,
+                "name": "recovery",
+                "color": "#0066cc",
+                "num_issues": 1,
+                "num_closed_issues": 1
+              }
+            ],
+            "issue_label": [
+              {
+                "id": 1,
+                "issue_id": 1,
+                "label_id": 1
+              }
+            ],
+            "issue_index": [
+              {
+                "group_id": 1,
+                "max_index": 2
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "scope": "observed serial HTTP only; state snapshots independently observed; no invented internal branch/transaction"
+  }
+]

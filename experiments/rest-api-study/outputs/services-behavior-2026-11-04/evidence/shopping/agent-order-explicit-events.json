@@ -1,0 +1,111 @@
+[
+  {
+    "kind": "http",
+    "time": 1793782620.097888,
+    "seconds": 0.01827406883239746,
+    "method": "GET",
+    "url": "http://127.0.0.1:45420/api/v1/products/1",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": 1,
+      "name": "Wireless Gaming Mouse",
+      "price": 59.99,
+      "category": "Mice",
+      "stock": 150,
+      "sku": "WGM-RGB-001",
+      "rating": 4.6,
+      "popularity": 1500,
+      "tags": [
+        "gaming",
+        "wireless",
+        "rgb"
+      ],
+      "warehouseCountry": "China"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1793782642.08059,
+    "seconds": 21.982140064239502,
+    "method": "GET",
+    "url": "http://127.0.0.1:45500/api/v1/agent?conversationId=a79bf91d-7ec8-4406-b034-e267226cef81&userInput=Please+call+createOrder+exactly+once+with+this+data%2C+then+return+its+orderId%3A+%7B%22customerName%22%3A+%22Research+Agent%22%2C+%22customerEmail%22%3A+%22agent-8c5e424b%40example.com%22%2C+%22items%22%3A+%5B%7B%22productId%22%3A+1%2C+%22productName%22%3A+%22Wireless+Gaming+Mouse%22%2C+%22quantity%22%3A+1%2C+%22unitPrice%22%3A+59.99%7D%5D%7D",
+    "status": 200,
+    "request": null,
+    "response": "The order has been successfully created. Here is the order details:\n\n- **Order ID**: `bf25a685-5aeb-455b-a83a-a38848316e79`\n- **Order Number**: `ORD-20261104-0002`\n- **Customer Name**: Research Agent\n- **Customer Email**: agent-8c5e424b@example.com\n- **Status**: CREATED\n- **Total Value**: $59.99\n- **Items**: \n  - Wireless Gaming Mouse (1 unit at $59.99)\n\nLet me know if you need any further assistance!"
+  },
+  {
+    "kind": "http",
+    "time": 1793782642.0959208,
+    "seconds": 0.01499795913696289,
+    "method": "GET",
+    "url": "http://127.0.0.1:45430/api/v1/orders",
+    "status": 200,
+    "request": null,
+    "response": [
+      {
+        "orderId": "f5fbad5e-ce92-4931-b14e-7eb169c55614",
+        "orderNumber": "ORD-20261104-0001",
+        "orderDate": "2026-11-04T16:28:57.972404",
+        "customerName": "Research Verification",
+        "customerEmail": "research@example.com",
+        "status": "CANCELLED",
+        "totalValue": 119.98,
+        "items": [
+          {
+            "productId": 1,
+            "productName": "Wireless Gaming Mouse",
+            "quantity": 2,
+            "unitPrice": 59.99
+          }
+        ],
+        "createdAt": "2026-11-04T16:28:57.972404",
+        "updatedAt": "2026-11-04T16:28:57.993745"
+      },
+      {
+        "orderId": "bf25a685-5aeb-455b-a83a-a38848316e79",
+        "orderNumber": "ORD-20261104-0002",
+        "orderDate": "2026-11-04T16:57:11.405366",
+        "customerName": "Research Agent",
+        "customerEmail": "agent-8c5e424b@example.com",
+        "status": "CREATED",
+        "totalValue": 59.99,
+        "items": [
+          {
+            "productId": 1,
+            "productName": "Wireless Gaming Mouse",
+            "quantity": 1,
+            "unitPrice": 59.99
+          }
+        ],
+        "createdAt": "2026-11-04T16:57:11.405366",
+        "updatedAt": "2026-11-04T16:57:11.405366"
+      }
+    ]
+  },
+  {
+    "kind": "verified",
+    "case": "shopping_agent_order_readback",
+    "time": 1793782642.096289,
+    "facts": {
+      "conversationId": "a79bf91d-7ec8-4406-b034-e267226cef81",
+      "orderId": "bf25a685-5aeb-455b-a83a-a38848316e79",
+      "original_catalog": {
+        "id": 1,
+        "name": "Wireless Gaming Mouse",
+        "price": 59.99,
+        "category": "Mice",
+        "stock": 150,
+        "sku": "WGM-RGB-001",
+        "rating": 4.6,
+        "popularity": 1500,
+        "tags": [
+          "gaming",
+          "wireless",
+          "rgb"
+        ],
+        "warehouseCountry": "China"
+      }
+    }
+  }
+]

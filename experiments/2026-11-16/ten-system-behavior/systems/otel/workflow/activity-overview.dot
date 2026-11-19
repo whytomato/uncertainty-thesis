@@ -1,0 +1,27 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", nodesep=.22, ranksep=.45, fontname="PingFang SC"];
+node [fontname="PingFang SC",fontsize=12,color="#607887",style="filled",fillcolor="#f4f8fb"];
+edge [fontname="PingFang SC",fontsize=10,color="#54748a",arrowsize=.65,arrowhead=open];
+rankdir=LR;
+nodesep=.45;
+ranksep=.7;
+label="otel｜业务整体活动图（分层总览）";
+labelloc=t;
+initial [shape=circle,label="",width=.15,fillcolor="#203746"];
+merge [shape=diamond,label="",width=.16,height=.16];
+wait [shape=box,style="rounded,filled",width=3.7,height=.8,label="接收下一业务请求
+保留前次操作后的上下文"];
+choice [shape=diamond,width=2.3,height=.7,label="请求与当前状态"];
+initial -> merge;
+merge -> wait;
+wait -> choice;
+a0 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="添加一件商品\n4 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-add_one.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b4"];
+choice -> a0 [label="[对应请求及已验证状态]"];
+a0 -> merge;
+a1 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="结算并等待入账\n3 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-checkout.svg",target="_blank",tooltip="前置模型状态：b1, b5, b6"];
+choice -> a1 [label="[对应请求及已验证状态]"];
+a1 -> merge;
+a2 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="清空购物车\n3 个已验证状态分支\n点击展开操作细节",URL="../diagrams/activity-clear_cart.svg",target="_blank",tooltip="前置模型状态：b0, b1, b3"];
+choice -> a2 [label="[对应请求及已验证状态]"];
+a2 -> merge;
+}

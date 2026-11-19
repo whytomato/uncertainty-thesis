@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "smartfix_real_manual_embedding_retrieval",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/smartfix/rag-events.json",
+  "evidence_sha256": "1c8b107010c4532d4d01f2f395c5f5cdee438492d108dc89a36aea7f9cfc86bd",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45701/documents/upload",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "498a1d60dc0567038ad064ecf9d6c5cd64f5ba4fdddde09090e401bcdae25d9f",
+      "response_sha256": "dd37070254c8951daf282ed7dfafb2eb8c6660cfc21df84ffd3cce129f5505cb",
+      "start": 1793785303.596131,
+      "end": 1793785309.821055
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45701/documents",
+      "status": 200,
+      "evidence_pointer": "/1",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "58c94b452b475231050a7b410389182e319370c6231dc92dc1917a1829dc890c",
+      "start": 1793785309.821495,
+      "end": 1793785309.827614
+    },
+    {
+      "id": "request_3",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45701/rag/retrieve",
+      "status": 200,
+      "evidence_pointer": "/3",
+      "request_sha256": "22835cafa963dee731a256f645e6bc91ef0a9116b2b456002912710197fae72a",
+      "response_sha256": "738735e5e9191e46e9ab9caa8e28d44f1355795523b8a678a5a67f5a97dad348",
+      "start": 1793785309.8317509,
+      "end": 1793785309.862797
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

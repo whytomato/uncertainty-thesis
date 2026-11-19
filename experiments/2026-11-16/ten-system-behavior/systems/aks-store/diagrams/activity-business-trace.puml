@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title aks-store｜一次验证的操作记录
+start
+:提交状态值 99\n当前订单存在 = 否\n处理状态值 = 无;
+:提交状态值 99\n当前订单存在 = 否\n处理状态值 = 无;
+:提交订单并等待入库\n当前订单存在 = 是\n处理状态值 = 0;
+:提交订单并等待入库\n当前订单存在 = 是\n处理状态值 = 0;
+:设为处理中（1）\n当前订单存在 = 是\n处理状态值 = 1;
+:提交订单并等待入库\n当前订单存在 = 是\n处理状态值 = 0;
+:设为待处理（0）\n当前订单存在 = 是\n处理状态值 = 0;
+:查询待处理订单\n当前订单存在 = 是\n处理状态值 = 0;
+:设为完成（2）\n当前订单存在 = 是\n处理状态值 = 2;
+:设为完成（2）\n当前订单存在 = 是\n处理状态值 = 2;
+stop
+note right
+按顺序记录一次测试，重复动作来自测试输入。
+此图不是业务规定的流程；操作条件与结果见各操作活动图。
+end note
+@enduml

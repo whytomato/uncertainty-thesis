@@ -1,0 +1,764 @@
+{
+  "title": "REST API／微服务不确定性研究候选：累计调研（参照已校正）",
+  "date": "2026-10-08",
+  "scope": "工程资料中提取有证据的不确定性来源、影响和传播关系；SysML v2 为后续输出语言。",
+  "selection": "不限业务领域，以 REST API、AI／Agent、微服务及不确定性提取依据筛选；healthcare 与论文电商仅为参考案例，交叉覆盖优先但不要求三项同时具备。",
+  "candidates": [
+    {
+      "id": "uncermaster",
+      "repo": "uncermaster-example",
+      "name": "Zhang Man 论文配套电商（UncerMaster running example）",
+      "priority": "指定参照：论文电商",
+      "domain": "结算、支付、风控、订单确认、物流",
+      "protocol": "REST 入口＋gRPC＋Kafka；共享 PostgreSQL",
+      "license": "固定提交未发现 LICENSE 文件；公开可读不等于已确认再分发许可",
+      "reason": "论文第 5 节脚注 10 直接链接该仓库，已建立论文与源码对应关系。它与本地 healthcare 共同作为后续选库参照。",
+      "uncertainty": "汇率刷新／缓存／fallback 改变相同购物篮的报价；订单确认先保存再调用发货，存在部分执行与重试边界；物流记录可能缺少 trackingId；历史特征变化影响风控阈值决策。",
+      "boundary": "UncerMaster 是论文提出的框架，仓库只实现简化电商示例。外部欺诈信号由用户固定种子生成；ensemble 也以固定种子构造，不能声称相同全部输入下逐次随机。论文中的概率示例是 hypothetical，不是本次测量结果。",
+      "validation": "7 个 smoke 通过：原汇率服务 3 个 HTTP 边界、固定欺诈信号重复；原订单确认服务 3 个 H2 JPA＋真实 loopback gRPC 对照。RPC 失败留下 CREATED 记录；端点恢复后重放不再发起 RPC。未部署 Kafka／PostgreSQL；测试生成器和 gRPC 运行库改用 1.76 以适配本机，原业务源码与 proto 不变。",
+      "next": "组件持久化与 RPC 重放已验证；进一步核对真实 Kafka 的重投递行为。healthcare 工具到 GP 提示词的传播差分已完成。",
+      "evidence": [
+        {
+          "file": "README.md",
+          "start": 9,
+          "end": 12,
+          "claim": "示例与尚未实现的框架的边界",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/README.md#L9-L12"
+        },
+        {
+          "file": "ecommerce/checkout-service/src/main/kotlin/com/example/ecommerce/checkout/ExchangeRateService.kt",
+          "start": 56,
+          "end": 65,
+          "claim": "实时汇率失败后固定 fallback，缺少币种时返回 1",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/ecommerce/checkout-service/src/main/kotlin/com/example/ecommerce/checkout/ExchangeRateService.kt#L56-L65"
+        },
+        {
+          "file": "ecommerce/order-confirmation-service/src/main/kotlin/com/example/ecommerce/orderconfirmation/OrderConfirmationService.kt",
+          "start": 21,
+          "end": 70,
+          "claim": "先存在性检查再写确认；RPC 在写入之后",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/ecommerce/order-confirmation-service/src/main/kotlin/com/example/ecommerce/orderconfirmation/OrderConfirmationService.kt#L21-L70"
+        },
+        {
+          "file": "ecommerce/shipping-service/src/main/kotlin/com/example/ecommerce/shipping/ShippingGrpcService.kt",
+          "start": 39,
+          "end": 62,
+          "claim": "dispatch status 未用于响应；trackingId 可为空",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/ecommerce/shipping-service/src/main/kotlin/com/example/ecommerce/shipping/ShippingGrpcService.kt#L39-L62"
+        },
+        {
+          "file": "ecommerce/fraud-service/src/main/kotlin/com/example/ecommerce/fraud/ExternalFraudClient.kt",
+          "start": 10,
+          "end": 12,
+          "claim": "固定用户种子使同输入信号可重复",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/ecommerce/fraud-service/src/main/kotlin/com/example/ecommerce/fraud/ExternalFraudClient.kt#L10-L12"
+        },
+        {
+          "file": "ecommerce/fraud-service/src/main/kotlin/com/example/ecommerce/fraud/FraudScoringEngine.kt",
+          "start": 17,
+          "end": 26,
+          "claim": "固定 ensemble 种子和手设权重；不代表训练或校准证据",
+          "revision": "35669066791845c3f3239c64fcb521f0600b89a3",
+          "url": "https://github.com/man-zhang/microservices-projects/blob/35669066791845c3f3239c64fcb521f0600b89a3/ecommerce/fraud-service/src/main/kotlin/com/example/ecommerce/fraud/FraudScoringEngine.kt#L17-L26"
+        }
+      ],
+      "local_name": "uncermaster-example",
+      "url": "https://github.com/man-zhang/microservices-projects.git",
+      "sha": "35669066791845c3f3239c64fcb521f0600b89a3",
+      "commit_date": "2026-02-04T13:12:15+08:00",
+      "license_files": [],
+      "source_status": ""
+    },
+    {
+      "id": "trainticket",
+      "repo": "train-ticket-fault-replicate",
+      "name": "Train Ticket 工业故障复现材料",
+      "priority": "扩展：事件顺序与资料冲突",
+      "domain": "车票预订、付款、取消与退款",
+      "protocol": "HTTP REST、多服务异步任务、独立状态读写",
+      "license": "主分支及 F1 根目录未发现项目 LICENSE；第三方 node_modules 许可不能代替项目许可",
+      "reason": "有作者维护的故障说明、故障分支、触发测试和归档执行轨迹，可补充论文电商的部分执行案例。优先研究 F1 取消与退款的顺序；不是把 22 个故障都当成不确定性样本。",
+      "uncertainty": "两个异步任务分别写取消与取消中状态，完成顺序影响最终业务状态；文档声称随机延迟，但 F1 分支的延迟条件恒成立，可检验提取器能否处理资料冲突。",
+      "boundary": "主分支是材料集合；F1 必须单独固定到 4d660725abdc138eba1e94ea81c45d91baaa04a6。nextDouble()<1.0 总为真，8 秒延迟是注入设置，不是经验分布。历史技术栈与未核实项目许可限制正式数据集采用；未运行本系统。",
+      "validation": "源码核查及作者归档数据分析：30 份 cancel2.json 中有 27 份不同的规范化内容；10 个 success 标签均为退款先完成，20 个 fail 标签均为取消先完成。未运行 Train Ticket，文件不同不等于独立实验。",
+      "next": "已完成归档内 trace 关联与去重；生成版本未证实。成功轨迹的退款耗时仅 40–93 ms，不能归因于当前总延迟 8 秒的 F1 源码。暂不作为固定源码的运行真值。",
+      "evidence": [
+        {
+          "file": "README.md",
+          "start": 6,
+          "end": 20,
+          "claim": "作者故障索引与 F1 说明",
+          "revision": "ddd6760e00495b3cbca23df794490edfa8cc584d",
+          "url": "https://github.com/FudanSELab/train-ticket-fault-replicate/blob/ddd6760e00495b3cbca23df794490edfa8cc584d/README.md#L6-L20"
+        },
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/async/AsyncTask.java",
+          "start": 21,
+          "end": 40,
+          "claim": "更新订单延迟 4 秒；退款的延迟条件恒成立，延迟 8 秒",
+          "revision": "4d660725abdc138eba1e94ea81c45d91baaa04a6",
+          "url": "https://github.com/FudanSELab/train-ticket-fault-replicate/blob/4d660725abdc138eba1e94ea81c45d91baaa04a6/ts-cancel-service/src/main/java/cancel/async/AsyncTask.java#L21-L40"
+        },
+        {
+          "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+          "start": 117,
+          "end": 145,
+          "claim": "启动两个异步任务后等待；并未约束状态更新顺序",
+          "revision": "4d660725abdc138eba1e94ea81c45d91baaa04a6",
+          "url": "https://github.com/FudanSELab/train-ticket-fault-replicate/blob/4d660725abdc138eba1e94ea81c45d91baaa04a6/ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java#L117-L145"
+        },
+        {
+          "file": "Document/fault_replicate_steps.txt",
+          "start": 1,
+          "end": 23,
+          "claim": "作者的部署、触发过程和测试入口",
+          "revision": "4d660725abdc138eba1e94ea81c45d91baaa04a6",
+          "url": "https://github.com/FudanSELab/train-ticket-fault-replicate/blob/4d660725abdc138eba1e94ea81c45d91baaa04a6/Document/fault_replicate_steps.txt#L1-L23"
+        }
+      ],
+      "local_name": "train-ticket-fault-replicate",
+      "url": "https://github.com/FudanSELab/train-ticket-fault-replicate.git",
+      "sha": "ddd6760e00495b3cbca23df794490edfa8cc584d",
+      "commit_date": "2018-12-10T08:56:50+08:00",
+      "license_files": [],
+      "source_status": "",
+      "fault_branch": "ts-error-process-seq-F1",
+      "fault_sha": "4d660725abdc138eba1e94ea81c45d91baaa04a6"
+    },
+    {
+      "id": "otel",
+      "repo": "opentelemetry-demo",
+      "name": "OpenTelemetry Astronomy Shop",
+      "priority": "扩展：Agent 工具与远端结果未知",
+      "domain": "电商＋可选 Agent",
+      "protocol": "HTTP、gRPC、Kafka；含 Agent/MCP 路径",
+      "license": "根目录 Apache-2.0；具体组件仍以文件声明为准",
+      "reason": "Agent 与 MCP 复用同一 HTTP 工具文件；工具能区分业务空结果与 HTTP 失败。可对照 healthcare 的提示词压缩，并补充远端操作完成状态不可知的边界。",
+      "uncertainty": "故障开关控制的随机失败；调用方观察不到远端完成状态；支付成功后发货失败；Agent 的工具选择与服务结果传播。",
+      "boundary": "支付是演示实现；USE_VCR 默认开启，录制回放不能证明真实 LLM 输出的随机性。当前版本混用 HTTP 与 gRPC，不能称作纯 REST 系统。",
+      "validation": "4 个 payment、5 个 HTTP 工具及 4 个框架 smoke 通过。执行原 MCP 注册代码与 Streamable HTTP，以及 Agent 使用的 LangChain tool 包装操作；checkout 500／断连错误文本仍在，ToolMessage.status=success、MCP isError=false。缺少参数时两个框架均识别错误。业务后端为合成端点，未执行完整 Agent 或真实订单流程。",
+      "next": "框架边界已验证；真实模型如何使用失败文本及完成状态未知，仍需另行评价。当前筛选阶段不再扩展测试。",
+      "evidence": [
+        {
+          "file": "src/shared/tools.py",
+          "start": 48,
+          "end": 58,
+          "claim": "空 JSON 业务数据与 HTTP 异常分开返回",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/shared/tools.py#L48-L58"
+        },
+        {
+          "file": "src/shared/tools.py",
+          "start": 99,
+          "end": 123,
+          "claim": "保留 HTTP 失败正文、附加通用建议；连接异常返回错误字符串",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/shared/tools.py#L99-L123"
+        },
+        {
+          "file": "src/agent/Dockerfile",
+          "start": 19,
+          "end": 20,
+          "claim": "Agent 构建复制共用工具",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/agent/Dockerfile#L19-L20"
+        },
+        {
+          "file": "src/mcp/Dockerfile",
+          "start": 19,
+          "end": 20,
+          "claim": "MCP 构建复制同一工具",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/mcp/Dockerfile#L19-L20"
+        },
+        {
+          "file": "src/mcp/src/mcp_server/astronomy_shop_mcp_server.py",
+          "start": 27,
+          "end": 30,
+          "claim": "MCP 注册原 checkout 工具",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/mcp/src/mcp_server/astronomy_shop_mcp_server.py#L27-L30"
+        },
+        {
+          "file": "src/payment/charge.js",
+          "start": 40,
+          "end": 55,
+          "claim": "数值开关控制随机失败",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/payment/charge.js#L40-L55"
+        },
+        {
+          "file": "src/flagd/demo.flagd.json",
+          "start": 147,
+          "end": 161,
+          "claim": "90% 标签实际配置为 0.95",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/flagd/demo.flagd.json#L147-L161"
+        },
+        {
+          "file": "src/checkout/main.go",
+          "start": 361,
+          "end": 380,
+          "claim": "支付后发货失败向上返回错误",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/checkout/main.go#L361-L380"
+        },
+        {
+          "file": "src/checkout/main.go",
+          "start": 381,
+          "end": 385,
+          "claim": "清空购物车错误被忽略",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/checkout/main.go#L381-L385"
+        },
+        {
+          "file": "src/checkout/main.go",
+          "start": 411,
+          "end": 424,
+          "claim": "邮件失败仅记录日志，订单继续返回",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/checkout/main.go#L411-L424"
+        },
+        {
+          "file": "src/agent/src/agents/llm.py",
+          "start": 19,
+          "end": 26,
+          "claim": "默认使用录制回放",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/agent/src/agents/llm.py#L19-L26"
+        },
+        {
+          "file": "src/agent/src/agents/agents.py",
+          "start": 63,
+          "end": 84,
+          "claim": "MCP 开关决定使用远程工具或直接工具包装",
+          "revision": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/572e6503869b5d483821b6e38821fc5fc98cdf8d/src/agent/src/agents/agents.py#L63-L84"
+        }
+      ],
+      "local_name": "opentelemetry-demo",
+      "url": "https://github.com/open-telemetry/opentelemetry-demo.git",
+      "sha": "572e6503869b5d483821b6e38821fc5fc98cdf8d",
+      "commit_date": "2026-10-08T04:40:19Z",
+      "license_files": [
+        ".licenserc.json",
+        "LICENSE"
+      ],
+      "source_status": ""
+    },
+    {
+      "id": "petclinic",
+      "repo": "spring-petclinic-microservices",
+      "name": "Spring Petclinic Microservices",
+      "priority": "扩展：REST＋AI 对照",
+      "domain": "宠物诊所，非人类医疗",
+      "protocol": "REST、Spring Cloud、Spring AI 工具",
+      "license": "Apache-2.0",
+      "reason": "流程比大型医院系统小，降级逻辑和上游测试明确，适合验证提取器是否发现丢失的信息。",
+      "uncertainty": "就诊服务不可达→空就诊列表；兽医工具捕获 Jackson 异常→空结果（具体可达性尚待验证）；下游消费者是否把数据缺失当成事实。",
+      "boundary": "网关与 AI 工具是两条独立路径。AIDataProvider.getVets 当前主要在序列化请求时使用 Jackson，不能直接称为解析服务响应失败；该异常的真实可达性尚未验证。宠物诊所不能直接替代临床医疗案例。",
+      "validation": "已执行 3 个上游网关测试和 1 个新增差分 smoke，全部通过。原 WebFlux 控制器对真实空列表与服务不可达返回相同 HTTP 200 响应体；下游服务使用 Mockito 替身。",
+      "next": "网关差分已完成；后续核查真实 HTTP 客户端边界，以及 AI 工具 Jackson 异常是否在真实业务输入下可达。",
+      "evidence": [
+        {
+          "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java",
+          "start": 55,
+          "end": 83,
+          "claim": "异常经 circuit breaker 变成空 visits",
+          "revision": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#L55-L83"
+        },
+        {
+          "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java",
+          "start": 51,
+          "end": 68,
+          "claim": "Jackson 调用位于请求序列化；检索经 VectorStore 完成",
+          "revision": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java#L51-L68"
+        },
+        {
+          "file": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/FallbackController.java",
+          "start": 14,
+          "end": 18,
+          "claim": "全局 fallback 明确保留 HTTP 503",
+          "revision": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/FallbackController.java#L14-L18"
+        },
+        {
+          "file": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicTools.java",
+          "start": 54,
+          "end": 63,
+          "claim": "JSON 异常转成空列表",
+          "revision": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/PetclinicTools.java#L54-L63"
+        },
+        {
+          "file": "spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java",
+          "start": 71,
+          "end": 97,
+          "claim": "既有测试要求错误情况下 HTTP 200 和空 visits",
+          "revision": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java#L71-L97"
+        }
+      ],
+      "local_name": "spring-petclinic-microservices",
+      "url": "https://github.com/spring-petclinic/spring-petclinic-microservices.git",
+      "sha": "1d76b00d683e86b62867a6bf59530f8ab301244f",
+      "commit_date": "2026-10-07T19:01:35+02:00",
+      "license_files": [
+        "LICENSE"
+      ],
+      "source_status": ""
+    },
+    {
+      "id": "medplum",
+      "repo": "medplum-transfer-center-demo",
+      "name": "Medplum Transfer Center Demo",
+      "priority": "扩展：转院业务；许可待核",
+      "domain": "医院转院与床位分配",
+      "protocol": "FHIR REST、Subscription、Bot、HL7 接入",
+      "license": "README 声称 Apache，当前提交缺少所链接的 LICENSE.txt，尚未确认完整授权文本",
+      "reason": "有具体医疗业务对象和多步写入，能观察部分执行与重放；比通用患者 CRUD 更贴近既有 healthcare。",
+      "uncertainty": "Communication 已完成→Encounter 已 arrived→Location 更新失败；调用重放是否导致重复业务记录。",
+      "boundary": "Bot 是事件处理函数，Medplum Agent 是集成组件，不能仅凭名称归类为 LLM Agent。已补充真实 FHIR HTTP／PostgreSQL 测试；服务器 5.2.3 与示例 SDK 5.0.10 单独固定。沿用原服务器测试设置，云服务和 BullMQ 为替身；订阅投递未验证。",
+      "validation": "62 个示例上游测试及 3 个 MockClient smoke 通过。另有 1 个服务器 seed 与 7 个真实 HTTP／PostgreSQL smoke：事务开关关闭时部分写入、启用时回滚；原床位 handler 的独立写入遇不存在 Location 时留下 Communication 与 Encounter；重放生成两条 Encounter。",
+      "next": "当前筛选阶段不再扩展测试。若以后正式采用，再按需要核对订阅投递及许可文本。",
+      "evidence": [
+        {
+          "file": "src/bots/patient-bed-assignment-bot.ts",
+          "start": 72,
+          "end": 107,
+          "claim": "三次独立写入：Communication、Encounter、Location",
+          "revision": "328137be5246ba7af83cf50967b90aeee01200b1",
+          "url": "https://github.com/medplum/medplum-transfer-center-demo/blob/328137be5246ba7af83cf50967b90aeee01200b1/src/bots/patient-bed-assignment-bot.ts#L72-L107"
+        },
+        {
+          "file": "src/bots/patient-intake-bot.ts",
+          "start": 47,
+          "end": 53,
+          "claim": "入院另一路径明确使用 transaction Bundle，可作同项目对照",
+          "revision": "328137be5246ba7af83cf50967b90aeee01200b1",
+          "url": "https://github.com/medplum/medplum-transfer-center-demo/blob/328137be5246ba7af83cf50967b90aeee01200b1/src/bots/patient-intake-bot.ts#L47-L53"
+        },
+        {
+          "file": "README.md",
+          "start": 7,
+          "end": 9,
+          "claim": "README 许可链接；git ls-files 未找到许可文件",
+          "revision": "328137be5246ba7af83cf50967b90aeee01200b1",
+          "url": "https://github.com/medplum/medplum-transfer-center-demo/blob/328137be5246ba7af83cf50967b90aeee01200b1/README.md#L7-L9"
+        }
+      ],
+      "local_name": "medplum-transfer-center-demo",
+      "url": "https://github.com/medplum/medplum-transfer-center-demo.git",
+      "sha": "328137be5246ba7af83cf50967b90aeee01200b1",
+      "commit_date": "2026-03-17T08:26:33-07:00",
+      "license_files": [],
+      "source_status": ""
+    },
+    {
+      "id": "eventuate",
+      "repo": "eventuate-sagas",
+      "name": "Eventuate Customers and Orders（Saga 编排版）",
+      "priority": "补充：最小分布式状态案例",
+      "domain": "订单与客户信用",
+      "protocol": "REST 入口、消息驱动 Saga、数据库与 CDC",
+      "license": "Apache-2.0",
+      "reason": "订单和客户两个业务服务就能表达等待、批准、拒绝与补偿，适合分析异步传播，代码范围较小。",
+      "uncertainty": "信用预留请求已发出但回复尚未到达时，调用方不知道预留结果；命令与回复的延迟、丢失、重复需要故障实验。",
+      "boundary": "信用不足导致拒绝是已知业务规则；PENDING 是状态名，只有结合观察主体和缺失证据才能说明不确定性。不能把消息中间件的所有故障都写成已确认缺陷。",
+      "validation": "核查 CreateOrderSaga 与端到端测试入口；没有运行 Kafka／CDC／数据库集成测试。",
+      "next": "在信用预留提交后、回复送达前断开链路，观察订单状态、信用状态和重复消息处理。",
+      "evidence": [
+        {
+          "file": "order-service/order-service-sagas/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/orders/sagas/CreateOrderSaga.java",
+          "start": 31,
+          "end": 41,
+          "claim": "创建、信用预留、批准与拒绝补偿",
+          "revision": "7f0ab8445fea5720d21fa3500d28e7e05d12cb7f",
+          "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders/blob/7f0ab8445fea5720d21fa3500d28e7e05d12cb7f/order-service/order-service-sagas/src/main/java/io/eventuate/examples/tram/sagas/customersandorders/orders/sagas/CreateOrderSaga.java#L31-L41"
+        },
+        {
+          "file": "end-to-end-tests/src/endToEndTest/java/io/eventuate/examples/tram/sagas/customersandorders/endtoendtests/CustomersAndOrdersEndToEndTest.java",
+          "start": 77,
+          "end": 86,
+          "claim": "端到端测试通过 REST 创建客户和订单后检查状态",
+          "revision": "7f0ab8445fea5720d21fa3500d28e7e05d12cb7f",
+          "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders/blob/7f0ab8445fea5720d21fa3500d28e7e05d12cb7f/end-to-end-tests/src/endToEndTest/java/io/eventuate/examples/tram/sagas/customersandorders/endtoendtests/CustomersAndOrdersEndToEndTest.java#L77-L86"
+        }
+      ],
+      "local_name": "eventuate-sagas",
+      "url": "https://github.com/eventuate-tram/eventuate-tram-sagas-examples-customers-and-orders.git",
+      "sha": "7f0ab8445fea5720d21fa3500d28e7e05d12cb7f",
+      "commit_date": "2026-04-01T16:26:18+09:00",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "source_status": ""
+    },
+    {
+      "id": "tau",
+      "repo": "tau2-bench",
+      "name": "Sierra τ-bench（仓库名 tau2-bench）",
+      "priority": "补充：Agent 决策对照",
+      "domain": "零售客服",
+      "protocol": "Python 工具与模拟业务数据库；框架另有 API 层",
+      "license": "MIT",
+      "reason": "有零售任务、规则、工具和任务评价，可以提供受控的 Agent 决策样本。",
+      "uncertainty": "用户信息不足、政策约束、工具调用选择；需要多次真实模型运行才能测输出差异。",
+      "boundary": "retail 工具直接读写 RetailDB，不是独立部署的订单／支付微服务。仓库当前 README 已介绍 τ³，不能继续将 main 当成原始 τ² 论文固定版本。",
+      "validation": "源码与 JSON 核查：114 个 retail tasks，train 74、test 40、base 114。未运行模型评测，未消耗模型 API。",
+      "next": "固定本次提交；以规则遵循与未知信息处理作为辅助任务，和真实微服务案例分开报告。",
+      "evidence": [
+        {
+          "file": "src/tau2/domains/retail/environment.py",
+          "start": 24,
+          "end": 35,
+          "claim": "从本地数据库构造零售工具环境",
+          "revision": "4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699",
+          "url": "https://github.com/sierra-research/tau2-bench/blob/4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699/src/tau2/domains/retail/environment.py#L24-L35"
+        },
+        {
+          "file": "src/tau2/domains/retail/tools.py",
+          "start": 159,
+          "end": 206,
+          "claim": "取消订单的约束与确定性状态修改",
+          "revision": "4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699",
+          "url": "https://github.com/sierra-research/tau2-bench/blob/4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699/src/tau2/domains/retail/tools.py#L159-L206"
+        },
+        {
+          "file": "README.md",
+          "start": 24,
+          "end": 39,
+          "claim": "当前主分支的代际说明",
+          "revision": "4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699",
+          "url": "https://github.com/sierra-research/tau2-bench/blob/4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699/README.md#L24-L39"
+        }
+      ],
+      "local_name": "tau2-bench",
+      "url": "https://github.com/sierra-research/tau2-bench.git",
+      "sha": "4ce7c0397c1eb65c9bbe59aeacfe1ca44a1cd699",
+      "commit_date": "2026-10-06T21:04:44-07:00",
+      "license_files": [
+        "LICENSE"
+      ],
+      "source_status": ""
+    },
+    {
+      "id": "eshop",
+      "repo": "eshop",
+      "name": "dotnet/eShop",
+      "priority": "扩展：业务状态不确定性",
+      "domain": "电商订单、库存、支付事件",
+      "protocol": "ASP.NET API、RabbitMQ、PostgreSQL、Aspire",
+      "license": "MIT",
+      "reason": "原始业务处理器能展示检查时的信息与执行时的状态不一致，补充了故障开关和空列表降级之外的案例。",
+      "uncertainty": "库存检查未预留→付款后才扣减；验证结果可能在使用前过时。商品缺失被忽略、重复事件重复扣减，可作为错误传播和信息丢失的边界样本。",
+      "boundary": "缺失商品被确认是确定性的错误，不应直接叫随机不确定性；研究重点是调用方能否从证据判断确认结论是否仍成立。PaymentProcessor 由配置模拟支付结果。RabbitMQ 异常后 ACK 目前只完成源码检查。",
+      "validation": "4 个组件 smoke 通过，直接执行上游 Catalog 处理器和实体，采用 EF InMemory 替代 PostgreSQL，并记录发出的事件。未启动 HTTP、RabbitMQ 或 PostgreSQL。",
+      "next": "在真实数据库和消息投递下重做检查—扣减窗口、重复事件与异常确认实验；不要把组件测试写成线上超卖复现。",
+      "evidence": [
+        {
+          "file": "src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToAwaitingValidationIntegrationEventHandler.cs",
+          "start": 15,
+          "end": 33,
+          "claim": "仅校验找到的商品，空结果集合也发出确认事件",
+          "revision": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToAwaitingValidationIntegrationEventHandler.cs#L15-L33"
+        },
+        {
+          "file": "src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToPaidIntegrationEventHandler.cs",
+          "start": 12,
+          "end": 21,
+          "claim": "付款后扣减，未使用 RemoveStock 返回的实际数量",
+          "revision": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToPaidIntegrationEventHandler.cs#L12-L21"
+        },
+        {
+          "file": "src/Catalog.API/Model/CatalogItem.cs",
+          "start": 62,
+          "end": 80,
+          "claim": "不足时仅扣剩余量并返回实际数量",
+          "revision": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/Catalog.API/Model/CatalogItem.cs#L62-L80"
+        },
+        {
+          "file": "src/EventBusRabbitMQ/RabbitMQEventBus.cs",
+          "start": 177,
+          "end": 180,
+          "claim": "消费者异常后仍 ACK；本轮未运行 broker",
+          "revision": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/EventBusRabbitMQ/RabbitMQEventBus.cs#L177-L180"
+        },
+        {
+          "file": "src/PaymentProcessor/IntegrationEvents/EventHandling/OrderStatusChangedToStockConfirmedIntegrationEventHandler.cs",
+          "start": 17,
+          "end": 31,
+          "claim": "支付结果来自配置，非真实支付服务",
+          "revision": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+          "url": "https://github.com/dotnet/eShop/blob/dc7ea499cd356924fb6689b3702964a5869dbae9/src/PaymentProcessor/IntegrationEvents/EventHandling/OrderStatusChangedToStockConfirmedIntegrationEventHandler.cs#L17-L31"
+        }
+      ],
+      "local_name": "eshop",
+      "url": "https://github.com/dotnet/eShop.git",
+      "sha": "dc7ea499cd356924fb6689b3702964a5869dbae9",
+      "commit_date": "2026-10-01T18:21:24-07:00",
+      "license_files": [
+        "LICENSE"
+      ],
+      "source_status": ""
+    }
+  ],
+  "screened_only": [
+    {
+      "name": "Google Online Boutique",
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "decision": "电商备选；先不与 Astronomy Shop 同时作为独立跨项目测试集",
+      "reason": "README 明确服务间以 gRPC 为主，支付和发货为 mock；若采用，应先检查与 Astronomy Shop 的代码同源性。",
+      "verified": "仓库 README 核查；未下载、未运行"
+    },
+    {
+      "name": "HAPI FHIR JPA Server Starter",
+      "url": "https://github.com/hapifhir/hapi-fhir-jpaserver-starter",
+      "decision": "医疗 REST 基础设施备选",
+      "reason": "可部署 FHIR 服务器；适合资源版本和并发更新实验，但本身不提供完整转院业务流程。",
+      "verified": "已下载待审；尚未实测，暂缓优先级"
+    },
+    {
+      "name": "Sock Shop",
+      "url": "https://github.com/microservices-demo/microservices-demo",
+      "decision": "降低优先级",
+      "reason": "仓库于 2023-12-29 归档；可复现旧文献，但新论文主案例优先采用可维护的候选。",
+      "verified": "GitHub 归档标记核查；未运行"
+    }
+  ],
+  "broader_candidates": [
+    {
+      "id": "ragflow",
+      "repository": "infiniflow/ragflow",
+      "name": "RAGFlow",
+      "domain": "知识库、文档处理与 Agent",
+      "fit": "AI＋API＋多服务处理链",
+      "architecture": "当前 README 描述统一 Go 程序的 API、Admin、Ingestor、Syncer 运行模式；不能沿用旧版 Python 架构或直接称为独立业务微服务。",
+      "research": "文档摄取／同步完成之前的检索可见性，检索证据不足，外部模型或工具失败如何影响回答。",
+      "boundary": "上述为待核查研究切口，不是已复现缺陷；本轮只读取官方资料。",
+      "license_note": "Apache-2.0",
+      "url": "https://github.com/infiniflow/ragflow",
+      "sha": "a110027d0e24c750bec48ac800c800a1cfb6c2ba",
+      "commit_date": "2026-10-08T09:55:24Z",
+      "default_branch": "main",
+      "archived": false,
+      "github_license": "Apache-2.0",
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/infiniflow/ragflow/blob/a110027d0e24c750bec48ac800c800a1cfb6c2ba/README.md",
+          "sha256": "df66638493e541745e68e1bd4afa1298eca5b9c0b425c1d34efaf2b1ae565787"
+        },
+        {
+          "file": "LICENSE",
+          "url": "https://github.com/infiniflow/ragflow/blob/a110027d0e24c750bec48ac800c800a1cfb6c2ba/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "verification": "官方仓库 README／许可文件初筛；未安装、未运行",
+      "readme_line": 131,
+      "architecture_source": "https://github.com/infiniflow/ragflow/blob/a110027d0e24c750bec48ac800c800a1cfb6c2ba/README.md#L131"
+    },
+    {
+      "id": "conductor",
+      "repository": "conductor-oss/conductor",
+      "name": "Conductor OSS",
+      "domain": "通用工作流、微服务与 AI 编排",
+      "fit": "REST API＋分布式 Worker＋AI/MCP 工作流",
+      "architecture": "编排服务器与 Worker 可独立扩展；仓库提供 rest 模块及持久化任务状态、重试和超时机制。",
+      "research": "Worker 执行结果与编排器已知状态的差异、超时后的重试、动态分支及恢复过程中的证据传播。",
+      "boundary": "是编排平台，具体业务来自工作流与 Worker；有重试能力不等于存在重复副作用缺陷。",
+      "license_note": "Apache-2.0",
+      "url": "https://github.com/conductor-oss/conductor",
+      "sha": "755e7536ab501e86fe59407fc5b5907426435324",
+      "commit_date": "2026-10-06T22:24:37Z",
+      "default_branch": "main",
+      "archived": false,
+      "github_license": "Apache-2.0",
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/conductor-oss/conductor/blob/755e7536ab501e86fe59407fc5b5907426435324/README.md",
+          "sha256": "66eb52a73fe18605d54bf4759951dc8aebef593180254ab914007c90601e3c99"
+        },
+        {
+          "file": "LICENSE",
+          "url": "https://github.com/conductor-oss/conductor/blob/755e7536ab501e86fe59407fc5b5907426435324/LICENSE",
+          "sha256": "5a09b5eb8064615992192a13ffa6875568225d1e5bef991a48ca9d48ba3c0dc8"
+        }
+      ],
+      "verification": "官方仓库 README／许可文件初筛；未安装、未运行",
+      "readme_line": 306,
+      "architecture_source": "https://github.com/conductor-oss/conductor/blob/755e7536ab501e86fe59407fc5b5907426435324/README.md#L306"
+    },
+    {
+      "id": "edgex",
+      "repository": "edgexfoundry/edgex-go",
+      "name": "EdgeX Foundry / edgex-go",
+      "domain": "物联网与边缘计算",
+      "fit": "REST API＋明确的微服务系统",
+      "architecture": "Go 核心／支持服务仓库，REST 请求经代理到各服务；消息总线也是数据路径的一部分。",
+      "research": "设备离线、读数时效、命令响应缺失，以及数据经服务链传递时的未知状态。",
+      "boundary": "核心仓库不以 LLM Agent 为主要功能；传感误差分布和丢包率不能仅从框架文档推得。",
+      "license_note": "Apache-2.0",
+      "url": "https://github.com/edgexfoundry/edgex-go",
+      "sha": "e2a681eafcfdec2a9582db82a442c5d2743648ae",
+      "commit_date": "2026-10-05T07:48:49Z",
+      "default_branch": "main",
+      "archived": false,
+      "github_license": "Apache-2.0",
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/edgexfoundry/edgex-go/blob/e2a681eafcfdec2a9582db82a442c5d2743648ae/README.md",
+          "sha256": "df8d62a8b7ffca9c628e6b5cbf1dc4ed2223efc9f73f2ba1075a7cb795f0e305"
+        },
+        {
+          "file": "LICENSE",
+          "url": "https://github.com/edgexfoundry/edgex-go/blob/e2a681eafcfdec2a9582db82a442c5d2743648ae/LICENSE",
+          "sha256": "a88d15b80c84a53d3d94876d718db924f6e59bf5cbc6a9328415bb3c0269f963"
+        }
+      ],
+      "verification": "官方仓库 README／许可文件初筛；未安装、未运行",
+      "readme_line": 10,
+      "architecture_source": "https://github.com/edgexfoundry/edgex-go/blob/e2a681eafcfdec2a9582db82a442c5d2743648ae/README.md#L10"
+    },
+    {
+      "id": "dify",
+      "repository": "langgenius/dify",
+      "name": "Dify",
+      "domain": "通用 AI 应用与 Agent 工作流",
+      "fit": "AI／Agent＋应用 API／外部工具",
+      "architecture": "README 明确 AI 工作流、RAG、Agent、模型接入与应用 API；本轮尚未核定其全部独立部署边界。",
+      "research": "工具返回值缺失、模型输出差异、知识检索不足，以及失败结果进入后续工作流节点的方式。",
+      "boundary": "不能仅凭多容器称为微服务；源码可查，但许可不是未经修改的 Apache-2.0，单列为附加条件候选。",
+      "license_note": "Dify 自定义许可，基于 Apache-2.0 并附加条件",
+      "url": "https://github.com/langgenius/dify",
+      "sha": "c27ede8f5bebf51d2833f8d66593509b876611ec",
+      "commit_date": "2026-10-08T09:49:37Z",
+      "default_branch": "main",
+      "archived": false,
+      "github_license": "NOASSERTION",
+      "sources": [
+        {
+          "file": "README.md",
+          "url": "https://github.com/langgenius/dify/blob/c27ede8f5bebf51d2833f8d66593509b876611ec/README.md",
+          "sha256": "8eb87aa99e246498d50d4ea4ca40a880b904207c96120dbb0c8148ef02218b7f"
+        },
+        {
+          "file": "LICENSE",
+          "url": "https://github.com/langgenius/dify/blob/c27ede8f5bebf51d2833f8d66593509b876611ec/LICENSE",
+          "sha256": "232cf91474932d5110ed304e53b6b742a58463857c571fae803fdf2ac36d7bb3"
+        }
+      ],
+      "verification": "官方仓库 README／许可文件初筛；未安装、未运行",
+      "readme_line": 114,
+      "architecture_source": "https://github.com/langgenius/dify/blob/c27ede8f5bebf51d2833f8d66593509b876611ec/README.md#L114"
+    }
+  ],
+  "local_baseline": {
+    "path": "/Users/whytomato/Desktop/healthcare",
+    "sha": "2f3a21e42641ed4e2a63f536cc0493cfa2ac1a83",
+    "validation": "6 个真实 loopback HTTP 用例通过：原工具 3 个＋原急诊 Agent 到 GP 提示词传播 3 个。执行原 Agent 与 LlmClient；模型输出为固定测试响应，未运行完整医院业务。",
+    "findings": [
+      "缺失 readiness 字段默认 ready",
+      "503 重试 3 次后返回 unavailable，但 payload 声称 fallback_ready 并列出资源",
+      "急诊 decisions、handoff contract 和 timeline decision 均声称 confirmed；timeline 的 tool event 保留 unavailable",
+      "四种资源返回状态的 GP HTTP 请求体相同，提示词丢弃 data.tool_results；未验证真实模型输出"
+    ],
+    "evidence": [
+      {
+        "file": "app/agents/emergency.py",
+        "start": 180,
+        "end": 192,
+        "claim": "急诊 decisions 无条件 confirmed"
+      },
+      {
+        "file": "app/agents/base.py",
+        "start": 91,
+        "end": 103,
+        "claim": "提示词只包含 summary 与 decisions"
+      },
+      {
+        "file": "app/agents/handoff_contracts.py",
+        "start": 102,
+        "end": 114,
+        "claim": "交接理由按角色固定为 confirmed"
+      },
+      {
+        "file": "app/workflows/hospital.py",
+        "start": 679,
+        "end": 691,
+        "claim": "timeline 决策事件固定 confirmed"
+      },
+      {
+        "file": "app/workflows/hospital.py",
+        "start": 873,
+        "end": 885,
+        "claim": "原始工具状态同时保留在工具事件"
+      },
+      {
+        "file": "app/agents/gp.py",
+        "start": 29,
+        "end": 41,
+        "claim": "GP 原调用路径使用上述提示词"
+      }
+    ]
+  },
+  "paper_reference": {
+    "authors": [
+      "Man Zhang",
+      "Tao Yue",
+      "Andrea Arcuri"
+    ],
+    "title": "Fuzzing Microservices in Face of Intrinsic Uncertainties",
+    "year": 2026,
+    "venue": "arXiv preprint",
+    "id": "2603.02551",
+    "url": "https://arxiv.org/html/2603.02551v1",
+    "locator": "Section 5, footnote 10",
+    "repository": "https://github.com/man-zhang/microservices-projects"
+  },
+  "optional_follow_up": [
+    "Medplum 的订阅投递与许可文本；HTTP／数据库边界已补充验证",
+    "指定电商真实 Kafka 投递与 PostgreSQL 验证；组件层已完成",
+    "Astronomy Shop 工具、LangChain 包装和 MCP 传输边界已完成；模型使用未知信息的行为仍未验证"
+  ],
+  "status": "按用户最新要求完成候选仓库筛选；不要求逐个完成测试",
+  "delivery_scope": "先交付候选短名单及可提取不确定性的依据；后续验证仅为可选",
+  "shortlist": [
+    "ragflow",
+    "conductor",
+    "edgex",
+    "otel"
+  ],
+  "conditional_license_candidates": [
+    "dify"
+  ],
+  "previous_domain_shortlist": [
+    "petclinic",
+    "otel",
+    "eshop",
+    "medplum",
+    "eventuate"
+  ],
+  "supporting_server": {
+    "repository": "https://github.com/medplum/medplum",
+    "sha": "39c4978d683cb4186d1b54b507a8b68d627396b6",
+    "version": "5.2.3",
+    "client_version": "5.0.10",
+    "validation": "1 个原 seed 测试及 7 个 HTTP／PostgreSQL smoke 通过；云服务、node-fetch 和 BullMQ 使用上游测试替身"
+  },
+  "e2e_verified": false
+}

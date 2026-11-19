@@ -1,0 +1,596 @@
+{
+  "system": "wrenai",
+  "model_source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/model-v1/model.json",
+  "model_sha256": "c3c6a6d2a1f564bb014290275a6604eebe3217ac2860f345db030b880a5ff152",
+  "transition_count": 12,
+  "replayed_steps": 153,
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": null,
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s0",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 1,
+          "step_index": 0,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 0,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s0",
+      "input": "ask_sql",
+      "output": {
+        "candidate_sql_present": true,
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 1,
+          "step_index": 2,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 1,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s1",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 1,
+          "step_index": 3,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 2,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "execute_sql",
+      "output": {
+        "independent_result_matches": true,
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 1,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 6,
+          "step_index": 3,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      }
+    },
+    {
+      "from": "s2",
+      "input": "save_thread",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        },
+        "thread_response_persisted": true
+      },
+      "to": "s4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 1,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 3,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s3",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": false
+        }
+      },
+      "to": "s2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 1,
+          "step_index": 5,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 6,
+          "step_index": 4,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      }
+    },
+    {
+      "from": "s4",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 1,
+          "step_index": 7,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 4,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s5",
+      "input": "execute_sql",
+      "output": {
+        "independent_result_matches": true,
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s6",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 2,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 2
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 5,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s5",
+      "input": "ask_sql",
+      "output": {
+        "candidate_sql_present": true,
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s7",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 4,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 4
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 7,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s5",
+      "input": "save_thread",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        },
+        "thread_response_persisted": true
+      },
+      "to": "s4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 4,
+          "step_index": 10,
+          "phase": "training",
+          "query_id": 4
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 7,
+          "step_index": 7,
+          "phase": "validation-v1",
+          "query_id": 7
+        }
+      }
+    },
+    {
+      "from": "s6",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 2,
+          "step_index": 7,
+          "phase": "training",
+          "query_id": 2
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 6,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    },
+    {
+      "from": "s7",
+      "input": "observe",
+      "output": {
+        "observed": {
+          "selected_task_status": "FINISHED",
+          "selected_thread_exists": true
+        }
+      },
+      "to": "s5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 4,
+          "step_index": 7,
+          "phase": "training",
+          "query_id": 4
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+          "line": 5,
+          "step_index": 8,
+          "phase": "validation-v1",
+          "query_id": 5
+        }
+      }
+    }
+  ],
+  "view_kind": "single_operation_activity",
+  "activities": [
+    {
+      "action": "ask_sql",
+      "label": "生成 SQL 并等待任务结束",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/diagrams/activity-ask_sql.puml",
+      "source_sha256": "7c3df7531acda408471ebeab28bdff932311378cb73a45d8484c249e678d9733",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/diagrams/activity-ask_sql.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s0"
+          ],
+          "guard_observations": [
+            {
+              "selected_task_status": null,
+              "selected_thread_exists": false
+            }
+          ],
+          "output": {
+            "candidate_sql_present": true,
+            "observed": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": false
+            }
+          },
+          "transitions": [
+            [
+              "s0",
+              "ask_sql"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s5"
+          ],
+          "guard_observations": [
+            {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": true
+            }
+          ],
+          "output": {
+            "candidate_sql_present": true,
+            "observed": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": true
+            }
+          },
+          "transitions": [
+            [
+              "s5",
+              "ask_sql"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "execute_sql",
+      "label": "执行生成 SQL 并核对业务结果",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/diagrams/activity-execute_sql.puml",
+      "source_sha256": "316f7c8db52a6ed853f3867d274cbfc7adeaf14541208c921906c7907b91ca3f",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/diagrams/activity-execute_sql.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s2"
+          ],
+          "guard_observations": [
+            {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": false
+            }
+          ],
+          "output": {
+            "independent_result_matches": true,
+            "observed": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": false
+            }
+          },
+          "transitions": [
+            [
+              "s2",
+              "execute_sql"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s5"
+          ],
+          "guard_observations": [
+            {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": true
+            }
+          ],
+          "output": {
+            "independent_result_matches": true,
+            "observed": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": true
+            }
+          },
+          "transitions": [
+            [
+              "s5",
+              "execute_sql"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "observe",
+      "label": "查询当前状态",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/diagrams/activity-observe.puml",
+      "source_sha256": "bd7767fa4913e54a86abd44d15a543181602ce30c7209b6754d38b2f0cf0c878",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/diagrams/activity-observe.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s0"
+          ],
+          "guard_observations": [
+            {
+              "selected_task_status": null,
+              "selected_thread_exists": false
+            }
+          ],
+          "output": {
+            "observed": {
+              "selected_task_status": null,
+              "selected_thread_exists": false
+            }
+          },
+          "transitions": [
+            [
+              "s0",
+              "observe"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s1",
+            "s3"
+          ],
+          "guard_observations": [
+            {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": false
+            }
+          ],
+          "output": {
+            "observed": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": false
+            }
+          },
+          "transitions": [
+            [
+              "s1",
+              "observe"
+            ],
+            [
+              "s3",
+              "observe"
+            ]
+          ]
+        },
+        {
+          "guard_state_ids": [
+            "s4",
+            "s6",
+            "s7"
+          ],
+          "guard_observations": [
+            {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": true
+            }
+          ],
+          "output": {
+            "observed": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": true
+            }
+          },
+          "transitions": [
+            [
+              "s4",
+              "observe"
+            ],
+            [
+              "s6",
+              "observe"
+            ],
+            [
+              "s7",
+              "observe"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "action": "save_thread",
+      "label": "保存问题线程",
+      "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/diagrams/activity-save_thread.puml",
+      "source_sha256": "d5ce5d782f0ddb17b37a3d8c8bd1125f3e9949956a82f0183d45494b80fba34e",
+      "svg": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/diagrams/activity-save_thread.svg",
+      "branches": [
+        {
+          "guard_state_ids": [
+            "s2",
+            "s5"
+          ],
+          "guard_observations": [
+            {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": false
+            },
+            {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": true
+            }
+          ],
+          "output": {
+            "observed": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": true
+            },
+            "thread_response_persisted": true
+          },
+          "transitions": [
+            [
+              "s2",
+              "save_thread"
+            ],
+            [
+              "s5",
+              "save_thread"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "External operation precondition/action/result; no inference of internal workflow or mandatory sequence",
+  "notation_sources": [
+    "https://www.omg.org/spec/UML/2.5.1",
+    "https://plantuml.com/en/activity-diagram-beta"
+  ]
+}

@@ -1,0 +1,1136 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794210730.310358,
+    "commit": "9552df62118224a377d9c9b0a62706a62220ab86",
+    "release": "v3.30.0",
+    "source_nonblank_lines": 84035,
+    "domain": "食谱与家庭餐食管理",
+    "entities": "user / household / recipe / ingredient / meal plan / shopping list"
+  },
+  {
+    "kind": "image",
+    "time": 1794210730.352031,
+    "reference": "ghcr.io/mealie-recipes/mealie:v3.30.0",
+    "id": "sha256:90f83da6f3ab0a421efc827118a556168573930105f13fa3321768f42163d784",
+    "repo_digests": [
+      "ghcr.io/mealie-recipes/mealie@sha256:90f83da6f3ab0a421efc827118a556168573930105f13fa3321768f42163d784"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-11-01T00:02:09.076Z",
+      "org.opencontainers.image.description": "Mealie is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend application built in Vue for a pleasant user experience for the whole family. Easily add recipes into your database by providing the url and mealie will automatically import the relevant data or add a family recipe with the UI editor",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "9552df62118224a377d9c9b0a62706a62220ab86",
+      "org.opencontainers.image.source": "https://github.com/mealie-recipes/mealie",
+      "org.opencontainers.image.title": "mealie",
+      "org.opencontainers.image.url": "https://github.com/mealie-recipes/mealie",
+      "org.opencontainers.image.version": "v3.30.0"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210730.479441,
+    "role": "app",
+    "name": "rt-mealie-20261109-155210-9b5b0f-app",
+    "id": "46473f94a17c9fcb9eb3f8aa598233c19f25f19388954abaf60b91527fe49fb0",
+    "image_id": "sha256:90f83da6f3ab0a421efc827118a556168573930105f13fa3321768f42163d784",
+    "port": 9000,
+    "environment": {
+      "DB_ENGINE": "sqlite",
+      "ALLOW_SIGNUP": "false",
+      "BASE_URL": "http://127.0.0.1:46908",
+      "TZ": "UTC"
+    },
+    "volumes": {
+      "rt-mealie-20261109-155210-9b5b0f-data": {
+        "bind": "/app/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210733.240969,
+    "start": 1794210733.0188632,
+    "end": 1794210733.240932,
+    "seconds": 0.22206878662109375,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/auth/token",
+    "status": 200,
+    "request": {
+      "username": "changeme@example.com",
+      "password": "[REDACTED]"
+    },
+    "response": {
+      "access_token": "[REDACTED]",
+      "token_type": "[REDACTED]",
+      "expires_in": 172800
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210733.2412531,
+    "case": "bootstrap_login",
+    "facts": {}
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210733.255811,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210733.3949409,
+    "label": "recipe_before",
+    "value": {
+      "recipes": [],
+      "plans": [],
+      "lists": [],
+      "items": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210733.5252118,
+    "start": 1794210733.395106,
+    "end": 1794210733.525193,
+    "seconds": 0.13008689880371094,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/recipes",
+    "status": 201,
+    "request": {
+      "name": "Coverage Soup"
+    },
+    "response": "coverage-soup"
+  },
+  {
+    "kind": "http",
+    "time": 1794210733.5939379,
+    "start": 1794210733.525433,
+    "end": 1794210733.593811,
+    "seconds": 0.06837797164916992,
+    "method": "GET",
+    "url": "http://127.0.0.1:46908/api/recipes/coverage-soup",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "d045c94a-1894-4f9b-bead-4d3af8f33ff3",
+      "userId": "fbb6d5a8-5346-4f71-8d15-54beafaf5a6a",
+      "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+      "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+      "name": "Coverage Soup",
+      "slug": "coverage-soup",
+      "image": null,
+      "recipeServings": 0.0,
+      "recipeYieldQuantity": 0.0,
+      "recipeYield": null,
+      "totalTime": null,
+      "prepTime": null,
+      "cookTime": null,
+      "performTime": null,
+      "totalTimeSeconds": null,
+      "prepTimeSeconds": null,
+      "performTimeSeconds": null,
+      "description": "",
+      "recipeCategory": [],
+      "tags": [],
+      "tools": [],
+      "rating": null,
+      "orgURL": null,
+      "dateAdded": "2026-11-09",
+      "dateUpdated": "2026-11-09T07:52:13.580447Z",
+      "createdAt": "2026-11-09T07:52:13.581379Z",
+      "updatedAt": "2026-11-09T07:52:13.581379Z",
+      "recipeIngredient": [
+        {
+          "quantity": 0.0,
+          "unit": null,
+          "food": null,
+          "referencedRecipe": null,
+          "note": "1 Cup Flour",
+          "display": "1 Cup Flour",
+          "title": null,
+          "originalText": null,
+          "substitutions": [],
+          "referenceId": "8ce3d470-60fc-4776-8b59-486f810d51c4"
+        }
+      ],
+      "recipeInstructions": [
+        {
+          "id": "3e4c486b-772f-4554-ae58-7ddaedc2a53c",
+          "title": "",
+          "summary": "",
+          "text": "Recipe steps as well as other fields in the recipe page support markdown syntax.\n\n**Add a link**\n\n[My Link](https://demo.mealie.io)\n",
+          "ingredientReferences": [],
+          "noteReferences": [],
+          "durationSeconds": null
+        }
+      ],
+      "nutrition": {
+        "calories": null,
+        "carbohydrateContent": null,
+        "cholesterolContent": null,
+        "fatContent": null,
+        "fiberContent": null,
+        "proteinContent": null,
+        "saturatedFatContent": null,
+        "sodiumContent": null,
+        "sugarContent": null,
+        "transFatContent": null,
+        "unsaturatedFatContent": null
+      },
+      "settings": {
+        "public": false,
+        "showNutrition": false,
+        "showAssets": false,
+        "landscapeView": false,
+        "disableComments": false,
+        "locked": false
+      },
+      "assets": [],
+      "notes": [],
+      "extras": {},
+      "comments": []
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210733.6084301,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210733.742767,
+    "label": "recipe_after",
+    "value": {
+      "recipes": [
+        {
+          "id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "slug": "coverage-soup",
+          "name": "Coverage Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "plans": [],
+      "lists": [],
+      "items": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210733.742953,
+    "case": "create_recipe",
+    "facts": {
+      "state_labels": [
+        "recipe_before",
+        "recipe_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210733.752291,
+    "start": 1794210733.74305,
+    "end": 1794210733.75222,
+    "seconds": 0.009169816970825195,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/households/mealplans",
+    "status": 201,
+    "request": {
+      "date": "2026-11-10",
+      "entryType": "dinner",
+      "recipeId": "d045c94a-1894-4f9b-bead-4d3af8f33ff3"
+    },
+    "response": {
+      "date": "2026-11-10",
+      "endDate": null,
+      "entryType": "dinner",
+      "title": "",
+      "text": "",
+      "recipeId": "d045c94a-1894-4f9b-bead-4d3af8f33ff3",
+      "recipeScale": 1.0,
+      "id": 1,
+      "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+      "userId": "fbb6d5a8-5346-4f71-8d15-54beafaf5a6a",
+      "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+      "recipe": {
+        "id": "d045c94a-1894-4f9b-bead-4d3af8f33ff3",
+        "userId": "fbb6d5a8-5346-4f71-8d15-54beafaf5a6a",
+        "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+        "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+        "name": "Coverage Soup",
+        "slug": "coverage-soup",
+        "image": null,
+        "recipeServings": 0.0,
+        "recipeYieldQuantity": 0.0,
+        "recipeYield": null,
+        "totalTime": null,
+        "prepTime": null,
+        "cookTime": null,
+        "performTime": null,
+        "totalTimeSeconds": null,
+        "prepTimeSeconds": null,
+        "performTimeSeconds": null,
+        "description": "",
+        "recipeCategory": [],
+        "tags": [],
+        "tools": [],
+        "rating": null,
+        "orgURL": null,
+        "dateAdded": "2026-11-09",
+        "dateUpdated": "2026-11-09T07:52:13.580447Z",
+        "createdAt": "2026-11-09T07:52:13.581379Z",
+        "updatedAt": "2026-11-09T07:52:13.581379Z"
+      },
+      "updatedAt": "2026-11-09T07:52:13.826999Z"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210733.765974,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210733.9006798,
+    "label": "plan_after",
+    "value": {
+      "recipes": [
+        {
+          "id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "slug": "coverage-soup",
+          "name": "Coverage Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "plans": [
+        {
+          "id": 1,
+          "date": "2026-11-10",
+          "entry_type": "dinner",
+          "recipe_id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "lists": [],
+      "items": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210733.900943,
+    "case": "plan_recipe_for_dinner",
+    "facts": {
+      "state_labels": [
+        "recipe_after",
+        "plan_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210733.920418,
+    "start": 1794210733.901103,
+    "end": 1794210733.9203782,
+    "seconds": 0.019275188446044922,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/households/shopping/lists",
+    "status": 201,
+    "request": {
+      "name": "Research groceries"
+    },
+    "response": {
+      "name": "Research groceries",
+      "extras": {},
+      "createdAt": "2026-11-09T07:52:13.986716Z",
+      "updatedAt": "2026-11-09T07:52:13.986717Z",
+      "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+      "userId": "fbb6d5a8-5346-4f71-8d15-54beafaf5a6a",
+      "id": "1c558b1b-6975-4872-bd95-56a475c30956",
+      "listItems": [],
+      "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+      "recipeReferences": [],
+      "labelSettings": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210733.978623,
+    "start": 1794210733.9207191,
+    "end": 1794210733.978553,
+    "seconds": 0.05783390998840332,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/households/shopping/items",
+    "status": 201,
+    "request": {
+      "shoppingListId": "1c558b1b-6975-4872-bd95-56a475c30956",
+      "note": "Carrots",
+      "quantity": 2
+    },
+    "response": {
+      "createdItems": [
+        {
+          "quantity": 2.0,
+          "unit": null,
+          "food": null,
+          "referencedRecipe": null,
+          "note": "Carrots",
+          "display": "2 Carrots",
+          "shoppingListId": "1c558b1b-6975-4872-bd95-56a475c30956",
+          "checked": false,
+          "position": 0,
+          "foodId": null,
+          "labelId": null,
+          "unitId": null,
+          "extras": {},
+          "id": "f77a1303-40ce-43eb-bedb-dcb36e723511",
+          "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+          "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+          "label": null,
+          "recipeReferences": [],
+          "createdAt": "2026-11-09T07:52:14.012245Z",
+          "updatedAt": "2026-11-09T07:52:14.012246Z"
+        }
+      ],
+      "updatedItems": [],
+      "deletedItems": []
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210733.992618,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210734.1303391,
+    "label": "shopping_after",
+    "value": {
+      "recipes": [
+        {
+          "id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "slug": "coverage-soup",
+          "name": "Coverage Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "plans": [
+        {
+          "id": 1,
+          "date": "2026-11-10",
+          "entry_type": "dinner",
+          "recipe_id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "lists": [
+        {
+          "id": "1c558b1b69754872bd9556a475c30956",
+          "name": "Research groceries",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "items": [
+        {
+          "id": "f77a130340ce43ebbedbdcb36e723511",
+          "shopping_list_id": "1c558b1b69754872bd9556a475c30956",
+          "note": "Carrots",
+          "quantity": 2.0,
+          "checked": 0
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210734.13056,
+    "case": "create_grocery_list_and_item",
+    "facts": {
+      "state_labels": [
+        "plan_after",
+        "shopping_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210734.150986,
+    "start": 1794210734.13069,
+    "end": 1794210734.15092,
+    "seconds": 0.020229816436767578,
+    "method": "PUT",
+    "url": "http://127.0.0.1:46908/api/households/shopping/items/f77a1303-40ce-43eb-bedb-dcb36e723511",
+    "status": 200,
+    "request": {
+      "quantity": 2.0,
+      "unit": null,
+      "food": null,
+      "referencedRecipe": null,
+      "note": "Carrots",
+      "display": "2 Carrots",
+      "shoppingListId": "1c558b1b-6975-4872-bd95-56a475c30956",
+      "checked": true,
+      "position": 0,
+      "foodId": null,
+      "labelId": null,
+      "unitId": null,
+      "extras": {},
+      "id": "f77a1303-40ce-43eb-bedb-dcb36e723511",
+      "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+      "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+      "label": null,
+      "recipeReferences": [],
+      "createdAt": "2026-11-09T07:52:14.012245Z",
+      "updatedAt": "2026-11-09T07:52:14.012246Z"
+    },
+    "response": {
+      "createdItems": [],
+      "updatedItems": [
+        {
+          "quantity": 2.0,
+          "unit": null,
+          "food": null,
+          "referencedRecipe": null,
+          "note": "Carrots",
+          "display": "2 Carrots",
+          "shoppingListId": "1c558b1b-6975-4872-bd95-56a475c30956",
+          "checked": true,
+          "position": 0,
+          "foodId": null,
+          "labelId": null,
+          "unitId": null,
+          "extras": {},
+          "id": "f77a1303-40ce-43eb-bedb-dcb36e723511",
+          "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+          "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+          "label": null,
+          "recipeReferences": [],
+          "createdAt": "2026-11-09T07:52:14.012245Z",
+          "updatedAt": "2026-11-09T07:52:14.226121Z"
+        }
+      ],
+      "deletedItems": []
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210734.164407,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210734.29267,
+    "label": "checked_after",
+    "value": {
+      "recipes": [
+        {
+          "id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "slug": "coverage-soup",
+          "name": "Coverage Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "plans": [
+        {
+          "id": 1,
+          "date": "2026-11-10",
+          "entry_type": "dinner",
+          "recipe_id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "lists": [
+        {
+          "id": "1c558b1b69754872bd9556a475c30956",
+          "name": "Research groceries",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "items": [
+        {
+          "id": "f77a130340ce43ebbedbdcb36e723511",
+          "shopping_list_id": "1c558b1b69754872bd9556a475c30956",
+          "note": "Carrots",
+          "quantity": 2.0,
+          "checked": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210734.292974,
+    "case": "check_grocery_item",
+    "facts": {
+      "state_labels": [
+        "shopping_after",
+        "checked_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210734.29723,
+    "start": 1794210734.2931259,
+    "end": 1794210734.297197,
+    "seconds": 0.004071235656738281,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/households/mealplans",
+    "status": 422,
+    "request": {
+      "date": "not-a-date",
+      "entryType": "dinner",
+      "recipeId": "d045c94a-1894-4f9b-bead-4d3af8f33ff3"
+    },
+    "response": {
+      "detail": [
+        {
+          "type": "date_from_datetime_parsing",
+          "loc": [
+            "body",
+            "date"
+          ],
+          "msg": "Input should be a valid date or datetime, invalid character in year",
+          "input": "not-a-date",
+          "ctx": {
+            "error": "invalid character in year"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210734.312358,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210734.461122,
+    "label": "invalid_after",
+    "value": {
+      "recipes": [
+        {
+          "id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "slug": "coverage-soup",
+          "name": "Coverage Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "plans": [
+        {
+          "id": 1,
+          "date": "2026-11-10",
+          "entry_type": "dinner",
+          "recipe_id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "lists": [
+        {
+          "id": "1c558b1b69754872bd9556a475c30956",
+          "name": "Research groceries",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "items": [
+        {
+          "id": "f77a130340ce43ebbedbdcb36e723511",
+          "shopping_list_id": "1c558b1b69754872bd9556a475c30956",
+          "note": "Carrots",
+          "quantity": 2.0,
+          "checked": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210734.461409,
+    "case": "invalid_date_no_write",
+    "facts": {
+      "state_labels": [
+        "checked_after",
+        "invalid_after"
+      ]
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794210734.473761,
+    "reference": "python:3.13-alpine",
+    "id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "repo_digests": [
+      "python@sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794210734.581132,
+    "role": "db-lock",
+    "name": "rt-mealie-20261109-155210-9b5b0f-db-lock",
+    "id": "43eb95a1f91c655f9de98eab78eaa856a6962ae043463b1bb42adb4eb2d9683d",
+    "image_id": "sha256:1e1f6334529d1fb26a2ef619d7cffb30a7c7d7cc1cc7338ebee283a58d1aeaca",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-mealie-20261109-155210-9b5b0f-data": {
+        "bind": "/db",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794210734.7874901,
+    "dependency": "SQLite",
+    "action": "BEGIN IMMEDIATE external write lock",
+    "container": "43eb95a1f91c655f9de98eab78eaa856a6962ae043463b1bb42adb4eb2d9683d"
+  },
+  {
+    "kind": "http",
+    "time": 1794210739.800297,
+    "start": 1794210734.788028,
+    "end": 1794210739.800232,
+    "seconds": 5.012203931808472,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/recipes",
+    "status": 500,
+    "request": {
+      "name": "Recovery Soup"
+    },
+    "response": {
+      "detail": {
+        "message": "Unknown Error",
+        "error": true,
+        "exception": "OperationalError"
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210739.831916,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210740.0388212,
+    "label": "locked_after",
+    "value": {
+      "recipes": [
+        {
+          "id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "slug": "coverage-soup",
+          "name": "Coverage Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "plans": [
+        {
+          "id": 1,
+          "date": "2026-11-10",
+          "entry_type": "dinner",
+          "recipe_id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "lists": [
+        {
+          "id": "1c558b1b69754872bd9556a475c30956",
+          "name": "Research groceries",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "items": [
+        {
+          "id": "f77a130340ce43ebbedbdcb36e723511",
+          "shopping_list_id": "1c558b1b69754872bd9556a475c30956",
+          "note": "Carrots",
+          "quantity": 2.0,
+          "checked": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794210742.108319,
+    "dependency": "SQLite",
+    "action": "external lock process stopped; rollback releases lock"
+  },
+  {
+    "kind": "verified",
+    "time": 1794210742.1086679,
+    "case": "database_lock_no_partial_recipe",
+    "facts": {
+      "state_labels": [
+        "invalid_after",
+        "locked_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210742.125695,
+    "start": 1794210742.1088572,
+    "end": 1794210742.125669,
+    "seconds": 0.016811847686767578,
+    "method": "POST",
+    "url": "http://127.0.0.1:46908/api/recipes",
+    "status": 201,
+    "request": {
+      "name": "Recovery Soup"
+    },
+    "response": "recovery-soup"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210742.141442,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210742.27331,
+    "label": "recovery_after",
+    "value": {
+      "recipes": [
+        {
+          "id": "2eb400c6b95545cfbf02f8b01cc99936",
+          "slug": "recovery-soup",
+          "name": "Recovery Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        },
+        {
+          "id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "slug": "coverage-soup",
+          "name": "Coverage Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "plans": [
+        {
+          "id": 1,
+          "date": "2026-11-10",
+          "entry_type": "dinner",
+          "recipe_id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "lists": [
+        {
+          "id": "1c558b1b69754872bd9556a475c30956",
+          "name": "Research groceries",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "items": [
+        {
+          "id": "f77a130340ce43ebbedbdcb36e723511",
+          "shopping_list_id": "1c558b1b69754872bd9556a475c30956",
+          "note": "Carrots",
+          "quantity": 2.0,
+          "checked": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210742.2735722,
+    "case": "database_lock_recovery",
+    "facts": {
+      "state_labels": [
+        "locked_after",
+        "recovery_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210745.2418718,
+    "start": 1794210745.1388822,
+    "end": 1794210745.241767,
+    "seconds": 0.10288476943969727,
+    "method": "GET",
+    "url": "http://127.0.0.1:46908/api/households/shopping/items/f77a1303-40ce-43eb-bedb-dcb36e723511",
+    "status": 200,
+    "request": null,
+    "response": {
+      "quantity": 2.0,
+      "unit": null,
+      "food": null,
+      "referencedRecipe": null,
+      "note": "Carrots",
+      "display": "2 Carrots",
+      "shoppingListId": "1c558b1b-6975-4872-bd95-56a475c30956",
+      "checked": true,
+      "position": 0,
+      "foodId": null,
+      "labelId": null,
+      "unitId": null,
+      "extras": {},
+      "id": "f77a1303-40ce-43eb-bedb-dcb36e723511",
+      "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+      "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+      "label": null,
+      "recipeReferences": [],
+      "createdAt": "2026-11-09T07:52:14.012245Z",
+      "updatedAt": "2026-11-09T07:52:14.226121Z"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794210745.3692632,
+    "start": 1794210745.242367,
+    "end": 1794210745.369138,
+    "seconds": 0.1267709732055664,
+    "method": "GET",
+    "url": "http://127.0.0.1:46908/api/recipes/coverage-soup",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "d045c94a-1894-4f9b-bead-4d3af8f33ff3",
+      "userId": "fbb6d5a8-5346-4f71-8d15-54beafaf5a6a",
+      "householdId": "cfd520ea-a359-4fc7-9fce-5c288831094d",
+      "groupId": "5ac2d9a8-9d14-4794-b79b-bed324d9ff47",
+      "name": "Coverage Soup",
+      "slug": "coverage-soup",
+      "image": null,
+      "recipeServings": 0.0,
+      "recipeYieldQuantity": 0.0,
+      "recipeYield": null,
+      "totalTime": null,
+      "prepTime": null,
+      "cookTime": null,
+      "performTime": null,
+      "totalTimeSeconds": null,
+      "prepTimeSeconds": null,
+      "performTimeSeconds": null,
+      "description": "",
+      "recipeCategory": [],
+      "tags": [],
+      "tools": [],
+      "rating": null,
+      "orgURL": null,
+      "dateAdded": "2026-11-09",
+      "dateUpdated": "2026-11-09T07:52:13.580447Z",
+      "createdAt": "2026-11-09T07:52:13.581379Z",
+      "updatedAt": "2026-11-09T07:52:13.581379Z",
+      "recipeIngredient": [
+        {
+          "quantity": 0.0,
+          "unit": null,
+          "food": null,
+          "referencedRecipe": null,
+          "note": "1 Cup Flour",
+          "display": "1 Cup Flour",
+          "title": null,
+          "originalText": null,
+          "substitutions": [],
+          "referenceId": "8ce3d470-60fc-4776-8b59-486f810d51c4"
+        }
+      ],
+      "recipeInstructions": [
+        {
+          "id": "3e4c486b-772f-4554-ae58-7ddaedc2a53c",
+          "title": "",
+          "summary": "",
+          "text": "Recipe steps as well as other fields in the recipe page support markdown syntax.\n\n**Add a link**\n\n[My Link](https://demo.mealie.io)\n",
+          "ingredientReferences": [],
+          "noteReferences": [],
+          "durationSeconds": null
+        }
+      ],
+      "nutrition": {
+        "calories": null,
+        "carbohydrateContent": null,
+        "cholesterolContent": null,
+        "fatContent": null,
+        "fiberContent": null,
+        "proteinContent": null,
+        "saturatedFatContent": null,
+        "sodiumContent": null,
+        "sugarContent": null,
+        "transFatContent": null,
+        "unsaturatedFatContent": null
+      },
+      "settings": {
+        "public": false,
+        "showNutrition": false,
+        "showAssets": false,
+        "landscapeView": false,
+        "disableComments": false,
+        "locked": false
+      },
+      "assets": [],
+      "notes": [],
+      "extras": {},
+      "comments": []
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794210745.383414,
+    "engine": "SQLite",
+    "volume": "rt-mealie-20261109-155210-9b5b0f-data",
+    "file": "mealie.db",
+    "queries": {
+      "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+      "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+      "lists": "select id,name,user_id from shopping_lists order by id",
+      "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+    },
+    "connection_mode": "ro",
+    "volume_mode": "rw for WAL shared memory only"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794210745.521085,
+    "label": "restart_after",
+    "value": {
+      "recipes": [
+        {
+          "id": "2eb400c6b95545cfbf02f8b01cc99936",
+          "slug": "recovery-soup",
+          "name": "Recovery Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        },
+        {
+          "id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "slug": "coverage-soup",
+          "name": "Coverage Soup",
+          "group_id": "5ac2d9a89d144794b79bbed324d9ff47",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "plans": [
+        {
+          "id": 1,
+          "date": "2026-11-10",
+          "entry_type": "dinner",
+          "recipe_id": "d045c94a18944f9bbead4d3af8f33ff3",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "lists": [
+        {
+          "id": "1c558b1b69754872bd9556a475c30956",
+          "name": "Research groceries",
+          "user_id": "fbb6d5a853464f718d1554beafaf5a6a"
+        }
+      ],
+      "items": [
+        {
+          "id": "f77a130340ce43ebbedbdcb36e723511",
+          "shopping_list_id": "1c558b1b69754872bd9556a475c30956",
+          "note": "Carrots",
+          "quantity": 2.0,
+          "checked": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794210745.5214038,
+    "case": "restart_persistence",
+    "facts": {
+      "state_labels": [
+        "recovery_after",
+        "restart_after"
+      ]
+    }
+  }
+]

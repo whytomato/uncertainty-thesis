@@ -1,0 +1,155 @@
+{
+  "time": 1794223713.5951989,
+  "system": "eshop",
+  "services": [
+    {
+      "role": "eventbus",
+      "container_id": "9ea10b9e0505dd7df4a729201e0a2feffca732bae1e3a05b00b05069124e566b",
+      "image_id": "sha256:2afee120d039c78a16c930036ac47568ed7fc45dabdc56fc3d890d2d9273ac49",
+      "digests": [
+        "rabbitmq@sha256:2afee120d039c78a16c930036ac47568ed7fc45dabdc56fc3d890d2d9273ac49"
+      ],
+      "architecture": "arm64",
+      "image_labels": {
+        "org.opencontainers.image.version": "24.04"
+      },
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T11:22:01.164064017Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "ports": {
+        "15691/tcp": null,
+        "15692/tcp": null,
+        "25672/tcp": null,
+        "4369/tcp": null,
+        "5671/tcp": null,
+        "5672/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "29247"
+          }
+        ]
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "0ff31ac213426f2b373d1afe6393d5acb48b73806a23cfe94c4459521bb14e5e",
+          "Source": "/home/whytomato.guest/.local/share/docker/volumes/0ff31ac213426f2b373d1afe6393d5acb48b73806a23cfe94c4459521bb14e5e/_data",
+          "Destination": "/var/lib/rabbitmq",
+          "Driver": "local",
+          "Mode": "",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "memory_limit": 0
+    },
+    {
+      "role": "mobile-bff",
+      "container_id": "f1fa009b60648cb156280eeeed8a673b2fa871060559567f4ec1da8404e404db",
+      "image_id": "sha256:50acaade6bfc472719dc10d1d83bf865c5a70dab386c848658325251021a40cd",
+      "digests": [
+        "mcr.microsoft.com/dotnet/nightly/yarp@sha256:50acaade6bfc472719dc10d1d83bf865c5a70dab386c848658325251021a40cd"
+      ],
+      "architecture": "arm64",
+      "image_labels": null,
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T11:22:41.609084277Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "ports": {
+        "5000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "32772"
+          }
+        ],
+        "5001/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "32773"
+          }
+        ]
+      },
+      "mounts": [],
+      "memory_limit": 0
+    },
+    {
+      "role": "postgres",
+      "container_id": "10914fc36efe597a1051451f96d04a25afc056f50c9d43e367b33b8a500b1424",
+      "image_id": "sha256:956744bd14e9cbdf639c61c2a2a7c7c2c48a9c8cdd42f7de4ac034f4e96b90f8",
+      "digests": [
+        "ankane/pgvector@sha256:956744bd14e9cbdf639c61c2a2a7c7c2c48a9c8cdd42f7de4ac034f4e96b90f8"
+      ],
+      "architecture": "arm64",
+      "image_labels": null,
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T11:27:26.396108038Z",
+        "FinishedAt": "2026-11-09T11:26:28.28654917Z"
+      },
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "29248"
+          }
+        ]
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "7e15ae5229c26c9c509a936ed1b8b5e5179e3a35598fb479bb22eef5c2b1d0ea",
+          "Source": "/home/whytomato.guest/.local/share/docker/volumes/7e15ae5229c26c9c509a936ed1b8b5e5179e3a35598fb479bb22eef5c2b1d0ea/_data",
+          "Destination": "/var/lib/postgresql/data",
+          "Driver": "local",
+          "Mode": "",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "memory_limit": 0
+    },
+    {
+      "role": "redis",
+      "container_id": "4d49874946c87c573cfebd7b633c11f2a804f113c1494bcdcce0340f7617b6c1",
+      "image_id": "sha256:3d89f7d15768840f509ecc050347868c8b9f5768625eae14ed7633e039ded7fb",
+      "digests": [
+        "redis@sha256:3d89f7d15768840f509ecc050347868c8b9f5768625eae14ed7633e039ded7fb"
+      ],
+      "architecture": "arm64",
+      "image_labels": null,
+      "state": {
+        "Status": "running",
+        "OOMKilled": false,
+        "ExitCode": 0,
+        "StartedAt": "2026-11-09T11:22:01.952398075Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "ports": {
+        "6379/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "32768"
+          }
+        ],
+        "6380/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "32769"
+          }
+        ]
+      },
+      "mounts": [],
+      "memory_limit": 0
+    }
+  ]
+}

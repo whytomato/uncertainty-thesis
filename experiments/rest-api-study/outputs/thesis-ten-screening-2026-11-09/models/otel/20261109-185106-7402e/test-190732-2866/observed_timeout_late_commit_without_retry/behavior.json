@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "observed_timeout_late_commit_without_retry",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-190732-2866/events.json",
+  "evidence_sha256": "a60191db970944e0f6cf79dd17587cfe4772bb2b5b74bce51eec6fa3e1e9930b",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:47410/prompt",
+      "status": 200,
+      "evidence_pointer": "/12",
+      "request_sha256": "c119762f78d2da0693d9b49ebdb5624962c08d0b6a21e5f9083cc46e0e2c3448",
+      "response_sha256": "18f1fc3e3bd1e9a6094f09bfdf0095f0b02a0a3b088aec4f3dbd4558a3cb2bc6",
+      "start": 1794222461.2268832,
+      "end": 1794222476.976376
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200/api/cart?sessionId=agent-6724209647d146b28d20e83468367beb&currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/15",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "1fa073a69cf90b6b31c03e5d8c86e8f4953bb3f00d8ad23cdc8797c7d56a40ce",
+      "start": 1794222482.113585,
+      "end": 1794222485.038903
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45200/api/cart?sessionId=agent-6724209647d146b28d20e83468367beb&currencyCode=USD",
+      "status": 200,
+      "evidence_pointer": "/16",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "550b6a8cbafd027267f038c4051f784f488e321f400dddb840225afd2c9ccee4",
+      "start": 1794222488.044393,
+      "end": 1794222488.0650501
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

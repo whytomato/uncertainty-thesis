@@ -1,0 +1,351 @@
+{
+  "method": "AALpy 2.0.0 Moore RPNI generalized state merging; transition output is destination Moore output",
+  "input_completion": null,
+  "unknown_edges": "not specified; fail prediction if requested",
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "access": [],
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "0"
+      }
+    },
+    {
+      "id": "s1",
+      "access": [
+        "add_one"
+      ],
+      "observation": {
+        "cart_quantity": "1",
+        "cart_user_id": "selected",
+        "completed_orders": "0"
+      }
+    },
+    {
+      "id": "s2",
+      "access": [
+        "clear_cart"
+      ],
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "0"
+      }
+    },
+    {
+      "id": "s3",
+      "access": [
+        "clear_cart",
+        "observe"
+      ],
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "0"
+      }
+    },
+    {
+      "id": "s4",
+      "access": [
+        "add_one",
+        "checkout"
+      ],
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "1"
+      }
+    },
+    {
+      "id": "s5",
+      "access": [
+        "add_one",
+        "add_one"
+      ],
+      "observation": {
+        "cart_quantity": "2+",
+        "cart_user_id": "selected",
+        "completed_orders": "0"
+      }
+    },
+    {
+      "id": "s6",
+      "access": [
+        "clear_cart",
+        "observe",
+        "add_one"
+      ],
+      "observation": {
+        "cart_quantity": "1",
+        "cart_user_id": "empty",
+        "completed_orders": "0"
+      }
+    },
+    {
+      "id": "s7",
+      "access": [
+        "add_one",
+        "checkout",
+        "add_one"
+      ],
+      "observation": {
+        "cart_quantity": "1",
+        "cart_user_id": "empty",
+        "completed_orders": "1"
+      }
+    },
+    {
+      "id": "s8",
+      "access": [
+        "add_one",
+        "checkout",
+        "add_one",
+        "checkout"
+      ],
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "2+"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "input": "observe",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s0"
+    },
+    {
+      "from": "s0",
+      "input": "add_one",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "selected",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s0",
+      "input": "clear_cart",
+      "output": {
+        "http_status": 204,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s1",
+      "input": "observe",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "selected",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "input": "checkout",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "1"
+        }
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s1",
+      "input": "add_one",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "2+",
+          "cart_user_id": "selected",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s1",
+      "input": "clear_cart",
+      "output": {
+        "http_status": 204,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "input": "observe",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "input": "add_one",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s4",
+      "input": "observe",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "1"
+        }
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "input": "add_one",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "empty",
+          "completed_orders": "1"
+        }
+      },
+      "to": "s7"
+    },
+    {
+      "from": "s5",
+      "input": "observe",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "2+",
+          "cart_user_id": "selected",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "input": "clear_cart",
+      "output": {
+        "http_status": 204,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s2"
+    },
+    {
+      "from": "s6",
+      "input": "observe",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "to": "s6"
+    },
+    {
+      "from": "s6",
+      "input": "checkout",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "1"
+        }
+      },
+      "to": "s4"
+    },
+    {
+      "from": "s7",
+      "input": "observe",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "empty",
+          "completed_orders": "1"
+        }
+      },
+      "to": "s7"
+    },
+    {
+      "from": "s7",
+      "input": "checkout",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "2+"
+        }
+      },
+      "to": "s8"
+    },
+    {
+      "from": "s8",
+      "input": "observe",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "2+"
+        }
+      },
+      "to": "s8"
+    }
+  ]
+}

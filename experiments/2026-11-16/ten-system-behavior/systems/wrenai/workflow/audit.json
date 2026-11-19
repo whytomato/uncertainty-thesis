@@ -1,0 +1,161 @@
+{
+  "system": "wrenai",
+  "model_sha256": "c3c6a6d2a1f564bb014290275a6604eebe3217ac2860f345db030b880a5ff152",
+  "transitions": 12,
+  "activity_nodes": 16,
+  "activity_flows": 19,
+  "undefined_state_input_pairs": [
+    {
+      "state": "s0",
+      "input": "execute_sql"
+    },
+    {
+      "state": "s0",
+      "input": "save_thread"
+    },
+    {
+      "state": "s1",
+      "input": "ask_sql"
+    },
+    {
+      "state": "s1",
+      "input": "execute_sql"
+    },
+    {
+      "state": "s1",
+      "input": "save_thread"
+    },
+    {
+      "state": "s2",
+      "input": "ask_sql"
+    },
+    {
+      "state": "s2",
+      "input": "observe"
+    },
+    {
+      "state": "s3",
+      "input": "ask_sql"
+    },
+    {
+      "state": "s3",
+      "input": "execute_sql"
+    },
+    {
+      "state": "s3",
+      "input": "save_thread"
+    },
+    {
+      "state": "s4",
+      "input": "ask_sql"
+    },
+    {
+      "state": "s4",
+      "input": "execute_sql"
+    },
+    {
+      "state": "s4",
+      "input": "save_thread"
+    },
+    {
+      "state": "s5",
+      "input": "observe"
+    },
+    {
+      "state": "s6",
+      "input": "ask_sql"
+    },
+    {
+      "state": "s6",
+      "input": "execute_sql"
+    },
+    {
+      "state": "s6",
+      "input": "save_thread"
+    },
+    {
+      "state": "s7",
+      "input": "ask_sql"
+    },
+    {
+      "state": "s7",
+      "input": "execute_sql"
+    },
+    {
+      "state": "s7",
+      "input": "save_thread"
+    }
+  ],
+  "pair_coverage": {
+    "possible_in_model": 21,
+    "training": 16,
+    "validation": 20,
+    "observed_either": 21,
+    "not_seen_in_validation": [
+      [
+        "s3",
+        "observe",
+        "execute_sql"
+      ]
+    ]
+  },
+  "replayed_sequences": {
+    "training": 4,
+    "validation": 8
+  },
+  "replayed_steps": {
+    "training": 36,
+    "validation": 117
+  },
+  "raw_event_types": {
+    "http": 375,
+    "database_read": 146
+  },
+  "sources": [
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/model-v1/model.json",
+      "sha256": "c3c6a6d2a1f564bb014290275a6604eebe3217ac2860f345db030b880a5ff152"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/queries.jsonl",
+      "sha256": "97a8fecf2416dc650b448cbbb479a09b49be2688fe6697312ad7a9499b2d5f38"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/wrenai/evidence/20261117-182640/events.jsonl",
+      "sha256": "cc0be785b7605664aeb5f6bd44a68324850cf81a13a4b784e5b154592befb467"
+    }
+  ],
+  "activity_json_sha256": "1ab32e6d29ccf2b414a79bc7a9824f24a36e4b2d6995dd27b4ba80a7a18d60f8",
+  "internal_workflow_complete": false,
+  "translation": "exact finite-state to reactive activity translation; overview is hierarchical, not a mined test trace",
+  "live_retest_this_revision": false,
+  "business_view_states": 3,
+  "business_view_transitions": 6,
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 6,
+    "original_states": 8,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  },
+  "business_pair_coverage": {
+    "ignored_reads": [
+      "observe"
+    ],
+    "possible_in_model": 16,
+    "training": 8,
+    "validation": 15,
+    "observed_either": 16,
+    "not_seen_in_validation": [
+      [
+        "s2",
+        "execute_sql",
+        "s2",
+        "execute_sql"
+      ]
+    ],
+    "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "initial": "b0",
+  "states": [
+    {
+      "id": "b0",
+      "observation": {
+        "a_balance": 25,
+        "b_balance": 0
+      },
+      "original_context_sets": [
+        [
+          "s0"
+        ]
+      ]
+    },
+    {
+      "id": "b1",
+      "observation": {
+        "a_balance": 0,
+        "b_balance": 25
+      },
+      "original_context_sets": [
+        [
+          "s1"
+        ]
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "b0",
+      "input": "a_to_b",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": "Completed"
+      },
+      "to": "b1",
+      "origins": [
+        {
+          "from": "s0",
+          "input": "a_to_b",
+          "to": "s1",
+          "output": {
+            "http_status": 201,
+            "observed": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "transfer_status": "Completed"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 1,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 43,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": 43
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 1,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 43,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": 43
+        }
+      }
+    },
+    {
+      "from": "b0",
+      "input": "b_to_a",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": null
+      },
+      "to": "b0",
+      "origins": [
+        {
+          "from": "s0",
+          "input": "b_to_a",
+          "to": "s0",
+          "output": {
+            "http_status": 400,
+            "observed": {
+              "a_balance": 25,
+              "b_balance": 0
+            },
+            "transfer_status": null
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 2,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": 2
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 44,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": 44
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 2,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 2
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 44,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": 44
+        }
+      }
+    },
+    {
+      "from": "b0",
+      "input": "self_transfer",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": null
+      },
+      "to": "b0",
+      "origins": [
+        {
+          "from": "s0",
+          "input": "self_transfer",
+          "to": "s0",
+          "output": {
+            "http_status": 400,
+            "observed": {
+              "a_balance": 25,
+              "b_balance": 0
+            },
+            "transfer_status": null
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 3,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": 3
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 45,
+              "step_index": 0,
+              "phase": "validation",
+              "query_id": 45
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 3,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 3
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 45,
+          "step_index": 0,
+          "phase": "validation",
+          "query_id": 45
+        }
+      }
+    },
+    {
+      "from": "b1",
+      "input": "a_to_b",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": null
+      },
+      "to": "b1",
+      "origins": [
+        {
+          "from": "s1",
+          "input": "a_to_b",
+          "to": "s1",
+          "output": {
+            "http_status": 400,
+            "observed": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "transfer_status": null
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 13,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": 13
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 47,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": 47
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 13,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 13
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 47,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": 47
+        }
+      }
+    },
+    {
+      "from": "b1",
+      "input": "b_to_a",
+      "output": {
+        "http_status": 201,
+        "observed": {
+          "a_balance": 25,
+          "b_balance": 0
+        },
+        "transfer_status": "Completed"
+      },
+      "to": "b0",
+      "origins": [
+        {
+          "from": "s1",
+          "input": "b_to_a",
+          "to": "s0",
+          "output": {
+            "http_status": 201,
+            "observed": {
+              "a_balance": 25,
+              "b_balance": 0
+            },
+            "transfer_status": "Completed"
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 14,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": 14
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 48,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": 48
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 14,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 14
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 48,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": 48
+        }
+      }
+    },
+    {
+      "from": "b1",
+      "input": "self_transfer",
+      "output": {
+        "http_status": 400,
+        "observed": {
+          "a_balance": 0,
+          "b_balance": 25
+        },
+        "transfer_status": null
+      },
+      "to": "b1",
+      "origins": [
+        {
+          "from": "s1",
+          "input": "self_transfer",
+          "to": "s1",
+          "output": {
+            "http_status": 400,
+            "observed": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "transfer_status": null
+          },
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 15,
+              "step_index": 1,
+              "phase": "learning",
+              "query_id": 15
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+              "line": 49,
+              "step_index": 1,
+              "phase": "validation",
+              "query_id": 49
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 15,
+          "step_index": 1,
+          "phase": "learning",
+          "query_id": 15
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/banking/evidence/20261117-174422/queries.jsonl",
+          "line": 49,
+          "step_index": 1,
+          "phase": "validation",
+          "query_id": 49
+        }
+      }
+    }
+  ],
+  "projection": {
+    "hidden_reads": [
+      "read_balances"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 2,
+    "original_states": 2,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  }
+}

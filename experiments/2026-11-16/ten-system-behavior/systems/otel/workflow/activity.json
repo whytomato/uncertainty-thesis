@@ -1,0 +1,1119 @@
+{
+  "system": "otel",
+  "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/model-v1/model.json",
+  "source_sha256": "6819fa283e4fe5e131befcda8ca7cfa1430b1b257fc95a7df339b5cba561503b",
+  "kind": "reactive_business_activity",
+  "initial_model_state": "b0",
+  "states": [
+    {
+      "id": "b0",
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "0"
+      },
+      "original_context_sets": [
+        [
+          "s0"
+        ]
+      ]
+    },
+    {
+      "id": "b1",
+      "observation": {
+        "cart_quantity": "1",
+        "cart_user_id": "selected",
+        "completed_orders": "0"
+      },
+      "original_context_sets": [
+        [
+          "s1"
+        ]
+      ]
+    },
+    {
+      "id": "b2",
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "0"
+      },
+      "original_context_sets": [
+        [
+          "s2",
+          "s3"
+        ]
+      ]
+    },
+    {
+      "id": "b3",
+      "observation": {
+        "cart_quantity": "2+",
+        "cart_user_id": "selected",
+        "completed_orders": "0"
+      },
+      "original_context_sets": [
+        [
+          "s5"
+        ]
+      ]
+    },
+    {
+      "id": "b4",
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "1"
+      },
+      "original_context_sets": [
+        [
+          "s4"
+        ]
+      ]
+    },
+    {
+      "id": "b5",
+      "observation": {
+        "cart_quantity": "1",
+        "cart_user_id": "empty",
+        "completed_orders": "0"
+      },
+      "original_context_sets": [
+        [
+          "s6"
+        ]
+      ]
+    },
+    {
+      "id": "b6",
+      "observation": {
+        "cart_quantity": "1",
+        "cart_user_id": "empty",
+        "completed_orders": "1"
+      },
+      "original_context_sets": [
+        [
+          "s7"
+        ]
+      ]
+    },
+    {
+      "id": "b7",
+      "observation": {
+        "cart_quantity": "0",
+        "cart_user_id": "empty",
+        "completed_orders": "2+"
+      },
+      "original_context_sets": [
+        [
+          "s8"
+        ]
+      ]
+    }
+  ],
+  "alphabet": [
+    "add_one",
+    "checkout",
+    "clear_cart"
+  ],
+  "nodes": [
+    {
+      "id": "initial",
+      "type": "InitialNode"
+    },
+    {
+      "id": "merge_b0",
+      "type": "MergeNode",
+      "state": "b0"
+    },
+    {
+      "id": "wait_b0",
+      "type": "AcceptEventAction",
+      "state": "b0",
+      "inputs": [
+        "add_one",
+        "clear_cart"
+      ]
+    },
+    {
+      "id": "choose_b0",
+      "type": "DecisionNode",
+      "state": "b0"
+    },
+    {
+      "id": "merge_b1",
+      "type": "MergeNode",
+      "state": "b1"
+    },
+    {
+      "id": "wait_b1",
+      "type": "AcceptEventAction",
+      "state": "b1",
+      "inputs": [
+        "add_one",
+        "checkout",
+        "clear_cart"
+      ]
+    },
+    {
+      "id": "choose_b1",
+      "type": "DecisionNode",
+      "state": "b1"
+    },
+    {
+      "id": "merge_b2",
+      "type": "MergeNode",
+      "state": "b2"
+    },
+    {
+      "id": "wait_b2",
+      "type": "AcceptEventAction",
+      "state": "b2",
+      "inputs": [
+        "add_one"
+      ]
+    },
+    {
+      "id": "choose_b2",
+      "type": "DecisionNode",
+      "state": "b2"
+    },
+    {
+      "id": "merge_b3",
+      "type": "MergeNode",
+      "state": "b3"
+    },
+    {
+      "id": "wait_b3",
+      "type": "AcceptEventAction",
+      "state": "b3",
+      "inputs": [
+        "clear_cart"
+      ]
+    },
+    {
+      "id": "choose_b3",
+      "type": "DecisionNode",
+      "state": "b3"
+    },
+    {
+      "id": "merge_b4",
+      "type": "MergeNode",
+      "state": "b4"
+    },
+    {
+      "id": "wait_b4",
+      "type": "AcceptEventAction",
+      "state": "b4",
+      "inputs": [
+        "add_one"
+      ]
+    },
+    {
+      "id": "choose_b4",
+      "type": "DecisionNode",
+      "state": "b4"
+    },
+    {
+      "id": "merge_b5",
+      "type": "MergeNode",
+      "state": "b5"
+    },
+    {
+      "id": "wait_b5",
+      "type": "AcceptEventAction",
+      "state": "b5",
+      "inputs": [
+        "checkout"
+      ]
+    },
+    {
+      "id": "choose_b5",
+      "type": "DecisionNode",
+      "state": "b5"
+    },
+    {
+      "id": "merge_b6",
+      "type": "MergeNode",
+      "state": "b6"
+    },
+    {
+      "id": "wait_b6",
+      "type": "AcceptEventAction",
+      "state": "b6",
+      "inputs": [
+        "checkout"
+      ]
+    },
+    {
+      "id": "choose_b6",
+      "type": "DecisionNode",
+      "state": "b6"
+    },
+    {
+      "id": "merge_b7",
+      "type": "MergeNode",
+      "state": "b7"
+    },
+    {
+      "id": "wait_b7",
+      "type": "AcceptEventAction",
+      "state": "b7",
+      "inputs": []
+    },
+    {
+      "id": "choose_b7",
+      "type": "DecisionNode",
+      "state": "b7"
+    },
+    {
+      "id": "call_0",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "add_one",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "selected",
+          "completed_orders": "0"
+        }
+      },
+      "successor": "b1",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 1,
+          "step_index": 2,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 7,
+          "step_index": 2,
+          "phase": "validation-v1",
+          "query_id": 7
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "add_one",
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "cart_quantity": "1",
+              "cart_user_id": "selected",
+              "completed_orders": "0"
+            }
+          },
+          "to": "s1",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 1,
+              "step_index": 2,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 7,
+              "step_index": 2,
+              "phase": "validation-v1",
+              "query_id": 7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_1",
+      "type": "CallBehaviorAction",
+      "state": "b0",
+      "action": "clear_cart",
+      "output": {
+        "http_status": 204,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 4,
+          "step_index": 2,
+          "phase": "training",
+          "query_id": 4
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 6,
+          "step_index": 1,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      },
+      "origins": [
+        {
+          "from": "s0",
+          "input": "clear_cart",
+          "output": {
+            "http_status": 204,
+            "observed": {
+              "cart_quantity": "0",
+              "cart_user_id": "empty",
+              "completed_orders": "0"
+            }
+          },
+          "to": "s2",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 4,
+              "step_index": 2,
+              "phase": "training",
+              "query_id": 4
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 6,
+              "step_index": 1,
+              "phase": "validation-v1",
+              "query_id": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_2",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "add_one",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "2+",
+          "cart_user_id": "selected",
+          "completed_orders": "0"
+        }
+      },
+      "successor": "b3",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 2,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 2
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 7,
+          "step_index": 3,
+          "phase": "validation-v1",
+          "query_id": 7
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "add_one",
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "cart_quantity": "2+",
+              "cart_user_id": "selected",
+              "completed_orders": "0"
+            }
+          },
+          "to": "s5",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 2,
+              "step_index": 4,
+              "phase": "training",
+              "query_id": 2
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 7,
+              "step_index": 3,
+              "phase": "validation-v1",
+              "query_id": 7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_3",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "checkout",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "1"
+        }
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 1,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 11,
+          "step_index": 2,
+          "phase": "validation-v1",
+          "query_id": 11
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "checkout",
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "cart_quantity": "0",
+              "cart_user_id": "empty",
+              "completed_orders": "1"
+            }
+          },
+          "to": "s4",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 1,
+              "step_index": 4,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 11,
+              "step_index": 2,
+              "phase": "validation-v1",
+              "query_id": 11
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_4",
+      "type": "CallBehaviorAction",
+      "state": "b1",
+      "action": "clear_cart",
+      "output": {
+        "http_status": 204,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 5,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 5
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 9,
+          "step_index": 2,
+          "phase": "validation-v1",
+          "query_id": 9
+        }
+      },
+      "origins": [
+        {
+          "from": "s1",
+          "input": "clear_cart",
+          "output": {
+            "http_status": 204,
+            "observed": {
+              "cart_quantity": "0",
+              "cart_user_id": "empty",
+              "completed_orders": "0"
+            }
+          },
+          "to": "s2",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 5,
+              "step_index": 4,
+              "phase": "training",
+              "query_id": 5
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 9,
+              "step_index": 2,
+              "phase": "validation-v1",
+              "query_id": 9
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_5",
+      "type": "CallBehaviorAction",
+      "state": "b2",
+      "action": "add_one",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "successor": "b5",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 4,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 4
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 6,
+          "step_index": 3,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      },
+      "origins": [
+        {
+          "from": "s3",
+          "input": "add_one",
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "cart_quantity": "1",
+              "cart_user_id": "empty",
+              "completed_orders": "0"
+            }
+          },
+          "to": "s6",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 4,
+              "step_index": 4,
+              "phase": "training",
+              "query_id": 4
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 6,
+              "step_index": 3,
+              "phase": "validation-v1",
+              "query_id": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_6",
+      "type": "CallBehaviorAction",
+      "state": "b3",
+      "action": "clear_cart",
+      "output": {
+        "http_status": 204,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "0"
+        }
+      },
+      "successor": "b2",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 2,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 2
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 7,
+          "step_index": 7,
+          "phase": "validation-v1",
+          "query_id": 7
+        }
+      },
+      "origins": [
+        {
+          "from": "s5",
+          "input": "clear_cart",
+          "output": {
+            "http_status": 204,
+            "observed": {
+              "cart_quantity": "0",
+              "cart_user_id": "empty",
+              "completed_orders": "0"
+            }
+          },
+          "to": "s2",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 2,
+              "step_index": 6,
+              "phase": "training",
+              "query_id": 2
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 7,
+              "step_index": 7,
+              "phase": "validation-v1",
+              "query_id": 7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_7",
+      "type": "CallBehaviorAction",
+      "state": "b4",
+      "action": "add_one",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "1",
+          "cart_user_id": "empty",
+          "completed_orders": "1"
+        }
+      },
+      "successor": "b6",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 3,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 3
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 6,
+          "step_index": 7,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      },
+      "origins": [
+        {
+          "from": "s4",
+          "input": "add_one",
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "cart_quantity": "1",
+              "cart_user_id": "empty",
+              "completed_orders": "1"
+            }
+          },
+          "to": "s7",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 3,
+              "step_index": 6,
+              "phase": "training",
+              "query_id": 3
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 6,
+              "step_index": 7,
+              "phase": "validation-v1",
+              "query_id": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_8",
+      "type": "CallBehaviorAction",
+      "state": "b5",
+      "action": "checkout",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "1"
+        }
+      },
+      "successor": "b4",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 4,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 4
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 6,
+          "step_index": 6,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      },
+      "origins": [
+        {
+          "from": "s6",
+          "input": "checkout",
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "cart_quantity": "0",
+              "cart_user_id": "empty",
+              "completed_orders": "1"
+            }
+          },
+          "to": "s4",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 4,
+              "step_index": 6,
+              "phase": "training",
+              "query_id": 4
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 6,
+              "step_index": 6,
+              "phase": "validation-v1",
+              "query_id": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "call_9",
+      "type": "CallBehaviorAction",
+      "state": "b6",
+      "action": "checkout",
+      "output": {
+        "http_status": 200,
+        "observed": {
+          "cart_quantity": "0",
+          "cart_user_id": "empty",
+          "completed_orders": "2+"
+        }
+      },
+      "successor": "b7",
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 3,
+          "step_index": 8,
+          "phase": "training",
+          "query_id": 3
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+          "line": 6,
+          "step_index": 8,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      },
+      "origins": [
+        {
+          "from": "s7",
+          "input": "checkout",
+          "output": {
+            "http_status": 200,
+            "observed": {
+              "cart_quantity": "0",
+              "cart_user_id": "empty",
+              "completed_orders": "2+"
+            }
+          },
+          "to": "s8",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 3,
+              "step_index": 8,
+              "phase": "training",
+              "query_id": 3
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/otel/evidence/20261117-180511/queries.jsonl",
+              "line": 6,
+              "step_index": 8,
+              "phase": "validation-v1",
+              "query_id": 6
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "f0",
+      "source": "merge_b0",
+      "target": "wait_b0"
+    },
+    {
+      "id": "f1",
+      "source": "wait_b0",
+      "target": "choose_b0"
+    },
+    {
+      "id": "f2",
+      "source": "merge_b1",
+      "target": "wait_b1"
+    },
+    {
+      "id": "f3",
+      "source": "wait_b1",
+      "target": "choose_b1"
+    },
+    {
+      "id": "f4",
+      "source": "merge_b2",
+      "target": "wait_b2"
+    },
+    {
+      "id": "f5",
+      "source": "wait_b2",
+      "target": "choose_b2"
+    },
+    {
+      "id": "f6",
+      "source": "merge_b3",
+      "target": "wait_b3"
+    },
+    {
+      "id": "f7",
+      "source": "wait_b3",
+      "target": "choose_b3"
+    },
+    {
+      "id": "f8",
+      "source": "merge_b4",
+      "target": "wait_b4"
+    },
+    {
+      "id": "f9",
+      "source": "wait_b4",
+      "target": "choose_b4"
+    },
+    {
+      "id": "f10",
+      "source": "merge_b5",
+      "target": "wait_b5"
+    },
+    {
+      "id": "f11",
+      "source": "wait_b5",
+      "target": "choose_b5"
+    },
+    {
+      "id": "f12",
+      "source": "merge_b6",
+      "target": "wait_b6"
+    },
+    {
+      "id": "f13",
+      "source": "wait_b6",
+      "target": "choose_b6"
+    },
+    {
+      "id": "f14",
+      "source": "merge_b7",
+      "target": "wait_b7"
+    },
+    {
+      "id": "f15",
+      "source": "wait_b7",
+      "target": "choose_b7"
+    },
+    {
+      "id": "f16",
+      "source": "initial",
+      "target": "merge_b0"
+    },
+    {
+      "id": "f17",
+      "source": "choose_b0",
+      "target": "call_0",
+      "guard": {
+        "request": "add_one"
+      }
+    },
+    {
+      "id": "f18",
+      "source": "call_0",
+      "target": "merge_b1"
+    },
+    {
+      "id": "f19",
+      "source": "choose_b0",
+      "target": "call_1",
+      "guard": {
+        "request": "clear_cart"
+      }
+    },
+    {
+      "id": "f20",
+      "source": "call_1",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f21",
+      "source": "choose_b1",
+      "target": "call_2",
+      "guard": {
+        "request": "add_one"
+      }
+    },
+    {
+      "id": "f22",
+      "source": "call_2",
+      "target": "merge_b3"
+    },
+    {
+      "id": "f23",
+      "source": "choose_b1",
+      "target": "call_3",
+      "guard": {
+        "request": "checkout"
+      }
+    },
+    {
+      "id": "f24",
+      "source": "call_3",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f25",
+      "source": "choose_b1",
+      "target": "call_4",
+      "guard": {
+        "request": "clear_cart"
+      }
+    },
+    {
+      "id": "f26",
+      "source": "call_4",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f27",
+      "source": "choose_b2",
+      "target": "call_5",
+      "guard": {
+        "request": "add_one"
+      }
+    },
+    {
+      "id": "f28",
+      "source": "call_5",
+      "target": "merge_b5"
+    },
+    {
+      "id": "f29",
+      "source": "choose_b3",
+      "target": "call_6",
+      "guard": {
+        "request": "clear_cart"
+      }
+    },
+    {
+      "id": "f30",
+      "source": "call_6",
+      "target": "merge_b2"
+    },
+    {
+      "id": "f31",
+      "source": "choose_b4",
+      "target": "call_7",
+      "guard": {
+        "request": "add_one"
+      }
+    },
+    {
+      "id": "f32",
+      "source": "call_7",
+      "target": "merge_b6"
+    },
+    {
+      "id": "f33",
+      "source": "choose_b5",
+      "target": "call_8",
+      "guard": {
+        "request": "checkout"
+      }
+    },
+    {
+      "id": "f34",
+      "source": "call_8",
+      "target": "merge_b4"
+    },
+    {
+      "id": "f35",
+      "source": "choose_b6",
+      "target": "call_9",
+      "guard": {
+        "request": "checkout"
+      }
+    },
+    {
+      "id": "f36",
+      "source": "call_9",
+      "target": "merge_b7"
+    }
+  ],
+  "scope": "Frozen behavior at published operation granularity; read-only projection is explicitly recorded; no internal workflow inference",
+  "final_nodes": [],
+  "control_contract": "One external request at a time; guards enumerate known requests in current model context. Undefined combinations are outside this model, never default success.",
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 8,
+    "original_states": 9,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  }
+}

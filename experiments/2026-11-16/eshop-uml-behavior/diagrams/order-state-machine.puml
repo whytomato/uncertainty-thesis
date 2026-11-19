@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam stateBorderColor #2457A7
+skinparam activityBackgroundColor #EFF6FF
+skinparam activityBorderColor #2457A7
+title eShop 订单生命周期｜UML 状态机
+hide empty description
+state "已提交\nSubmitted" as s0
+state "待库存校验\nAwaitingValidation" as s1
+state "已取消\nCancelled" as s2
+state "库存已确认\nStockConfirmed" as s3
+state "已支付\nPaid" as s4
+state "已发货\nShipped" as s5
+[*] --> s0
+s0 --> s1 : 开始库存校验
+s0 --> s2 : 取消订单
+s1 --> s2 : 取消订单
+s1 --> s2 : 因库存不足取消
+s1 --> s3 : 确认库存
+s3 --> s2 : 取消订单
+s3 --> s4 : 确认支付
+s4 --> s5 : 发货
+legend bottom
+仅展示改变订单状态的转移；未画终结节点，取消/发货后仍可接收输入。
+异常、无效顺序、重复操作和 Read 共 34 条保态转移见完整转移表。
+从真实 Order 领域方法执行结果学习；没有模拟数据库或消息消费者。
+endlegend
+@enduml

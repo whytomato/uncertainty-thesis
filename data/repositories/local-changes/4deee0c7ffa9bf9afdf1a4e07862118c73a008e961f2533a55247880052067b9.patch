@@ -1,0 +1,44 @@
+diff --git a/agent/pom.xml b/agent/pom.xml
+index 25a08d4..b859129 100644
+--- a/agent/pom.xml
++++ b/agent/pom.xml
+@@ -47,6 +47,18 @@
+         </dependency>
+     </dependencies>
+ 
++    <profiles>
++        <profile>
++            <id>local-research</id>
++            <dependencies>
++                <dependency>
++                    <groupId>org.springframework.ai</groupId>
++                    <artifactId>spring-ai-starter-model-ollama</artifactId>
++                </dependency>
++            </dependencies>
++        </profile>
++    </profiles>
++
+     <build>
+         <plugins>
+             <plugin>
+diff --git a/agent/src/main/java/com/dominikcebula/spring/ai/agent/memory/MemoryRetrievalAdvisor.java b/agent/src/main/java/com/dominikcebula/spring/ai/agent/memory/MemoryRetrievalAdvisor.java
+index eb7e00e..0853d53 100644
+--- a/agent/src/main/java/com/dominikcebula/spring/ai/agent/memory/MemoryRetrievalAdvisor.java
++++ b/agent/src/main/java/com/dominikcebula/spring/ai/agent/memory/MemoryRetrievalAdvisor.java
+@@ -43,7 +43,7 @@ public class MemoryRetrievalAdvisor implements CallAdvisor {
+                     ------------------
+                     """;
+ 
+-            chatClientRequest.prompt().augmentSystemMessage(message -> {
++            var augmentedPrompt = chatClientRequest.prompt().augmentSystemMessage(message -> {
+                 String currentPrompt = message.getText();
+ 
+                 String promptWithMemory = new StringBuilder()
+@@ -56,6 +56,7 @@ public class MemoryRetrievalAdvisor implements CallAdvisor {
+                         .text(promptWithMemory)
+                         .build();
+             });
++            chatClientRequest = chatClientRequest.mutate().prompt(augmentedPrompt).build();
+         }
+ 
+         return callAdvisorChain.nextCall(chatClientRequest);

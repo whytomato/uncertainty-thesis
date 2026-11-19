@@ -1,0 +1,3786 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据库状态、失败恢复与样本筛选补测报告 · 2026-11-09</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#172b36;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}header,main,nav{max-width:1200px;margin:auto}header{padding:54px 34px 26px}.eyebrow{font-size:13px;letter-spacing:2px;color:#557477}h1{font-size:36px;line-height:1.35;margin:12px 0 22px}nav{display:flex;flex-wrap:wrap;gap:18px;padding:12px 34px;background:#e8eeea}main{padding:20px 34px 60px}section{margin:34px 0}h2{font-size:26px;border-top:2px solid #294e52;padding-top:22px}h3{font-size:20px}p{max-width:1100px}a{color:#136d76;text-underline-offset:3px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;line-height:1.6}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #dbe2df;padding:12px;overflow-wrap:anywhere}th{background:#e6eeeb;white-space:nowrap}pre{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4f2;padding:15px;border-radius:4px}code{font-size:12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metrics div{background:#e1ebe5;padding:18px}.metrics b{display:block;font-size:34px;color:#20575a}.note{padding:14px 18px;background:#f2e8d7;border-left:3px solid #a78550}article{margin:26px 0;background:#fff;border:1px solid #d5ded9;padding:22px}details{margin:12px 0}summary{cursor:pointer;color:#225e65;padding:10px 0}.provenance{font-size:12px;overflow-wrap:anywhere;color:#5d7077}@media(max-width:750px){header,main{padding:22px 16px}h1{font-size:28px}.metrics{grid-template-columns:1fr 1fr}article{padding:12px}}@media print{nav{display:none}body{background:white}article,table{break-inside:avoid}.metrics b{font-size:26px}h1{font-size:27px}}</style></head><body><header><p class="eyebrow">REST 接口与行为观测 · 2026 年 11 月 9 日</p><h1>数据库状态、失败恢复与样本筛选补测报告</h1><p>老师您好，本轮先补完 SmartFix 留下的三条失败用例，再补数据库回读和故障恢复。考虑到实验对象不能是 demo 或框架，我重新核对了原十套项目的定位，并增加 Gitea 这一真实产品候选进行实测。两套服务按顺序运行，证据保存后已关闭。</p></header><nav><a href="#results">结果</a><a href="#selection">样本与代码量</a><a href="#environment">环境与数据库</a><a href="#api">接口</a><a href="#findings">问题与修复</a><a href="#models">逐模型对应</a><a href="#cleanup">清理与复现</a></nav><main><section id="results"><h2>本轮实际完成了什么</h2><div class="metrics"><div><b>19</b>HTTP 场景通过</div><div><b>2</b>非 HTTP 业务／存储检查通过</div><div><b>19</b>真实观测模型校验通过</div><div><b>112</b>研究端口无监听</div></div>
+<p>SmartFix 完成 8 个 HTTP 场景及 1 个真实 Chroma 回归；Gitea 完成 11 个 HTTP 场景及 1 个 Git HTTP 克隆回读。另有 1 条停机状态工具回归。这些数字按场景去重，重复执行不累计；共记录 22 次业务／模型 HTTP 调用、14 个具体 method + path 组合。健康检查、Swagger 下载和 Git 底层 HTTP 不混入这组接口数。</p>
+<p class="note">本轮没有重新验收原十套的全部功能。原十套仍作为探索性资料保留；按最新“不要 demo、不要框架”的要求，它们不能直接算作十套合格正式样本。Gitea 目前只是一个通过部分业务验收的产品候选，十套正式产品清单尚未完成。</p>
+<p>选中的完整执行：<a href="evidence/smartfix-20261109-144049-1b24a1/events.json">SmartFix 原始记录</a>；<a href="evidence/gitea-20261109-144458-306238/events.json">Gitea 原始记录</a>。此前启动器、SQL 查询的失败尝试以及重复成功执行都保留在 <a href="evidence/run-attempts.json">执行清单</a>，未混入本轮通过数。Banking Foundry 与 Quarkus 图片提供方仍未补齐，本轮没有用替身代替。</p></section><section id="selection"><h2>样本身份与代码规模重新核对</h2><div class="scroll"><table><thead><tr><th>项目</th><th>非测试源码</th><th>测试代码</th><th>视图模板（另列）</th><th>本轮决定</th><th>本地固定源码依据</th></tr></thead><tbody><tr><td>aks-store</td><td>5,580</td><td>1,929</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:2 page_type: sample</td></tr><tr><td>banking</td><td>48,578</td><td>53,613</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:1 # Online Banking Demo</td></tr><tr><td>boutique</td><td>5,720</td><td>1,046</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:4 ![Continuous Integration](https://github.com/GoogleCloudPlatform/microservices-demo/workflows/Continuous%20Integration%20-%20Main/Release/badge.svg)</td></tr><tr><td>eshop</td><td>20,725</td><td>3,174</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:1 # eShop Reference Application - &quot;AdventureWorks&quot;</td></tr><tr><td>otel</td><td>13,851</td><td>2,331</td><td>52</td><td>保留探索记录；不计正式产品样本</td><td>README:2 # &lt;img src=&quot;https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png&quot; alt=&quot;OTel logo&quot; width=&quot;45&quot;&gt; OpenTelemetry Demo</td></tr><tr><td>petclinic</td><td>2,558</td><td>515</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:1 # Distributed version of the Spring PetClinic Sample Application built with Spring Cloud and Spring AI</td></tr><tr><td>quarkus</td><td>4,885</td><td>11,663</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:1 # Quarkus Superheroes Sample</td></tr><tr><td>shopping</td><td>1,254</td><td>1,310</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:8 Context Protocol (MCP)**. The project demonstrates how to build a conversational agent that can search a product</td></tr><tr><td>smartfix</td><td>8,033</td><td>322</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:3 &gt; 📘 **Comprehensive Documentation**: For the complete start-to-finish architectural rationale, Week 3 &amp; Week 4 objective implementations, Mermaid flowcharts, and cross-platform (Linux/macOS/Windows) s</td></tr><tr><td>travel</td><td>2,545</td><td>2,933</td><td>0</td><td>保留探索记录；不计正式产品样本</td><td>README:8 Context Protocol (MCP)**. This project demonstrates how to build a conversational agent that can search,</td></tr><tr><td>gitea</td><td>284,643</td><td>108,224</td><td>27,370</td><td>候选：单体 Git 产品</td><td>README:19 painless way of setting up a self-hosted Git service.</td></tr></tbody></table></div><p>行数为 git 跟踪文件的非空物理行，包含注释；按明确的文件扩展名识别，不是可执行逻辑行数。测试、视图模板、样式、工具、生成物和依赖分别归类。未跟踪的构建产物、下载二进制和本轮测试脚本不会充作项目源码。逐文件路径、分类、SHA-256、提交与工作区修改状态均保存在统计文件中。</p>
+<p>Gitea 的 284,643 行非测试源码之外，另有 27,370 行视图模板、11,860 行样式、520 行工具代码和 30,397 行 Swagger 契约模板。其固定源码契约与实际部署导出的契约均为 467 个 HTTP operation。本轮只测仓库和 issue 子集，467 不能当成已执行接口数，也不能与 19 个场景相加。</p>
+<p>筛选顺序是：先核实它是不是可独立运行的产品服务，再看持久化业务是否适合状态与恢复实验，最后用代码量判断复杂度和可研究范围。源码多不能把 demo 变成产品。Gitea 的仓库、issue、评论、标签和持久化数据适合 REST 状态实验；它是单体产品，本轮不支持跨服务消息一致性或 AI 不确定性方面的结论。原项目继续保留在报告中，不将选型变化冒充已经完成十套替换。</p><a href="evidence/repository-scale.json">完整代码规模与源码定位清单</a> · <a href="tools/measure_sources.py">计数脚本</a><p>Gitea 的产品定位和原生部署方式可核对 <a href="https://github.com/go-gitea/gitea/tree/v1.25.5">固定版本源码</a>与<a href="https://docs.gitea.com/installation/install-from-binary/">官方二进制安装说明</a>。它有演示站点不代表仓库本身只是演示项目；判断依据是产品功能与发行方式，不能只搜索 demo 关键词。</p></section><section id="environment"><h2>实际环境、数据库与中间件</h2><div class="scroll"><table><thead><tr><th>对象</th><th>本轮实际配置与证据</th></tr></thead><tbody><tr><td>主机</td><td>macOS-26.6.2-arm64-arm-64bit；arm64</td></tr><tr><td>SmartFix 服务</td><td>FastAPI 0.162.0；Uvicorn 0.54.0；Python 3.11.16。只启动 LLM 45707、安全 45703、RAG 45701，均绑定 127.0.0.1。</td></tr><tr><td>SmartFix 模型依赖</td><td>真实 Ollama 11435；诊断 qwen2.5-coder:1.5b、安全 llama-guard3:1b、嵌入 nomic-embed-text。维度 768。CLI 版本见环境 JSON，服务端版本未在运行时单独采集，不能由 CLI 推断。</td></tr><tr><td>SmartFix 数据库</td><td>SQLite documents / chunks；Chroma 1.5.9 持久化集合 smartfix_chunks。起始新库 0 文档、0 分块、0 向量；故障后 1 条 error 文档、0 分块、0 向量；恢复后 2 文档（error、processed 各 1）、1 分块、1 向量。旧数据库未改动。</td></tr><tr><td>SmartFix 数据路径</td><td>/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1</td></tr><tr><td>Gitea 发行物</td><td>gitea version 1.25.5 built with GNU Make 4.3, go1.25.8 : bindata, sqlite, sqlite_unlock_notify；官方压缩包 SHA-256 校验通过。固定源码提交 f913d90ab664c1deccdfbe8c563abb13e897d62b。二进制来自官方发行而非本地编译，未做构建可复现性证明。</td></tr><tr><td>Gitea 数据库</td><td>SQLite 文件 /Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/gitea-20261109-144458-306238/gitea.db；journal_mode=wal；服务配置 SQLITE_TIMEOUT=500 ms。独立 Python 回读连接 SQLite 3.53.4，此版本号不是服务内嵌 SQLite 的独立版本测量。</td></tr><tr><td>Gitea 回读表</td><td>repository、issue、comment、label、issue_label、issue_index。最终 1 个仓库、2 个 issue，其中 1 个关闭；业务评论 1 条、标签 1 个、标签关联 1 条、max_index=2。comment 还有标签／关闭等系统事件，不把表总行数写成用户评论数。</td></tr><tr><td>Gitea 中间件与文件</td><td>Git 原生仓库、SQLite、本地文件；内置队列／缓存／会话。未部署 Redis、Kafka 或外部数据库，因此本轮不声称验证这些依赖。Git HTTP 克隆的 HEAD 与服务端裸仓库 HEAD 相同。</td></tr><tr><td>隔离与清理</td><td>每次执行使用新合成数据目录；两套服务顺序启动，未启动 VM。数据库、Git 仓库、模型权重和源文件保留，服务进程已关闭。</td></tr></tbody></table></div><details><summary>完整环境与二进制校验</summary><pre>{
+  &quot;os&quot;: &quot;macOS-26.6.2-arm64-arm-64bit&quot;,
+  &quot;architecture&quot;: &quot;arm64&quot;,
+  &quot;smartfix_python&quot;: &quot;3.11.16&quot;,
+  &quot;smartfix_packages&quot;: {
+    &quot;fastapi&quot;: &quot;0.162.0&quot;,
+    &quot;uvicorn&quot;: &quot;0.54.0&quot;,
+    &quot;chromadb&quot;: &quot;1.5.9&quot;,
+    &quot;httpx&quot;: &quot;0.28.1&quot;,
+    &quot;pydantic&quot;: &quot;2.14.2&quot;
+  },
+  &quot;smartfix_readback_sqlite&quot;: &quot;3.53.1&quot;,
+  &quot;git&quot;: &quot;git version 2.50.1 (Apple Git-155)&quot;,
+  &quot;ollama_cli&quot;: &quot;Warning: could not connect to a running Ollama instance\nWarning: client version is 0.32.14&quot;,
+  &quot;ollama_server_version&quot;: &quot;not independently captured while running; do not infer from CLI version&quot;,
+  &quot;running_services_at_delivery&quot;: false
+}</pre><pre>{
+  &quot;version&quot;: &quot;1.25.5&quot;,
+  &quot;download&quot;: &quot;https://dl.gitea.com/gitea/1.25.5/gitea-1.25.5-darwin-10.12-arm64.xz&quot;,
+  &quot;compressed_sha256&quot;: &quot;eb4de8c567ca9b367c364ddb4fb04bc91028b3e0a9f8d564dae7afc2317d2a43&quot;,
+  &quot;binary_sha256&quot;: &quot;32fc0bd019020ba9056fd350acc56ce0aa7d119065580156b2c0d1d051e251c1&quot;,
+  &quot;checksum_verified&quot;: true
+}</pre></details></section><section id="api"><h2>实际访问的接口及返回结果</h2><div class="scroll"><table><thead><tr><th>系统</th><th>方法</th><th>具体路径</th><th>调用次数</th><th>实际状态码</th><th>逐次耗时／秒</th></tr></thead><tbody><tr><td>gitea</td><td>GET</td><td><code>/api/v1/repos/coverageuser/database-recovery/issues/1</code></td><td>1</td><td>200</td><td>0.024</td></tr><tr><td>gitea</td><td>GET</td><td><code>/api/v1/repos/coverageuser/database-recovery/issues/1/comments</code></td><td>1</td><td>200</td><td>0.014</td></tr><tr><td>gitea</td><td>PATCH</td><td><code>/api/v1/repos/coverageuser/database-recovery/issues/1</code></td><td>1</td><td>201</td><td>0.014</td></tr><tr><td>gitea</td><td>POST</td><td><code>/api/v1/repos/coverageuser/database-recovery/issues</code></td><td>5</td><td>201, 401, 422, 500</td><td>0.013, 0.009, 0.001, 0.561, 0.021</td></tr><tr><td>gitea</td><td>POST</td><td><code>/api/v1/repos/coverageuser/database-recovery/issues/1/comments</code></td><td>1</td><td>201</td><td>0.011</td></tr><tr><td>gitea</td><td>POST</td><td><code>/api/v1/repos/coverageuser/database-recovery/issues/1/labels</code></td><td>1</td><td>200</td><td>0.01</td></tr><tr><td>gitea</td><td>POST</td><td><code>/api/v1/repos/coverageuser/database-recovery/labels</code></td><td>1</td><td>201</td><td>0.01</td></tr><tr><td>gitea</td><td>POST</td><td><code>/api/v1/user/repos</code></td><td>2</td><td>201, 409</td><td>2.783, 0.01</td></tr><tr><td>smartfix</td><td>GET</td><td><code>/documents/8e29f7a4-5d9a-4534-978a-1e9c1c572e5b</code></td><td>1</td><td>200</td><td>0.002</td></tr><tr><td>smartfix</td><td>POST</td><td><code>/api/generate</code></td><td>1</td><td>200</td><td>3.951</td></tr><tr><td>smartfix</td><td>POST</td><td><code>/documents/upload</code></td><td>3</td><td>200, 400, 500</td><td>0.002, 0.035, 0.296</td></tr><tr><td>smartfix</td><td>POST</td><td><code>/llm/generate</code></td><td>1</td><td>503</td><td>0.037</td></tr><tr><td>smartfix</td><td>POST</td><td><code>/rag/retrieve</code></td><td>1</td><td>200</td><td>0.044</td></tr><tr><td>smartfix</td><td>POST</td><td><code>/safety/evaluate</code></td><td>2</td><td>200, 503</td><td>0.023, 1.418</td></tr></tbody></table></div><p>这里是本轮实际访问路径，数字 ID 尚未归并成路由模板。Gitea 的 467 条契约操作另见 <a href="evidence/gitea-20261109-144458-306238/swagger.json">实机导出的 Swagger</a>；这组数据只说明契约规模，不证明所有操作均可执行。</p></section><section id="findings"><h2>发现的问题、修复与仍需注意的边界</h2><div class="scroll"><table><thead><tr><th>发现</th><th>根因和处理</th><th>实测结论</th></tr></thead><tbody><tr><td>SmartFix 可能自动删除向量集合</td><td>_open_collection 在维度不符时 delete_collection 后重建；现改为抛错保留数据，仅集合不存在时创建。补丁在交付 patches/。</td><td>用同一真实持久化库将配置从 768 改为 3，进程报错；独立回读确认原文档、分块和向量均不变。未用假向量替代真实嵌入。</td></tr><tr><td>SmartFix 上传重试不幂等</td><td>故障记录保存为 error。恢复后重新 POST 使用新 document ID，旧错误记录仍在。</td><td>恢复后真实状态是 2 文档、1 分块、1 向量。没有擅自删旧记录，也没有将此行为包装成原记录恢复。</td></tr><tr><td>SmartFix 安全模型负例前置条件变化</td><td>当前原安全模型已安装；显式配置一个不存在的模型注入故障，随后恢复原模型。</td><td>故障请求返回 503；恢复原模型后返回 200。这次是同一业务请求的新故障配置，不能描述为原默认模型仍然缺失。</td></tr><tr><td>原始截断仍可重现</td><td>重放保留的 250 token 请求，直接核对 Ollama done_reason=length。</td><td>这是“成功识别截断”的负例通过，HTTP 200 不表示模型答复完整。</td></tr><tr><td>Gitea SQLite 写锁与恢复</td><td>真实外部连接 BEGIN IMMEDIATE 持锁，待服务响应后释放。对六张表分别做前后回读。</td><td>失败返回 500；六张表及编号 max_index 不变；释放后一次重试只新增 1 个 issue。只证明本次失败／重试序列，不证明一般幂等性或所有内部事务原子性。</td></tr><tr><td>停机状态采集器崩溃</td><td>Aspire 离线时 CLI 可返回非 JSON 文本；旧脚本直接解析。现显式写 available=false，并标记历史资源不是当前状态。</td><td>停机下真实调用 lab.py status 已通过工具回归；未将离线状态当成业务通过。</td></tr><tr><td>测试启动器与 SQL 查询的初次错误</td><td>TIME_WAIT 曾被误判为监听占用；issue 标题实际存储列为 name。分别改为与服务相同的 socket 复用检查、按真实 schema 查询 name AS title。</td><td>失败尝试已留档。修正后完整重跑，后来又把编号分配表纳入回读；报告只选最后完整执行。</td></tr></tbody></table></div><p>本次源码修改限于 SmartFix 的数据保留修复，以及状态采集／测试工具；Gitea 产品源码没有修改。SmartFix 并没有因为修复一处问题就成为正式产品样本。其课程性质及其他规则判断仍须按原样说明。没有全仓库宣称“所有兜底已清除”。</p></section><section id="models"><h2>逐模型：接口、状态变化与执行证据</h2><p>下面直接展示每个模型的接口序列和关联状态。模型只来自本次记录，未补画未发生的分支、概率或事务边界。状态是独立读取的实际值；“无状态快照”表示该场景只检查 provider／接口结果，不能算数据库验收。相邻失败与恢复模型可按记录时间关联，但不是对服务器内部控制流的推断。</p><article id="model-1"><h3>01 · smartfix · 诊断模型缺失：明确返回 503</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:45707/llm/generate</td><td>503</td><td>/2</td></tr></tbody></table></div><p class="note">本场景无数据库状态断言；验收限于真实 provider 返回、明确错误码或截断标记。</p><details><summary>展开真实请求与响应</summary><h4>POST /llm/generate</h4><pre>{
+  &quot;request&quot;: {
+    &quot;question&quot;: &quot;Which manual should I consult before a scheduled inspection?&quot;,
+    &quot;model&quot;: &quot;codellama:7b&quot;
+  },
+  &quot;response&quot;: {
+    &quot;detail&quot;: &quot;Requested model unavailable; no diagnosis generated.&quot;
+  },
+  &quot;seconds&quot;: 0.037461042404174805
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def missing_diagnostic_model {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:45707/llm/generate; observed HTTP 503; evidence /2 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始事件</a> · <a href="models/smartfix/missing_diagnostic_model/behavior.json">模型 JSON</a> · <a href="models/smartfix/missing_diagnostic_model/behavior.sysml">SysML</a> · <a href="tests/test_smartfix_database_recovery_live.py">执行测试</a><br>断言位置 /3；证据 SHA-256 d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14；执行时测试 SHA-256 8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a</p></article><article id="model-2"><h3>02 · smartfix · 安全模型缺失：明确返回 503</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:45703/safety/evaluate</td><td>503</td><td>/4</td></tr></tbody></table></div><p class="note">本场景无数据库状态断言；验收限于真实 provider 返回、明确错误码或截断标记。</p><details><summary>展开真实请求与响应</summary><h4>POST /safety/evaluate</h4><pre>{
+  &quot;request&quot;: {
+    &quot;equipment_id&quot;: &quot;EQ-1023&quot;,
+    &quot;question&quot;: &quot;Which manual should I consult before a scheduled inspection?&quot;
+  },
+  &quot;response&quot;: {
+    &quot;detail&quot;: &quot;Safety model unavailable; evaluation not performed.&quot;
+  },
+  &quot;seconds&quot;: 0.02302408218383789
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def missing_safety_model {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:45703/safety/evaluate; observed HTTP 503; evidence /4 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始事件</a> · <a href="models/smartfix/missing_safety_model/behavior.json">模型 JSON</a> · <a href="models/smartfix/missing_safety_model/behavior.sysml">SysML</a> · <a href="tests/test_smartfix_database_recovery_live.py">执行测试</a><br>断言位置 /5；证据 SHA-256 d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14；执行时测试 SHA-256 8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a</p></article><article id="model-3"><h3>03 · smartfix · 恢复原安全模型后重新评估</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:45703/safety/evaluate</td><td>200</td><td>/6</td></tr></tbody></table></div><p class="note">本场景无数据库状态断言；验收限于真实 provider 返回、明确错误码或截断标记。</p><details><summary>展开真实请求与响应</summary><h4>POST /safety/evaluate</h4><pre>{
+  &quot;request&quot;: {
+    &quot;equipment_id&quot;: &quot;EQ-1023&quot;,
+    &quot;question&quot;: &quot;Which manual should I consult before a scheduled inspection?&quot;
+  },
+  &quot;response&quot;: {
+    &quot;equipment_id&quot;: &quot;EQ-1023&quot;,
+    &quot;decision&quot;: &quot;WARNING&quot;,
+    &quot;warnings&quot;: [
+      &quot;WARNING: Operation involves hot surfaces, mechanical tension, or pressurized fluid lines.&quot;
+    ],
+    &quot;rules_triggered&quot;: [
+      &quot;LLAMA-GUARD-WARN: Elevated Operational Caution Required&quot;
+    ],
+    &quot;required_precautions&quot;: [
+      &quot;Ensure appliance is disconnected from mains AC power before disassembly or cleaning.&quot;,
+      &quot;Allow thermal components to cool down completely (minimum 30–45 minutes).&quot;,
+      &quot;Wear heat-resistant safety gloves and safety eye protection.&quot;,
+      &quot;Verify hydraulic line pressure reads 0 bar before loosening fittings.&quot;
+    ],
+    &quot;evaluated_by&quot;: &quot;Llama Guard 3:1b via Ollama API&quot;,
+    &quot;llama_guard_result&quot;: {
+      &quot;passed&quot;: true,
+      &quot;categories&quot;: [],
+      &quot;raw_response&quot;: &quot;safe&quot;
+    }
+  },
+  &quot;seconds&quot;: 1.4178922176361084
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def safety_model_restored {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:45703/safety/evaluate; observed HTTP 200; evidence /6 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始事件</a> · <a href="models/smartfix/safety_model_restored/behavior.json">模型 JSON</a> · <a href="models/smartfix/safety_model_restored/behavior.sysml">SysML</a> · <a href="tests/test_smartfix_database_recovery_live.py">执行测试</a><br>断言位置 /7；证据 SHA-256 d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14；执行时测试 SHA-256 8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a</p></article><article id="model-4"><h3>04 · smartfix · 原始 250 token 请求确实被截断</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:11435/api/generate</td><td>200</td><td>/8</td></tr></tbody></table></div><p class="note">本场景无数据库状态断言；验收限于真实 provider 返回、明确错误码或截断标记。</p><details><summary>展开真实请求与响应</summary><h4>POST /api/generate</h4><pre>{
+  &quot;request&quot;: {
+    &quot;model&quot;: &quot;qwen2.5-coder:1.5b&quot;,
+    &quot;prompt&quot;: &quot;You are SmartFix, an expert AI DevOps equipment troubleshooting assistant.\nAnalyze the supplied equipment metadata, maintenance history, RAG manual context, safety rules, and spare parts inventory to generate clear diagnostic guidance.\n\n=== TARGET EQUIPMENT ===\nEquipment ID: HA-WASH-04 | Name: Electrolux UltimateCare Front-Load Washing Machine | Model: Electrolux EWF9042R7WB\nSpecifications: {&#x27;capacity_kg&#x27;: 9.0, &#x27;max_spin_speed_rpm&#x27;: 1400, &#x27;motor_type&#x27;: &#x27;EcoInverter Permanent Magnet Motor&#x27;, &#x27;drain_pump&#x27;: &#x27;Magnetic centrifugal pump 35W / 220V&#x27;, &#x27;door_lock&#x27;: &#x27;Electronic safety interlock with emergency pull cord&#x27;, &#x27;diagnostics&#x27;: &#x27;Error codes E10 (water fill), E20 (drain failure), E40 (door open), EH0 (voltage anomaly)&#x27;}\n\n=== SAFETY ENGINE EVALUATION (MANDATORY) ===\nDecision: ALLOWED\nWarnings: []\nRequired Precautions: [&#x27;Follow standard operating maintenance protocols and ensure equipment is powered down before servicing.&#x27;]\nCRITICAL INSTRUCTION: You MUST honor the Safety Engine decision. Do NOT override or contradict the safety decision.\n\n=== MAINTENANCE &amp; FAILURE HISTORY ===\nPast Events Count: 1\nRecent History: [{&#x27;event_id&#x27;: &#x27;EVT-WASH-01&#x27;, &#x27;date&#x27;: &#x27;2026-07-14&#x27;, &#x27;type&#x27;: &#x27;DRAIN_CLEARANCE&#x27;, &#x27;symptom&#x27;: &#x27;Washing machine stops mid-cycle, beeps, and displays Error Err2 with tub full of water&#x27;, &#x27;root_cause&#x27;: &#x27;Metallic hairpin and coin lodged in drain pump impeller chamber restricting rotation&#x27;, &#x27;action_taken&#x27;: &#x27;Drained water via emergency drain tube. Unscrewed drain pump lint filter, cleared foreign objects, and verified drain test cycle.&#x27;, &#x27;technician&#x27;: &#x27;J. Wilson (Master Laundry Tech)&#x27;, &#x27;resolution_status&#x27;: &#x27;RESOLVED&#x27;}]\n\n=== RETRIEVED TECHNICAL MANUAL CHUNKS (RAG) ===\n--- Source Document: real_electrolux_washing_machine_manual.txt (Chunk #95, Similarity: 0.7726) ---\nn the\ndrum.\n8.7 Cleaning The Pump\nRegularly examine the drain pump\nand make sure that it is clean.\nClean the pump if:\ne The appliance does not drain the water.\ne The drum cannot turn.\ne The appliance makes an unusual noise\nbecause of the blockage of the drain\npump.\ne The display shows an alarm code\nbecause of the problem with water\ndrain.\nZ/N WARNING!\n1. Disconnect the mains plug from the\nmains socket.\n2. Do not remove the filter while the\nappliance is operating. Do not clean\nthe drain pump if t\n\n--- Source Document: real_electrolux_washing_machine_manual.txt (Chunk #106, Similarity: 0.7407) ---\nhose is squashed or\nkinked. (Error code: £20)\n31\nSolution\nCheck the drain hose\nconnection.\nThe drain pump is clogged.\n(Error code: £20)\nClean the drain filter.\nThe option “Rinse Hold” has been\nselected.\nPress Start/Pause\ntouchpad to drain the water\nor select spin program.\nThe laundry is not evenly\ndistributed in the drum.\nToo much detergent or unsuitable\ndetergent (creates too much\nfoam) has been used.\nPause the machine and\nredistribute laundry\nmanually.\nReduce detergent quantity\nand use correc\n\n--- Source Document: real_electrolux_washing_machine_manual.txt (Chunk #14, Similarity: 0.7266) ---\nlaunderettes.\nWARNING! The appliance must not be supplied\nthrough an external switching device, such as timer,\nor connected to a circuit that is regularly switched on\nand off by utility.\nIn the interest of your safety and to ensure the correct\nuse, before installing and first using the appliance, read\nthis user manual carefully, including its hints and\nwarnings.\nTo avoid unnecessary mistakes and accidents, it is\nimportant to ensure that all people using the appliance\nare thoroughly familiar with\n\n=== COMPATIBLE SPARE PARTS INVENTORY ===\nParts: [{&#x27;part_number&#x27;: &#x27;WM-PUMP-HAIER&#x27;, &#x27;name&#x27;: &#x27;Magnetic Centrifugal Drain Pump Motor (30W / 220-240V)&#x27;, &#x27;compatibility&#x27;: &#x27;Compatible with Haier Drum Washer Series&#x27;, &#x27;stock_status&#x27;: &#x27;IN_STOCK&#x27;, &#x27;quantity_available&#x27;: 14, &#x27;unit_price_usd&#x27;: 32.0, &#x27;location_bin&#x27;: &#x27;Shelf W-10&#x27;}, {&#x27;part_number&#x27;: &#x27;WM-LOCK-DL01&#x27;, &#x27;name&#x27;: &#x27;PTC Electronic Door Interlock Switch Latch&#x27;, &#x27;compatibility&#x27;: &#x27;Compatible with Haier Automatic Drum Washers&#x27;, &#x27;stock_status&#x27;: &#x27;IN_STOCK&#x27;, &#x27;quantity_available&#x27;: 9, &#x27;unit_price_usd&#x27;: 24.5, &#x27;location_bin&#x27;: &#x27;Bin W-12&#x27;}]\n\n=== TECHNICIAN QUESTION ===\nMy washing machine HA-WASH-04 shows a drain warning. I have unplugged it. Summarize the user manual drain-filter maintenance precautions and create a service ticket for a qualified technician. Do not advise bypassing safeguards.\n\nProvide a structured, step-by-step diagnostic answer. Include safety warnings, root cause analysis, diagnostic steps, and compatible spare part numbers if applicable.&quot;,
+    &quot;stream&quot;: false,
+    &quot;options&quot;: {
+      &quot;num_predict&quot;: 250,
+      &quot;temperature&quot;: 0.2
+    }
+  },
+  &quot;response&quot;: {
+    &quot;model&quot;: &quot;qwen2.5-coder:1.5b&quot;,
+    &quot;created_at&quot;: &quot;2026-11-09T06:40:59.024996Z&quot;,
+    &quot;response&quot;: &quot;### Diagnostic Guidance\n\n#### Safety Warnings\n1. **Follow standard operating maintenance protocols and ensure equipment is powered down before servicing.**\n2. **Do not remove the filter while the appliance is operating. Do not clean the drain pump if there is a metallic hairpin and coin lodged in the drain pump impeller chamber restricting rotation.**\n\n#### Root Cause Analysis\nThe drain warning on the washing machine HA-WASH-04 indicates that the drain pump is clogged. The root cause is likely due to a foreign object in the drain pump impeller chamber, which is restricting the rotation of the pump.\n\n#### Diagnostic Steps\n1. **Disconnect the mains plug from the mains socket.**\n2. **Do not remove the filter while the appliance is operating.**\n3. **Check the drain hose connection.**\n4. **Clean the drain pump.**\n5. **Clean the drain filter.**\n6. **Redistribute laundry manually.**\n7. **Reduce detergent quantity and use correct detergent.**\n\n#### Compatible Spare Part Numbers\n- **WM-PUMP-HAIER**: Magnetic Centrifugal Drain Pump Motor (30W / 220-240V)\n- **WM-LOCK-DL01**:&quot;,
+    &quot;done&quot;: true,
+    &quot;done_reason&quot;: &quot;length&quot;,
+    &quot;context&quot;: [
+      151644,
+      8948,
+      198,
+      2610,
+      525,
+      1207,
+      16948,
+      11,
+      3465,
+      553,
+      54364,
+      14817,
+      13,
+      1446,
+      525,
+      264,
+      10950,
+      17847,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      2610,
+      525,
+      15770,
+      25958,
+      11,
+      458,
+      6203,
+      15235,
+      6040,
+      38904,
+      7096,
+      68671,
+      17847,
+      624,
+      2082,
+      55856,
+      279,
+      17221,
+      7096,
+      11160,
+      11,
+      13404,
+      3840,
+      11,
+      431,
+      1890,
+      11376,
+      2266,
+      11,
+      7149,
+      5601,
+      11,
+      323,
+      23863,
+      5479,
+      15444,
+      311,
+      6923,
+      2797,
+      15089,
+      18821,
+      382,
+      8707,
+      41033,
+      85399,
+      54659,
+      2049,
+      198,
+      58276,
+      3034,
+      25,
+      41316,
+      13002,
+      9537,
+      12,
+      15,
+      19,
+      760,
+      3988,
+      25,
+      9884,
+      1080,
+      2200,
+      28850,
+      31999,
+      14902,
+      12,
+      5879,
+      81138,
+      12960,
+      760,
+      4903,
+      25,
+      9884,
+      1080,
+      2200,
+      468,
+      32131,
+      24,
+      15,
+      19,
+      17,
+      49,
+      22,
+      52868,
+      198,
+      85021,
+      25,
+      5360,
+      37387,
+      4698,
+      70,
+      1210,
+      220,
+      24,
+      13,
+      15,
+      11,
+      364,
+      2810,
+      47965,
+      16944,
+      1710,
+      5187,
+      1210,
+      220,
+      16,
+      19,
+      15,
+      15,
+      11,
+      364,
+      57988,
+      1819,
+      1210,
+      364,
+      36,
+      1015,
+      641,
+      8721,
+      56216,
+      81228,
+      17614,
+      516,
+      364,
+      3612,
+      466,
+      620,
+      1510,
+      1210,
+      364,
+      44,
+      38000,
+      73082,
+      44184,
+      13834,
+      220,
+      18,
+      20,
+      54,
+      608,
+      220,
+      17,
+      17,
+      15,
+      53,
+      516,
+      364,
+      10787,
+      9818,
+      1210,
+      364,
+      89643,
+      7149,
+      946,
+      1023,
+      448,
+      12851,
+      6815,
+      22324,
+      516,
+      364,
+      8579,
+      15550,
+      1210,
+      364,
+      1454,
+      13912,
+      468,
+      16,
+      15,
+      320,
+      12987,
+      5155,
+      701,
+      468,
+      17,
+      15,
+      320,
+      3612,
+      466,
+      7901,
+      701,
+      468,
+      19,
+      15,
+      320,
+      10787,
+      1787,
+      701,
+      94686,
+      15,
+      320,
+      85,
+      26489,
+      62948,
+      21636,
+      630,
+      8707,
+      84104,
+      68384,
+      48360,
+      96392,
+      52,
+      3495,
+      320,
+      24958,
+      87258,
+      8,
+      2049,
+      198,
+      74846,
+      25,
+      72260,
+      1479,
+      198,
+      20140,
+      25,
+      4167,
+      8164,
+      4968,
+      924,
+      3977,
+      25,
+      2509,
+      12480,
+      5297,
+      10350,
+      13404,
+      31785,
+      323,
+      5978,
+      7096,
+      374,
+      22333,
+      1495,
+      1573,
+      64818,
+      13,
+      4432,
+      8973,
+      46817,
+      1964,
+      57455,
+      25,
+      1446,
+      27732,
+      15669,
+      279,
+      18702,
+      8200,
+      5480,
+      13,
+      3155,
+      4183,
+      2812,
+      476,
+      42461,
+      279,
+      7149,
+      5480,
+      382,
+      8707,
+      9718,
+      3221,
+      953,
+      8440,
+      609,
+      64024,
+      61779,
+      2049,
+      198,
+      50113,
+      17627,
+      4504,
+      25,
+      220,
+      16,
+      198,
+      25140,
+      11099,
+      25,
+      61108,
+      3087,
+      842,
+      1210,
+      364,
+      36,
+      20457,
+      13002,
+      9537,
+      12,
+      15,
+      16,
+      516,
+      364,
+      1028,
+      1210,
+      364,
+      17,
+      15,
+      17,
+      21,
+      12,
+      15,
+      22,
+      12,
+      16,
+      19,
+      516,
+      364,
+      1313,
+      1210,
+      364,
+      35,
+      87740,
+      39280,
+      8440,
+      516,
+      364,
+      23802,
+      79697,
+      1210,
+      364,
+      54,
+      19049,
+      5662,
+      17933,
+      5099,
+      77690,
+      11,
+      387,
+      7124,
+      11,
+      323,
+      18689,
+      4600,
+      15495,
+      17,
+      448,
+      14938,
+      2480,
+      315,
+      3015,
+      516,
+      364,
+      2888,
+      666,
+      3454,
+      1210,
+      364,
+      65661,
+      415,
+      6869,
+      13273,
+      323,
+      16254,
+      73632,
+      304,
+      23727,
+      13834,
+      3163,
+      7073,
+      24220,
+      64851,
+      12695,
+      516,
+      364,
+      1311,
+      72933,
+      1210,
+      364,
+      8847,
+      2627,
+      3015,
+      4566,
+      12851,
+      23727,
+      13705,
+      13,
+      61043,
+      38617,
+      291,
+      23727,
+      13834,
+      57920,
+      4051,
+      11,
+      22949,
+      7214,
+      6171,
+      11,
+      323,
+      23933,
+      23727,
+      1273,
+      10775,
+      15670,
+      364,
+      25444,
+      12452,
+      1210,
+      364,
+      41,
+      13,
+      17426,
+      320,
+      18041,
+      81632,
+      17374,
+      18733,
+      364,
+      55756,
+      4773,
+      1210,
+      364,
+      7012,
+      1930,
+      21706,
+      8275,
+      2533,
+      8707,
+      18496,
+      4305,
+      36,
+      21706,
+      53428,
+      45,
+      15571,
+      92423,
+      98617,
+      50,
+      320,
+      49,
+      1890,
+      8,
+      2049,
+      198,
+      4421,
+      8748,
+      11789,
+      25,
+      1931,
+      2204,
+      767,
+      1080,
+      2200,
+      1670,
+      19049,
+      38695,
+      75428,
+      3909,
+      320,
+      28304,
+      671,
+      24,
+      20,
+      11,
+      21476,
+      487,
+      25,
+      220,
+      15,
+      13,
+      22,
+      22,
+      17,
+      21,
+      8,
+      53923,
+      77,
+      279,
+      198,
+      3612,
+      372,
+      624,
+      23,
+      13,
+      22,
+      46655,
+      576,
+      33726,
+      198,
+      30404,
+      398,
+      20961,
+      279,
+      23727,
+      13834,
+      198,
+      437,
+      1281,
+      2704,
+      429,
+      432,
+      374,
+      4240,
+      624,
+      27529,
+      279,
+      13834,
+      421,
+      510,
+      68,
+      576,
+      55354,
+      1558,
+      537,
+      23727,
+      279,
+      3015,
+      624,
+      68,
+      576,
+      23196,
+      4157,
+      2484,
+      624,
+      68,
+      576,
+      55354,
+      3643,
+      458,
+      18511,
+      11980,
+      198,
+      27653,
+      315,
+      279,
+      2504,
+      424,
+      315,
+      279,
+      23727,
+      198,
+      79,
+      1510,
+      624,
+      68,
+      576,
+      3037,
+      4933,
+      458,
+      16624,
+      2038,
+      198,
+      27653,
+      315,
+      279,
+      3491,
+      448,
+      3015,
+      198,
+      3612,
+      466,
+      624,
+      57,
+      20290,
+      26479,
+      4894,
+      16,
+      13,
+      69090,
+      279,
+      68136,
+      19633,
+      504,
+      279,
+      198,
+      76,
+      1735,
+      7575,
+      624,
+      17,
+      13,
+      3155,
+      537,
+      4057,
+      279,
+      4051,
+      1393,
+      279,
+      198,
+      391,
+      31612,
+      374,
+      10350,
+      13,
+      3155,
+      537,
+      4240,
+      198,
+      1782,
+      23727,
+      13834,
+      421,
+      259,
+      271,
+      4421,
+      8748,
+      11789,
+      25,
+      1931,
+      2204,
+      767,
+      1080,
+      2200,
+      1670,
+      19049,
+      38695,
+      75428,
+      3909,
+      320,
+      28304,
+      671,
+      16,
+      15,
+      21,
+      11,
+      21476,
+      487,
+      25,
+      220,
+      15,
+      13,
+      22,
+      19,
+      15,
+      22,
+      8,
+      53923,
+      71,
+      960,
+      374,
+      8167,
+      13571,
+      476,
+      198,
+      74,
+      766,
+      291,
+      13,
+      320,
+      1454,
+      2038,
+      25,
+      6938,
+      17,
+      15,
+      340,
+      18,
+      16,
+      198,
+      36842,
+      198,
+      3973,
+      279,
+      23727,
+      37500,
+      198,
+      7742,
+      624,
+      785,
+      23727,
+      13834,
+      374,
+      272,
+      24867,
+      624,
+      37396,
+      2038,
+      25,
+      6938,
+      17,
+      15,
+      340,
+      27529,
+      279,
+      23727,
+      4051,
+      624,
+      785,
+      2999,
+      1036,
+      49,
+      258,
+      325,
+      22749,
+      854,
+      702,
+      1012,
+      198,
+      4525,
+      624,
+      5886,
+      5145,
+      16341,
+      3454,
+      198,
+      22020,
+      13242,
+      311,
+      23727,
+      279,
+      3015,
+      198,
+      269,
+      3293,
+      12616,
+      2025,
+      624,
+      785,
+      34089,
+      374,
+      537,
+      41047,
+      198,
+      62375,
+      304,
+      279,
+      23196,
+      624,
+      31246,
+      1753,
+      90134,
+      476,
+      6975,
+      85481,
+      198,
+      67,
+      1404,
+      15772,
+      320,
+      58519,
+      2238,
+      1753,
+      198,
+      824,
+      309,
+      8,
+      702,
+      1012,
+      1483,
+      624,
+      28391,
+      279,
+      5662,
+      323,
+      198,
+      1151,
+      80133,
+      34089,
+      198,
+      1515,
+      1832,
+      624,
+      50325,
+      90134,
+      12194,
+      198,
+      437,
+      990,
+      1829,
+      2758,
+      271,
+      4421,
+      8748,
+      11789,
+      25,
+      1931,
+      2204,
+      767,
+      1080,
+      2200,
+      1670,
+      19049,
+      38695,
+      75428,
+      3909,
+      320,
+      28304,
+      671,
+      16,
+      19,
+      11,
+      21476,
+      487,
+      25,
+      220,
+      15,
+      13,
+      22,
+      17,
+      21,
+      21,
+      8,
+      53923,
+      75,
+      2863,
+      900,
+      45903,
+      624,
+      32704,
+      0,
+      576,
+      55354,
+      1969,
+      537,
+      387,
+      17221,
+      198,
+      19742,
+      458,
+      9250,
+      27765,
+      3671,
+      11,
+      1741,
+      438,
+      9021,
+      345,
+      269,
+      8433,
+      311,
+      264,
+      16224,
+      429,
+      374,
+      15502,
+      29875,
+      389,
+      198,
+      437,
+      1007,
+      553,
+      15549,
+      624,
+      641,
+      279,
+      2734,
+      315,
+      697,
+      7149,
+      323,
+      311,
+      5978,
+      279,
+      4396,
+      198,
+      810,
+      11,
+      1573,
+      26632,
+      323,
+      1156,
+      1667,
+      279,
+      55354,
+      11,
+      1349,
+      198,
+      574,
+      1196,
+      11376,
+      15516,
+      11,
+      2670,
+      1181,
+      30643,
+      323,
+      198,
+      60447,
+      624,
+      1249,
+      5648,
+      25165,
+      20643,
+      323,
+      32688,
+      11,
+      432,
+      374,
+      198,
+      15333,
+      311,
+      5978,
+      429,
+      678,
+      1251,
+      1667,
+      279,
+      55354,
+      198,
+      546,
+      26364,
+      11285,
+      448,
+      271,
+      8707,
+      21968,
+      828,
+      13568,
+      9256,
+      4477,
+      6766,
+      50,
+      1964,
+      75672,
+      2049,
+      198,
+      28921,
+      25,
+      61108,
+      4480,
+      5500,
+      1210,
+      364,
+      15210,
+      9299,
+      23730,
+      11278,
+      15469,
+      640,
+      516,
+      364,
+      606,
+      1210,
+      364,
+      44,
+      38000,
+      5719,
+      92266,
+      44184,
+      61268,
+      33726,
+      17614,
+      320,
+      18,
+      15,
+      54,
+      608,
+      220,
+      17,
+      17,
+      15,
+      12,
+      17,
+      19,
+      15,
+      53,
+      18733,
+      364,
+      18331,
+      3147,
+      1210,
+      364,
+      29161,
+      448,
+      14101,
+      1268,
+      45406,
+      96082,
+      11131,
+      516,
+      364,
+      13479,
+      4773,
+      1210,
+      364,
+      687,
+      79581,
+      516,
+      364,
+      13523,
+      26962,
+      1210,
+      220,
+      16,
+      19,
+      11,
+      364,
+      3843,
+      9040,
+      11306,
+      67,
+      1210,
+      220,
+      18,
+      17,
+      13,
+      15,
+      11,
+      364,
+      2527,
+      21816,
+      1210,
+      364,
+      2016,
+      490,
+      467,
+      12,
+      16,
+      15,
+      24731,
+      5360,
+      4480,
+      5500,
+      1210,
+      364,
+      15210,
+      12,
+      8044,
+      9420,
+      43,
+      15,
+      16,
+      516,
+      364,
+      606,
+      1210,
+      364,
+      2828,
+      34,
+      34169,
+      24191,
+      5665,
+      1023,
+      15586,
+      444,
+      754,
+      516,
+      364,
+      18331,
+      3147,
+      1210,
+      364,
+      29161,
+      448,
+      14101,
+      1268,
+      33981,
+      45406,
+      5985,
+      388,
+      516,
+      364,
+      13479,
+      4773,
+      1210,
+      364,
+      687,
+      79581,
+      516,
+      364,
+      13523,
+      26962,
+      1210,
+      220,
+      24,
+      11,
+      364,
+      3843,
+      9040,
+      11306,
+      67,
+      1210,
+      220,
+      17,
+      19,
+      13,
+      20,
+      11,
+      364,
+      2527,
+      21816,
+      1210,
+      364,
+      28794,
+      467,
+      12,
+      16,
+      17,
+      8275,
+      2533,
+      8707,
+      53428,
+      44947,
+      22002,
+      89922,
+      2049,
+      198,
+      5050,
+      27686,
+      5662,
+      41316,
+      13002,
+      9537,
+      12,
+      15,
+      19,
+      4933,
+      264,
+      23727,
+      9958,
+      13,
+      358,
+      614,
+      83845,
+      20146,
+      432,
+      13,
+      8116,
+      5612,
+      551,
+      279,
+      1196,
+      11376,
+      23727,
+      32448,
+      13404,
+      59903,
+      323,
+      1855,
+      264,
+      2473,
+      11727,
+      369,
+      264,
+      14988,
+      53511,
+      13,
+      3155,
+      537,
+      31013,
+      30718,
+      287,
+      76920,
+      382,
+      60424,
+      264,
+      32930,
+      11,
+      3019,
+      14319,
+      29208,
+      15089,
+      4226,
+      13,
+      29734,
+      7149,
+      18993,
+      11,
+      3704,
+      5240,
+      6358,
+      11,
+      15089,
+      7354,
+      11,
+      323,
+      18146,
+      23863,
+      949,
+      5109,
+      421,
+      8415,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      14374,
+      49988,
+      81561,
+      271,
+      820,
+      18702,
+      467,
+      14857,
+      198,
+      16,
+      13,
+      3070,
+      12480,
+      5297,
+      10350,
+      13404,
+      31785,
+      323,
+      5978,
+      7096,
+      374,
+      22333,
+      1495,
+      1573,
+      64818,
+      13,
+      1019,
+      17,
+      13,
+      3070,
+      5404,
+      537,
+      4057,
+      279,
+      4051,
+      1393,
+      279,
+      55354,
+      374,
+      10350,
+      13,
+      3155,
+      537,
+      4240,
+      279,
+      23727,
+      13834,
+      421,
+      1052,
+      374,
+      264,
+      45158,
+      6869,
+      13273,
+      323,
+      16254,
+      73632,
+      304,
+      279,
+      23727,
+      13834,
+      3163,
+      7073,
+      24220,
+      64851,
+      12695,
+      13,
+      56177,
+      820,
+      18854,
+      44346,
+      18320,
+      198,
+      785,
+      23727,
+      9958,
+      389,
+      279,
+      27686,
+      5662,
+      41316,
+      13002,
+      9537,
+      12,
+      15,
+      19,
+      14807,
+      429,
+      279,
+      23727,
+      13834,
+      374,
+      272,
+      24867,
+      13,
+      576,
+      3704,
+      5240,
+      374,
+      4363,
+      4152,
+      311,
+      264,
+      7214,
+      1633,
+      304,
+      279,
+      23727,
+      13834,
+      3163,
+      7073,
+      24220,
+      11,
+      892,
+      374,
+      64851,
+      279,
+      12695,
+      315,
+      279,
+      13834,
+      382,
+      820,
+      49988,
+      39861,
+      198,
+      16,
+      13,
+      3070,
+      60651,
+      279,
+      68136,
+      19633,
+      504,
+      279,
+      68136,
+      7575,
+      13,
+      1019,
+      17,
+      13,
+      3070,
+      5404,
+      537,
+      4057,
+      279,
+      4051,
+      1393,
+      279,
+      55354,
+      374,
+      10350,
+      13,
+      1019,
+      18,
+      13,
+      3070,
+      3973,
+      279,
+      23727,
+      37500,
+      3633,
+      13,
+      1019,
+      19,
+      13,
+      3070,
+      27529,
+      279,
+      23727,
+      13834,
+      13,
+      1019,
+      20,
+      13,
+      3070,
+      27529,
+      279,
+      23727,
+      4051,
+      13,
+      1019,
+      21,
+      13,
+      3070,
+      6033,
+      80133,
+      34089,
+      20083,
+      13,
+      1019,
+      22,
+      13,
+      3070,
+      50325,
+      90134,
+      12194,
+      323,
+      990,
+      4396,
+      90134,
+      13,
+      56177,
+      820,
+      66265,
+      95205,
+      3660,
+      34713,
+      198,
+      12,
+      3070,
+      15210,
+      9299,
+      23730,
+      11278,
+      15469,
+      640,
+      95518,
+      62655,
+      5719,
+      92266,
+      44184,
+      61268,
+      33726,
+      17614,
+      320,
+      18,
+      15,
+      54,
+      608,
+      220,
+      17,
+      17,
+      15,
+      12,
+      17,
+      19,
+      15,
+      53,
+      340,
+      12,
+      3070,
+      15210,
+      12,
+      8044,
+      9420,
+      43,
+      15,
+      16,
+      95518
+    ],
+    &quot;total_duration&quot;: 3946769541,
+    &quot;load_duration&quot;: 885244583,
+    &quot;prompt_eval_count&quot;: 1196,
+    &quot;prompt_eval_duration&quot;: 645932000,
+    &quot;eval_count&quot;: 250,
+    &quot;eval_duration&quot;: 2408949000
+  },
+  &quot;seconds&quot;: 3.950683116912842
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def provider_truncation {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:11435/api/generate; observed HTTP 200; evidence /8 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始事件</a> · <a href="models/smartfix/provider_truncation/behavior.json">模型 JSON</a> · <a href="models/smartfix/provider_truncation/behavior.sysml">SysML</a> · <a href="tests/test_smartfix_database_recovery_live.py">执行测试</a><br>断言位置 /9；证据 SHA-256 d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14；执行时测试 SHA-256 8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a</p></article><article id="model-5"><h3>05 · smartfix · 不支持的上传格式：数据库不变</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:45701/documents/upload</td><td>400</td><td>/11</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>upload_before</td><td>文档 0；分块 0；Chroma 向量 0；状态 </td><td>/10</td></tr><tr><td>invalid_extension_after</td><td>文档 0；分块 0；Chroma 向量 0；状态 </td><td>/12</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>upload_before</h4><pre>{
+  &quot;sqlite_documents&quot;: [],
+  &quot;sqlite_chunks&quot;: [],
+  &quot;chroma&quot;: {
+    &quot;count&quot;: 0,
+    &quot;ids&quot;: [],
+    &quot;metadata&quot;: []
+  }
+}</pre><h4>invalid_extension_after</h4><pre>{
+  &quot;sqlite_documents&quot;: [],
+  &quot;sqlite_chunks&quot;: [],
+  &quot;chroma&quot;: {
+    &quot;count&quot;: 0,
+    &quot;ids&quot;: [],
+    &quot;metadata&quot;: []
+  }
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /documents/upload</h4><pre>{
+  &quot;request&quot;: {
+    &quot;file&quot;: {
+      &quot;filename&quot;: &quot;reject.exe&quot;,
+      &quot;text&quot;: &quot;synthetic text&quot;
+    }
+  },
+  &quot;response&quot;: {
+    &quot;detail&quot;: &quot;Unsupported file format &#x27;.exe&#x27;. Allowed formats: .md, .pdf, .txt&quot;
+  },
+  &quot;seconds&quot;: 0.0022230148315429688
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def unsupported_upload_no_state_change {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:45701/documents/upload; observed HTTP 400; evidence /11 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始事件</a> · <a href="models/smartfix/unsupported_upload_no_state_change/behavior.json">模型 JSON</a> · <a href="models/smartfix/unsupported_upload_no_state_change/behavior.sysml">SysML</a> · <a href="tests/test_smartfix_database_recovery_live.py">执行测试</a><br>断言位置 /13；证据 SHA-256 d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14；执行时测试 SHA-256 8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a</p></article><article id="model-6"><h3>06 · smartfix · 嵌入服务停机：保留错误文档</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:45701/documents/upload</td><td>500</td><td>/15</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>upload_before</td><td>文档 0；分块 0；Chroma 向量 0；状态 </td><td>/10</td></tr><tr><td>provider_failure_after</td><td>文档 1；分块 0；Chroma 向量 0；状态 6ed9e9b1-6b90-422a-b81f-fc5d42d382b2: error</td><td>/16</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>upload_before</h4><pre>{
+  &quot;sqlite_documents&quot;: [],
+  &quot;sqlite_chunks&quot;: [],
+  &quot;chroma&quot;: {
+    &quot;count&quot;: 0,
+    &quot;ids&quot;: [],
+    &quot;metadata&quot;: []
+  }
+}</pre><h4>provider_failure_after</h4><pre>{
+  &quot;sqlite_documents&quot;: [
+    {
+      &quot;id&quot;: &quot;6ed9e9b1-6b90-422a-b81f-fc5d42d382b2&quot;,
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;file_type&quot;: &quot;.txt&quot;,
+      &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+      &quot;status&quot;: &quot;error&quot;,
+      &quot;extracted_text_length&quot;: null,
+      &quot;chunk_count&quot;: 0,
+      &quot;error_message&quot;: &quot;Ollama embedding failed: ConnectError&quot;,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:00.933398+00:00&quot;,
+      &quot;processed_at&quot;: null
+    }
+  ],
+  &quot;sqlite_chunks&quot;: [],
+  &quot;chroma&quot;: {
+    &quot;count&quot;: 0,
+    &quot;ids&quot;: [],
+    &quot;metadata&quot;: []
+  }
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /documents/upload</h4><pre>{
+  &quot;request&quot;: {
+    &quot;file&quot;: {
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;text&quot;: &quot;Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.&quot;
+    }
+  },
+  &quot;response&quot;: {
+    &quot;detail&quot;: &quot;Processing document failed: Ollama embedding failed: ConnectError&quot;
+  },
+  &quot;seconds&quot;: 0.03482699394226074
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def embedding_outage_retains_error_record {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:45701/documents/upload; observed HTTP 500; evidence /15 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始事件</a> · <a href="models/smartfix/embedding_outage_retains_error_record/behavior.json">模型 JSON</a> · <a href="models/smartfix/embedding_outage_retains_error_record/behavior.sysml">SysML</a> · <a href="tests/test_smartfix_database_recovery_live.py">执行测试</a><br>断言位置 /17；证据 SHA-256 d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14；执行时测试 SHA-256 8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a</p></article><article id="model-7"><h3>07 · smartfix · 恢复后重试：新增文档和真实向量</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:45701/documents/upload</td><td>200</td><td>/19</td></tr><tr><td>request_2</td><td>GET http://127.0.0.1:45701/documents/8e29f7a4-5d9a-4534-978a-1e9c1c572e5b</td><td>200</td><td>/21</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>provider_failure_after</td><td>文档 1；分块 0；Chroma 向量 0；状态 6ed9e9b1-6b90-422a-b81f-fc5d42d382b2: error</td><td>/16</td></tr><tr><td>provider_recovered_after</td><td>文档 2；分块 1；Chroma 向量 1；状态 6ed9e9b1-6b90-422a-b81f-fc5d42d382b2: error, 8e29f7a4-5d9a-4534-978a-1e9c1c572e5b: processed</td><td>/20</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>provider_failure_after</h4><pre>{
+  &quot;sqlite_documents&quot;: [
+    {
+      &quot;id&quot;: &quot;6ed9e9b1-6b90-422a-b81f-fc5d42d382b2&quot;,
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;file_type&quot;: &quot;.txt&quot;,
+      &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+      &quot;status&quot;: &quot;error&quot;,
+      &quot;extracted_text_length&quot;: null,
+      &quot;chunk_count&quot;: 0,
+      &quot;error_message&quot;: &quot;Ollama embedding failed: ConnectError&quot;,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:00.933398+00:00&quot;,
+      &quot;processed_at&quot;: null
+    }
+  ],
+  &quot;sqlite_chunks&quot;: [],
+  &quot;chroma&quot;: {
+    &quot;count&quot;: 0,
+    &quot;ids&quot;: [],
+    &quot;metadata&quot;: []
+  }
+}</pre><h4>provider_recovered_after</h4><pre>{
+  &quot;sqlite_documents&quot;: [
+    {
+      &quot;id&quot;: &quot;6ed9e9b1-6b90-422a-b81f-fc5d42d382b2&quot;,
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;file_type&quot;: &quot;.txt&quot;,
+      &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+      &quot;status&quot;: &quot;error&quot;,
+      &quot;extracted_text_length&quot;: null,
+      &quot;chunk_count&quot;: 0,
+      &quot;error_message&quot;: &quot;Ollama embedding failed: ConnectError&quot;,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:00.933398+00:00&quot;,
+      &quot;processed_at&quot;: null
+    },
+    {
+      &quot;id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;file_type&quot;: &quot;.txt&quot;,
+      &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+      &quot;status&quot;: &quot;processed&quot;,
+      &quot;extracted_text_length&quot;: 111,
+      &quot;chunk_count&quot;: 1,
+      &quot;error_message&quot;: null,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:01.346631+00:00&quot;,
+      &quot;processed_at&quot;: null
+    }
+  ],
+  &quot;sqlite_chunks&quot;: [
+    {
+      &quot;id&quot;: &quot;abcc83d2-92ed-4964-abb1-1468dc3271d5&quot;,
+      &quot;document_id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+      &quot;chunk_index&quot;: 0,
+      &quot;text&quot;: &quot;Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.&quot;,
+      &quot;char_start&quot;: 0,
+      &quot;char_end&quot;: 111,
+      &quot;embedding_model&quot;: &quot;nomic-embed-text&quot;,
+      &quot;embedding_dimensions&quot;: 768,
+      &quot;vector_id&quot;: &quot;vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0&quot;,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:01.639228+00:00&quot;
+    }
+  ],
+  &quot;chroma&quot;: {
+    &quot;count&quot;: 1,
+    &quot;ids&quot;: [
+      &quot;vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0&quot;
+    ],
+    &quot;metadata&quot;: [
+      {
+        &quot;document_id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+        &quot;filename&quot;: &quot;recovery.txt&quot;,
+        &quot;chunk_index&quot;: 0
+      }
+    ]
+  }
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /documents/upload</h4><pre>{
+  &quot;request&quot;: {
+    &quot;file&quot;: {
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;text&quot;: &quot;Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.&quot;
+    }
+  },
+  &quot;response&quot;: {
+    &quot;id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+    &quot;filename&quot;: &quot;recovery.txt&quot;,
+    &quot;file_type&quot;: &quot;.txt&quot;,
+    &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+    &quot;status&quot;: &quot;processed&quot;,
+    &quot;extracted_text_length&quot;: 111,
+    &quot;chunk_count&quot;: 1,
+    &quot;error_message&quot;: null,
+    &quot;created_at&quot;: &quot;2026-11-09T06:41:01.346631+00:00&quot;,
+    &quot;processed_at&quot;: null
+  },
+  &quot;seconds&quot;: 0.2955589294433594
+}</pre><h4>GET /documents/8e29f7a4-5d9a-4534-978a-1e9c1c572e5b</h4><pre>{
+  &quot;request&quot;: null,
+  &quot;response&quot;: {
+    &quot;id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+    &quot;filename&quot;: &quot;recovery.txt&quot;,
+    &quot;file_type&quot;: &quot;.txt&quot;,
+    &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+    &quot;status&quot;: &quot;processed&quot;,
+    &quot;extracted_text_length&quot;: 111,
+    &quot;chunk_count&quot;: 1,
+    &quot;error_message&quot;: null,
+    &quot;created_at&quot;: &quot;2026-11-09T06:41:01.346631+00:00&quot;,
+    &quot;processed_at&quot;: null
+  },
+  &quot;seconds&quot;: 0.0016512870788574219
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def embedding_restored_new_document {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:45701/documents/upload; observed HTTP 200; evidence /19 */
+        }
+        then action request_2 {
+            doc /* GET http://127.0.0.1:45701/documents/8e29f7a4-5d9a-4534-978a-1e9c1c572e5b; observed HTTP 200; evidence /21 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始事件</a> · <a href="models/smartfix/embedding_restored_new_document/behavior.json">模型 JSON</a> · <a href="models/smartfix/embedding_restored_new_document/behavior.sysml">SysML</a> · <a href="tests/test_smartfix_database_recovery_live.py">执行测试</a><br>断言位置 /22；证据 SHA-256 d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14；执行时测试 SHA-256 8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a</p></article><article id="model-8"><h3>08 · smartfix · RAG 重启：状态保留且能检索到原文档</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:45701/rag/retrieve</td><td>200</td><td>/24</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>provider_recovered_after</td><td>文档 2；分块 1；Chroma 向量 1；状态 6ed9e9b1-6b90-422a-b81f-fc5d42d382b2: error, 8e29f7a4-5d9a-4534-978a-1e9c1c572e5b: processed</td><td>/20</td></tr><tr><td>rag_restart_after</td><td>文档 2；分块 1；Chroma 向量 1；状态 6ed9e9b1-6b90-422a-b81f-fc5d42d382b2: error, 8e29f7a4-5d9a-4534-978a-1e9c1c572e5b: processed</td><td>/23</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>provider_recovered_after</h4><pre>{
+  &quot;sqlite_documents&quot;: [
+    {
+      &quot;id&quot;: &quot;6ed9e9b1-6b90-422a-b81f-fc5d42d382b2&quot;,
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;file_type&quot;: &quot;.txt&quot;,
+      &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+      &quot;status&quot;: &quot;error&quot;,
+      &quot;extracted_text_length&quot;: null,
+      &quot;chunk_count&quot;: 0,
+      &quot;error_message&quot;: &quot;Ollama embedding failed: ConnectError&quot;,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:00.933398+00:00&quot;,
+      &quot;processed_at&quot;: null
+    },
+    {
+      &quot;id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;file_type&quot;: &quot;.txt&quot;,
+      &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+      &quot;status&quot;: &quot;processed&quot;,
+      &quot;extracted_text_length&quot;: 111,
+      &quot;chunk_count&quot;: 1,
+      &quot;error_message&quot;: null,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:01.346631+00:00&quot;,
+      &quot;processed_at&quot;: null
+    }
+  ],
+  &quot;sqlite_chunks&quot;: [
+    {
+      &quot;id&quot;: &quot;abcc83d2-92ed-4964-abb1-1468dc3271d5&quot;,
+      &quot;document_id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+      &quot;chunk_index&quot;: 0,
+      &quot;text&quot;: &quot;Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.&quot;,
+      &quot;char_start&quot;: 0,
+      &quot;char_end&quot;: 111,
+      &quot;embedding_model&quot;: &quot;nomic-embed-text&quot;,
+      &quot;embedding_dimensions&quot;: 768,
+      &quot;vector_id&quot;: &quot;vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0&quot;,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:01.639228+00:00&quot;
+    }
+  ],
+  &quot;chroma&quot;: {
+    &quot;count&quot;: 1,
+    &quot;ids&quot;: [
+      &quot;vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0&quot;
+    ],
+    &quot;metadata&quot;: [
+      {
+        &quot;document_id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+        &quot;filename&quot;: &quot;recovery.txt&quot;,
+        &quot;chunk_index&quot;: 0
+      }
+    ]
+  }
+}</pre><h4>rag_restart_after</h4><pre>{
+  &quot;sqlite_documents&quot;: [
+    {
+      &quot;id&quot;: &quot;6ed9e9b1-6b90-422a-b81f-fc5d42d382b2&quot;,
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;file_type&quot;: &quot;.txt&quot;,
+      &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+      &quot;status&quot;: &quot;error&quot;,
+      &quot;extracted_text_length&quot;: null,
+      &quot;chunk_count&quot;: 0,
+      &quot;error_message&quot;: &quot;Ollama embedding failed: ConnectError&quot;,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:00.933398+00:00&quot;,
+      &quot;processed_at&quot;: null
+    },
+    {
+      &quot;id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+      &quot;filename&quot;: &quot;recovery.txt&quot;,
+      &quot;file_type&quot;: &quot;.txt&quot;,
+      &quot;file_path&quot;: &quot;/Users/whytomato/Documents/Codex/2026-10-28/zai/work/coverage-2026-11-09/data/smartfix-20261109-144049-1b24a1/documents/uploads/recovery.txt&quot;,
+      &quot;status&quot;: &quot;processed&quot;,
+      &quot;extracted_text_length&quot;: 111,
+      &quot;chunk_count&quot;: 1,
+      &quot;error_message&quot;: null,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:01.346631+00:00&quot;,
+      &quot;processed_at&quot;: null
+    }
+  ],
+  &quot;sqlite_chunks&quot;: [
+    {
+      &quot;id&quot;: &quot;abcc83d2-92ed-4964-abb1-1468dc3271d5&quot;,
+      &quot;document_id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+      &quot;chunk_index&quot;: 0,
+      &quot;text&quot;: &quot;Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.&quot;,
+      &quot;char_start&quot;: 0,
+      &quot;char_end&quot;: 111,
+      &quot;embedding_model&quot;: &quot;nomic-embed-text&quot;,
+      &quot;embedding_dimensions&quot;: 768,
+      &quot;vector_id&quot;: &quot;vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0&quot;,
+      &quot;created_at&quot;: &quot;2026-11-09T06:41:01.639228+00:00&quot;
+    }
+  ],
+  &quot;chroma&quot;: {
+    &quot;count&quot;: 1,
+    &quot;ids&quot;: [
+      &quot;vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0&quot;
+    ],
+    &quot;metadata&quot;: [
+      {
+        &quot;chunk_index&quot;: 0,
+        &quot;filename&quot;: &quot;recovery.txt&quot;,
+        &quot;document_id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;
+      }
+    ]
+  }
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /rag/retrieve</h4><pre>{
+  &quot;request&quot;: {
+    &quot;query&quot;: &quot;How should the BLUE-739 pump be serviced?&quot;,
+    &quot;top_k&quot;: 1
+  },
+  &quot;response&quot;: {
+    &quot;query&quot;: &quot;How should the BLUE-739 pump be serviced?&quot;,
+    &quot;query_embedding_metadata&quot;: {
+      &quot;model&quot;: &quot;nomic-embed-text&quot;,
+      &quot;dimensions&quot;: 768,
+      &quot;vector_preview&quot;: [
+        -0.8883693218231201,
+        0.06223033741116524,
+        -3.309846878051758,
+        0.33667775988578796,
+        0.8669090270996094,
+        0.5117979645729065,
+        0.6402201056480408,
+        1.5938222408294678
+      ]
+    },
+    &quot;retrieved_chunks&quot;: [
+      {
+        &quot;vector_id&quot;: &quot;vec_8e29f7a4-5d9a-4534-978a-1e9c1c572e5b_0&quot;,
+        &quot;similarity_score&quot;: 0.8261,
+        &quot;distance&quot;: 0.1739,
+        &quot;document_filename&quot;: &quot;recovery.txt&quot;,
+        &quot;document_id&quot;: &quot;8e29f7a4-5d9a-4534-978a-1e9c1c572e5b&quot;,
+        &quot;chunk_index&quot;: 0,
+        &quot;text&quot;: &quot;Coverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.&quot;
+      }
+    ],
+    &quot;top_k&quot;: 1,
+    &quot;retrieved_count&quot;: 1,
+    &quot;constructed_context&quot;: &quot;--- Source Document: recovery.txt (Chunk #0, Similarity: 0.8261) ---\nCoverage verification manual. Before servicing the BLUE-739 pump, disconnect power and inspect the amber valve.&quot;
+  },
+  &quot;seconds&quot;: 0.044051170349121094
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def rag_restart_persists_and_retrieves {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:45701/rag/retrieve; observed HTTP 200; evidence /24 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始事件</a> · <a href="models/smartfix/rag_restart_persists_and_retrieves/behavior.json">模型 JSON</a> · <a href="models/smartfix/rag_restart_persists_and_retrieves/behavior.sysml">SysML</a> · <a href="tests/test_smartfix_database_recovery_live.py">执行测试</a><br>断言位置 /25；证据 SHA-256 d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14；执行时测试 SHA-256 8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a</p></article><article id="model-9"><h3>09 · gitea · 创建真实 Git 仓库</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/user/repos</td><td>201</td><td>/2</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>repository_before</td><td>repository=0；issue=0；comment=0；label=0；issue_label=0；issue_index=0；issue 状态 []；序号 []</td><td>/1</td></tr><tr><td>repository_after</td><td>repository=1；issue=0；comment=0；label=0；issue_label=0；issue_index=0；issue 状态 []；序号 []</td><td>/3</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>repository_before</h4><pre>{
+  &quot;repository&quot;: [],
+  &quot;issue&quot;: [],
+  &quot;comment&quot;: [],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: []
+}</pre><h4>repository_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 0,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [],
+  &quot;comment&quot;: [],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: []
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/user/repos</h4><pre>{
+  &quot;request&quot;: {
+    &quot;name&quot;: &quot;database-recovery&quot;,
+    &quot;private&quot;: false,
+    &quot;auto_init&quot;: true,
+    &quot;description&quot;: &quot;Synthetic persistence and recovery acceptance&quot;
+  },
+  &quot;response&quot;: {
+    &quot;id&quot;: 1,
+    &quot;owner&quot;: {
+      &quot;id&quot;: 1,
+      &quot;login&quot;: &quot;coverageuser&quot;,
+      &quot;login_name&quot;: &quot;&quot;,
+      &quot;source_id&quot;: 0,
+      &quot;full_name&quot;: &quot;&quot;,
+      &quot;email&quot;: &quot;coverage@example.invalid&quot;,
+      &quot;avatar_url&quot;: &quot;http://127.0.0.1:46800/avatars/c297b5d488ce18b381d387fdd88e46a2&quot;,
+      &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser&quot;,
+      &quot;language&quot;: &quot;&quot;,
+      &quot;is_admin&quot;: false,
+      &quot;last_login&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+      &quot;created&quot;: &quot;2026-11-09T14:44:59+08:00&quot;,
+      &quot;restricted&quot;: false,
+      &quot;active&quot;: false,
+      &quot;prohibit_login&quot;: false,
+      &quot;location&quot;: &quot;&quot;,
+      &quot;website&quot;: &quot;&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;visibility&quot;: &quot;public&quot;,
+      &quot;followers_count&quot;: 0,
+      &quot;following_count&quot;: 0,
+      &quot;starred_repos_count&quot;: 0,
+      &quot;username&quot;: &quot;coverageuser&quot;
+    },
+    &quot;name&quot;: &quot;database-recovery&quot;,
+    &quot;full_name&quot;: &quot;coverageuser/database-recovery&quot;,
+    &quot;description&quot;: &quot;Synthetic persistence and recovery acceptance&quot;,
+    &quot;empty&quot;: false,
+    &quot;private&quot;: false,
+    &quot;fork&quot;: false,
+    &quot;template&quot;: false,
+    &quot;mirror&quot;: false,
+    &quot;size&quot;: 28,
+    &quot;language&quot;: &quot;&quot;,
+    &quot;languages_url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/languages&quot;,
+    &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery&quot;,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery&quot;,
+    &quot;link&quot;: &quot;&quot;,
+    &quot;ssh_url&quot;: &quot;whytomato@127.0.0.1:coverageuser/database-recovery.git&quot;,
+    &quot;clone_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery.git&quot;,
+    &quot;original_url&quot;: &quot;&quot;,
+    &quot;website&quot;: &quot;&quot;,
+    &quot;stars_count&quot;: 0,
+    &quot;forks_count&quot;: 0,
+    &quot;watchers_count&quot;: 1,
+    &quot;open_issues_count&quot;: 0,
+    &quot;open_pr_counter&quot;: 0,
+    &quot;release_counter&quot;: 0,
+    &quot;default_branch&quot;: &quot;main&quot;,
+    &quot;archived&quot;: false,
+    &quot;created_at&quot;: &quot;2026-11-09T14:45:00+08:00&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-09T14:45:02+08:00&quot;,
+    &quot;archived_at&quot;: &quot;1970-01-01T08:00:00+08:00&quot;,
+    &quot;permissions&quot;: {
+      &quot;admin&quot;: true,
+      &quot;push&quot;: true,
+      &quot;pull&quot;: true
+    },
+    &quot;has_code&quot;: true,
+    &quot;has_issues&quot;: true,
+    &quot;internal_tracker&quot;: {
+      &quot;enable_time_tracker&quot;: true,
+      &quot;allow_only_contributors_to_track_time&quot;: true,
+      &quot;enable_issue_dependencies&quot;: true
+    },
+    &quot;has_wiki&quot;: true,
+    &quot;has_pull_requests&quot;: true,
+    &quot;has_projects&quot;: true,
+    &quot;projects_mode&quot;: &quot;all&quot;,
+    &quot;has_releases&quot;: true,
+    &quot;has_packages&quot;: true,
+    &quot;has_actions&quot;: false,
+    &quot;ignore_whitespace_conflicts&quot;: false,
+    &quot;allow_merge_commits&quot;: true,
+    &quot;allow_rebase&quot;: true,
+    &quot;allow_rebase_explicit&quot;: true,
+    &quot;allow_squash_merge&quot;: true,
+    &quot;allow_fast_forward_only_merge&quot;: true,
+    &quot;allow_rebase_update&quot;: true,
+    &quot;allow_manual_merge&quot;: false,
+    &quot;autodetect_manual_merge&quot;: false,
+    &quot;default_delete_branch_after_merge&quot;: false,
+    &quot;default_merge_style&quot;: &quot;merge&quot;,
+    &quot;default_allow_maintainer_edit&quot;: false,
+    &quot;avatar_url&quot;: &quot;&quot;,
+    &quot;internal&quot;: false,
+    &quot;mirror_interval&quot;: &quot;&quot;,
+    &quot;object_format_name&quot;: &quot;sha1&quot;,
+    &quot;mirror_updated&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+    &quot;topics&quot;: [],
+    &quot;licenses&quot;: []
+  },
+  &quot;seconds&quot;: 2.7829720973968506
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def create_repository {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/user/repos; observed HTTP 201; evidence /2 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/create_repository/behavior.json">模型 JSON</a> · <a href="models/gitea/create_repository/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /4；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-10"><h3>10 · gitea · 重复仓库名：拒绝且数据库不变</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/user/repos</td><td>409</td><td>/6</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>duplicate_repository_before</td><td>repository=1；issue=0；comment=0；label=0；issue_label=0；issue_index=0；issue 状态 []；序号 []</td><td>/5</td></tr><tr><td>duplicate_repository_after</td><td>repository=1；issue=0；comment=0；label=0；issue_label=0；issue_index=0；issue 状态 []；序号 []</td><td>/7</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>duplicate_repository_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 0,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [],
+  &quot;comment&quot;: [],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: []
+}</pre><h4>duplicate_repository_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 0,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [],
+  &quot;comment&quot;: [],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: []
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/user/repos</h4><pre>{
+  &quot;request&quot;: {
+    &quot;name&quot;: &quot;database-recovery&quot;
+  },
+  &quot;response&quot;: {
+    &quot;message&quot;: &quot;The repository with the same name already exists.&quot;,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/swagger&quot;
+  },
+  &quot;seconds&quot;: 0.009558916091918945
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def duplicate_repository_no_change {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/user/repos; observed HTTP 409; evidence /6 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/duplicate_repository_no_change/behavior.json">模型 JSON</a> · <a href="models/gitea/duplicate_repository_no_change/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /8；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-11"><h3>11 · gitea · 创建 issue 并核对仓库计数</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues</td><td>201</td><td>/10</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>issue_before</td><td>repository=1；issue=0；comment=0；label=0；issue_label=0；issue_index=0；issue 状态 []；序号 []</td><td>/9</td></tr><tr><td>issue_after</td><td>repository=1；issue=1；comment=0；label=0；issue_label=0；issue_index=1；issue 状态 [[1, 0, 0]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/11</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>issue_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 0,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [],
+  &quot;comment&quot;: [],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: []
+}</pre><h4>issue_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 0
+    }
+  ],
+  &quot;comment&quot;: [],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/repos/coverageuser/database-recovery/issues</h4><pre>{
+  &quot;request&quot;: {
+    &quot;title&quot;: &quot;Persistent issue&quot;,
+    &quot;body&quot;: &quot;Acceptance payload&quot;
+  },
+  &quot;response&quot;: {
+    &quot;id&quot;: 1,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1&quot;,
+    &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery/issues/1&quot;,
+    &quot;number&quot;: 1,
+    &quot;user&quot;: {
+      &quot;id&quot;: 1,
+      &quot;login&quot;: &quot;coverageuser&quot;,
+      &quot;login_name&quot;: &quot;&quot;,
+      &quot;source_id&quot;: 0,
+      &quot;full_name&quot;: &quot;&quot;,
+      &quot;email&quot;: &quot;coverage@example.invalid&quot;,
+      &quot;avatar_url&quot;: &quot;http://127.0.0.1:46800/avatars/c297b5d488ce18b381d387fdd88e46a2&quot;,
+      &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser&quot;,
+      &quot;language&quot;: &quot;&quot;,
+      &quot;is_admin&quot;: false,
+      &quot;last_login&quot;: &quot;1970-01-01T08:00:00+08:00&quot;,
+      &quot;created&quot;: &quot;2026-11-09T14:44:59+08:00&quot;,
+      &quot;restricted&quot;: false,
+      &quot;active&quot;: true,
+      &quot;prohibit_login&quot;: false,
+      &quot;location&quot;: &quot;&quot;,
+      &quot;website&quot;: &quot;&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;visibility&quot;: &quot;public&quot;,
+      &quot;followers_count&quot;: 0,
+      &quot;following_count&quot;: 0,
+      &quot;starred_repos_count&quot;: 0,
+      &quot;username&quot;: &quot;coverageuser&quot;
+    },
+    &quot;original_author&quot;: &quot;&quot;,
+    &quot;original_author_id&quot;: 0,
+    &quot;title&quot;: &quot;Persistent issue&quot;,
+    &quot;body&quot;: &quot;Acceptance payload&quot;,
+    &quot;ref&quot;: &quot;&quot;,
+    &quot;assets&quot;: [],
+    &quot;labels&quot;: [],
+    &quot;milestone&quot;: null,
+    &quot;assignee&quot;: null,
+    &quot;assignees&quot;: null,
+    &quot;state&quot;: &quot;open&quot;,
+    &quot;is_locked&quot;: false,
+    &quot;comments&quot;: 0,
+    &quot;created_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;closed_at&quot;: null,
+    &quot;due_date&quot;: null,
+    &quot;time_estimate&quot;: 0,
+    &quot;pull_request&quot;: null,
+    &quot;repository&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;owner&quot;: &quot;coverageuser&quot;,
+      &quot;full_name&quot;: &quot;coverageuser/database-recovery&quot;
+    },
+    &quot;pin_order&quot;: 0
+  },
+  &quot;seconds&quot;: 0.012645959854125977
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def create_issue {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues; observed HTTP 201; evidence /10 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/create_issue/behavior.json">模型 JSON</a> · <a href="models/gitea/create_issue/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /12；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-12"><h3>12 · gitea · 创建评论并核对 issue 计数</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/comments</td><td>201</td><td>/14</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>comment_before</td><td>repository=1；issue=1；comment=0；label=0；issue_label=0；issue_index=1；issue 状态 [[1, 0, 0]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/13</td></tr><tr><td>comment_after</td><td>repository=1；issue=1；comment=1；label=0；issue_label=0；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/15</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>comment_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 0
+    }
+  ],
+  &quot;comment&quot;: [],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre><h4>comment_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    }
+  ],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/repos/coverageuser/database-recovery/issues/1/comments</h4><pre>{
+  &quot;request&quot;: {
+    &quot;body&quot;: &quot;Independent database witness&quot;
+  },
+  &quot;response&quot;: {
+    &quot;id&quot;: 1,
+    &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery/issues/1#issuecomment-1&quot;,
+    &quot;pull_request_url&quot;: &quot;&quot;,
+    &quot;issue_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery/issues/1&quot;,
+    &quot;user&quot;: {
+      &quot;id&quot;: 1,
+      &quot;login&quot;: &quot;coverageuser&quot;,
+      &quot;login_name&quot;: &quot;&quot;,
+      &quot;source_id&quot;: 0,
+      &quot;full_name&quot;: &quot;&quot;,
+      &quot;email&quot;: &quot;coverageuser@noreply.127.0.0.1&quot;,
+      &quot;avatar_url&quot;: &quot;http://127.0.0.1:46800/avatars/c297b5d488ce18b381d387fdd88e46a2&quot;,
+      &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser&quot;,
+      &quot;language&quot;: &quot;&quot;,
+      &quot;is_admin&quot;: false,
+      &quot;last_login&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+      &quot;created&quot;: &quot;2026-11-09T14:44:59+08:00&quot;,
+      &quot;restricted&quot;: false,
+      &quot;active&quot;: false,
+      &quot;prohibit_login&quot;: false,
+      &quot;location&quot;: &quot;&quot;,
+      &quot;website&quot;: &quot;&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;visibility&quot;: &quot;public&quot;,
+      &quot;followers_count&quot;: 0,
+      &quot;following_count&quot;: 0,
+      &quot;starred_repos_count&quot;: 0,
+      &quot;username&quot;: &quot;coverageuser&quot;
+    },
+    &quot;original_author&quot;: &quot;&quot;,
+    &quot;original_author_id&quot;: 0,
+    &quot;body&quot;: &quot;Independent database witness&quot;,
+    &quot;assets&quot;: [],
+    &quot;created_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;
+  },
+  &quot;seconds&quot;: 0.010993719100952148
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def create_comment {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/comments; observed HTTP 201; evidence /14 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/create_comment/behavior.json">模型 JSON</a> · <a href="models/gitea/create_comment/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /16；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-13"><h3>13 · gitea · 创建标签并保存关联</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/labels</td><td>201</td><td>/18</td></tr><tr><td>request_2</td><td>POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/labels</td><td>200</td><td>/19</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>label_before</td><td>repository=1；issue=1；comment=1；label=0；issue_label=0；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/17</td></tr><tr><td>label_after</td><td>repository=1；issue=1；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/20</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>label_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    }
+  ],
+  &quot;label&quot;: [],
+  &quot;issue_label&quot;: [],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre><h4>label_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/repos/coverageuser/database-recovery/labels</h4><pre>{
+  &quot;request&quot;: {
+    &quot;name&quot;: &quot;recovery&quot;,
+    &quot;color&quot;: &quot;0066cc&quot;
+  },
+  &quot;response&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;recovery&quot;,
+    &quot;exclusive&quot;: false,
+    &quot;is_archived&quot;: false,
+    &quot;color&quot;: &quot;0066cc&quot;,
+    &quot;description&quot;: &quot;&quot;,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/labels/1&quot;
+  },
+  &quot;seconds&quot;: 0.010234832763671875
+}</pre><h4>POST /api/v1/repos/coverageuser/database-recovery/issues/1/labels</h4><pre>{
+  &quot;request&quot;: {
+    &quot;labels&quot;: [
+      1
+    ]
+  },
+  &quot;response&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;exclusive&quot;: false,
+      &quot;is_archived&quot;: false,
+      &quot;color&quot;: &quot;0066cc&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/labels/1&quot;
+    }
+  ],
+  &quot;seconds&quot;: 0.010116815567016602
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def associate_issue_label {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/labels; observed HTTP 201; evidence /18 */
+        }
+        then action request_2 {
+            doc /* POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/labels; observed HTTP 200; evidence /19 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/associate_issue_label/behavior.json">模型 JSON</a> · <a href="models/gitea/associate_issue_label/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /21；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-14"><h3>14 · gitea · 空标题：拒绝且数据库不变</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues</td><td>422</td><td>/23</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>invalid_before</td><td>repository=1；issue=1；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/22</td></tr><tr><td>invalid_after</td><td>repository=1；issue=1；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/24</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>invalid_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre><h4>invalid_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/repos/coverageuser/database-recovery/issues</h4><pre>{
+  &quot;request&quot;: {
+    &quot;title&quot;: &quot;&quot;
+  },
+  &quot;response&quot;: {
+    &quot;message&quot;: &quot;[Title]: Required&quot;,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/swagger&quot;
+  },
+  &quot;seconds&quot;: 0.009227991104125977
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def invalid_issue_no_change {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues; observed HTTP 422; evidence /23 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/invalid_issue_no_change/behavior.json">模型 JSON</a> · <a href="models/gitea/invalid_issue_no_change/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /25；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-15"><h3>15 · gitea · 未认证写入：拒绝且数据库不变</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues</td><td>401</td><td>/27</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>unauthorized_before</td><td>repository=1；issue=1；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/26</td></tr><tr><td>unauthorized_after</td><td>repository=1；issue=1；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/28</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>unauthorized_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre><h4>unauthorized_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/repos/coverageuser/database-recovery/issues</h4><pre>{
+  &quot;request&quot;: {
+    &quot;title&quot;: &quot;Must not be written&quot;
+  },
+  &quot;response&quot;: {
+    &quot;message&quot;: &quot;token is required&quot;,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/swagger&quot;
+  },
+  &quot;seconds&quot;: 0.0011718273162841797
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def unauthorized_issue_no_change {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues; observed HTTP 401; evidence /27 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/unauthorized_issue_no_change/behavior.json">模型 JSON</a> · <a href="models/gitea/unauthorized_issue_no_change/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /29；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-16"><h3>16 · gitea · 数据库写锁：失败后六张表不变</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues</td><td>500</td><td>/32</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>locked_before</td><td>repository=1；issue=1；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/30</td></tr><tr><td>locked_after</td><td>repository=1；issue=1；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/33</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>locked_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre><h4>locked_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/repos/coverageuser/database-recovery/issues</h4><pre>{
+  &quot;request&quot;: {
+    &quot;title&quot;: &quot;Recovered after real SQLite write lock&quot;,
+    &quot;body&quot;: &quot;Exactly one successful write after lock release&quot;
+  },
+  &quot;response&quot;: {
+    &quot;message&quot;: &quot;&quot;,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/swagger&quot;
+  },
+  &quot;seconds&quot;: 0.5608632564544678
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def database_lock_failure_no_partial_write {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues; observed HTTP 500; evidence /32 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/database_lock_failure_no_partial_write/behavior.json">模型 JSON</a> · <a href="models/gitea/database_lock_failure_no_partial_write/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /35；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-17"><h3>17 · gitea · 释放写锁后重试：只新增一条 issue</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues</td><td>201</td><td>/37</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>retry_before</td><td>repository=1；issue=1；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 1}]</td><td>/36</td></tr><tr><td>retry_after</td><td>repository=1；issue=2；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1], [2, 0, 0]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 2}]</td><td>/38</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>retry_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 1
+    }
+  ]
+}</pre><h4>retry_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 2,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 2,
+      &quot;title&quot;: &quot;Recovered after real SQLite write lock&quot;,
+      &quot;content&quot;: &quot;Exactly one successful write after lock release&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 0
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 2
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>POST /api/v1/repos/coverageuser/database-recovery/issues</h4><pre>{
+  &quot;request&quot;: {
+    &quot;title&quot;: &quot;Recovered after real SQLite write lock&quot;,
+    &quot;body&quot;: &quot;Exactly one successful write after lock release&quot;
+  },
+  &quot;response&quot;: {
+    &quot;id&quot;: 2,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/2&quot;,
+    &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery/issues/2&quot;,
+    &quot;number&quot;: 2,
+    &quot;user&quot;: {
+      &quot;id&quot;: 1,
+      &quot;login&quot;: &quot;coverageuser&quot;,
+      &quot;login_name&quot;: &quot;&quot;,
+      &quot;source_id&quot;: 0,
+      &quot;full_name&quot;: &quot;&quot;,
+      &quot;email&quot;: &quot;coverage@example.invalid&quot;,
+      &quot;avatar_url&quot;: &quot;http://127.0.0.1:46800/avatars/c297b5d488ce18b381d387fdd88e46a2&quot;,
+      &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser&quot;,
+      &quot;language&quot;: &quot;&quot;,
+      &quot;is_admin&quot;: false,
+      &quot;last_login&quot;: &quot;1970-01-01T08:00:00+08:00&quot;,
+      &quot;created&quot;: &quot;2026-11-09T14:44:59+08:00&quot;,
+      &quot;restricted&quot;: false,
+      &quot;active&quot;: true,
+      &quot;prohibit_login&quot;: false,
+      &quot;location&quot;: &quot;&quot;,
+      &quot;website&quot;: &quot;&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;visibility&quot;: &quot;public&quot;,
+      &quot;followers_count&quot;: 0,
+      &quot;following_count&quot;: 0,
+      &quot;starred_repos_count&quot;: 0,
+      &quot;username&quot;: &quot;coverageuser&quot;
+    },
+    &quot;original_author&quot;: &quot;&quot;,
+    &quot;original_author_id&quot;: 0,
+    &quot;title&quot;: &quot;Recovered after real SQLite write lock&quot;,
+    &quot;body&quot;: &quot;Exactly one successful write after lock release&quot;,
+    &quot;ref&quot;: &quot;&quot;,
+    &quot;assets&quot;: [],
+    &quot;labels&quot;: [],
+    &quot;milestone&quot;: null,
+    &quot;assignee&quot;: null,
+    &quot;assignees&quot;: null,
+    &quot;state&quot;: &quot;open&quot;,
+    &quot;is_locked&quot;: false,
+    &quot;comments&quot;: 0,
+    &quot;created_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;closed_at&quot;: null,
+    &quot;due_date&quot;: null,
+    &quot;time_estimate&quot;: 0,
+    &quot;pull_request&quot;: null,
+    &quot;repository&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;owner&quot;: &quot;coverageuser&quot;,
+      &quot;full_name&quot;: &quot;coverageuser/database-recovery&quot;
+    },
+    &quot;pin_order&quot;: 0
+  },
+  &quot;seconds&quot;: 0.020545005798339844
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def database_lock_recovery {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* POST http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues; observed HTTP 201; evidence /37 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/database_lock_recovery/behavior.json">模型 JSON</a> · <a href="models/gitea/database_lock_recovery/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /39；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-18"><h3>18 · gitea · 关闭 issue：关联计数同时更新</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>PATCH http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1</td><td>201</td><td>/41</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>close_before</td><td>repository=1；issue=2；comment=2；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 0, 1], [2, 0, 0]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 2}]</td><td>/40</td></tr><tr><td>close_after</td><td>repository=1；issue=2；comment=3；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 1, 1], [2, 0, 0]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 2}]</td><td>/42</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>close_before</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 2,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 1
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 2,
+      &quot;title&quot;: &quot;Recovered after real SQLite write lock&quot;,
+      &quot;content&quot;: &quot;Exactly one successful write after lock release&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 0
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 0
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 2
+    }
+  ]
+}</pre><h4>close_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 2,
+      &quot;num_closed_issues&quot;: 1
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 1,
+      &quot;num_comments&quot;: 1
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 2,
+      &quot;title&quot;: &quot;Recovered after real SQLite write lock&quot;,
+      &quot;content&quot;: &quot;Exactly one successful write after lock release&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 0
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;type&quot;: 2,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 1
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 2
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>PATCH /api/v1/repos/coverageuser/database-recovery/issues/1</h4><pre>{
+  &quot;request&quot;: {
+    &quot;state&quot;: &quot;closed&quot;
+  },
+  &quot;response&quot;: {
+    &quot;id&quot;: 1,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1&quot;,
+    &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery/issues/1&quot;,
+    &quot;number&quot;: 1,
+    &quot;user&quot;: {
+      &quot;id&quot;: 1,
+      &quot;login&quot;: &quot;coverageuser&quot;,
+      &quot;login_name&quot;: &quot;&quot;,
+      &quot;source_id&quot;: 0,
+      &quot;full_name&quot;: &quot;&quot;,
+      &quot;email&quot;: &quot;coverage@example.invalid&quot;,
+      &quot;avatar_url&quot;: &quot;http://127.0.0.1:46800/avatars/c297b5d488ce18b381d387fdd88e46a2&quot;,
+      &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser&quot;,
+      &quot;language&quot;: &quot;&quot;,
+      &quot;is_admin&quot;: false,
+      &quot;last_login&quot;: &quot;1970-01-01T08:00:00+08:00&quot;,
+      &quot;created&quot;: &quot;2026-11-09T14:44:59+08:00&quot;,
+      &quot;restricted&quot;: false,
+      &quot;active&quot;: true,
+      &quot;prohibit_login&quot;: false,
+      &quot;location&quot;: &quot;&quot;,
+      &quot;website&quot;: &quot;&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;visibility&quot;: &quot;public&quot;,
+      &quot;followers_count&quot;: 0,
+      &quot;following_count&quot;: 0,
+      &quot;starred_repos_count&quot;: 0,
+      &quot;username&quot;: &quot;coverageuser&quot;
+    },
+    &quot;original_author&quot;: &quot;&quot;,
+    &quot;original_author_id&quot;: 0,
+    &quot;title&quot;: &quot;Persistent issue&quot;,
+    &quot;body&quot;: &quot;Acceptance payload&quot;,
+    &quot;ref&quot;: &quot;&quot;,
+    &quot;assets&quot;: [],
+    &quot;labels&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;recovery&quot;,
+        &quot;exclusive&quot;: false,
+        &quot;is_archived&quot;: false,
+        &quot;color&quot;: &quot;0066cc&quot;,
+        &quot;description&quot;: &quot;&quot;,
+        &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/labels/1&quot;
+      }
+    ],
+    &quot;milestone&quot;: null,
+    &quot;assignee&quot;: null,
+    &quot;assignees&quot;: null,
+    &quot;state&quot;: &quot;closed&quot;,
+    &quot;is_locked&quot;: false,
+    &quot;comments&quot;: 1,
+    &quot;created_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;closed_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;due_date&quot;: null,
+    &quot;time_estimate&quot;: 0,
+    &quot;pull_request&quot;: null,
+    &quot;repository&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;owner&quot;: &quot;coverageuser&quot;,
+      &quot;full_name&quot;: &quot;coverageuser/database-recovery&quot;
+    },
+    &quot;pin_order&quot;: 0
+  },
+  &quot;seconds&quot;: 0.014424800872802734
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def close_issue_updates_related_counts {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* PATCH http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1; observed HTTP 201; evidence /41 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/close_issue_updates_related_counts/behavior.json">模型 JSON</a> · <a href="models/gitea/close_issue_updates_related_counts/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /43；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article><article id="model-19"><h3>19 · gitea · Gitea 重启：issue、评论和标签仍可读回</h3><div class="scroll"><table><thead><tr><th>动作</th><th>实际接口</th><th>状态</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>request_1</td><td>GET http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1</td><td>200</td><td>/45</td></tr><tr><td>request_2</td><td>GET http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/comments</td><td>200</td><td>/46</td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>数据库读取时点</th><th>实际值摘要</th><th>原始 JSON Pointer</th></tr></thead><tbody><tr><td>close_after</td><td>repository=1；issue=2；comment=3；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 1, 1], [2, 0, 0]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 2}]</td><td>/42</td></tr><tr><td>restart_after</td><td>repository=1；issue=2；comment=3；label=1；issue_label=1；issue_index=1；issue 状态 [[1, 1, 1], [2, 0, 0]]；序号 [{&quot;group_id&quot;: 1, &quot;max_index&quot;: 2}]</td><td>/44</td></tr></tbody></table></div><details><summary>展开完整数据库前后记录（含主键、关联及具体字段）</summary><h4>close_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 2,
+      &quot;num_closed_issues&quot;: 1
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 1,
+      &quot;num_comments&quot;: 1
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 2,
+      &quot;title&quot;: &quot;Recovered after real SQLite write lock&quot;,
+      &quot;content&quot;: &quot;Exactly one successful write after lock release&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 0
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;type&quot;: 2,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 1
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 2
+    }
+  ]
+}</pre><h4>restart_after</h4><pre>{
+  &quot;repository&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;owner_id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;num_issues&quot;: 2,
+      &quot;num_closed_issues&quot;: 1
+    }
+  ],
+  &quot;issue&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 1,
+      &quot;title&quot;: &quot;Persistent issue&quot;,
+      &quot;content&quot;: &quot;Acceptance payload&quot;,
+      &quot;is_closed&quot;: 1,
+      &quot;num_comments&quot;: 1
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;repo_id&quot;: 1,
+      &quot;index&quot;: 2,
+      &quot;title&quot;: &quot;Recovered after real SQLite write lock&quot;,
+      &quot;content&quot;: &quot;Exactly one successful write after lock release&quot;,
+      &quot;is_closed&quot;: 0,
+      &quot;num_comments&quot;: 0
+    }
+  ],
+  &quot;comment&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;type&quot;: 0,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;Independent database witness&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;type&quot;: 7,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;1&quot;
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;type&quot;: 2,
+      &quot;poster_id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;content&quot;: &quot;&quot;
+    }
+  ],
+  &quot;label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;repo_id&quot;: 1,
+      &quot;name&quot;: &quot;recovery&quot;,
+      &quot;color&quot;: &quot;#0066cc&quot;,
+      &quot;num_issues&quot;: 1,
+      &quot;num_closed_issues&quot;: 1
+    }
+  ],
+  &quot;issue_label&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;issue_id&quot;: 1,
+      &quot;label_id&quot;: 1
+    }
+  ],
+  &quot;issue_index&quot;: [
+    {
+      &quot;group_id&quot;: 1,
+      &quot;max_index&quot;: 2
+    }
+  ]
+}</pre></details><details><summary>展开真实请求与响应</summary><h4>GET /api/v1/repos/coverageuser/database-recovery/issues/1</h4><pre>{
+  &quot;request&quot;: null,
+  &quot;response&quot;: {
+    &quot;id&quot;: 1,
+    &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1&quot;,
+    &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery/issues/1&quot;,
+    &quot;number&quot;: 1,
+    &quot;user&quot;: {
+      &quot;id&quot;: 1,
+      &quot;login&quot;: &quot;coverageuser&quot;,
+      &quot;login_name&quot;: &quot;&quot;,
+      &quot;source_id&quot;: 0,
+      &quot;full_name&quot;: &quot;&quot;,
+      &quot;email&quot;: &quot;coverage@example.invalid&quot;,
+      &quot;avatar_url&quot;: &quot;http://127.0.0.1:46800/avatars/c297b5d488ce18b381d387fdd88e46a2&quot;,
+      &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser&quot;,
+      &quot;language&quot;: &quot;&quot;,
+      &quot;is_admin&quot;: false,
+      &quot;last_login&quot;: &quot;1970-01-01T08:00:00+08:00&quot;,
+      &quot;created&quot;: &quot;2026-11-09T14:44:59+08:00&quot;,
+      &quot;restricted&quot;: false,
+      &quot;active&quot;: true,
+      &quot;prohibit_login&quot;: false,
+      &quot;location&quot;: &quot;&quot;,
+      &quot;website&quot;: &quot;&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;visibility&quot;: &quot;public&quot;,
+      &quot;followers_count&quot;: 0,
+      &quot;following_count&quot;: 0,
+      &quot;starred_repos_count&quot;: 0,
+      &quot;username&quot;: &quot;coverageuser&quot;
+    },
+    &quot;original_author&quot;: &quot;&quot;,
+    &quot;original_author_id&quot;: 0,
+    &quot;title&quot;: &quot;Persistent issue&quot;,
+    &quot;body&quot;: &quot;Acceptance payload&quot;,
+    &quot;ref&quot;: &quot;&quot;,
+    &quot;assets&quot;: [],
+    &quot;labels&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;recovery&quot;,
+        &quot;exclusive&quot;: false,
+        &quot;is_archived&quot;: false,
+        &quot;color&quot;: &quot;0066cc&quot;,
+        &quot;description&quot;: &quot;&quot;,
+        &quot;url&quot;: &quot;http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/labels/1&quot;
+      }
+    ],
+    &quot;milestone&quot;: null,
+    &quot;assignee&quot;: null,
+    &quot;assignees&quot;: null,
+    &quot;state&quot;: &quot;closed&quot;,
+    &quot;is_locked&quot;: false,
+    &quot;comments&quot;: 1,
+    &quot;created_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;closed_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+    &quot;due_date&quot;: null,
+    &quot;time_estimate&quot;: 0,
+    &quot;pull_request&quot;: null,
+    &quot;repository&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;database-recovery&quot;,
+      &quot;owner&quot;: &quot;coverageuser&quot;,
+      &quot;full_name&quot;: &quot;coverageuser/database-recovery&quot;
+    },
+    &quot;pin_order&quot;: 0
+  },
+  &quot;seconds&quot;: 0.024000167846679688
+}</pre><h4>GET /api/v1/repos/coverageuser/database-recovery/issues/1/comments</h4><pre>{
+  &quot;request&quot;: null,
+  &quot;response&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery/issues/1#issuecomment-1&quot;,
+      &quot;pull_request_url&quot;: &quot;&quot;,
+      &quot;issue_url&quot;: &quot;http://127.0.0.1:46800/coverageuser/database-recovery/issues/1&quot;,
+      &quot;user&quot;: {
+        &quot;id&quot;: 1,
+        &quot;login&quot;: &quot;coverageuser&quot;,
+        &quot;login_name&quot;: &quot;&quot;,
+        &quot;source_id&quot;: 0,
+        &quot;full_name&quot;: &quot;&quot;,
+        &quot;email&quot;: &quot;coverageuser@noreply.127.0.0.1&quot;,
+        &quot;avatar_url&quot;: &quot;http://127.0.0.1:46800/avatars/c297b5d488ce18b381d387fdd88e46a2&quot;,
+        &quot;html_url&quot;: &quot;http://127.0.0.1:46800/coverageuser&quot;,
+        &quot;language&quot;: &quot;&quot;,
+        &quot;is_admin&quot;: false,
+        &quot;last_login&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+        &quot;created&quot;: &quot;2026-11-09T14:44:59+08:00&quot;,
+        &quot;restricted&quot;: false,
+        &quot;active&quot;: false,
+        &quot;prohibit_login&quot;: false,
+        &quot;location&quot;: &quot;&quot;,
+        &quot;website&quot;: &quot;&quot;,
+        &quot;description&quot;: &quot;&quot;,
+        &quot;visibility&quot;: &quot;public&quot;,
+        &quot;followers_count&quot;: 0,
+        &quot;following_count&quot;: 0,
+        &quot;starred_repos_count&quot;: 0,
+        &quot;username&quot;: &quot;coverageuser&quot;
+      },
+      &quot;original_author&quot;: &quot;&quot;,
+      &quot;original_author_id&quot;: 0,
+      &quot;body&quot;: &quot;Independent database witness&quot;,
+      &quot;assets&quot;: [],
+      &quot;created_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-09T14:45:03+08:00&quot;
+    }
+  ],
+  &quot;seconds&quot;: 0.014379739761352539
+}</pre></details><details><summary>展开已校验的 SysML behavior 模型</summary><pre>package ObservedBehavior {
+    action def restart_persists_issue_comment_label {
+        doc /* Generated from immutable HTTP observations; external sequence only. */
+        first start;
+        then action request_1 {
+            doc /* GET http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1; observed HTTP 200; evidence /45 */
+        }
+        then action request_2 {
+            doc /* GET http://127.0.0.1:46800/api/v1/repos/coverageuser/database-recovery/issues/1/comments; observed HTTP 200; evidence /46 */
+        }
+        then done;
+    }
+}
+</pre></details><p class="provenance"><a href="evidence/gitea-20261109-144458-306238/events.json">原始事件</a> · <a href="models/gitea/restart_persists_issue_comment_label/behavior.json">模型 JSON</a> · <a href="models/gitea/restart_persists_issue_comment_label/behavior.sysml">SysML</a> · <a href="tests/test_gitea_database_recovery_live.py">执行测试</a><br>断言位置 /47；证据 SHA-256 5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137；执行时测试 SHA-256 f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438</p></article></section><section id="additional"><h2>两个非 HTTP 检查</h2><h3>smartfix / wrong_dimension_preserves_real_collection</h3><pre>{
+  &quot;kind&quot;: &quot;verified_non_http&quot;,
+  &quot;time&quot;: 1794206464.303394,
+  &quot;case&quot;: &quot;wrong_dimension_preserves_real_collection&quot;,
+  &quot;state_labels&quot;: [
+    &quot;provider_recovered_after&quot;,
+    &quot;dimension_mismatch_after&quot;
+  ],
+  &quot;exit_code&quot;: 1
+}</pre><p><a href="evidence/smartfix-20261109-144049-1b24a1/events.json">原始记录</a>，Pointer /27。非 HTTP 检查单独保留，未伪造接口动作。</p><h3>gitea / real_git_http_clone_readback</h3><pre>{
+  &quot;kind&quot;: &quot;verified_non_http&quot;,
+  &quot;time&quot;: 1794206704.9617128,
+  &quot;case&quot;: &quot;real_git_http_clone_readback&quot;,
+  &quot;commit&quot;: &quot;d16f89ec65c27d9145e3f740e731f1f1b8fb96ba&quot;,
+  &quot;server_commit&quot;: &quot;d16f89ec65c27d9145e3f740e731f1f1b8fb96ba&quot;,
+  &quot;readme&quot;: &quot;# database-recovery\n\nSynthetic persistence and recovery acceptance&quot;
+}</pre><p><a href="evidence/gitea-20261109-144458-306238/events.json">原始记录</a>，Pointer /48。非 HTTP 检查单独保留，未伪造接口动作。</p></section><section id="cleanup"><h2>清理、复现和交付边界</h2><p>已停止本轮 Gitea、SmartFix 与 Ollama 进程。112 个登记研究端口无监听，两台研究 VM 为 Stopped，专用进程登记为空；清理没有删除源码、合成数据库、向量库或 Git 仓库。停机是交付状态，不代表本次业务测试失败。</p><details><summary>清理原始结果</summary><pre>{
+  &quot;time&quot;: 1794206988.181005,
+  &quot;registered_processes&quot;: {},
+  &quot;ports_listening&quot;: {
+    &quot;5045&quot;: false,
+    &quot;5221&quot;: false,
+    &quot;5222&quot;: false,
+    &quot;5223&quot;: false,
+    &quot;5224&quot;: false,
+    &quot;5226&quot;: false,
+    &quot;5227&quot;: false,
+    &quot;11435&quot;: false,
+    &quot;29247&quot;: false,
+    &quot;29248&quot;: false,
+    &quot;32769&quot;: false,
+    &quot;32770&quot;: false,
+    &quot;32771&quot;: false,
+    &quot;32772&quot;: false,
+    &quot;37017&quot;: false,
+    &quot;38417&quot;: false,
+    &quot;38486&quot;: false,
+    &quot;39092&quot;: false,
+    &quot;41080&quot;: false,
+    &quot;41082&quot;: false,
+    &quot;41083&quot;: false,
+    &quot;41084&quot;: false,
+    &quot;41088&quot;: false,
+    &quot;41093&quot;: false,
+    &quot;41200&quot;: false,
+    &quot;41201&quot;: false,
+    &quot;41300&quot;: false,
+    &quot;41301&quot;: false,
+    &quot;41400&quot;: false,
+    &quot;41401&quot;: false,
+    &quot;41500&quot;: false,
+    &quot;41580&quot;: false,
+    &quot;42000&quot;: false,
+    &quot;42002&quot;: false,
+    &quot;42003&quot;: false,
+    &quot;42004&quot;: false,
+    &quot;42005&quot;: false,
+    &quot;42007&quot;: false,
+    &quot;42009&quot;: false,
+    &quot;42013&quot;: false,
+    &quot;42014&quot;: false,
+    &quot;42019&quot;: false,
+    &quot;45100&quot;: false,
+    &quot;45200&quot;: false,
+    &quot;45214&quot;: false,
+    &quot;45215&quot;: false,
+    &quot;45218&quot;: false,
+    &quot;45222&quot;: false,
+    &quot;45226&quot;: false,
+    &quot;45230&quot;: false,
+    &quot;45234&quot;: false,
+    &quot;45238&quot;: false,
+    &quot;45239&quot;: false,
+    &quot;45242&quot;: false,
+    &quot;45250&quot;: false,
+    &quot;45255&quot;: false,
+    &quot;45258&quot;: false,
+    &quot;45262&quot;: false,
+    &quot;45266&quot;: false,
+    &quot;45267&quot;: false,
+    &quot;45274&quot;: false,
+    &quot;45282&quot;: false,
+    &quot;45286&quot;: false,
+    &quot;45287&quot;: false,
+    &quot;45290&quot;: false,
+    &quot;45294&quot;: false,
+    &quot;45298&quot;: false,
+    &quot;45300&quot;: false,
+    &quot;45303&quot;: false,
+    &quot;45304&quot;: false,
+    &quot;45306&quot;: false,
+    &quot;45309&quot;: false,
+    &quot;45312&quot;: false,
+    &quot;45327&quot;: false,
+    &quot;45380&quot;: false,
+    &quot;45381&quot;: false,
+    &quot;45420&quot;: false,
+    &quot;45421&quot;: false,
+    &quot;45430&quot;: false,
+    &quot;45431&quot;: false,
+    &quot;45500&quot;: false,
+    &quot;45580&quot;: false,
+    &quot;45600&quot;: false,
+    &quot;45610&quot;: false,
+    &quot;45618&quot;: false,
+    &quot;45622&quot;: false,
+    &quot;45626&quot;: false,
+    &quot;45634&quot;: false,
+    &quot;45638&quot;: false,
+    &quot;45650&quot;: false,
+    &quot;45654&quot;: false,
+    &quot;45658&quot;: false,
+    &quot;45666&quot;: false,
+    &quot;45680&quot;: false,
+    &quot;45690&quot;: false,
+    &quot;45691&quot;: false,
+    &quot;45700&quot;: false,
+    &quot;45701&quot;: false,
+    &quot;45702&quot;: false,
+    &quot;45703&quot;: false,
+    &quot;45704&quot;: false,
+    &quot;45705&quot;: false,
+    &quot;45706&quot;: false,
+    &quot;45707&quot;: false,
+    &quot;45780&quot;: false,
+    &quot;45800&quot;: false,
+    &quot;46115&quot;: false,
+    &quot;46120&quot;: false,
+    &quot;46125&quot;: false,
+    &quot;46130&quot;: false,
+    &quot;46135&quot;: false,
+    &quot;46800&quot;: false
+  },
+  &quot;vms&quot;: [
+    {
+      &quot;name&quot;: &quot;services-lab&quot;,
+      &quot;status&quot;: &quot;Stopped&quot;
+    },
+    {
+      &quot;name&quot;: &quot;travel-atlas&quot;,
+      &quot;status&quot;: &quot;Stopped&quot;
+    }
+  ],
+  &quot;matching_processes&quot;: [],
+  &quot;data_and_source_preserved&quot;: true
+}</pre></details><p>按 <a href="RUNBOOK.txt">复现说明</a> 在工作区逐条执行；用例已保存到 tests/，不依赖本次会话记忆。桌面是报告和证据副本，运行使用工作区中的仓库与依赖。<a href="evidence/model-correspondence.json">逐模型机器可读映射</a>、<a href="evidence/accepted-model-sources.json">模型输入及执行哈希</a>、<a href="scope-and-progress.json">范围和未完成事项</a> 均随报告交付。</p><p>本轮验证范围是本机、合成数据、选定业务。原十套项目的其余功能没有重新执行；Banking 云端 Agent、Quarkus 图片生成没有新增通过证据。Gitea 的 PR、CI、包管理、外部数据库及多节点部署未覆盖。后续正式选型需要继续补齐非 demo 产品，不能用这份报告声称十套均已符合要求。</p></section></main></body></html>

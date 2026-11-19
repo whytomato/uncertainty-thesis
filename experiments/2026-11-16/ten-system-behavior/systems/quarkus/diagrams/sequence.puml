@@ -1,0 +1,107 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title quarkus｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "API_49502" as API_49502
+participant "API_49503" as API_49503
+participant "API_49504" as API_49504
+participant "DatabaseObserver" as DatabaseObserver
+note over Client
+验证查询 8；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> API_49503 : POST /api/heroes [证据 207]
+API_49503 --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 208]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49503 : GET /api/heroes/5008 [证据 209]
+API_49503 --> Client : 200
+Client -> API_49504 : POST /api/villains [证据 210]
+API_49504 --> Client : 201
+Client -> DatabaseObserver : 独立数据库回读 [证据 211]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49504 : GET /api/villains/5008 [证据 212]
+API_49504 --> Client : 200
+Client -> API_49502 : GET /api/fights/randomlocation [证据 213]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 214]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights [证据 215]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 219]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 220]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 221]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 222]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 223]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 224]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 225]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 226]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 227]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 228]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 229]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 230]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 231]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 232]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights [证据 233]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 237]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 238]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 239]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 240]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 241]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 242]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 243]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 244]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 245]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 246]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 247]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 248]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 249]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 250]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 251]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 252]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 253]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_49502 : POST /api/fights/narrate [证据 254]
+API_49502 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 255]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> DatabaseObserver : 独立数据库回读 [证据 256]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+@enduml

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "postgres_outage_recovery_vectors_unchanged",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192627-4d4c/events.json",
+  "evidence_sha256": "9ac836195fd8d5a0ce969c580d066734cddeb2c3330beca96190172641d10a5d",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items?api-version=1.0",
+      "status": 500,
+      "evidence_pointer": "/9",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "a1277350044d701d9472ff1fc7d940623ba76e3c6f632df4d9fe9cad54c67377",
+      "start": 1794223588.351295,
+      "end": 1794223646.3494248
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items?api-version=1.0",
+      "status": 200,
+      "evidence_pointer": "/11",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "678ee456f50caf2b3a26e028d34d13d39cc4023b609d430a2a232c9e01c9283b",
+      "start": 1794223646.498816,
+      "end": 1794223647.590591
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

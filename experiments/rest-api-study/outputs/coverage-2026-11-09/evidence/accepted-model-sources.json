@@ -1,0 +1,56 @@
+[
+  {
+    "system": "smartfix",
+    "source": "evidence/smartfix-20261109-144049-1b24a1/events.json",
+    "sha256": "d17073d1044b2b68359e0003da87dfccd90406aea49b7d9065b40f0a1ca8bb14",
+    "result": {
+      "passed": true,
+      "http_cases": 8,
+      "non_http_cases": 1,
+      "test_sha256": "8d7e80f548c852dce8974a89a7cae326e2abe9735b9e73199f62f1fa1cf2c47a",
+      "source_sha256": "b17872097f57175ff305360d3d3cef38f564231097a357d3e43726dc8a3b59e8"
+    },
+    "test": "tests/test_smartfix_database_recovery_live.py",
+    "non_http_checks": [
+      {
+        "pointer": "/27",
+        "observation": {
+          "kind": "verified_non_http",
+          "time": 1794206464.303394,
+          "case": "wrong_dimension_preserves_real_collection",
+          "state_labels": [
+            "provider_recovered_after",
+            "dimension_mismatch_after"
+          ],
+          "exit_code": 1
+        }
+      }
+    ]
+  },
+  {
+    "system": "gitea",
+    "source": "evidence/gitea-20261109-144458-306238/events.json",
+    "sha256": "5cef288addaa8adbf0434babc22593becfc2afb79cd79f05dddb8c94833f1137",
+    "result": {
+      "passed": true,
+      "http_cases": 11,
+      "non_http_cases": 1,
+      "test_sha256": "f1a818026a144ae247518dc1096f0521cfa1e0969cba0b091e4915ae602b7438",
+      "contract_operations": 467
+    },
+    "test": "tests/test_gitea_database_recovery_live.py",
+    "non_http_checks": [
+      {
+        "pointer": "/48",
+        "observation": {
+          "kind": "verified_non_http",
+          "time": 1794206704.9617128,
+          "case": "real_git_http_clone_readback",
+          "commit": "d16f89ec65c27d9145e3f740e731f1f1b8fb96ba",
+          "server_commit": "d16f89ec65c27d9145e3f740e731f1f1b8fb96ba",
+          "readme": "# database-recovery\n\nSynthetic persistence and recovery acceptance"
+        }
+      }
+    ]
+  }
+]

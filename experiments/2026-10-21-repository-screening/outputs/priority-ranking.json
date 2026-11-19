@@ -1,0 +1,350 @@
+{
+  "date": "2026-10-21",
+  "basis": "面向从代码和仓库自动生成 SysML v2 不确定性模型的样本筛选；判断来自固定源码，尚未验证自动提取效果。",
+  "criteria": [
+    "业务微服务边界与跨进程调用有源码和部署依据",
+    "REST 契约、客户端、处理函数与数据结构可追溯",
+    "内部 AI、工具参数及后续状态或内容依赖明确",
+    "异常、兜底与状态条件可定位；动态行为和缺失证据能够区分"
+  ],
+  "recommended": [
+    "petclinic",
+    "heroes",
+    "travel"
+  ],
+  "extended": [
+    "banking",
+    "shopping"
+  ],
+  "runtime_actions_this_revision": 0,
+  "items": [
+    {
+      "id": "petclinic",
+      "rank": 1,
+      "tier": "主选",
+      "microservices": "Customers、Visits、Vets、GenAI 独立部署；业务模型分属各服务。",
+      "rest": "Gateway 聚合 Customers 与 Visits；GenAI 工具经 HTTP 读写 Customers。",
+      "internal_ai": "模型决定工具及参数，能新增主人、添加宠物；最终记录可由业务 API 读回。",
+      "reason": "首选样本。服务目录、REST 注解、工具声明和实体保存代码较集中，便于追踪服务之间的调用与数据变化。",
+      "research_question": "Gateway 路由与聚合、GenAI 工具到 Customers REST、Owner / Pet 字段及保存动作、超时与空列表分支。",
+      "limit": "AI 写入集中在 Customers，不能据此推断跨多个业务服务的事务已得到验证。",
+      "topic": "REST 聚合与 AI 写入",
+      "evidence": [
+        {
+          "repo": "petclinic",
+          "path": "spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java",
+          "line": 55,
+          "term": "getOwnerDetails",
+          "sha256": "bb815e3727be7e56330072d54774944ef5029d66d2d7e56976d7c60dbeafbb21",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#L55"
+        },
+        {
+          "repo": "petclinic",
+          "path": "spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java",
+          "line": 42,
+          "term": "getAllOwners",
+          "sha256": "ca097a1a1ac235ff70d21bbc9d47ea5f694a20abe41aad5efa04850fbeb0d41e",
+          "url": "https://github.com/spring-petclinic/spring-petclinic-microservices/blob/1d76b00d683e86b62867a6bf59530f8ab301244f/spring-petclinic-genai-service/src/main/java/org/springframework/samples/petclinic/genai/AIDataProvider.java#L42"
+        }
+      ],
+      "extraction_boundary": "服务发现地址和模型实际选择的工具需要结合配置或运行证据；Visits 聚合与 AI 工具是两条路径。源码不能给出各结果的发生概率。",
+      "selection_role": "第一套完整分析样本"
+    },
+    {
+      "id": "heroes",
+      "rank": 2,
+      "tier": "主选",
+      "microservices": "Heroes、Villains、Fights、Narration 独立部署，角色和对战数据分开存储；另有 Locations 与 Statistics。",
+      "rest": "Fights 通过 REST 调用角色和 Narration；地点走 gRPC，统计走 Kafka。",
+      "internal_ai": "Narration 内部调用模型生成故事或图片；服务端和调用方均有降级。",
+      "reason": "适合与 Petclinic 并列做首批样本。OpenAPI、REST 客户端、故障处理注解和生成服务边界明确，便于核对自动提取的调用关系。",
+      "research_question": "Fights / Narration 的 API 契约、REST 调用、超时与重试、两层兜底，以及解说进入图片生成的依赖。",
+      "limit": "AI 主要生成内容，不负责决定胜负或跨服务写入；dev/test 将模型请求指向 WireMock，需要与真实模型调用区分。",
+      "topic": "内部 AI REST 调用与降级",
+      "evidence": [
+        {
+          "repo": "heroes",
+          "path": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java",
+          "line": 283,
+          "term": "public Uni<String> narrateFight",
+          "sha256": "eddc953e669eb66eee0feb9885487cd85df908d8bfc46ca94a95a25c494d6197",
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java#L283"
+        },
+        {
+          "repo": "heroes",
+          "path": "rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java",
+          "line": 18,
+          "term": "FALLBACK_NARRATION",
+          "sha256": "9db163f50418b884aa4555dca91f0d688a699829c5797188848a9555b1474a5f",
+          "url": "https://github.com/quarkusio/quarkus-super-heroes/blob/0d5a6a32dbfc387f52be407a8f5a515881c9cf00/rest-narration/src/main/java/io/quarkus/sample/superheroes/narration/service/NarrationService.java#L18"
+        }
+      ],
+      "extraction_boundary": "业务胜负由普通代码计算并保存，AI 输出只进入解说和图片展示。框架生成的接口实现、运行配置（profile）和 gRPC / Kafka 支路需单独识别。",
+      "selection_role": "接口与异常分支对照样本"
+    },
+    {
+      "id": "travel",
+      "rank": 3,
+      "tier": "主选",
+      "microservices": "航班、酒店、租车是三个独立业务服务，分别由 MCP Server 对接；中央 Agent 决定工具调用。",
+      "rest": "Agent → MCP → 各业务 REST；MCP 协议与业务 REST 分开记录。",
+      "internal_ai": "模型可触发预订、修改和取消；各业务服务保存可查询的预订状态。",
+      "reason": "适合进一步分析 Agent。工具、HTTP 契约、控制器和预订状态可以逐项对应，还能追踪回答进入长期记忆的路径。",
+      "research_question": "Agent → MCP 工具 → REST 代理 → BookingsService；创建 / 取消状态、房间和车辆 available、记忆提取与存储。",
+      "limit": "内存预订是演示状态，不含航司出票或真实付款；多项预订一致性尚未实测。需要 Bedrock，Compose 航班地址有拼写错误。",
+      "topic": "Agent 决策到 REST 预订",
+      "evidence": [
+        {
+          "repo": "travel",
+          "path": "flights/flights-mcp-server/src/main/java/com/dominikcebula/spring/ai/flights/tools/BookingsTools.java",
+          "line": 34,
+          "term": "createFlightBooking",
+          "sha256": "f2fabe806f34552fa0a362a196359b34e654c2e95be9689c93bf375b59de9143",
+          "url": "https://github.com/dominikcebula/spring-ai-travel-agent/blob/cd0e920d9cf7e842bf54cde6d8ed30bdc14fb3b8/flights/flights-mcp-server/src/main/java/com/dominikcebula/spring/ai/flights/tools/BookingsTools.java#L34"
+        },
+        {
+          "repo": "travel",
+          "path": "flights/flights-microservice/src/main/java/com/dominikcebula/spring/ai/flights/bookings/BookingsService.java",
+          "line": 48,
+          "term": "BookingStatus.CONFIRMED",
+          "sha256": "6e9309dd01cffcba53d0d41383b155b7fcba2539e2b421044d79d5d9176d3cb8",
+          "url": "https://github.com/dominikcebula/spring-ai-travel-agent/blob/cd0e920d9cf7e842bf54cde6d8ed30bdc14fb3b8/flights/flights-microservice/src/main/java/com/dominikcebula/spring/ai/flights/bookings/BookingsService.java#L48"
+        }
+      ],
+      "extraction_boundary": "源码给出可用工具及条件，实际调用顺序由模型选择。三项预订没有统一提交事务；预订内存和 MongoDB 记忆需分别表示。",
+      "selection_role": "动态工具选择与状态依赖扩展"
+    },
+    {
+      "id": "banking",
+      "rank": 4,
+      "tier": "扩展优先",
+      "microservices": "账户、交易、转账、聊天等分别部署；后端还包括独立事件处理与 AI 服务。",
+      "rest": "聊天工具用 REST 查询账户和交易；Transfer 顺序调用 Transaction 的借记、贷记接口。",
+      "internal_ai": "已查聊天工具主要用于查询和分析，模型根据工具数据回答；未确认聊天具备转账写入工具。",
+      "reason": "补充银行业务及跨语言调用。AI 查询工具和转账服务都有明确 REST 入口，但两者不能直接拼成同一条 Agent 写入链。",
+      "research_question": "聊天查询工具、账户 / 交易接口、Transfer 发起借记和贷记的顺序调用。",
+      "limit": "不能把转账的两次 HTTP 写入直接当成 Agent 行为。依赖 Azure AI 配置；Compose 核心业务默认内存存储。",
+      "topic": "业务数据、工具错误与模型答复",
+      "evidence": [
+        {
+          "repo": "banking",
+          "path": "src/chatbot-service/app/services/agent_tools.py",
+          "line": 157,
+          "term": "def get_user_accounts",
+          "sha256": "557e931314087d6baa96ba64fe743dab7a0c2c987b9d4623e3a3c6932b31b9e8",
+          "url": "https://github.com/briandenicola/online-banking-demo/blob/3d2cae7175610c4f9ba0904597e2340ab52db091/src/chatbot-service/app/services/agent_tools.py#L157"
+        },
+        {
+          "repo": "banking",
+          "path": "src/transfer-service/Services/TransferExecutor.cs",
+          "line": 52,
+          "term": "var debitResponse = await client.PostAsync",
+          "sha256": "ea8a8073f08e680dbcd66c6b0051b893cdfdc9b5684339349ed81d5b84950f4d",
+          "url": "https://github.com/briandenicola/online-banking-demo/blob/3d2cae7175610c4f9ba0904597e2340ab52db091/src/transfer-service/Services/TransferExecutor.cs#L52"
+        }
+      ],
+      "extraction_boundary": "已查聊天工具未确认转账写入能力；AI 配置和内存业务模式需从部署配置识别。",
+      "selection_role": "跨语言业务查询扩展"
+    },
+    {
+      "id": "shopping",
+      "rank": 5,
+      "tier": "扩展优先",
+      "microservices": "Products、Orders 独立部署，各配 MCP Server；Agent 是单独进程。",
+      "rest": "Agent → MCP → 商品／订单 REST，订单可创建、修改、取消并读回。",
+      "internal_ai": "模型提供订单参数；Orders 按请求单价乘数量计算总额。",
+      "reason": "结构较小，适合补充工具参数到订单金额的依赖；与 Travel 结构相近，不宜当作独立架构的代表。",
+      "research_question": "Products / Orders 服务、MCP 工具、订单 REST、单价与数量到总额的计算关系。",
+      "limit": "所查建单代码未回查目录价格，但这只是源码风险，尚未复现错误金额；订单为内存数据，无实际支付。",
+      "topic": "模型参数与订单金额",
+      "evidence": [
+        {
+          "repo": "shopping",
+          "path": "orders/orders-mcp-server/src/main/java/com/dominikcebula/spring/ai/orders/tools/OrdersTools.java",
+          "line": 35,
+          "term": "public Order createOrder",
+          "sha256": "88da9dde1f140c4ae4b812a9a7df9001d7dfcb2b648a93e56b7e8e9e029c9ad6",
+          "url": "https://github.com/dominikcebula/spring-ai-shopping-agent/blob/ca4f94858a87529aa89daeb0c734ff275c636695/orders/orders-mcp-server/src/main/java/com/dominikcebula/spring/ai/orders/tools/OrdersTools.java#L35"
+        },
+        {
+          "repo": "shopping",
+          "path": "orders/orders-microservice/src/main/java/com/dominikcebula/spring/ai/orders/orders/OrdersService.java",
+          "line": 31,
+          "term": "public Order createOrder",
+          "sha256": "38d31667376d8704cc84e40ac7ecc8e0768545bf38c929bac0a58f87283ea148",
+          "url": "https://github.com/dominikcebula/spring-ai-shopping-agent/blob/ca4f94858a87529aa89daeb0c734ff275c636695/orders/orders-microservice/src/main/java/com/dominikcebula/spring/ai/orders/orders/OrdersService.java#L31"
+        }
+      ],
+      "extraction_boundary": "请求价格被业务层使用，不代表模型输出正确；内存订单与真实支付必须区分。",
+      "selection_role": "参数与业务字段依赖扩展"
+    },
+    {
+      "id": "aks-store",
+      "rank": 6,
+      "tier": "专题对照",
+      "microservices": "Product、AI、Order、Makeline 独立部署；商品与订单处理职责分开。",
+      "rest": "Product 经 REST 代理 AI；生成后由客户端另发商品保存请求。订单通过 REST、AMQP 和数据库衔接。",
+      "internal_ai": "AI 生成描述和图片，描述路径不含自主工具选择；商品保存由客户端触发。",
+      "reason": "适合补充 Rust、Python、JavaScript、Go 混合仓库及异步处理。AI HTTP 代理明确，生成与保存之间还经过客户端。",
+      "research_question": "Product → AI REST、客户端保存商品、Order → RabbitMQ → Makeline 的消息与状态关系。",
+      "limit": "AI 商品生成与订单队列是两段流程，不能将整个订单过程都算作模型决策传播。",
+      "topic": "AI 商品生成与异步订单",
+      "evidence": [
+        {
+          "repo": "aks-store",
+          "path": "src/product-service/src/routes/ai.rs",
+          "line": 44,
+          "term": "async fn proxy_post",
+          "sha256": "468882fcc008a87075b5b49500f9c9ec8e468a6a3200122e32cf77e8b2199ada",
+          "url": "https://github.com/Azure-Samples/aks-store-demo/blob/3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f/src/product-service/src/routes/ai.rs#L44"
+        },
+        {
+          "repo": "aks-store",
+          "path": "src/product-service/src/routes/ai.rs",
+          "line": 129,
+          "term": "INTERACTIONS",
+          "sha256": "468882fcc008a87075b5b49500f9c9ec8e468a6a3200122e32cf77e8b2199ada",
+          "url": "https://github.com/Azure-Samples/aks-store-demo/blob/3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f/src/product-service/src/routes/ai.rs#L129"
+        },
+        {
+          "repo": "aks-store",
+          "path": "src/product-service/src/routes/products.rs",
+          "line": 58,
+          "term": "pub async fn add_products",
+          "sha256": "5d6293916d2b5ee0041ddfc4a8eaabddc10c49dbd814ac441ab6eb0965f55209",
+          "url": "https://github.com/Azure-Samples/aks-store-demo/blob/3c3ba3bd999d0b2d78eece1adac84b712b7d9c4f/src/product-service/src/routes/products.rs#L58"
+        }
+      ],
+      "extraction_boundary": "AI 生成和订单处理是不同支路；不能仅凭同属电商流程就建立模型输出到所有订单状态的传播关系。",
+      "selection_role": "多语言及消息处理扩展"
+    },
+    {
+      "id": "smartfix",
+      "rank": 7,
+      "tier": "专题对照",
+      "microservices": "8 个独立 FastAPI 进程，HTTP 编排；共享代码仓库和通用镜像，设备等服务以预置数据为主。",
+      "rest": "编排依次调用设备、历史、RAG、安全、备件、LLM，部分分支调用工单 REST。",
+      "internal_ai": "服务内部调用 Ollama 与安全模型；失败可能切换模型、返回规则结果或离线合成文字。",
+      "reason": "适合补充编排服务中的异常与默认值处理，尤其是下游失败后继续执行的分支。",
+      "research_question": "编排器的服务调用、错误转为空对象、安全结果默认值、离线合成路径。",
+      "limit": "主要由代码编排，不能当作自主多 Agent；工单只在内存，不能代表真实维修履约。",
+      "topic": "故障传播与兜底掩盖",
+      "evidence": [
+        {
+          "repo": "smartfix",
+          "path": "services/orchestrator/main.py",
+          "line": 99,
+          "term": "async def call_service_endpoint",
+          "sha256": "b647e720aaa8eb1d549c18d1f648403d1c4e2fd204908e6c7569bda4d6338885",
+          "url": "https://github.com/Karanveer-Tinna/SmartFix/blob/155ce45c7882f6bb1a0e6242c6819011e8cbd2b9/services/orchestrator/main.py#L99"
+        },
+        {
+          "repo": "smartfix",
+          "path": "services/llm/main.py",
+          "line": 219,
+          "term": "\"offline-fallback-synthesis\"",
+          "sha256": "c0a8f78373c6088771940e475b0bd550901a63518875c87ee32516e75b131d95",
+          "url": "https://github.com/Karanveer-Tinna/SmartFix/blob/155ce45c7882f6bb1a0e6242c6819011e8cbd2b9/services/llm/main.py#L219"
+        }
+      ],
+      "extraction_boundary": "业务调用需结合编排配置解析；默认值与合成结果是代码行为，不能直接标注为模型随机输出。",
+      "selection_role": "编排与默认值分支扩展"
+    },
+    {
+      "id": "eshop",
+      "rank": 8,
+      "tier": "专题对照",
+      "microservices": "Catalog、Basket、Ordering 等业务服务与后台处理进程分开，数据库和事件边界明确。",
+      "rest": "商品和订单用 HTTP；购物车用 gRPC，库存与付款主要通过事件衔接。",
+      "internal_ai": "WebApp 内部购物助手可检索商品、加购物车，Catalog 还调用 embedding；AI 为可选配置。",
+      "reason": "服务和业务状态丰富，适合作为后续较大样本；可选 AI、gRPC 和事件总线增加了跨项目解析范围。",
+      "research_question": "聊天工具到商品 / 购物车服务，以及订单、库存校验、付款事件与扣减动作。",
+      "limit": "聊天工具不包含支付；库存事件时序问题需与模型生成问题分别记录。AI 默认未启用。",
+      "topic": "AI 选品与异步库存",
+      "evidence": [
+        {
+          "repo": "eshop",
+          "path": "src/WebApp/Components/Chatbot/ChatState.cs",
+          "line": 43,
+          "term": "AIFunctionFactory",
+          "sha256": "6841102822b058e87642ab5c09b57818109f728fa8a99d60978e703c81c9a8cd",
+          "url": "https://github.com/dotnet/eShop/blob/913acea66708a59595351174cee9b29f37179d29/src/WebApp/Components/Chatbot/ChatState.cs#L43"
+        },
+        {
+          "repo": "eshop",
+          "path": "src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToPaidIntegrationEventHandler.cs",
+          "line": 17,
+          "term": "RemoveStock",
+          "sha256": "017fe858b176486ade76cbaa69483affd614badffec37182834cac362874a573",
+          "url": "https://github.com/dotnet/eShop/blob/913acea66708a59595351174cee9b29f37179d29/src/Catalog.API/IntegrationEvents/EventHandling/OrderStatusChangedToPaidIntegrationEventHandler.cs#L17"
+        }
+      ],
+      "extraction_boundary": "AI 由 AppHost 开关控制，聊天工具不含支付；事件传播不能简化成连续 REST 调用。",
+      "selection_role": "可选 AI 与事件状态扩展"
+    },
+    {
+      "id": "otel",
+      "rank": 9,
+      "tier": "专题对照",
+      "microservices": "多语言购物业务服务独立部署，配套链路追踪。",
+      "rest": "Agent 工具调用前端 REST；结算再转为 gRPC，内部多数业务跳转并非 REST。",
+      "internal_ai": "购物 Agent 可调用 checkout 工具；固定配置默认 USE_VCR=True 回放模型响应。",
+      "reason": "有 REST、gRPC 和链路观测资料，但服务和语言较多，自动分析需要处理的范围较大。",
+      "research_question": "Agent checkout 工具到前端 REST、REST 到 gRPC、支付后配送及错误转换。",
+      "limit": "演示支付、配送及默认回放不能作为真实交易或模型随机性的证据；若研究重点转向跨协议追踪，可提高其优先级。",
+      "topic": "Agent 到多协议业务链",
+      "evidence": [
+        {
+          "repo": "otel",
+          "path": "src/shared/tools.py",
+          "line": 129,
+          "term": "async def checkout",
+          "sha256": "5592f3e881f744342affd388c93a1cfc9e9197fb2e15d37c2a2aa6cf02069978",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/85c2cb253ae3519ef2b3a02984c32614106de5ea/src/shared/tools.py#L129"
+        },
+        {
+          "repo": "otel",
+          "path": "src/agent/src/agents/llm.py",
+          "line": 19,
+          "term": "USE_VCR",
+          "sha256": "22045bfc8f080e4d037580e860e3c22ebb8d41227bc531fa946f960c6bbac4e2",
+          "url": "https://github.com/open-telemetry/opentelemetry-demo/blob/85c2cb253ae3519ef2b3a02984c32614106de5ea/src/agent/src/agents/llm.py#L19"
+        }
+      ],
+      "extraction_boundary": "默认 VCR 回放与真实模型需分开；不能只读 Python Agent 就还原后续业务状态。",
+      "selection_role": "跨协议与大规模仓库扩展"
+    },
+    {
+      "id": "boutique",
+      "rank": 10,
+      "tier": "专题对照",
+      "microservices": "商品、购物车、结算、支付、配送等独立部署；AI 助手是可选独立服务。",
+      "rest": "Go 前端通过 HTTP 调用助手，购物主链主要走 gRPC。",
+      "internal_ai": "助手调用 Gemini 描述图片，再经 AlloyDB 检索和模型推荐；不自动下单。",
+      "reason": "适合补充可选 RAG 服务及检索依赖，购物助手与下单业务的联系弱于前三个。",
+      "research_question": "购物助手部署配置、图片描述、向量检索和商品 ID 返回路径。",
+      "limit": "助手和云资源需单独启用；源码中的模型名称尚未核验云端可用性。",
+      "topic": "可选 RAG 与商品推荐",
+      "evidence": [
+        {
+          "repo": "boutique",
+          "path": "src/frontend/handlers.go",
+          "line": 451,
+          "term": "func (fe *frontendServer) chatBotHandler",
+          "sha256": "eb52a7173055e3a838587f706feab54c75fd519a2922c71d6504d1d03158fd51",
+          "url": "https://github.com/GoogleCloudPlatform/microservices-demo/blob/38e7348eb289eb5b87c0c6e8cb19ced0449dc389/src/frontend/handlers.go#L451"
+        },
+        {
+          "repo": "boutique",
+          "path": "src/shoppingassistantservice/shoppingassistantservice.py",
+          "line": 66,
+          "term": "def talkToGemini",
+          "sha256": "22d96c7c43c3f3dd51cb97a973eaa3d28bee7ff60345b5882bcf76d55c55fd4a",
+          "url": "https://github.com/GoogleCloudPlatform/microservices-demo/blob/38e7348eb289eb5b87c0c6e8cb19ced0449dc389/src/shoppingassistantservice/shoppingassistantservice.py#L66"
+        }
+      ],
+      "extraction_boundary": "普通部署不一定启用助手；推荐结果没有直接证明订单状态变化，云模型名称也不证明当前可用。",
+      "selection_role": "RAG 与可选组件扩展"
+    }
+  ]
+}

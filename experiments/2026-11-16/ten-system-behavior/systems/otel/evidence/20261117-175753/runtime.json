@@ -1,0 +1,150 @@
+{
+  "run": "uml-otel-20261117-175753-27b6a",
+  "system": "otel",
+  "roles": {
+    "astronomy-db": "57c5bdd56caceaed3b5d10c7b95d552bee64b3ef65cadf6acc84f24980d4e1e5",
+    "valkey-cart": "abbc20b663db3e80eb843a579cde1b38305cc4ca2549df4c4d60c1277a20cc44",
+    "kafka": "3c6ddd39cf62cf9f904316f3d345a7aac035cba1e20216deeec16e1d66d1a287",
+    "flagd": "b6de29d0527516991c1ed308b249173fe3cfdcef3ab501f7068c8df206342ff4",
+    "jaeger": "40a593294c99e5beb0359442725dcbca7095c3f80b60d86dcb103d6942dd66ec",
+    "otel-collector": "505df0e6c76ba80890c4ffb3de14df6a8bed7868e776503d446270eaad2fa86d",
+    "product-catalog": "85eddfb4ee0aa265b55bda75938af4aab2713fe30a3ffacffaf917da1b2943ac",
+    "cart": "197e6dfa27102961f919d3103758b5ece0a783d720c8f93b7e7f4ad8a5427ebd",
+    "currency": "d74aeb835daa743edbfa08adc4537fddfdb3033c230aee6d8e370d130d059fd9",
+    "payment": "6e295ebf28c1e54fe0dca90f801ad62b632449b0408e499e5dba35aad329c8b5",
+    "quote": "fa8fcd628af0e0c070be2c1556a013308ec5539d51084ac9d55071b83c850380",
+    "shipping": "a55a54e469a5b5936a658c29792bb7064a5150908175ce0023e914ffeda1dcd9",
+    "email": "8baa3341d2d20f1292b425a45ef3e854bdc3ce96679b2128bdc3d90a3a77273f",
+    "checkout": "3528d14642af2820940726ce91780f85ba326feb14208fb76ebb7f83c79c25ac",
+    "accounting": "f248e83483496145d3ecc7bfb5dda5ab286cc57a7a78942da2ad0fcf0d253edf",
+    "ad": "d1cf4a468784f0dc3db21914dc6dcf568934547e326d50c6e64f764a5d5a7b04",
+    "recommendation": "c3b3600565996f5fe0b1bd5ddc451e9ed5368b78e6d1154f0acb9c0135b18a71",
+    "frontend": "8735faacc9da825717fea637eeab6220943cca69fd0cb2e117ae45489d4a9559"
+  },
+  "volumes": [
+    "uml-otel-20261117-175753-27b6a-astronomy-db-0",
+    "uml-otel-20261117-175753-27b6a-valkey-cart-0",
+    "uml-otel-20261117-175753-27b6a-kafka-0"
+  ],
+  "ports": [
+    49666,
+    49650
+  ],
+  "network": "741fbb79dbca9275a0547c054f6374ac306020d530f31867a7ef2b861e3ec736",
+  "events": [
+    {
+      "role": "astronomy-db",
+      "image": "postgres:18.6",
+      "image_id": "sha256:3a4264520e121176619f54ff867d12774bc81e95e7b84db58d63bccdb6144b81",
+      "ports": null
+    },
+    {
+      "role": "valkey-cart",
+      "image": "ghcr.io/valkey-io/valkey:9.1.2-alpine3.24",
+      "image_id": "sha256:48332870af354a799964c0012ae1194a0bf2bf894eb508f945810596dc2d8d11",
+      "ports": null
+    },
+    {
+      "role": "kafka",
+      "image": "ghcr.io/open-telemetry/demo:latest-kafka",
+      "image_id": "sha256:2744e35360a01cdf35d0ba0660f2a54faeb83787399a5cf3a1590ca67f9efd83",
+      "ports": null
+    },
+    {
+      "role": "flagd",
+      "image": "ghcr.io/open-feature/flagd:v0.16.0",
+      "image_id": "sha256:8c6606e378c4451c399dd0dfa396ec00972a7fe6fe98661edfb13c34e09dba4a",
+      "ports": null
+    },
+    {
+      "role": "jaeger",
+      "image": "quay.io/jaegertracing/jaeger:2.21.0",
+      "image_id": "sha256:3d0ac795ff98aa04d1be04311d2dac6c25b4bfc8322dc02e53bc5b170c5018c3",
+      "ports": [
+        49666,
+        16686
+      ]
+    },
+    {
+      "role": "otel-collector",
+      "image": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.160.0",
+      "image_id": "sha256:799dc6cf12c96192af37b5bdba804da8c10b3bc563b43cb90c3f3c58d9572ad6",
+      "ports": null
+    },
+    {
+      "role": "product-catalog",
+      "image": "ghcr.io/open-telemetry/demo:latest-product-catalog",
+      "image_id": "sha256:71330edab96c83a615ab04992acfcc3336f3ec13aa742c08401da18f415b4dab",
+      "ports": null
+    },
+    {
+      "role": "cart",
+      "image": "ghcr.io/open-telemetry/demo:latest-cart",
+      "image_id": "sha256:aabb1165201c7d2155ec7abb97e00f6ba5e849f8a49f410fc345c5791ae7d6d8",
+      "ports": null
+    },
+    {
+      "role": "currency",
+      "image": "ghcr.io/open-telemetry/demo:latest-currency",
+      "image_id": "sha256:19305de5ad3d3baa3ea4aa1c19f79ac4e1c69b4b0b4bda0abdeb41af6e0b5a6a",
+      "ports": null
+    },
+    {
+      "role": "payment",
+      "image": "ghcr.io/open-telemetry/demo:latest-payment",
+      "image_id": "sha256:1e12614a70de7f82b7680f75f287ca01cd3d38a7f535a96bcc43c61b6585feef",
+      "ports": null
+    },
+    {
+      "role": "quote",
+      "image": "ghcr.io/open-telemetry/demo:latest-quote",
+      "image_id": "sha256:b7aef4bfdd3beab0bff63d6c905e5aed0ff2eeb9e976f3b61f3e5fa289ecfdf5",
+      "ports": null
+    },
+    {
+      "role": "shipping",
+      "image": "ghcr.io/open-telemetry/demo:latest-shipping",
+      "image_id": "sha256:ad32760c87c90fef9552341b986773927b50049fc756b1f602866f66fb71e14b",
+      "ports": null
+    },
+    {
+      "role": "email",
+      "image": "ghcr.io/open-telemetry/demo:latest-email",
+      "image_id": "sha256:bcd2932510808d9b9b4e2e1b909b3c8450ced5ae9f640f903964ab7bb0c00834",
+      "ports": null
+    },
+    {
+      "role": "checkout",
+      "image": "ghcr.io/open-telemetry/demo:latest-checkout",
+      "image_id": "sha256:cf7d9de63c5eb10cde78c382783f2c40d5736aa2f13d7dc18e127700a5ca5a17",
+      "ports": null
+    },
+    {
+      "role": "accounting",
+      "image": "ghcr.io/open-telemetry/demo:latest-accounting",
+      "image_id": "sha256:6e9500fec62b9272a49866b847f861b696ba37cc9b03974e412b10d6658fab10",
+      "ports": null
+    },
+    {
+      "role": "ad",
+      "image": "ghcr.io/open-telemetry/demo:latest-ad",
+      "image_id": "sha256:a8a52358d43db8fb2980c5075f12c3e6d5da404becf1ece1fe178357b8d8de8e",
+      "ports": null
+    },
+    {
+      "role": "recommendation",
+      "image": "ghcr.io/open-telemetry/demo:latest-recommendation",
+      "image_id": "sha256:7b2d660b6a46b7e432f1a82c7bf7e6355ad19f3be1d23e92f0d6a3b991c3389e",
+      "ports": null
+    },
+    {
+      "role": "frontend",
+      "image": "ghcr.io/open-telemetry/demo:latest-frontend",
+      "image_id": "sha256:df71e820e47a1419a188489d9fc2a50b9d22594ed5a9b285764b543465fe938a",
+      "ports": [
+        49650,
+        8080
+      ]
+    }
+  ]
+}

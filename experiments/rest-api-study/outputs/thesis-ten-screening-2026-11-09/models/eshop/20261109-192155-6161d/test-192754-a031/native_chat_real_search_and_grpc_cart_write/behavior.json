@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "native_chat_real_search_and_grpc_cart_write",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192754-a031/events.normalized.json",
+  "evidence_sha256": "d6863abf4527402425c90fe9f8b9d0ab30a6c0d41c0f73dd071e7dcd9ca782f9",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items/withsemanticrelevance?text=waterproof+mountain+jacket&pageIndex=0&pageSize=8&api-version=2.0",
+      "status": 200,
+      "evidence_pointer": "/9",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "7db028174d98f045e865db2d2d15dd695962e4229d1deee868ee86369aa7a4f9",
+      "start": 1794223679.907,
+      "end": 1794223679.936
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items/99?api-version=2.0",
+      "status": 200,
+      "evidence_pointer": "/10",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "b9e061f1c47d11c222ef474308a0a9b518f4c889c7010afae8195b9cd1a61ff9",
+      "start": 1794223681.365,
+      "end": 1794223681.382
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://localhost:5222/api/catalog/items/by?ids=99&api-version=2.0",
+      "status": 200,
+      "evidence_pointer": "/11",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "68eaa960d510c6faa7b0783de70a2b2b288aeb7069b912630fbe9072c0dfc5bf",
+      "start": 1794223683.277,
+      "end": 1794223683.299
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

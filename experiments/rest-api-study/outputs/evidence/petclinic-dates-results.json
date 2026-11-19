@@ -1,0 +1,193 @@
+[
+  {
+    "time": 1793170253.461846,
+    "kind": "process_started",
+    "name": "petclinic-config-server",
+    "pid": 53312,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xms64m",
+      "-Xmx384m",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic/spring-petclinic-config-server/target/spring-petclinic-config-server-4.0.1.jar",
+      "--server.port=18888",
+      "--server.address=127.0.0.1",
+      "--spring.config.import=optional:configserver:http://127.0.0.1:18888/",
+      "--eureka.client.service-url.defaultZone=http://127.0.0.1:18761/eureka/",
+      "--eureka.instance.prefer-ip-address=true",
+      "--eureka.instance.ip-address=127.0.0.1",
+      "--eureka.instance.lease-renewal-interval-in-seconds=1",
+      "--eureka.client.registry-fetch-interval-seconds=1",
+      "--eureka.client.initial-instance-info-replication-interval-seconds=1",
+      "--management.tracing.enabled=false",
+      "--spring.profiles.active=native",
+      "--spring.cloud.config.server.native.search-locations=file:/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic-config/"
+    ]
+  },
+  {
+    "time": 1793170256.6636539,
+    "kind": "process_started",
+    "name": "visits-date-probe",
+    "pid": 53334,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-Duser.timezone=Asia/Shanghai",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar",
+      "--server.address=127.0.0.1",
+      "--server.port=28082",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false"
+    ]
+  },
+  {
+    "time": 1793170262.8814578,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:28082/owners/6/pets/7/visits",
+    "request": {
+      "date": "2026-10-20",
+      "description": "timezone probe"
+    },
+    "status": 201,
+    "seconds": 0.109,
+    "response": {
+      "date": "2026-10-20",
+      "description": "timezone probe",
+      "id": 5,
+      "petId": 7
+    }
+  },
+  {
+    "time": 1793170263.1864069,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:28082/pets/visits?petId=7",
+    "request": null,
+    "status": 200,
+    "seconds": 0.304,
+    "response": {
+      "items": [
+        {
+          "date": "2012-12-31",
+          "description": "rabies shot",
+          "id": 1,
+          "petId": 7
+        },
+        {
+          "date": "2013-01-03",
+          "description": "spayed",
+          "id": 4,
+          "petId": 7
+        },
+        {
+          "date": "2026-10-19",
+          "description": "timezone probe",
+          "id": 5,
+          "petId": 7
+        }
+      ]
+    }
+  },
+  {
+    "time": 1793170263.1868181,
+    "kind": "timezone_observation",
+    "timezone": "Asia/Shanghai",
+    "input": "2026-10-20",
+    "create_response": "2026-10-20",
+    "read_response": "2026-10-19"
+  },
+  {
+    "time": 1793170263.7912881,
+    "kind": "process_stopped",
+    "name": "visits-date-probe",
+    "code": 143
+  },
+  {
+    "time": 1793170263.7937129,
+    "kind": "process_started",
+    "name": "visits-date-probe",
+    "pid": 53371,
+    "command": [
+      "/Users/whytomato/Documents/Codex/2026-10-08/restapi-ai-agent/work/runtime/jdk-21.0.12.1+1/Contents/Home/bin/java",
+      "-Xmx256m",
+      "-Duser.timezone=UTC",
+      "-jar",
+      "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/repos/petclinic/spring-petclinic-visits-service/target/spring-petclinic-visits-service-4.0.1.jar",
+      "--server.address=127.0.0.1",
+      "--server.port=28082",
+      "--eureka.client.enabled=false",
+      "--management.tracing.enabled=false"
+    ]
+  },
+  {
+    "time": 1793170269.945112,
+    "kind": "http",
+    "method": "POST",
+    "url": "http://127.0.0.1:28082/owners/6/pets/7/visits",
+    "request": {
+      "date": "2026-10-20",
+      "description": "timezone probe"
+    },
+    "status": 201,
+    "seconds": 0.062,
+    "response": {
+      "date": "2026-10-20",
+      "description": "timezone probe",
+      "id": 5,
+      "petId": 7
+    }
+  },
+  {
+    "time": 1793170270.129149,
+    "kind": "http",
+    "method": "GET",
+    "url": "http://127.0.0.1:28082/pets/visits?petId=7",
+    "request": null,
+    "status": 200,
+    "seconds": 0.184,
+    "response": {
+      "items": [
+        {
+          "date": "2013-01-01",
+          "description": "rabies shot",
+          "id": 1,
+          "petId": 7
+        },
+        {
+          "date": "2013-01-04",
+          "description": "spayed",
+          "id": 4,
+          "petId": 7
+        },
+        {
+          "date": "2026-10-20",
+          "description": "timezone probe",
+          "id": 5,
+          "petId": 7
+        }
+      ]
+    }
+  },
+  {
+    "time": 1793170270.129405,
+    "kind": "timezone_observation",
+    "timezone": "UTC",
+    "input": "2026-10-20",
+    "create_response": "2026-10-20",
+    "read_response": "2026-10-20"
+  },
+  {
+    "time": 1793170271.069151,
+    "kind": "process_stopped",
+    "name": "visits-date-probe",
+    "code": 143
+  },
+  {
+    "time": 1793170271.107748,
+    "kind": "process_stopped",
+    "name": "petclinic-config-server",
+    "code": 143
+  }
+]

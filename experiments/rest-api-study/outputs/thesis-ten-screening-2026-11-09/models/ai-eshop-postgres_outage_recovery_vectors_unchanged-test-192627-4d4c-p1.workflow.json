@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "eshop · postgres_outage_recovery_vectors_unchanged",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-1",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "GET → 500",
+      "sublabel": "/api/catalog/items",
+      "tag": "/9",
+      "width": 210
+    },
+    {
+      "id": "observed-2",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/catalog/items",
+      "tag": "/11",
+      "width": 210
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-1",
+      "to": "observed-2",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据范围",
+      "items": [
+        "运行：20261109-192155-6161d/test-192627-4d4c",
+        "数据库前后状态与恢复结果见报告对应表。",
+        "仅表示外部 HTTP 观测顺序；不推断内部因果。"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-1",
+    "observed-2"
+  ]
+}

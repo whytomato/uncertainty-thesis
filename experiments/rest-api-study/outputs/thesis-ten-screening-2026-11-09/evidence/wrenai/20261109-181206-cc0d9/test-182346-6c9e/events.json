@@ -1,0 +1,94 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794219826.948823,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM project",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "projects before"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219826.985458,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id,type FROM project",
+    "rows": [
+      {
+        "id": 1,
+        "type": "POSTGRES"
+      }
+    ],
+    "label": "project after"
+  },
+  {
+    "kind": "verified",
+    "time": 1794219826.9856598,
+    "case": "datasource_persisted_in_sqlite",
+    "facts": {
+      "before": [
+        {
+          "id": 1
+        }
+      ],
+      "after": [
+        {
+          "id": 1,
+          "type": "POSTGRES"
+        }
+      ],
+      "created_this_attempt": false
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794219827.017591,
+    "database": "SQLite /app/data/db.sqlite3",
+    "query": "SELECT id FROM model",
+    "rows": [
+      {
+        "id": 1
+      }
+    ],
+    "label": "models before"
+  },
+  {
+    "kind": "http",
+    "time": 1794219827.039196,
+    "method": "POST",
+    "url": "http://127.0.0.1:47302/api/graphql",
+    "start": 1794219827.017802,
+    "end": 1794219827.039186,
+    "seconds": 0.021384000778198242,
+    "status": 200,
+    "request": {
+      "query": "mutation{deploy(force:true)}",
+      "variables": {}
+    },
+    "response": {
+      "errors": [
+        {
+          "locations": [
+            {
+              "line": 1,
+              "column": 10
+            }
+          ],
+          "path": [
+            "deploy"
+          ],
+          "message": "getaddrinfo EAI_AGAIN wren-ai-service",
+          "extensions": {
+            "code": "INTERNAL_SERVER_ERROR",
+            "message": "getaddrinfo EAI_AGAIN wren-ai-service",
+            "shortMessage": "Internal server error"
+          }
+        }
+      ],
+      "data": null
+    }
+  }
+]

@@ -1,0 +1,66 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam stateBorderColor #2457A7
+skinparam activityBackgroundColor #EFF6FF
+skinparam activityBorderColor #2457A7
+title eShop 下单至 Paid｜历史实测 UML 序列图
+actor "测试客户端" as Client
+participant "Identity" as Identity
+participant "Catalog" as Catalog
+participant "Basket" as Basket
+participant "Ordering" as Ordering
+database "PostgreSQL\n独立回查" as DB
+note over Client,DB
+历史运行 2026-11-09；按记录次序重放，非新整链实测。
+内部 RabbitMQ 消息无逐条关联日志，因此不画成已观测交互。
+end note
+Client -> Identity : GET /connect/authorize [记录 0]
+Identity --> Client : HTTP 302
+Client -> Identity : GET /Account/Login [记录 1]
+Identity --> Client : HTTP 200
+Client -> Identity : POST /Account/Login [记录 2]
+Identity --> Client : HTTP 302
+Client -> Identity : GET /connect/authorize/callback [记录 3]
+Identity --> Client : HTTP 302
+Client -> Identity : GET /connect/authorize [记录 4]
+Identity --> Client : HTTP 302
+Client -> Catalog : GET /api/catalog/items [记录 5]
+Catalog --> Client : HTTP 200
+Client -> Basket : 购物车操作/回读（合并记录） [记录 7]
+Basket --> Client : 数量 2
+note right of Basket : 本次复用前次失败尝试的购物车，不能据此新增一次写入箭头。
+Client -> Ordering : GET /api/orders/ [记录 9]
+Ordering --> Client : HTTP 200
+Client -> DB : before new order [记录 10]
+DB --> Client : 原始查询结果保留于 evidence
+Client -> Ordering : POST /api/orders/ [记录 11]
+Ordering --> Client : HTTP 200
+Client -> Ordering : GET /api/orders/ [记录 12]
+Ordering --> Client : HTTP 200 / Submitted
+note right of Client : 同结果轮询省略 20 次，原始序号 13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32
+Client -> Ordering : GET /api/orders/ [记录 33]
+Ordering --> Client : HTTP 200 / AwaitingValidation
+note right of Client : 同结果轮询省略 3 次，原始序号 34,35,36
+Client -> Ordering : GET /api/orders/ [记录 37]
+Ordering --> Client : HTTP 200 / StockConfirmed
+note right of Client : 同结果轮询省略 2 次，原始序号 38,39
+Client -> Ordering : GET /api/orders/ [记录 40]
+Ordering --> Client : HTTP 200 / Paid
+Client -> Ordering : GET /api/orders/1 [记录 41]
+Ordering --> Client : HTTP 200
+Client -> DB : actual Paid order [记录 42]
+DB --> Client : 原始查询结果保留于 evidence
+Client -> DB : 订单持久状态回查 [记录 43]
+DB --> Client : 原始查询结果保留于 evidence
+note over Client,DB
+实测状态：Submitted → AwaitingValidation → StockConfirmed → Paid
+最终 SQL = Paid；购物车为空。
+支付由原版 PaymentProcessor 模拟，无真实扣款。
+end note
+@enduml

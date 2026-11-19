@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title weknora｜一次验证的操作记录
+start
+:上传并等待处理完成\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+:删除当前文档\n知识库文档数 = 0\n当前文档存在 = 否\n解析状态 = 无;
+:上传并等待处理完成\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+:问答并核验消息保存\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+:问答并核验消息保存\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+:删除当前文档\n知识库文档数 = 0\n当前文档存在 = 否\n解析状态 = 无;
+:上传并等待处理完成\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+:删除当前文档\n知识库文档数 = 0\n当前文档存在 = 否\n解析状态 = 无;
+:上传并等待处理完成\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+:向量检索\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+:删除当前文档\n知识库文档数 = 0\n当前文档存在 = 否\n解析状态 = 无;
+:上传并等待处理完成\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+:向量检索\n知识库文档数 = 1\n当前文档存在 = 是\n解析状态 = completed;
+stop
+note right
+按顺序记录一次测试，重复动作来自测试输入。
+此图不是业务规定的流程；操作条件与结果见各操作活动图。
+end note
+@enduml

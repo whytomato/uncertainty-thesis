@@ -1,0 +1,1008 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794215019.932029,
+    "commit": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+    "release": "v3.3.6",
+    "source_nonblank_lines": 187998,
+    "domain": "photo library with original ML",
+    "entities": [
+      "asset",
+      "album",
+      "smart_search"
+    ]
+  },
+  {
+    "kind": "executed_test",
+    "time": 1794215019.954863,
+    "path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py",
+    "sha256_at_start": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d"
+  },
+  {
+    "kind": "image",
+    "time": 1794215019.976749,
+    "reference": "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+    "id": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+    "repo_digests": [
+      "ghcr.io/immich-app/postgres@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2025-10-07T12:08:54.320Z",
+      "org.opencontainers.image.description": "Base images for Immich containers",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "c5095615488fa07469b5df48a3c3e5cebeed7296",
+      "org.opencontainers.image.source": "https://github.com/immich-app/base-images",
+      "org.opencontainers.image.title": "base-images",
+      "org.opencontainers.image.url": "https://github.com/immich-app/base-images",
+      "org.opencontainers.image.version": "14-vectorchord0.4.3-pgvector0.8.1-pgvectors0.2.0"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794215020.1457,
+    "role": "database",
+    "name": "rt-immich-20261109-170339-6f9307-database",
+    "id": "dab7fd67e712eb7ffb078e4e57f33f45d6c5869ce01c96792d8af7d26f40d550",
+    "image_id": "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23",
+    "port": null,
+    "environment": {
+      "POSTGRES_USER": "postgres",
+      "POSTGRES_PASSWORD": "[REDACTED]",
+      "POSTGRES_DB": "immich",
+      "POSTGRES_INITDB_ARGS": "--data-checksums"
+    },
+    "volumes": {
+      "rt-immich-20261109-170339-6f9307-postgres": {
+        "bind": "/var/lib/postgresql/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794215020.1554189,
+    "reference": "valkey/valkey:9",
+    "id": "sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7",
+    "repo_digests": [
+      "valkey/valkey@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.source": "https://github.com/valkey-io/valkey"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794215020.324942,
+    "role": "redis",
+    "name": "rt-immich-20261109-170339-6f9307-redis",
+    "id": "643beda651f1b9cd722b4446bbbbda531703da46fc2f00b763519240df8dae8b",
+    "image_id": "sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7",
+    "port": null,
+    "environment": {},
+    "volumes": {}
+  },
+  {
+    "kind": "image",
+    "time": 1794215020.3376372,
+    "reference": "ghcr.io/immich-app/immich-machine-learning:v3.3.6",
+    "id": "sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2",
+    "repo_digests": [
+      "ghcr.io/immich-app/immich-machine-learning@sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-11-04T17:25:45.825Z",
+      "org.opencontainers.image.description": "High performance self-hosted photo and video management solution.",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+      "org.opencontainers.image.source": "https://github.com/immich-app/immich",
+      "org.opencontainers.image.title": "immich",
+      "org.opencontainers.image.url": "https://github.com/immich-app/immich",
+      "org.opencontainers.image.version": "v3.3.6"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794215020.507862,
+    "role": "ml",
+    "name": "rt-immich-20261109-170339-6f9307-ml",
+    "id": "55a3be746639e501bd64ac5e8898cdbcf866e1481a9884cb745ce5e6514acfd6",
+    "image_id": "sha256:14367bfb374b8576ddf49abd67c5ca0190a4c7fcf6303cdad65d7f7bf1a50bc2",
+    "port": null,
+    "environment": {},
+    "volumes": {
+      "rt-immich-20261109-170339-6f9307-model-cache": {
+        "bind": "/cache",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "image",
+    "time": 1794215020.520637,
+    "reference": "ghcr.io/immich-app/immich-server:v3.3.6",
+    "id": "sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a",
+    "repo_digests": [
+      "ghcr.io/immich-app/immich-server@sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a"
+    ],
+    "architecture": "arm64",
+    "labels": {
+      "org.opencontainers.image.created": "2026-11-04T17:25:42.810Z",
+      "org.opencontainers.image.description": "High performance self-hosted photo and video management solution.",
+      "org.opencontainers.image.licenses": "AGPL-3.0",
+      "org.opencontainers.image.revision": "587f549f46f1cd1822a06e16dcccecef04ea4565",
+      "org.opencontainers.image.source": "https://github.com/immich-app/immich",
+      "org.opencontainers.image.title": "immich",
+      "org.opencontainers.image.url": "https://github.com/immich-app/immich",
+      "org.opencontainers.image.version": "v3.3.6"
+    }
+  },
+  {
+    "kind": "container_started",
+    "time": 1794215020.645689,
+    "role": "app",
+    "name": "rt-immich-20261109-170339-6f9307-app",
+    "id": "4ce59c961a5c641e37e5e61316a67c5a703b1b95d5069e7a08529acaf70b77ac",
+    "image_id": "sha256:e1981983b1c13f6024b57d72e7ecae3342eed1581201ab09fb248932d86c593a",
+    "port": 2283,
+    "environment": {
+      "DB_HOSTNAME": "database",
+      "DB_USERNAME": "postgres",
+      "DB_PASSWORD": "[REDACTED]",
+      "DB_DATABASE_NAME": "immich",
+      "REDIS_HOSTNAME": "redis",
+      "IMMICH_MACHINE_LEARNING_URL": "http://immich-machine-learning:3003"
+    },
+    "volumes": {
+      "rt-immich-20261109-170339-6f9307-media": {
+        "bind": "/data",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794215023.7971652,
+    "start": 1794215023.695253,
+    "end": 1794215023.7971241,
+    "seconds": 0.10187125205993652,
+    "method": "POST",
+    "url": "http://127.0.0.1:47001/api/auth/admin-sign-up",
+    "status": 201,
+    "request": {
+      "email": "thesis@example.invalid",
+      "password": "[REDACTED]",
+      "name": "Thesis synthetic user"
+    },
+    "response": "[REDACTED_AUTH_RESPONSE]"
+  },
+  {
+    "kind": "http",
+    "time": 1794215023.87324,
+    "start": 1794215023.797413,
+    "end": 1794215023.8732202,
+    "seconds": 0.07580709457397461,
+    "method": "POST",
+    "url": "http://127.0.0.1:47001/api/auth/login",
+    "status": 201,
+    "request": {
+      "email": "thesis@example.invalid",
+      "password": "[REDACTED]"
+    },
+    "response": "[REDACTED_AUTH_RESPONSE]"
+  },
+  {
+    "kind": "http",
+    "time": 1794215023.88817,
+    "start": 1794215023.873479,
+    "end": 1794215023.888126,
+    "seconds": 0.01464700698852539,
+    "method": "GET",
+    "url": "http://127.0.0.1:47001/api/users/me",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "4c8d3a1f-0958-438b-b9a1-dee518377793",
+      "email": "thesis@example.invalid",
+      "name": "Thesis synthetic user",
+      "profileImagePath": "",
+      "avatarColor": "orange",
+      "profileChangedAt": "2026-11-09T09:03:43.804Z",
+      "clusterGroupId": "bb7d1653-ef0e-4371-b4df-86ca72564c3f",
+      "storageLabel": "admin",
+      "shouldChangePassword": "[REDACTED]",
+      "isAdmin": true,
+      "createdAt": "2026-11-09T09:03:43.804Z",
+      "deletedAt": null,
+      "updatedAt": "2026-11-09T09:03:43.804Z",
+      "oauthId": "",
+      "quotaSizeInBytes": null,
+      "quotaUsageInBytes": 0,
+      "status": "active",
+      "license": null
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215023.946285,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+    "result": "{\"assets\" : 0, \"albums\" : 0, \"vectors\" : 0}"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794215023.947202,
+    "label": "before_upload",
+    "value": {
+      "assets": 0,
+      "albums": 0,
+      "vectors": 0
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794215023.96862,
+    "start": 1794215023.94875,
+    "end": 1794215023.968576,
+    "seconds": 0.01982593536376953,
+    "method": "POST",
+    "url": "http://127.0.0.1:47001/api/assets",
+    "status": 201,
+    "request": {
+      "form": {
+        "fileCreatedAt": "2026-11-09T00:00:00.000Z",
+        "fileModifiedAt": "2026-11-09T00:00:00.000Z"
+      },
+      "files": {
+        "assetData": {
+          "filename": "synthetic-red-square.png",
+          "sha256": "a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa"
+        }
+      }
+    },
+    "response": {
+      "id": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "status": "created"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794215023.976071,
+    "start": 1794215023.9688718,
+    "end": 1794215023.975979,
+    "seconds": 0.007107257843017578,
+    "method": "GET",
+    "url": "http://127.0.0.1:47001/api/assets/0aad5211-8084-4db6-9add-dab384e3f4d1",
+    "status": 200,
+    "request": null,
+    "response": {
+      "id": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "createdAt": "2026-11-09T09:03:43.969Z",
+      "ownerId": "4c8d3a1f-0958-438b-b9a1-dee518377793",
+      "owner": {
+        "id": "4c8d3a1f-0958-438b-b9a1-dee518377793",
+        "email": "thesis@example.invalid",
+        "name": "Thesis synthetic user",
+        "profileImagePath": "",
+        "avatarColor": "orange",
+        "profileChangedAt": "2026-11-09T09:03:43.804663+00:00"
+      },
+      "libraryId": null,
+      "type": "IMAGE",
+      "originalPath": "/data/upload/4c8d3a1f-0958-438b-b9a1-dee518377793/5c/b5/5cb57561-de3e-4b7f-bf46-8e00f96d9214.png",
+      "originalFileName": "synthetic-red-square.png",
+      "originalMimeType": "image/png",
+      "thumbhash": null,
+      "fileCreatedAt": "2026-11-09T00:00:00.000Z",
+      "fileModifiedAt": "2026-11-09T00:00:00.000Z",
+      "localDateTime": "2026-11-09T00:00:00.000Z",
+      "updatedAt": "2026-11-09T09:03:43.969Z",
+      "isFavorite": false,
+      "isArchived": false,
+      "isTrashed": false,
+      "visibility": "timeline",
+      "duration": null,
+      "exifInfo": {
+        "make": null,
+        "model": null,
+        "exifImageWidth": null,
+        "exifImageHeight": null,
+        "fileSizeInByte": 760,
+        "orientation": null,
+        "dateTimeOriginal": null,
+        "modifyDate": null,
+        "timeZone": null,
+        "lensModel": null,
+        "fNumber": null,
+        "focalLength": null,
+        "iso": null,
+        "exposureTime": null,
+        "latitude": null,
+        "longitude": null,
+        "city": null,
+        "state": null,
+        "country": null,
+        "description": "",
+        "projectionType": null,
+        "rating": null
+      },
+      "livePhotoVideoId": null,
+      "tags": [],
+      "people": [],
+      "checksum": "WhdanjtM41hnds4iyxymSjxWruQ=",
+      "stack": null,
+      "isOffline": false,
+      "hasMetadata": true,
+      "duplicateId": null,
+      "resized": true,
+      "width": null,
+      "height": null,
+      "isEdited": false
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215024.011234,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+    "result": "{\"assets\" : 1, \"albums\" : 0, \"vectors\" : 0}"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794215024.011523,
+    "label": "after_upload",
+    "value": {
+      "assets": 1,
+      "albums": 0,
+      "vectors": 0
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794215024.0116632,
+    "case": "upload_asset_sql_readback",
+    "facts": {
+      "asset_id": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "sha256": "a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa",
+      "state_labels": [
+        "before_upload",
+        "after_upload"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794215024.022356,
+    "start": 1794215024.01181,
+    "end": 1794215024.022305,
+    "seconds": 0.01049494743347168,
+    "method": "POST",
+    "url": "http://127.0.0.1:47001/api/assets",
+    "status": 200,
+    "request": {
+      "form": {
+        "fileCreatedAt": "2026-11-09T00:00:00.000Z",
+        "fileModifiedAt": "2026-11-09T00:00:00.000Z"
+      },
+      "files": {
+        "assetData": {
+          "filename": "same-square.png",
+          "sha256": "a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa"
+        }
+      }
+    },
+    "response": {
+      "status": "duplicate",
+      "id": "0aad5211-8084-4db6-9add-dab384e3f4d1"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215024.0671349,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+    "result": "{\"assets\" : 1, \"albums\" : 0, \"vectors\" : 0}"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794215024.067439,
+    "label": "after_duplicate",
+    "value": {
+      "assets": 1,
+      "albums": 0,
+      "vectors": 0
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794215024.0675771,
+    "case": "duplicate_upload_no_extra_row",
+    "facts": {
+      "asset_id": "0aad5211-8084-4db6-9add-dab384e3f4d1"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215024.1044438,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM album_asset;",
+    "result": "0"
+  },
+  {
+    "kind": "http",
+    "time": 1794215024.1228569,
+    "start": 1794215024.104845,
+    "end": 1794215024.122761,
+    "seconds": 0.017915964126586914,
+    "method": "POST",
+    "url": "http://127.0.0.1:47001/api/albums",
+    "status": 201,
+    "request": {
+      "albumName": "Research album",
+      "assetIds": [
+        "0aad5211-8084-4db6-9add-dab384e3f4d1"
+      ]
+    },
+    "response": {
+      "albumName": "Research album",
+      "description": "",
+      "albumThumbnailAssetId": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "createdAt": "2026-11-09T09:03:44.127Z",
+      "updatedAt": "2026-11-09T09:03:44.127Z",
+      "id": "87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "albumUsers": [
+        {
+          "user": {
+            "id": "4c8d3a1f-0958-438b-b9a1-dee518377793",
+            "email": "thesis@example.invalid",
+            "name": "Thesis synthetic user",
+            "profileImagePath": "",
+            "avatarColor": "orange",
+            "profileChangedAt": "2026-11-09T09:03:43.804663+00:00"
+          },
+          "role": "owner"
+        }
+      ],
+      "shared": false,
+      "hasSharedLink": false,
+      "startDate": "2026-11-09T00:00:00+00:00",
+      "endDate": "2026-11-09T00:00:00+00:00",
+      "assetCount": 1,
+      "isActivityEnabled": true,
+      "order": "desc"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794215024.141537,
+    "start": 1794215024.123241,
+    "end": 1794215024.1414669,
+    "seconds": 0.018225908279418945,
+    "method": "GET",
+    "url": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+    "status": 200,
+    "request": null,
+    "response": {
+      "albumName": "Research album",
+      "description": "",
+      "albumThumbnailAssetId": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "createdAt": "2026-11-09T09:03:44.127Z",
+      "updatedAt": "2026-11-09T09:03:44.127Z",
+      "id": "87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "albumUsers": [
+        {
+          "user": {
+            "id": "4c8d3a1f-0958-438b-b9a1-dee518377793",
+            "email": "thesis@example.invalid",
+            "name": "Thesis synthetic user",
+            "profileImagePath": "",
+            "avatarColor": "orange",
+            "profileChangedAt": "2026-11-09T09:03:43.804663+00:00"
+          },
+          "role": "owner"
+        }
+      ],
+      "shared": false,
+      "hasSharedLink": false,
+      "startDate": "2026-11-09T00:00:00.000Z",
+      "endDate": "2026-11-09T00:00:00.000Z",
+      "assetCount": 1,
+      "isActivityEnabled": true,
+      "order": "desc",
+      "lastModifiedAssetTimestamp": "2026-11-09T09:03:43.969Z"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215024.225572,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM album_asset WHERE \"albumId\"='87392bd2-55b4-482c-9dd0-f77a51307f2a' AND \"assetId\"='0aad5211-8084-4db6-9add-dab384e3f4d1';",
+    "result": "1"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215024.270627,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+    "result": "{\"assets\" : 1, \"albums\" : 1, \"vectors\" : 0}"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794215024.271266,
+    "label": "after_album",
+    "value": {
+      "assets": 1,
+      "albums": 1,
+      "vectors": 0
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794215024.2716002,
+    "case": "album_membership_sql_readback",
+    "facts": {
+      "album_id": "87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "asset_id": "0aad5211-8084-4db6-9add-dab384e3f4d1"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794215024.2793899,
+    "start": 1794215024.2718751,
+    "end": 1794215024.279361,
+    "seconds": 0.007485866546630859,
+    "method": "GET",
+    "url": "http://127.0.0.1:47001/api/assets/0aad5211-8084-4db6-9add-dab384e3f4d1/original",
+    "status": 200,
+    "request": null,
+    "response": {
+      "binary_summary": true,
+      "length": 760,
+      "sha256": "a6582835f178b841472aaf779a3fb0f5a3bdf85245319505d91b9d873d17a8aa",
+      "content_type": "image/png"
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794215024.279823,
+    "case": "original_file_integrity",
+    "facts": {}
+  },
+  {
+    "kind": "http",
+    "time": 1794215024.2861462,
+    "start": 1794215024.280152,
+    "end": 1794215024.2861178,
+    "seconds": 0.005965709686279297,
+    "method": "GET",
+    "url": "http://127.0.0.1:47001/api/queues/smartSearch",
+    "status": 200,
+    "request": null,
+    "response": {
+      "name": "smartSearch",
+      "isPaused": false,
+      "statistics": {
+        "active": 0,
+        "completed": 0,
+        "failed": 0,
+        "delayed": 0,
+        "waiting": 0,
+        "paused": 0
+      }
+    }
+  },
+  {
+    "kind": "queue_before_recovery",
+    "time": 1794215024.2865548,
+    "queue": {
+      "name": "smartSearch",
+      "isPaused": false,
+      "statistics": {
+        "active": 0,
+        "completed": 0,
+        "failed": 0,
+        "delayed": 0,
+        "waiting": 0,
+        "paused": 0
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794215030.35462,
+    "start": 1794215030.348635,
+    "end": 1794215030.3545759,
+    "seconds": 0.005940914154052734,
+    "method": "PUT",
+    "url": "http://127.0.0.1:47001/api/jobs/smartSearch",
+    "status": 200,
+    "request": {
+      "command": "start",
+      "force": false
+    },
+    "response": {
+      "queueStatus": {
+        "isPaused": false,
+        "isActive": false
+      },
+      "jobCounts": {
+        "active": 0,
+        "completed": 0,
+        "failed": 0,
+        "delayed": 0,
+        "waiting": 1,
+        "paused": 0
+      }
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794215030.355027,
+    "dependency": "ML worker queue",
+    "action": "original run-jobs endpoint requeues unprocessed assets; failed jobs retained",
+    "initial_queue": {
+      "name": "smartSearch",
+      "isPaused": false,
+      "statistics": {
+        "active": 0,
+        "completed": 0,
+        "failed": 0,
+        "delayed": 0,
+        "waiting": 0,
+        "paused": 0
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215030.387102,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215040.4527,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215050.526337,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215060.6043332,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215070.680495,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215080.77139,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215090.833073,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215100.900023,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215110.941532,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215121.0121942,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215131.052115,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215141.090538,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215151.1333911,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "0"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215161.198221,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM smart_search;",
+    "result": "1"
+  },
+  {
+    "kind": "http",
+    "time": 1794215162.3602638,
+    "start": 1794215161.1986408,
+    "end": 1794215162.3601458,
+    "seconds": 1.1615049839019775,
+    "method": "POST",
+    "url": "http://127.0.0.1:47001/api/search/smart",
+    "status": 200,
+    "request": {
+      "query": "red square",
+      "page": 1,
+      "size": 20
+    },
+    "response": {
+      "albums": {
+        "total": 0,
+        "count": 0,
+        "items": [],
+        "facets": []
+      },
+      "assets": {
+        "total": 1,
+        "count": 1,
+        "items": [
+          {
+            "id": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+            "createdAt": "2026-11-09T09:03:43.969Z",
+            "ownerId": "4c8d3a1f-0958-438b-b9a1-dee518377793",
+            "libraryId": null,
+            "type": "IMAGE",
+            "originalPath": "/data/upload/4c8d3a1f-0958-438b-b9a1-dee518377793/5c/b5/5cb57561-de3e-4b7f-bf46-8e00f96d9214.png",
+            "originalFileName": "synthetic-red-square.png",
+            "originalMimeType": "image/png",
+            "thumbhash": "13oDBwCH0MmJd4eGh4h3eIeHeL9Y94sF",
+            "fileCreatedAt": "2026-11-09T00:00:00.000Z",
+            "fileModifiedAt": "2026-11-09T00:00:00.000Z",
+            "localDateTime": "2026-11-09T00:00:00.000Z",
+            "updatedAt": "2026-11-09T09:03:48.765Z",
+            "isFavorite": false,
+            "isArchived": false,
+            "isTrashed": false,
+            "visibility": "timeline",
+            "duration": null,
+            "livePhotoVideoId": null,
+            "people": [],
+            "checksum": "WhdanjtM41hnds4iyxymSjxWruQ=",
+            "isOffline": false,
+            "hasMetadata": true,
+            "duplicateId": null,
+            "resized": true,
+            "width": 256,
+            "height": 256,
+            "isEdited": false
+          }
+        ],
+        "facets": [],
+        "nextPage": null,
+        "nextCursor": null
+      }
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794215162.3607,
+    "case": "real_ml_vector_and_semantic_search",
+    "facts": {
+      "asset_id": "0aad5211-8084-4db6-9add-dab384e3f4d1"
+    }
+  },
+  {
+    "kind": "fault_injection",
+    "time": 1794215162.653174,
+    "dependency": "PostgreSQL",
+    "action": "stop owned database container"
+  },
+  {
+    "kind": "http",
+    "time": 1794215162.663501,
+    "start": 1794215162.653443,
+    "end": 1794215162.66348,
+    "seconds": 0.010036945343017578,
+    "method": "POST",
+    "url": "http://127.0.0.1:47001/api/albums",
+    "status": 500,
+    "request": {
+      "albumName": "must-not-persist"
+    },
+    "response": {
+      "message": "Internal server error"
+    }
+  },
+  {
+    "kind": "recovery",
+    "time": 1794215162.742219,
+    "dependency": "PostgreSQL",
+    "action": "start same database with preserved volume"
+  },
+  {
+    "kind": "http",
+    "time": 1794215162.753815,
+    "start": 1794215162.7472372,
+    "end": 1794215162.753773,
+    "seconds": 0.006535768508911133,
+    "method": "GET",
+    "url": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+    "status": 500,
+    "request": null,
+    "response": {
+      "message": "Internal server error"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794215164.787195,
+    "start": 1794215164.759244,
+    "end": 1794215164.7870789,
+    "seconds": 0.02783489227294922,
+    "method": "GET",
+    "url": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+    "status": 200,
+    "request": null,
+    "response": {
+      "albumName": "Research album",
+      "description": "",
+      "albumThumbnailAssetId": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "createdAt": "2026-11-09T09:03:44.127Z",
+      "updatedAt": "2026-11-09T09:03:44.127Z",
+      "id": "87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "albumUsers": [
+        {
+          "user": {
+            "id": "4c8d3a1f-0958-438b-b9a1-dee518377793",
+            "email": "thesis@example.invalid",
+            "name": "Thesis synthetic user",
+            "profileImagePath": "",
+            "avatarColor": "orange",
+            "profileChangedAt": "2026-11-09T09:03:43.804663+00:00"
+          },
+          "role": "owner"
+        }
+      ],
+      "shared": false,
+      "hasSharedLink": false,
+      "startDate": "2026-11-09T00:00:00.000Z",
+      "endDate": "2026-11-09T00:00:00.000Z",
+      "assetCount": 1,
+      "isActivityEnabled": true,
+      "order": "desc",
+      "lastModifiedAssetTimestamp": "2026-11-09T09:03:48.765Z"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215164.829618,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+    "result": "{\"assets\" : 1, \"albums\" : 1, \"vectors\" : 1}"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794215164.8301282,
+    "label": "after_database_recovery",
+    "value": {
+      "assets": 1,
+      "albums": 1,
+      "vectors": 1
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794215164.8303812,
+    "case": "database_failure_no_phantom_album_and_recovery",
+    "facts": {
+      "album_id": "87392bd2-55b4-482c-9dd0-f77a51307f2a"
+    }
+  },
+  {
+    "kind": "restart",
+    "time": 1794215165.0221179,
+    "component": "original Immich server"
+  },
+  {
+    "kind": "http",
+    "time": 1794215168.1180642,
+    "start": 1794215168.089077,
+    "end": 1794215168.118002,
+    "seconds": 0.028924942016601562,
+    "method": "GET",
+    "url": "http://127.0.0.1:47001/api/albums/87392bd2-55b4-482c-9dd0-f77a51307f2a",
+    "status": 200,
+    "request": null,
+    "response": {
+      "albumName": "Research album",
+      "description": "",
+      "albumThumbnailAssetId": "0aad5211-8084-4db6-9add-dab384e3f4d1",
+      "createdAt": "2026-11-09T09:03:44.127Z",
+      "updatedAt": "2026-11-09T09:03:44.127Z",
+      "id": "87392bd2-55b4-482c-9dd0-f77a51307f2a",
+      "albumUsers": [
+        {
+          "user": {
+            "id": "4c8d3a1f-0958-438b-b9a1-dee518377793",
+            "email": "thesis@example.invalid",
+            "name": "Thesis synthetic user",
+            "profileImagePath": "",
+            "avatarColor": "orange",
+            "profileChangedAt": "2026-11-09T09:03:43.804663+00:00"
+          },
+          "role": "owner"
+        }
+      ],
+      "shared": false,
+      "hasSharedLink": false,
+      "startDate": "2026-11-09T00:00:00.000Z",
+      "endDate": "2026-11-09T00:00:00.000Z",
+      "assetCount": 1,
+      "isActivityEnabled": true,
+      "order": "desc",
+      "lastModifiedAssetTimestamp": "2026-11-09T09:03:48.765Z"
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215168.151846,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT count(*) FROM album_asset WHERE \"albumId\"='87392bd2-55b4-482c-9dd0-f77a51307f2a' AND \"assetId\"='0aad5211-8084-4db6-9add-dab384e3f4d1';",
+    "result": "1"
+  },
+  {
+    "kind": "database_read",
+    "time": 1794215168.179445,
+    "engine": "PostgreSQL14+VectorChord",
+    "query": "SELECT json_build_object('assets',(SELECT count(*) FROM asset),'albums',(SELECT count(*) FROM album),'vectors',(SELECT count(*) FROM smart_search));",
+    "result": "{\"assets\" : 1, \"albums\" : 1, \"vectors\" : 1}"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794215168.179751,
+    "label": "after_app_restart",
+    "value": {
+      "assets": 1,
+      "albums": 1,
+      "vectors": 1
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794215168.17994,
+    "case": "restart_preserves_asset_album",
+    "facts": {}
+  }
+]

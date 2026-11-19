@@ -1,0 +1,137 @@
+{
+  "system": "weknora",
+  "model_sha256": "a2d31f6fe1b8a8451c807a87a90cfe62846347c6579fdb81719d71fb9122283f",
+  "transitions": 8,
+  "activity_nodes": 11,
+  "activity_flows": 13,
+  "undefined_state_input_pairs": [
+    {
+      "state": "s0",
+      "input": "ask"
+    },
+    {
+      "state": "s0",
+      "input": "delete_document"
+    },
+    {
+      "state": "s0",
+      "input": "retrieve"
+    },
+    {
+      "state": "s1",
+      "input": "ask"
+    },
+    {
+      "state": "s1",
+      "input": "delete_document"
+    },
+    {
+      "state": "s1",
+      "input": "retrieve"
+    },
+    {
+      "state": "s1",
+      "input": "upload"
+    },
+    {
+      "state": "s2",
+      "input": "observe"
+    },
+    {
+      "state": "s2",
+      "input": "upload"
+    },
+    {
+      "state": "s3",
+      "input": "ask"
+    },
+    {
+      "state": "s3",
+      "input": "delete_document"
+    },
+    {
+      "state": "s3",
+      "input": "retrieve"
+    },
+    {
+      "state": "s3",
+      "input": "upload"
+    },
+    {
+      "state": "s4",
+      "input": "ask"
+    },
+    {
+      "state": "s4",
+      "input": "delete_document"
+    },
+    {
+      "state": "s4",
+      "input": "retrieve"
+    },
+    {
+      "state": "s4",
+      "input": "upload"
+    }
+  ],
+  "pair_coverage": {
+    "possible_in_model": 16,
+    "training": 13,
+    "validation": 16,
+    "observed_either": 16,
+    "not_seen_in_validation": []
+  },
+  "replayed_sequences": {
+    "training": 4,
+    "validation": 8
+  },
+  "replayed_steps": {
+    "training": 38,
+    "validation": 148
+  },
+  "raw_event_types": {
+    "http": 274,
+    "database_read": 289,
+    "fixture": 29
+  },
+  "sources": [
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/model-v1/model.json",
+      "sha256": "a2d31f6fe1b8a8451c807a87a90cfe62846347c6579fdb81719d71fb9122283f"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/queries.jsonl",
+      "sha256": "7693354cb799046ed94bfa3d22fc9c294543e20a461fc519765f3bbf33d5f4bc"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/weknora/evidence/20261117-180804/events.jsonl",
+      "sha256": "08459714db8f557825972cf9c9eb360ae19350ff2b2e237442be2fd8b643dc07"
+    }
+  ],
+  "activity_json_sha256": "066410524ea1dff816e47ef296a4dd5997dcdb46bac15215c0f9ae6049e6ea79",
+  "internal_workflow_complete": false,
+  "translation": "exact finite-state to reactive activity translation; overview is hierarchical, not a mined test trace",
+  "live_retest_this_revision": false,
+  "business_view_states": 2,
+  "business_view_transitions": 4,
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 4,
+    "original_states": 5,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  },
+  "business_pair_coverage": {
+    "ignored_reads": [
+      "observe"
+    ],
+    "possible_in_model": 10,
+    "training": 8,
+    "validation": 10,
+    "observed_either": 10,
+    "not_seen_in_validation": [],
+    "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "gitea": {
+    "repository": "select id,owner_id,name,num_issues,num_closed_issues from repository order by id",
+    "issue": "select id,repo_id,\"index\",name as title,content,is_closed,num_comments from issue order by id",
+    "comment": "select id,type,poster_id,issue_id,content from comment order by id",
+    "label": "select id,repo_id,name,color,num_issues,num_closed_issues from label order by id",
+    "issue_label": "select * from issue_label order by id",
+    "issue_index": "select group_id,max_index from issue_index order by group_id"
+  },
+  "vikunja": {
+    "projects": "select id,title,owner_id from projects order by id",
+    "tasks": "select id,title,project_id,done from tasks order by id",
+    "labels": "select id,title from labels order by id",
+    "label_tasks": "select id,task_id,label_id from label_tasks order by id",
+    "task_comments": "select id,task_id,comment from task_comments order by id"
+  },
+  "memos": {
+    "space": "select id,uid,title from space order by id",
+    "space_member": "select space_id,user_id,status,role from space_member order by space_id,user_id",
+    "memo": "select id,uid,creator_id,row_status,content,visibility,space_id from memo order by id",
+    "memo_relation": "select * from memo_relation order by memo_id,related_memo_id",
+    "reaction": "select id,creator_id,memo_id,reaction_type from reaction order by id"
+  },
+  "linkding": {
+    "bookmark": "select id,url,title,description,unread,is_archived,shared,owner_id from bookmarks_bookmark order by id",
+    "tag": "select id,name,owner_id from bookmarks_tag order by id",
+    "bookmark_tag": "select id,bookmark_id,tag_id from bookmarks_bookmark_tags order by id"
+  },
+  "miniflux": {
+    "categories": "select id,user_id,title from categories order by id",
+    "feeds": "select id,category_id,title,feed_url,parsing_error_count from feeds order by id",
+    "entries": "select id,feed_id,title,status,starred from entries order by id"
+  },
+  "kanboard": {
+    "project": "select id,name,is_active from projects order by id",
+    "columns": "select id,title,project_id,position from columns order by id",
+    "task": "select id,title,project_id,column_id,is_active from tasks order by id",
+    "subtask": "select id,task_id,title,status from subtasks order by id",
+    "comment": "select id,task_id,comment from comments order by id"
+  },
+  "freshrss": {
+    "category": "select id,name from category order by id",
+    "feed": "select id,url,name,category from feed order by id",
+    "entry": "select id,id_feed,guid,title,is_read,is_favorite from entry order by id"
+  },
+  "navidrome": {
+    "media": "select id,title,path from media_file order by id",
+    "playlist": "select id,name,owner_id,song_count from playlist order by id",
+    "playlist_tracks": "select id,playlist_id,media_file_id from playlist_tracks order by id",
+    "annotation": "select user_id,item_id,item_type,starred,play_count from annotation order by user_id,item_id,item_type"
+  },
+  "mealie": {
+    "recipes": "select id,slug,name,group_id,user_id from recipes order by id",
+    "plans": "select id,date,entry_type,recipe_id,user_id from group_meal_plans order by id",
+    "lists": "select id,name,user_id from shopping_lists order by id",
+    "items": "select id,shopping_list_id,note,quantity,checked from shopping_list_items order by id"
+  },
+  "paperless": {
+    "documents": "select id,title,content,checksum,correspondent_id from documents_document order by id",
+    "tags": "select id,name from documents_tag order by id",
+    "correspondents": "select id,name from documents_correspondent order by id",
+    "document_tags": "select id,document_id,tag_id from documents_document_tags order by id"
+  }
+}

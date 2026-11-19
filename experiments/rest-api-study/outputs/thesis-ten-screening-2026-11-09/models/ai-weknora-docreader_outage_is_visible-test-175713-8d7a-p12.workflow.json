@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "weknora · docreader_outage_is_visible",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-45",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/v1/knowledge/{ID}",
+      "tag": "/47",
+      "width": 210
+    },
+    {
+      "id": "observed-46",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/v1/knowledge/{ID}",
+      "tag": "/48",
+      "width": 210
+    },
+    {
+      "id": "observed-47",
+      "lane": "observations",
+      "col": 2,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/v1/knowledge/{ID}",
+      "tag": "/49",
+      "width": 210
+    },
+    {
+      "id": "observed-48",
+      "lane": "observations",
+      "col": 3,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/v1/knowledge/{ID}",
+      "tag": "/50",
+      "width": 210
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-45",
+      "to": "observed-46",
+      "role": "main"
+    },
+    {
+      "id": "order-1",
+      "from": "observed-46",
+      "to": "observed-47",
+      "role": "main"
+    },
+    {
+      "id": "order-2",
+      "from": "observed-47",
+      "to": "observed-48",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据范围",
+      "items": [
+        "运行：20261109-175141-cacac/test-175713-8d7a",
+        "数据库前后状态与恢复结果见报告对应表。",
+        "仅表示外部 HTTP 观测顺序；不推断内部因果。"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-45",
+    "observed-46",
+    "observed-47",
+    "observed-48"
+  ]
+}

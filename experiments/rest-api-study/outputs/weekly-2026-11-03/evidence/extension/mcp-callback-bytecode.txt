@@ -1,0 +1,351 @@
+Compiled from "AbstractSyncMcpToolMethodCallback.java"
+public abstract class org.springaicommunity.mcp.method.tool.AbstractSyncMcpToolMethodCallback<T, RC extends org.springaicommunity.mcp.context.McpRequestContextTypes<?>> extends org.springaicommunity.mcp.method.tool.AbstractAsyncMcpToolMethodCallback<T, RC> {
+  protected org.springaicommunity.mcp.method.tool.AbstractSyncMcpToolMethodCallback(org.springaicommunity.mcp.method.tool.ReturnMode, java.lang.reflect.Method, java.lang.Object, java.lang.Class<? extends java.lang.Throwable>);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: invokespecial #1                  // Method org/springaicommunity/mcp/method/tool/AbstractAsyncMcpToolMethodCallback."<init>":(Lorg/springaicommunity/mcp/method/tool/ReturnMode;Ljava/lang/reflect/Method;Ljava/lang/Object;Ljava/lang/Class;)V
+         9: return
+
+  protected io.modelcontextprotocol.spec.McpSchema$CallToolResult processResult(java.lang.Object);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #7                  // Method mapValueToCallToolResult:(Ljava/lang/Object;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+         5: areturn
+
+  protected io.modelcontextprotocol.spec.McpSchema$CallToolResult createSyncErrorResult(java.lang.Exception);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #13                 // Method findCauseUsingPlainJava:(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+         5: astore_2
+         6: invokestatic  #17                 // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult.builder:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+         9: iconst_1
+        10: invokestatic  #23                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        13: invokevirtual #29                 // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.isError:(Ljava/lang/Boolean;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+        16: aload_2
+        17: invokevirtual #35                 // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+        20: invokevirtual #41                 // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.addTextContent:(Ljava/lang/String;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+        23: invokevirtual #45                 // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.build:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+        26: areturn
+
+  protected void validateSyncRequest(io.modelcontextprotocol.spec.McpSchema$CallToolRequest);
+    Code:
+         0: aload_1
+         1: ifnonnull     14
+         4: new           #49                 // class java/lang/IllegalArgumentException
+         7: dup
+         8: ldc           #51                 // String Request must not be null
+        10: invokespecial #53                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        13: athrow
+        14: return
+}
+Compiled from "AbstractMcpToolMethodCallback.java"
+public abstract class org.springaicommunity.mcp.method.tool.AbstractMcpToolMethodCallback<T, RC extends org.springaicommunity.mcp.context.McpRequestContextTypes<?>> {
+  protected final java.lang.reflect.Method toolMethod;
+
+  protected final java.lang.Object toolObject;
+
+  protected final org.springaicommunity.mcp.method.tool.ReturnMode returnMode;
+
+  protected org.springaicommunity.mcp.method.tool.AbstractMcpToolMethodCallback(org.springaicommunity.mcp.method.tool.ReturnMode, java.lang.reflect.Method, java.lang.Object);
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_2
+         6: putfield      #7                  // Field toolMethod:Ljava/lang/reflect/Method;
+         9: aload_0
+        10: aload_3
+        11: putfield      #13                 // Field toolObject:Ljava/lang/Object;
+        14: aload_0
+        15: aload_1
+        16: putfield      #17                 // Field returnMode:Lorg/springaicommunity/mcp/method/tool/ReturnMode;
+        19: return
+
+  protected java.lang.Object callMethod(java.lang.Object[]);
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field toolMethod:Ljava/lang/reflect/Method;
+         4: iconst_1
+         5: invokevirtual #21                 // Method java/lang/reflect/Method.setAccessible:(Z)V
+         8: aload_0
+         9: getfield      #7                  // Field toolMethod:Ljava/lang/reflect/Method;
+        12: aload_0
+        13: getfield      #13                 // Field toolObject:Ljava/lang/Object;
+        16: aload_1
+        17: invokevirtual #27                 // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+        20: astore_2
+        21: goto          61
+        24: astore_3
+        25: new           #33                 // class java/lang/RuntimeException
+        28: dup
+        29: ldc           #35                 // String Failed to access tool method
+        31: aload_3
+        32: invokespecial #37                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        35: athrow
+        36: astore_3
+        37: new           #33                 // class java/lang/RuntimeException
+        40: dup
+        41: aload_0
+        42: getfield      #7                  // Field toolMethod:Ljava/lang/reflect/Method;
+        45: invokevirtual #42                 // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+        48: invokedynamic #46,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+        53: aload_3
+        54: invokevirtual #50                 // Method java/lang/reflect/InvocationTargetException.getCause:()Ljava/lang/Throwable;
+        57: invokespecial #37                 // Method java/lang/RuntimeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        60: athrow
+        61: aload_2
+        62: areturn
+      Exception table:
+         from    to  target type
+             8    21    24   Class java/lang/IllegalAccessException
+             8    21    36   Class java/lang/reflect/InvocationTargetException
+
+  protected java.lang.Object[] buildMethodArguments(T, java.util.Map<java.lang.String, java.lang.Object>, io.modelcontextprotocol.spec.McpSchema$CallToolRequest);
+    Code:
+         0: aload_0
+         1: getfield      #7                  // Field toolMethod:Ljava/lang/reflect/Method;
+         4: invokevirtual #54                 // Method java/lang/reflect/Method.getParameters:()[Ljava/lang/reflect/Parameter;
+         7: invokestatic  #58                 // InterfaceMethod java/util/stream/Stream.of:([Ljava/lang/Object;)Ljava/util/stream/Stream;
+        10: aload_0
+        11: aload_1
+        12: aload_3
+        13: aload_2
+        14: invokedynamic #64,  0             // InvokeDynamic #1:apply:(Lorg/springaicommunity/mcp/method/tool/AbstractMcpToolMethodCallback;Ljava/lang/Object;Lio/modelcontextprotocol/spec/McpSchema$CallToolRequest;Ljava/util/Map;)Ljava/util/function/Function;
+        19: invokeinterface #68,  2           // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+        24: invokeinterface #72,  1           // InterfaceMethod java/util/stream/Stream.toArray:()[Ljava/lang/Object;
+        29: areturn
+
+  protected java.lang.Object buildTypedArgument(java.lang.Object, java.lang.reflect.Type);
+    Code:
+         0: aload_1
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: aload_2
+         7: instanceof    #76                 // class java/lang/Class
+        10: ifeq          22
+        13: aload_1
+        14: aload_2
+        15: checkcast     #76                 // class java/lang/Class
+        18: invokestatic  #78                 // Method org/springaicommunity/mcp/method/tool/utils/JsonParser.toTypedObject:(Ljava/lang/Object;Ljava/lang/Class;)Ljava/lang/Object;
+        21: areturn
+        22: aload_1
+        23: invokestatic  #84                 // Method org/springaicommunity/mcp/method/tool/utils/JsonParser.toJson:(Ljava/lang/Object;)Ljava/lang/String;
+        26: astore_3
+        27: aload_3
+        28: aload_2
+        29: invokestatic  #88                 // Method org/springaicommunity/mcp/method/tool/utils/JsonParser.fromJson:(Ljava/lang/String;Ljava/lang/reflect/Type;)Ljava/lang/Object;
+        32: areturn
+
+  protected io.modelcontextprotocol.spec.McpSchema$CallToolResult convertValueToCallToolResult(java.lang.Object);
+    Code:
+         0: aload_1
+         1: instanceof    #92                 // class io/modelcontextprotocol/spec/McpSchema$CallToolResult
+         4: ifeq          12
+         7: aload_1
+         8: checkcast     #92                 // class io/modelcontextprotocol/spec/McpSchema$CallToolResult
+        11: areturn
+        12: aload_0
+        13: getfield      #7                  // Field toolMethod:Ljava/lang/reflect/Method;
+        16: invokevirtual #94                 // Method java/lang/reflect/Method.getGenericReturnType:()Ljava/lang/reflect/Type;
+        19: astore_2
+        20: aload_0
+        21: getfield      #17                 // Field returnMode:Lorg/springaicommunity/mcp/method/tool/ReturnMode;
+        24: getstatic     #98                 // Field org/springaicommunity/mcp/method/tool/ReturnMode.VOID:Lorg/springaicommunity/mcp/method/tool/ReturnMode;
+        27: if_acmpeq     44
+        30: aload_2
+        31: getstatic     #103                // Field java/lang/Void.TYPE:Ljava/lang/Class;
+        34: if_acmpeq     44
+        37: aload_2
+        38: getstatic     #103                // Field java/lang/Void.TYPE:Ljava/lang/Class;
+        41: if_acmpne     59
+        44: invokestatic  #109                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult.builder:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+        47: ldc           #113                // String Done
+        49: invokestatic  #84                 // Method org/springaicommunity/mcp/method/tool/utils/JsonParser.toJson:(Ljava/lang/Object;)Ljava/lang/String;
+        52: invokevirtual #115                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.addTextContent:(Ljava/lang/String;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+        55: invokevirtual #121                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.build:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+        58: areturn
+        59: aload_0
+        60: getfield      #17                 // Field returnMode:Lorg/springaicommunity/mcp/method/tool/ReturnMode;
+        63: getstatic     #125                // Field org/springaicommunity/mcp/method/tool/ReturnMode.STRUCTURED:Lorg/springaicommunity/mcp/method/tool/ReturnMode;
+        66: if_acmpne     94
+        69: aload_1
+        70: invokestatic  #84                 // Method org/springaicommunity/mcp/method/tool/utils/JsonParser.toJson:(Ljava/lang/Object;)Ljava/lang/String;
+        73: astore_3
+        74: aload_3
+        75: ldc           #2                  // class java/lang/Object
+        77: invokestatic  #128                // Method org/springaicommunity/mcp/method/tool/utils/JsonParser.fromJson:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+        80: astore        4
+        82: invokestatic  #109                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult.builder:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+        85: aload         4
+        87: invokevirtual #131                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.structuredContent:(Ljava/lang/Object;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+        90: invokevirtual #121                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.build:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+        93: areturn
+        94: aload_1
+        95: ifnonnull     110
+        98: invokestatic  #109                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult.builder:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+       101: ldc           #135                // String null
+       103: invokevirtual #115                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.addTextContent:(Ljava/lang/String;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+       106: invokevirtual #121                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.build:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+       109: areturn
+       110: aload_1
+       111: instanceof    #137                // class java/lang/String
+       114: ifeq          131
+       117: invokestatic  #109                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult.builder:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+       120: aload_1
+       121: checkcast     #137                // class java/lang/String
+       124: invokevirtual #115                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.addTextContent:(Ljava/lang/String;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+       127: invokevirtual #121                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.build:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+       130: areturn
+       131: invokestatic  #109                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult.builder:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+       134: aload_1
+       135: invokestatic  #84                 // Method org/springaicommunity/mcp/method/tool/utils/JsonParser.toJson:(Ljava/lang/Object;)Ljava/lang/String;
+       138: invokevirtual #115                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.addTextContent:(Ljava/lang/String;)Lio/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder;
+       141: invokevirtual #121                // Method io/modelcontextprotocol/spec/McpSchema$CallToolResult$Builder.build:()Lio/modelcontextprotocol/spec/McpSchema$CallToolResult;
+       144: areturn
+
+  protected java.lang.String createErrorMessage(java.lang.Throwable);
+    Code:
+         0: ldc           #139                // String Error invoking method: %s
+         2: iconst_1
+         3: anewarray     #2                  // class java/lang/Object
+         6: dup
+         7: iconst_0
+         8: aload_1
+         9: invokevirtual #141                // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+        12: aastore
+        13: invokevirtual #146                // Method java/lang/String.formatted:([Ljava/lang/Object;)Ljava/lang/String;
+        16: areturn
+
+  protected abstract boolean isExchangeOrContextType(java.lang.Class<?>);
+
+  protected java.lang.Throwable findCauseUsingPlainJava(java.lang.Throwable);
+    Code:
+         0: aload_1
+         1: invokestatic  #150                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         4: pop
+         5: aload_1
+         6: astore_2
+         7: aload_2
+         8: invokevirtual #156                // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+        11: ifnull        30
+        14: aload_2
+        15: invokevirtual #156                // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+        18: aload_2
+        19: if_acmpeq     30
+        22: aload_2
+        23: invokevirtual #156                // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+        26: astore_2
+        27: goto          7
+        30: aload_2
+        31: areturn
+
+  protected abstract RC createRequestContext(T, io.modelcontextprotocol.spec.McpSchema$CallToolRequest);
+
+  private java.lang.Object lambda$buildMethodArguments$0(java.lang.Object, io.modelcontextprotocol.spec.McpSchema$CallToolRequest, java.util.Map, java.lang.reflect.Parameter);
+    Code:
+         0: ldc           #157                // class org/springaicommunity/mcp/context/McpSyncRequestContext
+         2: aload         4
+         4: invokevirtual #159                // Method java/lang/reflect/Parameter.getType:()Ljava/lang/Class;
+         7: invokevirtual #165                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+        10: ifne          26
+        13: ldc           #169                // class org/springaicommunity/mcp/context/McpAsyncRequestContext
+        15: aload         4
+        17: invokevirtual #159                // Method java/lang/reflect/Parameter.getType:()Ljava/lang/Class;
+        20: invokevirtual #165                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+        23: ifeq          33
+        26: aload_0
+        27: aload_1
+        28: aload_2
+        29: invokevirtual #171                // Method createRequestContext:(Ljava/lang/Object;Lio/modelcontextprotocol/spec/McpSchema$CallToolRequest;)Lorg/springaicommunity/mcp/context/McpRequestContextTypes;
+        32: areturn
+        33: aload         4
+        35: ldc           #175                // class org/springaicommunity/mcp/annotation/McpProgressToken
+        37: invokevirtual #177                // Method java/lang/reflect/Parameter.isAnnotationPresent:(Ljava/lang/Class;)Z
+        40: ifeq          56
+        43: aload_2
+        44: ifnull        54
+        47: aload_2
+        48: invokevirtual #180                // Method io/modelcontextprotocol/spec/McpSchema$CallToolRequest.progressToken:()Ljava/lang/Object;
+        51: goto          55
+        54: aconst_null
+        55: areturn
+        56: ldc           #186                // class org/springaicommunity/mcp/annotation/McpMeta
+        58: aload         4
+        60: invokevirtual #159                // Method java/lang/reflect/Parameter.getType:()Ljava/lang/Class;
+        63: invokevirtual #165                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+        66: ifeq          96
+        69: aload_2
+        70: ifnull        87
+        73: new           #186                // class org/springaicommunity/mcp/annotation/McpMeta
+        76: dup
+        77: aload_2
+        78: invokevirtual #188                // Method io/modelcontextprotocol/spec/McpSchema$CallToolRequest.meta:()Ljava/util/Map;
+        81: invokespecial #192                // Method org/springaicommunity/mcp/annotation/McpMeta."<init>":(Ljava/util/Map;)V
+        84: goto          95
+        87: new           #186                // class org/springaicommunity/mcp/annotation/McpMeta
+        90: dup
+        91: aconst_null
+        92: invokespecial #192                // Method org/springaicommunity/mcp/annotation/McpMeta."<init>":(Ljava/util/Map;)V
+        95: areturn
+        96: ldc           #181                // class io/modelcontextprotocol/spec/McpSchema$CallToolRequest
+        98: aload         4
+       100: invokevirtual #159                // Method java/lang/reflect/Parameter.getType:()Ljava/lang/Class;
+       103: invokevirtual #165                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+       106: ifeq          111
+       109: aload_2
+       110: areturn
+       111: aload_0
+       112: aload         4
+       114: invokevirtual #159                // Method java/lang/reflect/Parameter.getType:()Ljava/lang/Class;
+       117: invokevirtual #195                // Method isExchangeOrContextType:(Ljava/lang/Class;)Z
+       120: ifeq          125
+       123: aload_1
+       124: areturn
+       125: aload_3
+       126: aload         4
+       128: invokevirtual #198                // Method java/lang/reflect/Parameter.getName:()Ljava/lang/String;
+       131: invokeinterface #199,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       136: astore        5
+       138: aload_0
+       139: aload         5
+       141: aload         4
+       143: invokevirtual #204                // Method java/lang/reflect/Parameter.getParameterizedType:()Ljava/lang/reflect/Type;
+       146: invokevirtual #207                // Method buildTypedArgument:(Ljava/lang/Object;Ljava/lang/reflect/Type;)Ljava/lang/Object;
+       149: areturn
+}
+Compiled from "ErrorUtils.java"
+public class org.springaicommunity.mcp.ErrorUtils {
+  public org.springaicommunity.mcp.ErrorUtils();
+    Code:
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+
+  public static java.lang.Throwable findCauseUsingPlainJava(java.lang.Throwable);
+    Code:
+         0: aload_0
+         1: invokestatic  #7                  // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+         4: pop
+         5: aload_0
+         6: astore_1
+         7: aload_1
+         8: invokevirtual #13                 // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+        11: ifnull        30
+        14: aload_1
+        15: invokevirtual #13                 // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+        18: aload_1
+        19: if_acmpeq     30
+        22: aload_1
+        23: invokevirtual #13                 // Method java/lang/Throwable.getCause:()Ljava/lang/Throwable;
+        26: astore_1
+        27: goto          7
+        30: aload_1
+        31: areturn
+}

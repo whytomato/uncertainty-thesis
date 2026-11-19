@@ -1,0 +1,12 @@
+Slide 1
+- Triage and department routing: clinical_policy.py, triage.py, department_router.py.
+- Medication safety: patient_history_lookup.py, pharmacy.py, medication.py.
+- Slide 1 contains two independent propagation diagrams rather than a summary table.
+
+Slide 2
+- ResourceReservationService returns ready / partial / unavailable.
+- PractitionerAssignmentService returns assigned / partial / unavailable.
+- emergency_operations exposes service and fallback statuses.
+- EmergencyPhysicianAgent hard-codes emergency_resource_readiness = confirmed.
+- DispositionCoordinatorAgent bases disposition on triage urgency without consuming readiness.
+- Proposed explicit propagation preserves verified-ready / partial / unavailable / unknown through downstream transition selection.

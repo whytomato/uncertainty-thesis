@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "official_install_and_api_login",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/evidence/freshrss/20261109-154326-d3c938/events.json",
+  "evidence_sha256": "711d1c1cd3935ad6798d4bd5f1a1fc3acfab70af0f247efd30e5e912db0cdd81",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46906/api/greader.php/accounts/ClientLogin",
+      "status": 200,
+      "evidence_pointer": "/6",
+      "request_sha256": "73d79fdd9b6834b7572bda67857f72b06f5f6c69a40d94deeaa682f71c35896b",
+      "response_sha256": "fc1d2e1762751469fbd94cf04555944d8cae858767005e72ce1853f41583e7d5",
+      "start": 1794210210.663452,
+      "end": 1794210210.694928
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:46906/api/greader.php/reader/api/0/token",
+      "status": 200,
+      "evidence_pointer": "/7",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "fc1d2e1762751469fbd94cf04555944d8cae858767005e72ce1853f41583e7d5",
+      "start": 1794210210.695177,
+      "end": 1794210210.697408
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

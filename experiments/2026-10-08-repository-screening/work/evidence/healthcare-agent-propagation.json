@@ -1,0 +1,2122 @@
+{
+  "source": "/Users/whytomato/Desktop/healthcare",
+  "sha": "2f3a21e42641ed4e2a63f536cc0493cfa2ac1a83",
+  "original_files_sha256": {
+    "app/agents/emergency.py": "9fdd8a3821775578232cc803536c1a043a00fdcc00f764c81f6fedfeb634eddb",
+    "app/agents/base.py": "98aede41aae1ed454d5b9b6fce304b84f95f39f114bb2de62db3e5ef34f42908",
+    "app/agents/gp.py": "f2255d460fd59ba4f9a9ba49b8c87eccdb11c7c87bf9ea459a3970b8452fae99",
+    "app/agents/handoff_contracts.py": "648b96df3055edde9d0289ff1e235a927bd24fb7d66b688b8c44bb0806806bed",
+    "app/workflows/hospital.py": "1709d42b17d27c8757e0813ca69b0f9e6c02bcc76203c7a1e75b9a7e6deed3b3",
+    "app/tools/emergency_operations.py": "3e0550a81ed37dcc255af4f162926b0ac45cb982ba6407128f0fe7a3087682a9",
+    "app/llm_client.py": "0a905b2d8611ff66fe269b7c0461016478f2d5f7f9ed2deed475858fc22881e2"
+  },
+  "scope": "Original EmergencyPhysicianAgent.run and GeneralPractitionerAgent.run, original LlmClient over loopback HTTP, original timeline builder; synthetic service replies, fixed LLM response, isolated GP consultation. No real model, Kotlin backend, Kafka or whole hospital workflow.",
+  "observations": {
+    "503": {
+      "resource_tool_result": {
+        "tool": "resource_reservation",
+        "status": "unavailable",
+        "summary": "Resource service is unavailable; using local emergency readiness fallback.",
+        "payload": {
+          "taskId": "synthetic-task",
+          "patientId": "synthetic-patient",
+          "readinessStatus": "fallback_ready",
+          "reservedResources": [
+            "resuscitation_room",
+            "emergency_observation_bed",
+            "portable_monitor"
+          ],
+          "unavailableResources": [],
+          "criticalUnavailableResources": [],
+          "optionalUnavailableResources": [],
+          "constraintReasons": [],
+          "resourceDecisions": [
+            {
+              "resourceType": "resuscitation_room",
+              "category": "treatment_space",
+              "requiredLevel": "critical",
+              "allocationStatus": "reserved",
+              "availableBefore": 1,
+              "availableAfter": 0,
+              "totalUnits": 1,
+              "dependencyOf": null,
+              "reusable": false,
+              "releasePolicy": "occupied_until_release",
+              "reason": "Fallback reserved resuscitation_room; real resource-service state is unavailable."
+            },
+            {
+              "resourceType": "emergency_observation_bed",
+              "category": "bed",
+              "requiredLevel": "critical",
+              "allocationStatus": "reserved",
+              "availableBefore": 1,
+              "availableAfter": 0,
+              "totalUnits": 1,
+              "dependencyOf": null,
+              "reusable": false,
+              "releasePolicy": "occupied_until_release",
+              "reason": "Fallback reserved emergency_observation_bed; real resource-service state is unavailable."
+            },
+            {
+              "resourceType": "portable_monitor",
+              "category": "equipment",
+              "requiredLevel": "critical",
+              "allocationStatus": "reserved",
+              "availableBefore": 1,
+              "availableAfter": 0,
+              "totalUnits": 1,
+              "dependencyOf": null,
+              "reusable": false,
+              "releasePolicy": "occupied_until_release",
+              "reason": "Fallback reserved portable_monitor; real resource-service state is unavailable."
+            }
+          ],
+          "message": "HTTP Error 503: Service Unavailable"
+        }
+      },
+      "resource_http_attempts": 3,
+      "readiness_update_request": {
+        "taskId": "synthetic-task",
+        "emergencyEncounterId": "synthetic-encounter",
+        "resourceReadinessStatus": "fallback_ready",
+        "reservedResources": [
+          "resuscitation_room",
+          "emergency_observation_bed",
+          "portable_monitor"
+        ]
+      },
+      "agent_status": "ready",
+      "agent_confidence": 0.82,
+      "agent_decisions": {
+        "emergency_review_required": true,
+        "emergency_encounter_status": "opened",
+        "emergency_resource_readiness": "confirmed",
+        "ordering_agent": "emergency_physician_agent",
+        "ordered_exams": [
+          "CBC",
+          "CRP",
+          "oxygen saturation"
+        ],
+        "requested_exams": [
+          "CBC",
+          "CRP",
+          "oxygen saturation"
+        ],
+        "review_loop": "ordering_clinician_review_required",
+        "immediate_actions": [
+          "Check vital signs and oxygen saturation immediately.",
+          "Arrange same-day clinician reassessment for red-flag symptoms."
+        ]
+      },
+      "handoff_contracts": [
+        {
+          "source_agent": "emergency_physician_agent",
+          "target_agent": "general_practitioner_agent",
+          "reason": "emergency_physician selected general_practitioner_agent after decision emergency_resource_readiness_confirmed.",
+          "required_context": [
+            "source_agent_result",
+            "triage_result",
+            "case_text",
+            "patient_identity"
+          ],
+          "priority": "stat",
+          "expected_output": [
+            "summary",
+            "findings",
+            "recommendations",
+            "decisions",
+            "data",
+            "handoff_to",
+            "confidence"
+          ],
+          "blocking": true,
+          "depends_on_tools": [
+            "emergency_encounter",
+            "practitioner_assignment",
+            "resource_reservation",
+            "emergency_readiness_update",
+            "exam_scheduling"
+          ],
+          "depends_on_service_results": [
+            "emergency-encounter-service",
+            "practitioner-service",
+            "resource-service",
+            "scheduling-service"
+          ],
+          "human_review_required": true
+        },
+        {
+          "source_agent": "emergency_physician_agent",
+          "target_agent": "specialist_router_agent",
+          "reason": "emergency_physician selected specialist_router_agent after decision emergency_resource_readiness_confirmed.",
+          "required_context": [
+            "source_agent_result",
+            "general_practitioner_assessment",
+            "case_text"
+          ],
+          "priority": "stat",
+          "expected_output": [
+            "summary",
+            "findings",
+            "recommendations",
+            "decisions",
+            "data",
+            "handoff_to",
+            "confidence"
+          ],
+          "blocking": true,
+          "depends_on_tools": [
+            "emergency_encounter",
+            "practitioner_assignment",
+            "resource_reservation",
+            "emergency_readiness_update",
+            "exam_scheduling"
+          ],
+          "depends_on_service_results": [
+            "emergency-encounter-service",
+            "practitioner-service",
+            "resource-service",
+            "scheduling-service"
+          ],
+          "human_review_required": true
+        }
+      ],
+      "timeline": [
+        {
+          "event_type": "agent_completed",
+          "agent": "emergency_physician_agent",
+          "duration_ms": 0,
+          "event_index": 0
+        },
+        {
+          "event_type": "decision_made",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_resource_readiness_confirmed",
+          "decision_scope": "resource_readiness",
+          "reason": "emergency physician requested staff, resources, and stat exams before downstream review",
+          "payload": {
+            "readiness": "confirmed",
+            "ordering_agent": "emergency_physician_agent",
+            "ordered_exams": [
+              "CBC",
+              "CRP",
+              "oxygen saturation"
+            ],
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "tool_choices": [
+              {
+                "tool": "emergency_encounter",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service opened acute-care state."
+              },
+              {
+                "tool": "practitioner_assignment",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Practitioner service assigned emergency staff."
+              },
+              {
+                "tool": "resource_reservation",
+                "status": "unavailable",
+                "choice": "unavailable",
+                "reason": "Resource service is unavailable; using local emergency readiness fallback."
+              },
+              {
+                "tool": "emergency_readiness_update",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service recorded resource readiness."
+              },
+              {
+                "tool": "exam_scheduling",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Scheduling service created emergency exam schedule."
+              }
+            ],
+            "evidence": [
+              "current_encounter_context",
+              "role_decision_fields",
+              "role_findings",
+              "role_recommendations",
+              "selected_handoff_targets",
+              "agent_tool_results"
+            ]
+          },
+          "event_index": 1
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_encounter",
+          "decision_scope": "tool_use",
+          "reason": "Emergency encounter service opened acute-care state.",
+          "payload": {
+            "emergencyEncounterId": "synthetic-encounter",
+            "status": "ready",
+            "tool": "emergency_encounter",
+            "choice": "selected",
+            "selection_reason": "Emergency encounter service opened acute-care state.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Emergency encounter service opened acute-care state.",
+            "patientId": null
+          },
+          "event_index": 2
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "practitioner_assignment",
+          "decision_scope": "tool_use",
+          "reason": "Practitioner service assigned emergency staff.",
+          "payload": {
+            "assignmentStatus": "ready",
+            "assignedPractitioners": [],
+            "tool": "practitioner_assignment",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Practitioner service assigned emergency staff.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Practitioner service assigned emergency staff.",
+            "patientId": null
+          },
+          "event_index": 3
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "resource_reservation",
+          "decision_scope": "tool_use",
+          "reason": "Resource service is unavailable; using local emergency readiness fallback.",
+          "payload": {
+            "taskId": "synthetic-task",
+            "patientId": null,
+            "readinessStatus": "fallback_ready",
+            "reservedResources": [
+              "resuscitation_room",
+              "emergency_observation_bed",
+              "portable_monitor"
+            ],
+            "unavailableResources": [],
+            "criticalUnavailableResources": [],
+            "optionalUnavailableResources": [],
+            "constraintReasons": [],
+            "resourceDecisions": [
+              {
+                "resourceType": "resuscitation_room",
+                "category": "treatment_space",
+                "requiredLevel": "critical",
+                "allocationStatus": "reserved",
+                "availableBefore": 1,
+                "availableAfter": 0,
+                "totalUnits": 1,
+                "dependencyOf": null,
+                "reusable": false,
+                "releasePolicy": "occupied_until_release",
+                "reason": "Fallback reserved resuscitation_room; real resource-service state is unavailable."
+              },
+              {
+                "resourceType": "emergency_observation_bed",
+                "category": "bed",
+                "requiredLevel": "critical",
+                "allocationStatus": "reserved",
+                "availableBefore": 1,
+                "availableAfter": 0,
+                "totalUnits": 1,
+                "dependencyOf": null,
+                "reusable": false,
+                "releasePolicy": "occupied_until_release",
+                "reason": "Fallback reserved emergency_observation_bed; real resource-service state is unavailable."
+              },
+              {
+                "resourceType": "portable_monitor",
+                "category": "equipment",
+                "requiredLevel": "critical",
+                "allocationStatus": "reserved",
+                "availableBefore": 1,
+                "availableAfter": 0,
+                "totalUnits": 1,
+                "dependencyOf": null,
+                "reusable": false,
+                "releasePolicy": "occupied_until_release",
+                "reason": "Fallback reserved portable_monitor; real resource-service state is unavailable."
+              }
+            ],
+            "message": "HTTP Error 503: Service Unavailable",
+            "tool": "resource_reservation",
+            "status": "unavailable",
+            "choice": "unavailable",
+            "selection_reason": "Resource service is unavailable; using local emergency readiness fallback.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Resource service is unavailable; using local emergency readiness fallback."
+          },
+          "event_index": 4
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_readiness_update",
+          "decision_scope": "tool_use",
+          "reason": "Emergency encounter service recorded resource readiness.",
+          "payload": {
+            "taskId": "synthetic-task",
+            "emergencyEncounterId": "synthetic-encounter",
+            "resourceReadinessStatus": "fallback_ready",
+            "reservedResources": [
+              "resuscitation_room",
+              "emergency_observation_bed",
+              "portable_monitor"
+            ],
+            "status": "ready",
+            "tool": "emergency_readiness_update",
+            "choice": "selected",
+            "selection_reason": "Emergency encounter service recorded resource readiness.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Emergency encounter service recorded resource readiness.",
+            "patientId": null
+          },
+          "event_index": 5
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "exam_scheduling",
+          "decision_scope": "tool_use",
+          "reason": "Scheduling service created emergency exam schedule.",
+          "payload": {
+            "scheduleStatus": "ready",
+            "scheduledExams": [
+              "CBC",
+              "CRP",
+              "oxygen saturation"
+            ],
+            "tool": "exam_scheduling",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Scheduling service created emergency exam schedule.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Scheduling service created emergency exam schedule.",
+            "patientId": null
+          },
+          "event_index": 6
+        },
+        {
+          "event_type": "handoff_created",
+          "agent": "emergency_physician_agent",
+          "target_agents": [
+            "general_practitioner_agent",
+            "specialist_router_agent"
+          ],
+          "reason": "emergency_physician selected downstream handoff target(s): general_practitioner_agent, specialist_router_agent.",
+          "payload": {
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "tool_choices": [
+              {
+                "tool": "emergency_encounter",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service opened acute-care state."
+              },
+              {
+                "tool": "practitioner_assignment",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Practitioner service assigned emergency staff."
+              },
+              {
+                "tool": "resource_reservation",
+                "status": "unavailable",
+                "choice": "unavailable",
+                "reason": "Resource service is unavailable; using local emergency readiness fallback."
+              },
+              {
+                "tool": "emergency_readiness_update",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service recorded resource readiness."
+              },
+              {
+                "tool": "exam_scheduling",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Scheduling service created emergency exam schedule."
+              }
+            ],
+            "evidence": [
+              "current_encounter_context",
+              "role_decision_fields",
+              "role_findings",
+              "role_recommendations",
+              "selected_handoff_targets",
+              "agent_tool_results"
+            ],
+            "agent_capability": {
+              "agent": "emergency_physician_agent",
+              "role": "emergency_physician",
+              "allowed_tools": [
+                "emergency_encounter",
+                "practitioner_assignment",
+                "resource_reservation",
+                "emergency_readiness_update",
+                "exam_scheduling"
+              ],
+              "input_dependencies": [
+                "triage_result",
+                "selected_specialties",
+                "task_metadata"
+              ],
+              "output_schema": [
+                "summary",
+                "findings",
+                "recommendations",
+                "decisions",
+                "data",
+                "handoff_to",
+                "confidence",
+                "tool_results",
+                "ordered_exams",
+                "resource_readiness"
+              ],
+              "allowed_handoff_targets": [
+                "general_practitioner_agent",
+                "specialist_router_agent",
+                "pharmacy_safety_agent"
+              ],
+              "parallel_eligible": false,
+              "human_review_required": true
+            },
+            "handoff_contracts": [
+              {
+                "source_agent": "emergency_physician_agent",
+                "target_agent": "general_practitioner_agent",
+                "reason": "emergency_physician selected general_practitioner_agent after decision emergency_resource_readiness_confirmed.",
+                "required_context": [
+                  "source_agent_result",
+                  "triage_result",
+                  "case_text",
+                  "patient_identity"
+                ],
+                "priority": "stat",
+                "expected_output": [
+                  "summary",
+                  "findings",
+                  "recommendations",
+                  "decisions",
+                  "data",
+                  "handoff_to",
+                  "confidence"
+                ],
+                "blocking": true,
+                "depends_on_tools": [
+                  "emergency_encounter",
+                  "practitioner_assignment",
+                  "resource_reservation",
+                  "emergency_readiness_update",
+                  "exam_scheduling"
+                ],
+                "depends_on_service_results": [
+                  "emergency-encounter-service",
+                  "practitioner-service",
+                  "resource-service",
+                  "scheduling-service"
+                ],
+                "human_review_required": true
+              },
+              {
+                "source_agent": "emergency_physician_agent",
+                "target_agent": "specialist_router_agent",
+                "reason": "emergency_physician selected specialist_router_agent after decision emergency_resource_readiness_confirmed.",
+                "required_context": [
+                  "source_agent_result",
+                  "general_practitioner_assessment",
+                  "case_text"
+                ],
+                "priority": "stat",
+                "expected_output": [
+                  "summary",
+                  "findings",
+                  "recommendations",
+                  "decisions",
+                  "data",
+                  "handoff_to",
+                  "confidence"
+                ],
+                "blocking": true,
+                "depends_on_tools": [
+                  "emergency_encounter",
+                  "practitioner_assignment",
+                  "resource_reservation",
+                  "emergency_readiness_update",
+                  "exam_scheduling"
+                ],
+                "depends_on_service_results": [
+                  "emergency-encounter-service",
+                  "practitioner-service",
+                  "resource-service",
+                  "scheduling-service"
+                ],
+                "human_review_required": true
+              }
+            ]
+          },
+          "event_index": 7
+        }
+      ],
+      "gp_http_request": {
+        "model": "fixture-no-model",
+        "messages": [
+          {
+            "role": "system",
+            "content": "ROLE: general_practitioner\nYou are a role agent in an Agent Hospital-lite demo. Produce concise clinical decision-support content for doctors. Do not claim a final diagnosis or prescribe treatment. Return only JSON with this schema: {\"summary\": string, \"findings\": string[], \"recommendations\": string[], \"handoff_reason\": string, \"confidence\": number}."
+          },
+          {
+            "role": "user",
+            "content": "Task: Produce the GP initial assessment and whether specialist consultation is needed.\nLanguage: zh-CN\nCase text: Synthetic workflow test\nPrior workflow context: triage_nurse_agent: Synthetic high urgency; decisions={'red_flags': [], 'urgency_level': 'high'}\nemergency_physician_agent: Emergency physician review prioritized immediate safety actions.; decisions={'emergency_review_required': True, 'emergency_encounter_status': 'opened', 'emergency_resource_readiness': 'confirmed', 'ordering_agent': 'emergency_physician_agent', 'ordered_exams': ['CBC', 'CRP', 'oxygen saturation'], 'requested_exams': ['CBC', 'CRP', 'oxygen saturation'], 'review_loop': 'ordering_clinician_review_required', 'immediate_actions': ['Check vital signs and oxygen saturation immediately.', 'Arrange same-day clinician reassessment for red-flag symptoms.']}"
+          }
+        ],
+        "temperature": 0.2
+      },
+      "gp_llm_status": "ready"
+    },
+    "empty": {
+      "resource_tool_result": {
+        "tool": "resource_reservation",
+        "status": "ready",
+        "summary": "Resource service reserved emergency room readiness.",
+        "payload": {}
+      },
+      "resource_http_attempts": 1,
+      "readiness_update_request": {
+        "taskId": "synthetic-task",
+        "emergencyEncounterId": "synthetic-encounter",
+        "resourceReadinessStatus": "ready",
+        "reservedResources": []
+      },
+      "agent_status": "ready",
+      "agent_confidence": 0.82,
+      "agent_decisions": {
+        "emergency_review_required": true,
+        "emergency_encounter_status": "opened",
+        "emergency_resource_readiness": "confirmed",
+        "ordering_agent": "emergency_physician_agent",
+        "ordered_exams": [
+          "CBC",
+          "CRP",
+          "oxygen saturation"
+        ],
+        "requested_exams": [
+          "CBC",
+          "CRP",
+          "oxygen saturation"
+        ],
+        "review_loop": "ordering_clinician_review_required",
+        "immediate_actions": [
+          "Check vital signs and oxygen saturation immediately.",
+          "Arrange same-day clinician reassessment for red-flag symptoms."
+        ]
+      },
+      "handoff_contracts": [
+        {
+          "source_agent": "emergency_physician_agent",
+          "target_agent": "general_practitioner_agent",
+          "reason": "emergency_physician selected general_practitioner_agent after decision emergency_resource_readiness_confirmed.",
+          "required_context": [
+            "source_agent_result",
+            "triage_result",
+            "case_text",
+            "patient_identity"
+          ],
+          "priority": "stat",
+          "expected_output": [
+            "summary",
+            "findings",
+            "recommendations",
+            "decisions",
+            "data",
+            "handoff_to",
+            "confidence"
+          ],
+          "blocking": true,
+          "depends_on_tools": [
+            "emergency_encounter",
+            "practitioner_assignment",
+            "resource_reservation",
+            "emergency_readiness_update",
+            "exam_scheduling"
+          ],
+          "depends_on_service_results": [
+            "emergency-encounter-service",
+            "practitioner-service",
+            "resource-service",
+            "scheduling-service"
+          ],
+          "human_review_required": true
+        },
+        {
+          "source_agent": "emergency_physician_agent",
+          "target_agent": "specialist_router_agent",
+          "reason": "emergency_physician selected specialist_router_agent after decision emergency_resource_readiness_confirmed.",
+          "required_context": [
+            "source_agent_result",
+            "general_practitioner_assessment",
+            "case_text"
+          ],
+          "priority": "stat",
+          "expected_output": [
+            "summary",
+            "findings",
+            "recommendations",
+            "decisions",
+            "data",
+            "handoff_to",
+            "confidence"
+          ],
+          "blocking": true,
+          "depends_on_tools": [
+            "emergency_encounter",
+            "practitioner_assignment",
+            "resource_reservation",
+            "emergency_readiness_update",
+            "exam_scheduling"
+          ],
+          "depends_on_service_results": [
+            "emergency-encounter-service",
+            "practitioner-service",
+            "resource-service",
+            "scheduling-service"
+          ],
+          "human_review_required": true
+        }
+      ],
+      "timeline": [
+        {
+          "event_type": "agent_completed",
+          "agent": "emergency_physician_agent",
+          "duration_ms": 0,
+          "event_index": 0
+        },
+        {
+          "event_type": "decision_made",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_resource_readiness_confirmed",
+          "decision_scope": "resource_readiness",
+          "reason": "emergency physician requested staff, resources, and stat exams before downstream review",
+          "payload": {
+            "readiness": "confirmed",
+            "ordering_agent": "emergency_physician_agent",
+            "ordered_exams": [
+              "CBC",
+              "CRP",
+              "oxygen saturation"
+            ],
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "tool_choices": [
+              {
+                "tool": "emergency_encounter",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service opened acute-care state."
+              },
+              {
+                "tool": "practitioner_assignment",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Practitioner service assigned emergency staff."
+              },
+              {
+                "tool": "resource_reservation",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Resource service reserved emergency room readiness."
+              },
+              {
+                "tool": "emergency_readiness_update",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service recorded resource readiness."
+              },
+              {
+                "tool": "exam_scheduling",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Scheduling service created emergency exam schedule."
+              }
+            ],
+            "evidence": [
+              "current_encounter_context",
+              "role_decision_fields",
+              "role_findings",
+              "role_recommendations",
+              "selected_handoff_targets",
+              "agent_tool_results"
+            ]
+          },
+          "event_index": 1
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_encounter",
+          "decision_scope": "tool_use",
+          "reason": "Emergency encounter service opened acute-care state.",
+          "payload": {
+            "emergencyEncounterId": "synthetic-encounter",
+            "status": "ready",
+            "tool": "emergency_encounter",
+            "choice": "selected",
+            "selection_reason": "Emergency encounter service opened acute-care state.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Emergency encounter service opened acute-care state.",
+            "patientId": null
+          },
+          "event_index": 2
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "practitioner_assignment",
+          "decision_scope": "tool_use",
+          "reason": "Practitioner service assigned emergency staff.",
+          "payload": {
+            "assignmentStatus": "ready",
+            "assignedPractitioners": [],
+            "tool": "practitioner_assignment",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Practitioner service assigned emergency staff.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Practitioner service assigned emergency staff.",
+            "patientId": null
+          },
+          "event_index": 3
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "resource_reservation",
+          "decision_scope": "tool_use",
+          "reason": "Resource service reserved emergency room readiness.",
+          "payload": {
+            "tool": "resource_reservation",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Resource service reserved emergency room readiness.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Resource service reserved emergency room readiness.",
+            "patientId": null
+          },
+          "event_index": 4
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_readiness_update",
+          "decision_scope": "tool_use",
+          "reason": "Emergency encounter service recorded resource readiness.",
+          "payload": {
+            "taskId": "synthetic-task",
+            "emergencyEncounterId": "synthetic-encounter",
+            "resourceReadinessStatus": "ready",
+            "reservedResources": [],
+            "status": "ready",
+            "tool": "emergency_readiness_update",
+            "choice": "selected",
+            "selection_reason": "Emergency encounter service recorded resource readiness.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Emergency encounter service recorded resource readiness.",
+            "patientId": null
+          },
+          "event_index": 5
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "exam_scheduling",
+          "decision_scope": "tool_use",
+          "reason": "Scheduling service created emergency exam schedule.",
+          "payload": {
+            "scheduleStatus": "ready",
+            "scheduledExams": [
+              "CBC",
+              "CRP",
+              "oxygen saturation"
+            ],
+            "tool": "exam_scheduling",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Scheduling service created emergency exam schedule.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Scheduling service created emergency exam schedule.",
+            "patientId": null
+          },
+          "event_index": 6
+        },
+        {
+          "event_type": "handoff_created",
+          "agent": "emergency_physician_agent",
+          "target_agents": [
+            "general_practitioner_agent",
+            "specialist_router_agent"
+          ],
+          "reason": "emergency_physician selected downstream handoff target(s): general_practitioner_agent, specialist_router_agent.",
+          "payload": {
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "tool_choices": [
+              {
+                "tool": "emergency_encounter",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service opened acute-care state."
+              },
+              {
+                "tool": "practitioner_assignment",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Practitioner service assigned emergency staff."
+              },
+              {
+                "tool": "resource_reservation",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Resource service reserved emergency room readiness."
+              },
+              {
+                "tool": "emergency_readiness_update",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service recorded resource readiness."
+              },
+              {
+                "tool": "exam_scheduling",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Scheduling service created emergency exam schedule."
+              }
+            ],
+            "evidence": [
+              "current_encounter_context",
+              "role_decision_fields",
+              "role_findings",
+              "role_recommendations",
+              "selected_handoff_targets",
+              "agent_tool_results"
+            ],
+            "agent_capability": {
+              "agent": "emergency_physician_agent",
+              "role": "emergency_physician",
+              "allowed_tools": [
+                "emergency_encounter",
+                "practitioner_assignment",
+                "resource_reservation",
+                "emergency_readiness_update",
+                "exam_scheduling"
+              ],
+              "input_dependencies": [
+                "triage_result",
+                "selected_specialties",
+                "task_metadata"
+              ],
+              "output_schema": [
+                "summary",
+                "findings",
+                "recommendations",
+                "decisions",
+                "data",
+                "handoff_to",
+                "confidence",
+                "tool_results",
+                "ordered_exams",
+                "resource_readiness"
+              ],
+              "allowed_handoff_targets": [
+                "general_practitioner_agent",
+                "specialist_router_agent",
+                "pharmacy_safety_agent"
+              ],
+              "parallel_eligible": false,
+              "human_review_required": true
+            },
+            "handoff_contracts": [
+              {
+                "source_agent": "emergency_physician_agent",
+                "target_agent": "general_practitioner_agent",
+                "reason": "emergency_physician selected general_practitioner_agent after decision emergency_resource_readiness_confirmed.",
+                "required_context": [
+                  "source_agent_result",
+                  "triage_result",
+                  "case_text",
+                  "patient_identity"
+                ],
+                "priority": "stat",
+                "expected_output": [
+                  "summary",
+                  "findings",
+                  "recommendations",
+                  "decisions",
+                  "data",
+                  "handoff_to",
+                  "confidence"
+                ],
+                "blocking": true,
+                "depends_on_tools": [
+                  "emergency_encounter",
+                  "practitioner_assignment",
+                  "resource_reservation",
+                  "emergency_readiness_update",
+                  "exam_scheduling"
+                ],
+                "depends_on_service_results": [
+                  "emergency-encounter-service",
+                  "practitioner-service",
+                  "resource-service",
+                  "scheduling-service"
+                ],
+                "human_review_required": true
+              },
+              {
+                "source_agent": "emergency_physician_agent",
+                "target_agent": "specialist_router_agent",
+                "reason": "emergency_physician selected specialist_router_agent after decision emergency_resource_readiness_confirmed.",
+                "required_context": [
+                  "source_agent_result",
+                  "general_practitioner_assessment",
+                  "case_text"
+                ],
+                "priority": "stat",
+                "expected_output": [
+                  "summary",
+                  "findings",
+                  "recommendations",
+                  "decisions",
+                  "data",
+                  "handoff_to",
+                  "confidence"
+                ],
+                "blocking": true,
+                "depends_on_tools": [
+                  "emergency_encounter",
+                  "practitioner_assignment",
+                  "resource_reservation",
+                  "emergency_readiness_update",
+                  "exam_scheduling"
+                ],
+                "depends_on_service_results": [
+                  "emergency-encounter-service",
+                  "practitioner-service",
+                  "resource-service",
+                  "scheduling-service"
+                ],
+                "human_review_required": true
+              }
+            ]
+          },
+          "event_index": 7
+        }
+      ],
+      "gp_http_request": {
+        "model": "fixture-no-model",
+        "messages": [
+          {
+            "role": "system",
+            "content": "ROLE: general_practitioner\nYou are a role agent in an Agent Hospital-lite demo. Produce concise clinical decision-support content for doctors. Do not claim a final diagnosis or prescribe treatment. Return only JSON with this schema: {\"summary\": string, \"findings\": string[], \"recommendations\": string[], \"handoff_reason\": string, \"confidence\": number}."
+          },
+          {
+            "role": "user",
+            "content": "Task: Produce the GP initial assessment and whether specialist consultation is needed.\nLanguage: zh-CN\nCase text: Synthetic workflow test\nPrior workflow context: triage_nurse_agent: Synthetic high urgency; decisions={'red_flags': [], 'urgency_level': 'high'}\nemergency_physician_agent: Emergency physician review prioritized immediate safety actions.; decisions={'emergency_review_required': True, 'emergency_encounter_status': 'opened', 'emergency_resource_readiness': 'confirmed', 'ordering_agent': 'emergency_physician_agent', 'ordered_exams': ['CBC', 'CRP', 'oxygen saturation'], 'requested_exams': ['CBC', 'CRP', 'oxygen saturation'], 'review_loop': 'ordering_clinician_review_required', 'immediate_actions': ['Check vital signs and oxygen saturation immediately.', 'Arrange same-day clinician reassessment for red-flag symptoms.']}"
+          }
+        ],
+        "temperature": 0.2
+      },
+      "gp_llm_status": "ready"
+    },
+    "ready": {
+      "resource_tool_result": {
+        "tool": "resource_reservation",
+        "status": "ready",
+        "summary": "Resource service reserved emergency room readiness.",
+        "payload": {
+          "readinessStatus": "ready",
+          "reservedResources": [
+            "resuscitation_room",
+            "emergency_observation_bed",
+            "portable_monitor"
+          ]
+        }
+      },
+      "resource_http_attempts": 1,
+      "readiness_update_request": {
+        "taskId": "synthetic-task",
+        "emergencyEncounterId": "synthetic-encounter",
+        "resourceReadinessStatus": "ready",
+        "reservedResources": [
+          "resuscitation_room",
+          "emergency_observation_bed",
+          "portable_monitor"
+        ]
+      },
+      "agent_status": "ready",
+      "agent_confidence": 0.82,
+      "agent_decisions": {
+        "emergency_review_required": true,
+        "emergency_encounter_status": "opened",
+        "emergency_resource_readiness": "confirmed",
+        "ordering_agent": "emergency_physician_agent",
+        "ordered_exams": [
+          "CBC",
+          "CRP",
+          "oxygen saturation"
+        ],
+        "requested_exams": [
+          "CBC",
+          "CRP",
+          "oxygen saturation"
+        ],
+        "review_loop": "ordering_clinician_review_required",
+        "immediate_actions": [
+          "Check vital signs and oxygen saturation immediately.",
+          "Arrange same-day clinician reassessment for red-flag symptoms."
+        ]
+      },
+      "handoff_contracts": [
+        {
+          "source_agent": "emergency_physician_agent",
+          "target_agent": "general_practitioner_agent",
+          "reason": "emergency_physician selected general_practitioner_agent after decision emergency_resource_readiness_confirmed.",
+          "required_context": [
+            "source_agent_result",
+            "triage_result",
+            "case_text",
+            "patient_identity"
+          ],
+          "priority": "stat",
+          "expected_output": [
+            "summary",
+            "findings",
+            "recommendations",
+            "decisions",
+            "data",
+            "handoff_to",
+            "confidence"
+          ],
+          "blocking": true,
+          "depends_on_tools": [
+            "emergency_encounter",
+            "practitioner_assignment",
+            "resource_reservation",
+            "emergency_readiness_update",
+            "exam_scheduling"
+          ],
+          "depends_on_service_results": [
+            "emergency-encounter-service",
+            "practitioner-service",
+            "resource-service",
+            "scheduling-service"
+          ],
+          "human_review_required": true
+        },
+        {
+          "source_agent": "emergency_physician_agent",
+          "target_agent": "specialist_router_agent",
+          "reason": "emergency_physician selected specialist_router_agent after decision emergency_resource_readiness_confirmed.",
+          "required_context": [
+            "source_agent_result",
+            "general_practitioner_assessment",
+            "case_text"
+          ],
+          "priority": "stat",
+          "expected_output": [
+            "summary",
+            "findings",
+            "recommendations",
+            "decisions",
+            "data",
+            "handoff_to",
+            "confidence"
+          ],
+          "blocking": true,
+          "depends_on_tools": [
+            "emergency_encounter",
+            "practitioner_assignment",
+            "resource_reservation",
+            "emergency_readiness_update",
+            "exam_scheduling"
+          ],
+          "depends_on_service_results": [
+            "emergency-encounter-service",
+            "practitioner-service",
+            "resource-service",
+            "scheduling-service"
+          ],
+          "human_review_required": true
+        }
+      ],
+      "timeline": [
+        {
+          "event_type": "agent_completed",
+          "agent": "emergency_physician_agent",
+          "duration_ms": 0,
+          "event_index": 0
+        },
+        {
+          "event_type": "decision_made",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_resource_readiness_confirmed",
+          "decision_scope": "resource_readiness",
+          "reason": "emergency physician requested staff, resources, and stat exams before downstream review",
+          "payload": {
+            "readiness": "confirmed",
+            "ordering_agent": "emergency_physician_agent",
+            "ordered_exams": [
+              "CBC",
+              "CRP",
+              "oxygen saturation"
+            ],
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "tool_choices": [
+              {
+                "tool": "emergency_encounter",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service opened acute-care state."
+              },
+              {
+                "tool": "practitioner_assignment",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Practitioner service assigned emergency staff."
+              },
+              {
+                "tool": "resource_reservation",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Resource service reserved emergency room readiness."
+              },
+              {
+                "tool": "emergency_readiness_update",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service recorded resource readiness."
+              },
+              {
+                "tool": "exam_scheduling",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Scheduling service created emergency exam schedule."
+              }
+            ],
+            "evidence": [
+              "current_encounter_context",
+              "role_decision_fields",
+              "role_findings",
+              "role_recommendations",
+              "selected_handoff_targets",
+              "agent_tool_results"
+            ]
+          },
+          "event_index": 1
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_encounter",
+          "decision_scope": "tool_use",
+          "reason": "Emergency encounter service opened acute-care state.",
+          "payload": {
+            "emergencyEncounterId": "synthetic-encounter",
+            "status": "ready",
+            "tool": "emergency_encounter",
+            "choice": "selected",
+            "selection_reason": "Emergency encounter service opened acute-care state.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Emergency encounter service opened acute-care state.",
+            "patientId": null
+          },
+          "event_index": 2
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "practitioner_assignment",
+          "decision_scope": "tool_use",
+          "reason": "Practitioner service assigned emergency staff.",
+          "payload": {
+            "assignmentStatus": "ready",
+            "assignedPractitioners": [],
+            "tool": "practitioner_assignment",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Practitioner service assigned emergency staff.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Practitioner service assigned emergency staff.",
+            "patientId": null
+          },
+          "event_index": 3
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "resource_reservation",
+          "decision_scope": "tool_use",
+          "reason": "Resource service reserved emergency room readiness.",
+          "payload": {
+            "readinessStatus": "ready",
+            "reservedResources": [
+              "resuscitation_room",
+              "emergency_observation_bed",
+              "portable_monitor"
+            ],
+            "tool": "resource_reservation",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Resource service reserved emergency room readiness.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Resource service reserved emergency room readiness.",
+            "patientId": null
+          },
+          "event_index": 4
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_readiness_update",
+          "decision_scope": "tool_use",
+          "reason": "Emergency encounter service recorded resource readiness.",
+          "payload": {
+            "taskId": "synthetic-task",
+            "emergencyEncounterId": "synthetic-encounter",
+            "resourceReadinessStatus": "ready",
+            "reservedResources": [
+              "resuscitation_room",
+              "emergency_observation_bed",
+              "portable_monitor"
+            ],
+            "status": "ready",
+            "tool": "emergency_readiness_update",
+            "choice": "selected",
+            "selection_reason": "Emergency encounter service recorded resource readiness.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Emergency encounter service recorded resource readiness.",
+            "patientId": null
+          },
+          "event_index": 5
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "exam_scheduling",
+          "decision_scope": "tool_use",
+          "reason": "Scheduling service created emergency exam schedule.",
+          "payload": {
+            "scheduleStatus": "ready",
+            "scheduledExams": [
+              "CBC",
+              "CRP",
+              "oxygen saturation"
+            ],
+            "tool": "exam_scheduling",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Scheduling service created emergency exam schedule.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Scheduling service created emergency exam schedule.",
+            "patientId": null
+          },
+          "event_index": 6
+        },
+        {
+          "event_type": "handoff_created",
+          "agent": "emergency_physician_agent",
+          "target_agents": [
+            "general_practitioner_agent",
+            "specialist_router_agent"
+          ],
+          "reason": "emergency_physician selected downstream handoff target(s): general_practitioner_agent, specialist_router_agent.",
+          "payload": {
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "tool_choices": [
+              {
+                "tool": "emergency_encounter",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service opened acute-care state."
+              },
+              {
+                "tool": "practitioner_assignment",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Practitioner service assigned emergency staff."
+              },
+              {
+                "tool": "resource_reservation",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Resource service reserved emergency room readiness."
+              },
+              {
+                "tool": "emergency_readiness_update",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service recorded resource readiness."
+              },
+              {
+                "tool": "exam_scheduling",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Scheduling service created emergency exam schedule."
+              }
+            ],
+            "evidence": [
+              "current_encounter_context",
+              "role_decision_fields",
+              "role_findings",
+              "role_recommendations",
+              "selected_handoff_targets",
+              "agent_tool_results"
+            ],
+            "agent_capability": {
+              "agent": "emergency_physician_agent",
+              "role": "emergency_physician",
+              "allowed_tools": [
+                "emergency_encounter",
+                "practitioner_assignment",
+                "resource_reservation",
+                "emergency_readiness_update",
+                "exam_scheduling"
+              ],
+              "input_dependencies": [
+                "triage_result",
+                "selected_specialties",
+                "task_metadata"
+              ],
+              "output_schema": [
+                "summary",
+                "findings",
+                "recommendations",
+                "decisions",
+                "data",
+                "handoff_to",
+                "confidence",
+                "tool_results",
+                "ordered_exams",
+                "resource_readiness"
+              ],
+              "allowed_handoff_targets": [
+                "general_practitioner_agent",
+                "specialist_router_agent",
+                "pharmacy_safety_agent"
+              ],
+              "parallel_eligible": false,
+              "human_review_required": true
+            },
+            "handoff_contracts": [
+              {
+                "source_agent": "emergency_physician_agent",
+                "target_agent": "general_practitioner_agent",
+                "reason": "emergency_physician selected general_practitioner_agent after decision emergency_resource_readiness_confirmed.",
+                "required_context": [
+                  "source_agent_result",
+                  "triage_result",
+                  "case_text",
+                  "patient_identity"
+                ],
+                "priority": "stat",
+                "expected_output": [
+                  "summary",
+                  "findings",
+                  "recommendations",
+                  "decisions",
+                  "data",
+                  "handoff_to",
+                  "confidence"
+                ],
+                "blocking": true,
+                "depends_on_tools": [
+                  "emergency_encounter",
+                  "practitioner_assignment",
+                  "resource_reservation",
+                  "emergency_readiness_update",
+                  "exam_scheduling"
+                ],
+                "depends_on_service_results": [
+                  "emergency-encounter-service",
+                  "practitioner-service",
+                  "resource-service",
+                  "scheduling-service"
+                ],
+                "human_review_required": true
+              },
+              {
+                "source_agent": "emergency_physician_agent",
+                "target_agent": "specialist_router_agent",
+                "reason": "emergency_physician selected specialist_router_agent after decision emergency_resource_readiness_confirmed.",
+                "required_context": [
+                  "source_agent_result",
+                  "general_practitioner_assessment",
+                  "case_text"
+                ],
+                "priority": "stat",
+                "expected_output": [
+                  "summary",
+                  "findings",
+                  "recommendations",
+                  "decisions",
+                  "data",
+                  "handoff_to",
+                  "confidence"
+                ],
+                "blocking": true,
+                "depends_on_tools": [
+                  "emergency_encounter",
+                  "practitioner_assignment",
+                  "resource_reservation",
+                  "emergency_readiness_update",
+                  "exam_scheduling"
+                ],
+                "depends_on_service_results": [
+                  "emergency-encounter-service",
+                  "practitioner-service",
+                  "resource-service",
+                  "scheduling-service"
+                ],
+                "human_review_required": true
+              }
+            ]
+          },
+          "event_index": 7
+        }
+      ],
+      "gp_http_request": {
+        "model": "fixture-no-model",
+        "messages": [
+          {
+            "role": "system",
+            "content": "ROLE: general_practitioner\nYou are a role agent in an Agent Hospital-lite demo. Produce concise clinical decision-support content for doctors. Do not claim a final diagnosis or prescribe treatment. Return only JSON with this schema: {\"summary\": string, \"findings\": string[], \"recommendations\": string[], \"handoff_reason\": string, \"confidence\": number}."
+          },
+          {
+            "role": "user",
+            "content": "Task: Produce the GP initial assessment and whether specialist consultation is needed.\nLanguage: zh-CN\nCase text: Synthetic workflow test\nPrior workflow context: triage_nurse_agent: Synthetic high urgency; decisions={'red_flags': [], 'urgency_level': 'high'}\nemergency_physician_agent: Emergency physician review prioritized immediate safety actions.; decisions={'emergency_review_required': True, 'emergency_encounter_status': 'opened', 'emergency_resource_readiness': 'confirmed', 'ordering_agent': 'emergency_physician_agent', 'ordered_exams': ['CBC', 'CRP', 'oxygen saturation'], 'requested_exams': ['CBC', 'CRP', 'oxygen saturation'], 'review_loop': 'ordering_clinician_review_required', 'immediate_actions': ['Check vital signs and oxygen saturation immediately.', 'Arrange same-day clinician reassessment for red-flag symptoms.']}"
+          }
+        ],
+        "temperature": 0.2
+      },
+      "gp_llm_status": "ready"
+    },
+    "unavailable": {
+      "resource_tool_result": {
+        "tool": "resource_reservation",
+        "status": "ready",
+        "summary": "Resource service reserved emergency room readiness.",
+        "payload": {
+          "readinessStatus": "unavailable",
+          "reservedResources": [],
+          "unavailableResources": [
+            "resuscitation_room",
+            "emergency_observation_bed",
+            "portable_monitor"
+          ],
+          "criticalUnavailableResources": [
+            "resuscitation_room",
+            "emergency_observation_bed",
+            "portable_monitor"
+          ]
+        }
+      },
+      "resource_http_attempts": 1,
+      "readiness_update_request": {
+        "taskId": "synthetic-task",
+        "emergencyEncounterId": "synthetic-encounter",
+        "resourceReadinessStatus": "unavailable",
+        "reservedResources": []
+      },
+      "agent_status": "ready",
+      "agent_confidence": 0.82,
+      "agent_decisions": {
+        "emergency_review_required": true,
+        "emergency_encounter_status": "opened",
+        "emergency_resource_readiness": "confirmed",
+        "ordering_agent": "emergency_physician_agent",
+        "ordered_exams": [
+          "CBC",
+          "CRP",
+          "oxygen saturation"
+        ],
+        "requested_exams": [
+          "CBC",
+          "CRP",
+          "oxygen saturation"
+        ],
+        "review_loop": "ordering_clinician_review_required",
+        "immediate_actions": [
+          "Check vital signs and oxygen saturation immediately.",
+          "Arrange same-day clinician reassessment for red-flag symptoms."
+        ]
+      },
+      "handoff_contracts": [
+        {
+          "source_agent": "emergency_physician_agent",
+          "target_agent": "general_practitioner_agent",
+          "reason": "emergency_physician selected general_practitioner_agent after decision emergency_resource_readiness_confirmed.",
+          "required_context": [
+            "source_agent_result",
+            "triage_result",
+            "case_text",
+            "patient_identity"
+          ],
+          "priority": "stat",
+          "expected_output": [
+            "summary",
+            "findings",
+            "recommendations",
+            "decisions",
+            "data",
+            "handoff_to",
+            "confidence"
+          ],
+          "blocking": true,
+          "depends_on_tools": [
+            "emergency_encounter",
+            "practitioner_assignment",
+            "resource_reservation",
+            "emergency_readiness_update",
+            "exam_scheduling"
+          ],
+          "depends_on_service_results": [
+            "emergency-encounter-service",
+            "practitioner-service",
+            "resource-service",
+            "scheduling-service"
+          ],
+          "human_review_required": true
+        },
+        {
+          "source_agent": "emergency_physician_agent",
+          "target_agent": "specialist_router_agent",
+          "reason": "emergency_physician selected specialist_router_agent after decision emergency_resource_readiness_confirmed.",
+          "required_context": [
+            "source_agent_result",
+            "general_practitioner_assessment",
+            "case_text"
+          ],
+          "priority": "stat",
+          "expected_output": [
+            "summary",
+            "findings",
+            "recommendations",
+            "decisions",
+            "data",
+            "handoff_to",
+            "confidence"
+          ],
+          "blocking": true,
+          "depends_on_tools": [
+            "emergency_encounter",
+            "practitioner_assignment",
+            "resource_reservation",
+            "emergency_readiness_update",
+            "exam_scheduling"
+          ],
+          "depends_on_service_results": [
+            "emergency-encounter-service",
+            "practitioner-service",
+            "resource-service",
+            "scheduling-service"
+          ],
+          "human_review_required": true
+        }
+      ],
+      "timeline": [
+        {
+          "event_type": "agent_completed",
+          "agent": "emergency_physician_agent",
+          "duration_ms": 0,
+          "event_index": 0
+        },
+        {
+          "event_type": "decision_made",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_resource_readiness_confirmed",
+          "decision_scope": "resource_readiness",
+          "reason": "emergency physician requested staff, resources, and stat exams before downstream review",
+          "payload": {
+            "readiness": "confirmed",
+            "ordering_agent": "emergency_physician_agent",
+            "ordered_exams": [
+              "CBC",
+              "CRP",
+              "oxygen saturation"
+            ],
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "tool_choices": [
+              {
+                "tool": "emergency_encounter",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service opened acute-care state."
+              },
+              {
+                "tool": "practitioner_assignment",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Practitioner service assigned emergency staff."
+              },
+              {
+                "tool": "resource_reservation",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Resource service reserved emergency room readiness."
+              },
+              {
+                "tool": "emergency_readiness_update",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service recorded resource readiness."
+              },
+              {
+                "tool": "exam_scheduling",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Scheduling service created emergency exam schedule."
+              }
+            ],
+            "evidence": [
+              "current_encounter_context",
+              "role_decision_fields",
+              "role_findings",
+              "role_recommendations",
+              "selected_handoff_targets",
+              "agent_tool_results"
+            ]
+          },
+          "event_index": 1
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_encounter",
+          "decision_scope": "tool_use",
+          "reason": "Emergency encounter service opened acute-care state.",
+          "payload": {
+            "emergencyEncounterId": "synthetic-encounter",
+            "status": "ready",
+            "tool": "emergency_encounter",
+            "choice": "selected",
+            "selection_reason": "Emergency encounter service opened acute-care state.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Emergency encounter service opened acute-care state.",
+            "patientId": null
+          },
+          "event_index": 2
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "practitioner_assignment",
+          "decision_scope": "tool_use",
+          "reason": "Practitioner service assigned emergency staff.",
+          "payload": {
+            "assignmentStatus": "ready",
+            "assignedPractitioners": [],
+            "tool": "practitioner_assignment",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Practitioner service assigned emergency staff.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Practitioner service assigned emergency staff.",
+            "patientId": null
+          },
+          "event_index": 3
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "resource_reservation",
+          "decision_scope": "tool_use",
+          "reason": "Resource service reserved emergency room readiness.",
+          "payload": {
+            "readinessStatus": "unavailable",
+            "reservedResources": [],
+            "unavailableResources": [
+              "resuscitation_room",
+              "emergency_observation_bed",
+              "portable_monitor"
+            ],
+            "criticalUnavailableResources": [
+              "resuscitation_room",
+              "emergency_observation_bed",
+              "portable_monitor"
+            ],
+            "tool": "resource_reservation",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Resource service reserved emergency room readiness.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Resource service reserved emergency room readiness.",
+            "patientId": null
+          },
+          "event_index": 4
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "emergency_readiness_update",
+          "decision_scope": "tool_use",
+          "reason": "Emergency encounter service recorded resource readiness.",
+          "payload": {
+            "taskId": "synthetic-task",
+            "emergencyEncounterId": "synthetic-encounter",
+            "resourceReadinessStatus": "unavailable",
+            "reservedResources": [],
+            "status": "ready",
+            "tool": "emergency_readiness_update",
+            "choice": "selected",
+            "selection_reason": "Emergency encounter service recorded resource readiness.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Emergency encounter service recorded resource readiness.",
+            "patientId": null
+          },
+          "event_index": 5
+        },
+        {
+          "event_type": "tool_invoked",
+          "agent": "emergency_physician_agent",
+          "decision": "exam_scheduling",
+          "decision_scope": "tool_use",
+          "reason": "Scheduling service created emergency exam schedule.",
+          "payload": {
+            "scheduleStatus": "ready",
+            "scheduledExams": [
+              "CBC",
+              "CRP",
+              "oxygen saturation"
+            ],
+            "tool": "exam_scheduling",
+            "status": "ready",
+            "choice": "selected",
+            "selection_reason": "Scheduling service created emergency exam schedule.",
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "summary": "Scheduling service created emergency exam schedule.",
+            "patientId": null
+          },
+          "event_index": 6
+        },
+        {
+          "event_type": "handoff_created",
+          "agent": "emergency_physician_agent",
+          "target_agents": [
+            "general_practitioner_agent",
+            "specialist_router_agent"
+          ],
+          "reason": "emergency_physician selected downstream handoff target(s): general_practitioner_agent, specialist_router_agent.",
+          "payload": {
+            "decision_type": "role_scoped_agent_decision",
+            "role": "emergency_physician",
+            "handoff_to": [
+              "general_practitioner_agent",
+              "specialist_router_agent"
+            ],
+            "tool_choices": [
+              {
+                "tool": "emergency_encounter",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service opened acute-care state."
+              },
+              {
+                "tool": "practitioner_assignment",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Practitioner service assigned emergency staff."
+              },
+              {
+                "tool": "resource_reservation",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Resource service reserved emergency room readiness."
+              },
+              {
+                "tool": "emergency_readiness_update",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Emergency encounter service recorded resource readiness."
+              },
+              {
+                "tool": "exam_scheduling",
+                "status": "ready",
+                "choice": "selected",
+                "reason": "Scheduling service created emergency exam schedule."
+              }
+            ],
+            "evidence": [
+              "current_encounter_context",
+              "role_decision_fields",
+              "role_findings",
+              "role_recommendations",
+              "selected_handoff_targets",
+              "agent_tool_results"
+            ],
+            "agent_capability": {
+              "agent": "emergency_physician_agent",
+              "role": "emergency_physician",
+              "allowed_tools": [
+                "emergency_encounter",
+                "practitioner_assignment",
+                "resource_reservation",
+                "emergency_readiness_update",
+                "exam_scheduling"
+              ],
+              "input_dependencies": [
+                "triage_result",
+                "selected_specialties",
+                "task_metadata"
+              ],
+              "output_schema": [
+                "summary",
+                "findings",
+                "recommendations",
+                "decisions",
+                "data",
+                "handoff_to",
+                "confidence",
+                "tool_results",
+                "ordered_exams",
+                "resource_readiness"
+              ],
+              "allowed_handoff_targets": [
+                "general_practitioner_agent",
+                "specialist_router_agent",
+                "pharmacy_safety_agent"
+              ],
+              "parallel_eligible": false,
+              "human_review_required": true
+            },
+            "handoff_contracts": [
+              {
+                "source_agent": "emergency_physician_agent",
+                "target_agent": "general_practitioner_agent",
+                "reason": "emergency_physician selected general_practitioner_agent after decision emergency_resource_readiness_confirmed.",
+                "required_context": [
+                  "source_agent_result",
+                  "triage_result",
+                  "case_text",
+                  "patient_identity"
+                ],
+                "priority": "stat",
+                "expected_output": [
+                  "summary",
+                  "findings",
+                  "recommendations",
+                  "decisions",
+                  "data",
+                  "handoff_to",
+                  "confidence"
+                ],
+                "blocking": true,
+                "depends_on_tools": [
+                  "emergency_encounter",
+                  "practitioner_assignment",
+                  "resource_reservation",
+                  "emergency_readiness_update",
+                  "exam_scheduling"
+                ],
+                "depends_on_service_results": [
+                  "emergency-encounter-service",
+                  "practitioner-service",
+                  "resource-service",
+                  "scheduling-service"
+                ],
+                "human_review_required": true
+              },
+              {
+                "source_agent": "emergency_physician_agent",
+                "target_agent": "specialist_router_agent",
+                "reason": "emergency_physician selected specialist_router_agent after decision emergency_resource_readiness_confirmed.",
+                "required_context": [
+                  "source_agent_result",
+                  "general_practitioner_assessment",
+                  "case_text"
+                ],
+                "priority": "stat",
+                "expected_output": [
+                  "summary",
+                  "findings",
+                  "recommendations",
+                  "decisions",
+                  "data",
+                  "handoff_to",
+                  "confidence"
+                ],
+                "blocking": true,
+                "depends_on_tools": [
+                  "emergency_encounter",
+                  "practitioner_assignment",
+                  "resource_reservation",
+                  "emergency_readiness_update",
+                  "exam_scheduling"
+                ],
+                "depends_on_service_results": [
+                  "emergency-encounter-service",
+                  "practitioner-service",
+                  "resource-service",
+                  "scheduling-service"
+                ],
+                "human_review_required": true
+              }
+            ]
+          },
+          "event_index": 7
+        }
+      ],
+      "gp_http_request": {
+        "model": "fixture-no-model",
+        "messages": [
+          {
+            "role": "system",
+            "content": "ROLE: general_practitioner\nYou are a role agent in an Agent Hospital-lite demo. Produce concise clinical decision-support content for doctors. Do not claim a final diagnosis or prescribe treatment. Return only JSON with this schema: {\"summary\": string, \"findings\": string[], \"recommendations\": string[], \"handoff_reason\": string, \"confidence\": number}."
+          },
+          {
+            "role": "user",
+            "content": "Task: Produce the GP initial assessment and whether specialist consultation is needed.\nLanguage: zh-CN\nCase text: Synthetic workflow test\nPrior workflow context: triage_nurse_agent: Synthetic high urgency; decisions={'red_flags': [], 'urgency_level': 'high'}\nemergency_physician_agent: Emergency physician review prioritized immediate safety actions.; decisions={'emergency_review_required': True, 'emergency_encounter_status': 'opened', 'emergency_resource_readiness': 'confirmed', 'ordering_agent': 'emergency_physician_agent', 'ordered_exams': ['CBC', 'CRP', 'oxygen saturation'], 'requested_exams': ['CBC', 'CRP', 'oxygen saturation'], 'review_loop': 'ordering_clinician_review_required', 'immediate_actions': ['Check vital signs and oxygen saturation immediately.', 'Arrange same-day clinician reassessment for red-flag symptoms.']}"
+          }
+        ],
+        "temperature": 0.2
+      },
+      "gp_llm_status": "ready"
+    }
+  }
+}

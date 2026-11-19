@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "eshop · 实测请求 6–6",
+    "subtitle": "历史 HTTP 观测顺序；不表示内部调用、事务或完整状态机",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase",
+    "visual_preset": "editorial"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-6",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/api/catalog/items",
+      "tag": "/5",
+      "width": 210
+    }
+  ],
+  "edges": [],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据边界",
+      "items": [
+        "场景：eshop_identity_and_grpc_basket",
+        "数据库与消息旁证见报告，不推断缺失的内部调用。",
+        "原记录 SHA256：707f00228c314b5f"
+      ]
+    }
+  ]
+}

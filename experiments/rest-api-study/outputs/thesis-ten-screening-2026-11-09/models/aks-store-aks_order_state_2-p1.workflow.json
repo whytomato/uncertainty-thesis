@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "aks-store · 实测请求 1–2",
+    "subtitle": "历史 HTTP 观测顺序；不表示内部调用、事务或完整状态机",
+    "locale": "zh-CN",
+    "animation": "none",
+    "quality_profile": "showcase",
+    "visual_preset": "editorial"
+  },
+  "lanes": [
+    {
+      "id": "observations",
+      "label": "测试客户端观测"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observed-1",
+      "lane": "observations",
+      "col": 0,
+      "type": "backend",
+      "label": "PUT → 200",
+      "sublabel": "/order",
+      "tag": "/11",
+      "width": 210
+    },
+    {
+      "id": "observed-2",
+      "lane": "observations",
+      "col": 1,
+      "type": "backend",
+      "label": "GET → 200",
+      "sublabel": "/order/69918",
+      "tag": "/12",
+      "width": 210
+    }
+  ],
+  "edges": [
+    {
+      "id": "order-0",
+      "from": "observed-1",
+      "to": "observed-2",
+      "role": "main"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "证据边界",
+      "items": [
+        "场景：aks_order_state_2",
+        "数据库与消息旁证见报告，不推断缺失的内部调用。",
+        "原记录 SHA256：70cbd4807d01ad14"
+      ]
+    }
+  ],
+  "mainPath": [
+    "observed-1",
+    "observed-2"
+  ]
+}

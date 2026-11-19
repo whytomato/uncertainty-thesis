@@ -1,0 +1,907 @@
+{
+  "system": "otel",
+  "commit": "85c2cb253ae3519ef2b3a02984c32614106de5ea",
+  "source_path": "/Users/whytomato/Documents/Codex/2026-10-28/zai/work/services-behavior-2026-11-04/repos/otel",
+  "declaration_candidates": [
+    {
+      "file": "src/agent/src/agents/agents.py",
+      "line": 43,
+      "kind": "router_declaration_candidate",
+      "text": "self.app.post(\"/prompt\")(self.handle_prompt)",
+      "sha256": "b45a27d99a1346560811730afaa63af349365b45a94cd6075fe65e1bb7d98953"
+    },
+    {
+      "file": "src/cart/src/Program.cs",
+      "line": 131,
+      "kind": "dotnet_http",
+      "text": "app.MapGet(\"/\", async context =>",
+      "sha256": "85a56fc45caf1016c1adb01123ca53a5409d8b121c3dbc902fc20a2d0d70d1e5"
+    },
+    {
+      "file": "src/load-generator/locustfile.py",
+      "line": 277,
+      "kind": "rust_http",
+      "text": "await page.route('**/*', add_baggage_header)",
+      "sha256": "427315e5f20d2d729fb0288637fdfa636eedab9014854822c8405d0ce9e48527"
+    },
+    {
+      "file": "src/load-generator/locustfile.py",
+      "line": 292,
+      "kind": "rust_http",
+      "text": "await page.route('**/*', add_baggage_header)",
+      "sha256": "427315e5f20d2d729fb0288637fdfa636eedab9014854822c8405d0ce9e48527"
+    },
+    {
+      "file": "src/shipping/src/main.rs",
+      "line": 66,
+      "kind": "rust_http",
+      "text": ".route(",
+      "sha256": "6d538741e6b7ed45924362f854ac2088a24420e4716cc07b7bf3e8b865fb1afb"
+    },
+    {
+      "file": "src/shipping/src/shipping_service.rs",
+      "line": 20,
+      "kind": "rust_http",
+      "text": "#[post(\"/get-quote\")]",
+      "sha256": "d1824b960b2ed2e6a47b50dc6588cf7bb51fc92ad8bac5e9ebcbbeb89bee6d60"
+    },
+    {
+      "file": "src/shipping/src/shipping_service.rs",
+      "line": 49,
+      "kind": "rust_http",
+      "text": "#[post(\"/ship-order\")]",
+      "sha256": "d1824b960b2ed2e6a47b50dc6588cf7bb51fc92ad8bac5e9ebcbbeb89bee6d60"
+    }
+  ],
+  "contract_entries": [],
+  "rpc_unique_methods": {
+    "oteldemo.CartService/AddItem": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.CartService/GetCart": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.CartService/EmptyCart": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.RecommendationService/ListRecommendations": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.ProductCatalogService/ListProducts": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.ProductCatalogService/GetProduct": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.ProductCatalogService/SearchProducts": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.ShippingService/GetQuote": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.ShippingService/ShipOrder": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.CurrencyService/GetSupportedCurrencies": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.CurrencyService/Convert": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.PaymentService/Charge": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.EmailService/SendOrderConfirmation": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.CheckoutService/PlaceOrder": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.AdService/GetAds": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.FeatureFlagService/GetFlag": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.FeatureFlagService/CreateFlag": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.FeatureFlagService/UpdateFlag": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.FeatureFlagService/ListFlags": [
+      "pb/demo.proto"
+    ],
+    "oteldemo.FeatureFlagService/DeleteFlag": [
+      "pb/demo.proto"
+    ],
+    "grpc.health.v1.Health/Check": [
+      "src/currency/proto/grpc/health/v1/health.proto"
+    ]
+  },
+  "graphql_candidates": [],
+  "compose_manifests": [
+    {
+      "file": "compose.agent.yaml",
+      "sha256": "c7b957e56424bfbb56c1c8c7b563614bf05c0bbb26704c0522c25987b18c992e",
+      "services": {
+        "agent": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-agent",
+          "build": {
+            "context": "./",
+            "dockerfile": "${AGENT_DOCKERFILE}"
+          },
+          "ports": [
+            "${AGENT_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "product-catalog": {
+              "condition": "service_started"
+            },
+            "mcp": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          },
+          "volumes": [
+            "./src/agent/fixtures:/app/fixtures"
+          ]
+        },
+        "mcp": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-mcp",
+          "build": {
+            "context": "./",
+            "dockerfile": "${MCP_DOCKERFILE}"
+          },
+          "ports": [
+            "${MCP_PORT}"
+          ],
+          "depends_on": {
+            "frontend": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "chatbot": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-chatbot",
+          "build": {
+            "context": "./",
+            "dockerfile": "${CHATBOT_DOCKERFILE}"
+          },
+          "ports": [
+            "${CHATBOT_PORT}"
+          ],
+          "depends_on": {
+            "agent": {
+              "condition": "service_started"
+            },
+            "opamp-server": {
+              "condition": "service_healthy"
+            }
+          }
+        },
+        "frontend-proxy": {
+          "depends_on": {
+            "chatbot": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "load-generator": {
+          "depends_on": {
+            "agent": {
+              "condition": "service_started"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "compose.full.yaml",
+      "sha256": "a9d53f12e95e5e9572c219da815ed3489b5d71e8690f81078e157161645d87f2",
+      "services": {
+        "accounting": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-accounting",
+          "build": {
+            "context": "./",
+            "dockerfile": "${ACCOUNTING_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-accounting"
+            ]
+          },
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "kafka": {
+              "condition": "service_healthy"
+            }
+          }
+        },
+        "fraud-detection": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-fraud-detection",
+          "build": {
+            "context": "./",
+            "dockerfile": "${FRAUD_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-fraud-detection"
+            ],
+            "args": {
+              "OTEL_JAVA_AGENT_VERSION": "${OTEL_JAVA_AGENT_VERSION}"
+            }
+          },
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "kafka": {
+              "condition": "service_healthy"
+            }
+          }
+        },
+        "kafka": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-kafka",
+          "build": {
+            "context": "./",
+            "dockerfile": "${KAFKA_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-kafka"
+            ],
+            "args": {
+              "OTEL_JAVA_AGENT_VERSION": "${OTEL_JAVA_AGENT_VERSION}"
+            }
+          }
+        },
+        "checkout": {
+          "depends_on": {
+            "kafka": {
+              "condition": "service_healthy"
+            }
+          }
+        },
+        "otel-collector": {
+          "command": [
+            "--config=/etc/otelcol-config.yml",
+            "--config=/etc/otelcol-config-full.yml",
+            "--config=/etc/otelcol-config-extras.yml",
+            "--feature-gates=service.profilesSupport"
+          ],
+          "volumes": [
+            "${OTEL_COLLECTOR_CONFIG}:/etc/otelcol-config.yml",
+            "${OTEL_COLLECTOR_CONFIG_FULL}:/etc/otelcol-config-full.yml",
+            "${OTEL_COLLECTOR_CONFIG_EXTRAS}:/etc/otelcol-config-extras.yml"
+          ]
+        }
+      }
+    },
+    {
+      "file": "compose.observability.yaml",
+      "sha256": "bd9381c36451c51f7ce65e3b117a04ecaf0c610abc97adfca67127970375db10",
+      "services": {
+        "jaeger": {
+          "image": "${JAEGERTRACING_IMAGE}",
+          "command": [
+            "--config=file:/etc/jaeger/config.yml"
+          ],
+          "ports": [
+            "${JAEGER_UI_PORT}",
+            "${JAEGER_GRPC_PORT}"
+          ],
+          "volumes": [
+            "./src/jaeger/config.yml:/etc/jaeger/config.yml",
+            "./src/jaeger/ui-config.json:/etc/jaeger/ui-config.json"
+          ]
+        },
+        "grafana": {
+          "image": "${GRAFANA_IMAGE}",
+          "ports": [
+            "${GRAFANA_PORT}"
+          ],
+          "volumes": [
+            "./src/grafana/grafana.ini:/etc/grafana/grafana.ini",
+            "./src/grafana/provisioning/:/etc/grafana/provisioning/"
+          ]
+        },
+        "prometheus": {
+          "image": "${PROMETHEUS_IMAGE}",
+          "command": [
+            "--web.console.templates=/etc/prometheus/consoles",
+            "--web.console.libraries=/etc/prometheus/console_libraries",
+            "--storage.tsdb.retention.time=7d",
+            "--config.file=/etc/prometheus/prometheus-config.yaml",
+            "--storage.tsdb.path=/prometheus",
+            "--web.enable-lifecycle",
+            "--web.route-prefix=/",
+            "--web.enable-otlp-receiver",
+            "--enable-feature=exemplar-storage"
+          ],
+          "ports": [
+            "${PROMETHEUS_PORT}:${PROMETHEUS_PORT}"
+          ],
+          "volumes": [
+            "./src/prometheus/prometheus-config.yaml:/etc/prometheus/prometheus-config.yaml"
+          ]
+        },
+        "opensearch": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-opensearch",
+          "build": {
+            "context": "./",
+            "dockerfile": "${OPENSEARCH_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-opensearch"
+            ]
+          },
+          "ports": [
+            "9200"
+          ]
+        },
+        "opamp-server": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-opamp-server",
+          "build": {
+            "context": "./",
+            "dockerfile": "${OPAMP_SERVER_DOCKERFILE}",
+            "args": {
+              "OPAMP_GO_REF": "${OPAMP_GO_REF}"
+            },
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-opamp-server"
+            ]
+          }
+        },
+        "frontend-proxy": {
+          "depends_on": {
+            "jaeger": {
+              "condition": "service_started"
+            },
+            "grafana": {
+              "condition": "service_started"
+            },
+            "opamp-server": {
+              "condition": "service_healthy"
+            }
+          }
+        },
+        "otel-collector": {
+          "command": [
+            "--config=/etc/otelcol-config.yml",
+            "--config=/etc/otelcol-config-full.yml",
+            "--config=/etc/otelcol-config-observability.yml",
+            "--config=/etc/otelcol-config-extras.yml",
+            "--feature-gates=service.profilesSupport"
+          ],
+          "depends_on": {
+            "jaeger": {
+              "condition": "service_started"
+            },
+            "opensearch": {
+              "condition": "service_healthy"
+            },
+            "opamp-server": {
+              "condition": "service_healthy"
+            }
+          },
+          "volumes": [
+            "${OTEL_COLLECTOR_CONFIG}:/etc/otelcol-config.yml",
+            "${OTEL_COLLECTOR_CONFIG_FULL}:/etc/otelcol-config-full.yml",
+            "${OTEL_COLLECTOR_CONFIG_OBSERVABILITY}:/etc/otelcol-config-observability.yml",
+            "${OTEL_COLLECTOR_CONFIG_EXTRAS}:/etc/otelcol-config-extras.yml"
+          ]
+        },
+        "cart": {
+          "depends_on": {
+            "opamp-server": {
+              "condition": "service_healthy"
+            }
+          }
+        },
+        "product-catalog": {
+          "depends_on": {
+            "opamp-server": {
+              "condition": "service_healthy"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "compose.profiling.yaml",
+      "sha256": "e013f1ae96d87389c00c435c156f4d5ae5eb39da168ca888ca47ac9e16513d8d",
+      "services": {
+        "otel-ebpf-profiler": {
+          "image": "${COLLECTOR_EBPF_PROFILER_IMAGE}",
+          "command": [
+            "--config=/etc/ebpf-profiler-config.yaml",
+            "--feature-gates=service.profilesSupport"
+          ],
+          "depends_on": [
+            "otel-collector"
+          ],
+          "volumes": [
+            "/var/run/docker.sock:/var/run/docker.sock:ro",
+            "./src/otel-collector/otelcol-ebpf-profiling.yml:/etc/ebpf-profiler-config.yaml:ro",
+            "/sys/kernel/debug:/sys/kernel/debug",
+            "/sys/kernel/tracing:/sys/kernel/tracing",
+            "/sys/fs/cgroup:/sys/fs/cgroup:ro",
+            "/proc:/proc:ro"
+          ]
+        },
+        "firepit": {
+          "image": "${FIREPIT_IMAGE}",
+          "ports": [
+            "${FIREPIT_PORT}"
+          ]
+        }
+      }
+    },
+    {
+      "file": "compose.tests.yaml",
+      "sha256": "879b8a63a81cada85f37bbdfa6908d35d787d192c65307659e5a20c6fcddb51a",
+      "services": {
+        "frontendTests": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-frontend-tests",
+          "build": {
+            "context": "./",
+            "dockerfile": "./src/frontend/Dockerfile.cypress"
+          },
+          "depends_on": [
+            "frontend"
+          ],
+          "volumes": [
+            "./src/frontend/cypress/videos:/app/cypress/videos",
+            "./src/frontend/cypress/screenshots:/app/cypress/screenshots"
+          ]
+        }
+      }
+    },
+    {
+      "file": "compose.yaml",
+      "sha256": "2a355c50514ce781ef56c409c71848a2e210a77d0cfb0d027901bb15170738cc",
+      "services": {
+        "ad": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-ad",
+          "build": {
+            "context": "./",
+            "dockerfile": "${AD_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-ad"
+            ],
+            "args": {
+              "OTEL_JAVA_AGENT_VERSION": "${OTEL_JAVA_AGENT_VERSION}"
+            }
+          },
+          "ports": [
+            "${AD_PORT}",
+            "${AD_PROMETHEUS_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "cart": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-cart",
+          "build": {
+            "context": "./",
+            "dockerfile": "${CART_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-cart"
+            ]
+          },
+          "ports": [
+            "${CART_PORT}"
+          ],
+          "depends_on": {
+            "valkey-cart": {
+              "condition": "service_healthy"
+            },
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "checkout": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-checkout",
+          "build": {
+            "context": "./",
+            "dockerfile": "${CHECKOUT_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-checkout"
+            ]
+          },
+          "ports": [
+            "${CHECKOUT_PORT}"
+          ],
+          "depends_on": {
+            "cart": {
+              "condition": "service_started"
+            },
+            "currency": {
+              "condition": "service_healthy"
+            },
+            "email": {
+              "condition": "service_healthy"
+            },
+            "payment": {
+              "condition": "service_healthy"
+            },
+            "product-catalog": {
+              "condition": "service_started"
+            },
+            "shipping": {
+              "condition": "service_started"
+            },
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "currency": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-currency",
+          "build": {
+            "context": "./",
+            "dockerfile": "${CURRENCY_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-currency"
+            ],
+            "args": {
+              "OPENTELEMETRY_CPP_VERSION": "${OPENTELEMETRY_CPP_VERSION}"
+            }
+          },
+          "ports": [
+            "${CURRENCY_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "email": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-email",
+          "build": {
+            "context": "./",
+            "dockerfile": "${EMAIL_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-email"
+            ]
+          },
+          "ports": [
+            "${EMAIL_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "frontend": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-frontend",
+          "build": {
+            "context": "./",
+            "dockerfile": "${FRONTEND_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-frontend"
+            ]
+          },
+          "ports": [
+            "${FRONTEND_PORT}"
+          ],
+          "depends_on": {
+            "ad": {
+              "condition": "service_healthy"
+            },
+            "cart": {
+              "condition": "service_started"
+            },
+            "checkout": {
+              "condition": "service_started"
+            },
+            "currency": {
+              "condition": "service_healthy"
+            },
+            "product-catalog": {
+              "condition": "service_started"
+            },
+            "quote": {
+              "condition": "service_healthy"
+            },
+            "recommendation": {
+              "condition": "service_healthy"
+            },
+            "shipping": {
+              "condition": "service_started"
+            },
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "image-provider": {
+              "condition": "service_healthy"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "frontend-proxy": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-frontend-proxy",
+          "build": {
+            "context": "./",
+            "dockerfile": "${FRONTEND_PROXY_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-frontend-proxy"
+            ]
+          },
+          "ports": [
+            "${ENVOY_PORT}:${ENVOY_PORT}",
+            "${ENVOY_ADMIN_PORT}:${ENVOY_ADMIN_PORT}"
+          ],
+          "depends_on": {
+            "frontend": {
+              "condition": "service_healthy"
+            },
+            "load-generator": {
+              "condition": "service_started"
+            },
+            "flagd-ui": {
+              "condition": "service_healthy"
+            },
+            "telemetry-docs": {
+              "condition": "service_healthy"
+            }
+          }
+        },
+        "image-provider": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-image-provider",
+          "build": {
+            "context": "./",
+            "dockerfile": "${IMAGE_PROVIDER_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-image-provider"
+            ]
+          },
+          "ports": [
+            "${IMAGE_PROVIDER_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "load-generator": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-load-generator",
+          "build": {
+            "context": "./",
+            "dockerfile": "${LOAD_GENERATOR_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-load-generator"
+            ]
+          },
+          "ports": [
+            "${LOCUST_WEB_PORT}"
+          ],
+          "depends_on": {
+            "frontend": {
+              "condition": "service_healthy"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "payment": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-payment",
+          "build": {
+            "context": "./",
+            "dockerfile": "${PAYMENT_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-payment"
+            ]
+          },
+          "ports": [
+            "${PAYMENT_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "product-catalog": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-product-catalog",
+          "build": {
+            "context": "./",
+            "dockerfile": "${PRODUCT_CATALOG_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-product-catalog"
+            ]
+          },
+          "ports": [
+            "${PRODUCT_CATALOG_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            },
+            "astronomy-db": {
+              "condition": "service_healthy"
+            }
+          },
+          "volumes": [
+            "./otel-config.yml:/otel-config.yml"
+          ]
+        },
+        "quote": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-quote",
+          "build": {
+            "context": "./",
+            "dockerfile": "${QUOTE_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-quote"
+            ]
+          },
+          "ports": [
+            "${QUOTE_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "recommendation": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-recommendation",
+          "build": {
+            "context": "./",
+            "dockerfile": "${RECOMMENDATION_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-recommendation"
+            ]
+          },
+          "ports": [
+            "${RECOMMENDATION_PORT}"
+          ],
+          "depends_on": {
+            "product-catalog": {
+              "condition": "service_started"
+            },
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "shipping": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-shipping",
+          "build": {
+            "context": "./",
+            "dockerfile": "${SHIPPING_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-shipping"
+            ]
+          },
+          "ports": [
+            "${SHIPPING_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          }
+        },
+        "flagd": {
+          "image": "${FLAGD_IMAGE}",
+          "command": [
+            "start",
+            "--uri",
+            "file:./etc/flagd/demo.flagd.json"
+          ],
+          "ports": [
+            "${FLAGD_PORT}",
+            "${FLAGD_OFREP_PORT}"
+          ],
+          "volumes": [
+            "./src/flagd:/etc/flagd"
+          ]
+        },
+        "flagd-ui": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-flagd-ui",
+          "build": {
+            "context": "./",
+            "dockerfile": "${FLAGD_UI_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-flagd-ui"
+            ]
+          },
+          "ports": [
+            "${FLAGD_UI_PORT}"
+          ],
+          "depends_on": {
+            "otel-collector": {
+              "condition": "service_started"
+            },
+            "flagd": {
+              "condition": "service_started"
+            }
+          },
+          "volumes": [
+            "./src/flagd:/app/data"
+          ]
+        },
+        "telemetry-docs": {
+          "image": "${IMAGE_NAME}:${DEMO_VERSION}-telemetry-docs",
+          "build": {
+            "context": "./",
+            "dockerfile": "${TELEMETRY_DOCS_DOCKERFILE}",
+            "cache_from": [
+              "${IMAGE_NAME}:${IMAGE_VERSION}-telemetry-docs"
+            ]
+          },
+          "ports": [
+            "${TELEMETRY_DOCS_PORT}"
+          ]
+        },
+        "astronomy-db": {
+          "image": "${POSTGRES_IMAGE}",
+          "command": "postgres -c shared_preload_libraries=pg_stat_statements",
+          "ports": [
+            "${POSTGRES_PORT}"
+          ],
+          "volumes": [
+            "./src/postgresql/init.sql:/docker-entrypoint-initdb.d/init.sql"
+          ]
+        },
+        "valkey-cart": {
+          "image": "${VALKEY_IMAGE}",
+          "ports": [
+            "${VALKEY_PORT}"
+          ]
+        },
+        "otel-collector": {
+          "image": "${COLLECTOR_CONTRIB_IMAGE}",
+          "command": [
+            "--config=/etc/otelcol-config.yml",
+            "--config=/etc/otelcol-config-extras.yml",
+            "--feature-gates=service.profilesSupport"
+          ],
+          "ports": [
+            "${OTEL_COLLECTOR_PORT_GRPC}",
+            "${OTEL_COLLECTOR_PORT_HTTP}"
+          ],
+          "volumes": [
+            "${HOST_FILESYSTEM}:/hostfs:ro",
+            "${DOCKER_SOCK}:/var/run/docker.sock:ro",
+            "${OTEL_COLLECTOR_CONFIG}:/etc/otelcol-config.yml",
+            "${OTEL_COLLECTOR_CONFIG_EXTRAS}:/etc/otelcol-config-extras.yml"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "initial": "b0",
+  "states": [
+    {
+      "id": "b0",
+      "observation": {
+        "selected_file_exists": false,
+        "selected_file_status": null,
+        "selected_linked": false
+      },
+      "original_context_sets": [
+        [
+          "s0"
+        ],
+        [
+          "s0",
+          "s6"
+        ]
+      ]
+    },
+    {
+      "id": "b1",
+      "observation": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": true
+      },
+      "original_context_sets": [
+        [
+          "s1",
+          "s2"
+        ],
+        [
+          "s2",
+          "s3"
+        ],
+        [
+          "s2",
+          "s4"
+        ]
+      ]
+    },
+    {
+      "id": "b2",
+      "observation": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "original_context_sets": [
+        [
+          "s5"
+        ]
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "b0",
+      "input": "upload",
+      "output": {
+        "indexed_chunks": true,
+        "observed": {
+          "selected_file_exists": true,
+          "selected_file_status": "COMPLETED",
+          "selected_linked": true
+        }
+      },
+      "to": "b1",
+      "origins": [
+        {
+          "from": "s0",
+          "input": "upload",
+          "output": {
+            "indexed_chunks": true,
+            "observed": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": true
+            }
+          },
+          "to": "s1",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 1,
+              "step_index": 2,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 4,
+              "step_index": 1,
+              "phase": "validation-v1",
+              "query_id": 4
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 1,
+          "step_index": 2,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 4,
+          "step_index": 1,
+          "phase": "validation-v1",
+          "query_id": 4
+        }
+      }
+    },
+    {
+      "from": "b1",
+      "input": "ask",
+      "output": {
+        "answer_contains_selected_fact": true,
+        "assistant_message_persisted": true,
+        "observed": {
+          "selected_file_exists": true,
+          "selected_file_status": "COMPLETED",
+          "selected_linked": true
+        }
+      },
+      "to": "b1",
+      "origins": [
+        {
+          "from": "s2",
+          "input": "ask",
+          "output": {
+            "answer_contains_selected_fact": true,
+            "assistant_message_persisted": true,
+            "observed": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": true
+            }
+          },
+          "to": "s3",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 1,
+              "step_index": 4,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 6,
+              "step_index": 3,
+              "phase": "validation-v1",
+              "query_id": 6
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 1,
+          "step_index": 4,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 6,
+          "step_index": 3,
+          "phase": "validation-v1",
+          "query_id": 6
+        }
+      }
+    },
+    {
+      "from": "b1",
+      "input": "delete_file",
+      "output": {
+        "has_associations": true,
+        "observed": {
+          "selected_file_exists": true,
+          "selected_file_status": "COMPLETED",
+          "selected_linked": true
+        }
+      },
+      "to": "b1",
+      "origins": [
+        {
+          "from": "s2",
+          "input": "delete_file",
+          "output": {
+            "has_associations": true,
+            "observed": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": true
+            }
+          },
+          "to": "s4",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 1,
+              "step_index": 6,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 4,
+              "step_index": 10,
+              "phase": "validation-v1",
+              "query_id": 4
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 1,
+          "step_index": 6,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 4,
+          "step_index": 10,
+          "phase": "validation-v1",
+          "query_id": 4
+        }
+      }
+    },
+    {
+      "from": "b1",
+      "input": "unlink",
+      "output": {
+        "observed": {
+          "selected_file_exists": true,
+          "selected_file_status": "COMPLETED",
+          "selected_linked": false
+        }
+      },
+      "to": "b2",
+      "origins": [
+        {
+          "from": "s2",
+          "input": "unlink",
+          "output": {
+            "observed": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": false
+            }
+          },
+          "to": "s5",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 1,
+              "step_index": 8,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 4,
+              "step_index": 3,
+              "phase": "validation-v1",
+              "query_id": 4
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 1,
+          "step_index": 8,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 4,
+          "step_index": 3,
+          "phase": "validation-v1",
+          "query_id": 4
+        }
+      }
+    },
+    {
+      "from": "b2",
+      "input": "delete_file",
+      "output": {
+        "has_associations": false,
+        "observed": {
+          "selected_file_exists": false,
+          "selected_file_status": null,
+          "selected_linked": false
+        }
+      },
+      "to": "b0",
+      "origins": [
+        {
+          "from": "s5",
+          "input": "delete_file",
+          "output": {
+            "has_associations": false,
+            "observed": {
+              "selected_file_exists": false,
+              "selected_file_status": null,
+              "selected_linked": false
+            }
+          },
+          "to": "s6",
+          "witnesses": {
+            "training": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 1,
+              "step_index": 10,
+              "phase": "training",
+              "query_id": 1
+            },
+            "validation": {
+              "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+              "line": 4,
+              "step_index": 4,
+              "phase": "validation-v1",
+              "query_id": 4
+            }
+          }
+        }
+      ],
+      "witnesses": {
+        "training": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 1,
+          "step_index": 10,
+          "phase": "training",
+          "query_id": 1
+        },
+        "validation": {
+          "source": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+          "line": 4,
+          "step_index": 4,
+          "phase": "validation-v1",
+          "query_id": 4
+        }
+      }
+    }
+  ],
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 6,
+    "original_states": 7,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  }
+}

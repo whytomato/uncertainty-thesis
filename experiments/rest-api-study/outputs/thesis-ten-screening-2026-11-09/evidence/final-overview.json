@@ -1,0 +1,67 @@
+{
+  "time": 1794223995.9313731,
+  "summary": "十套限定业务共完成 59 个已验证场景，涵盖真实接口、状态回读及失败恢复。其中八套实际调用了 DeepSeek；Immich 使用真实图像/文本嵌入，Banking 保留 Azure 原协议边界。",
+  "systems": [
+    {
+      "system": "petclinic",
+      "cases": 3,
+      "deepseek": true
+    },
+    {
+      "system": "quarkus",
+      "cases": 3,
+      "deepseek": true
+    },
+    {
+      "system": "banking",
+      "cases": 4,
+      "deepseek": false
+    },
+    {
+      "system": "eshop",
+      "cases": 7,
+      "deepseek": true
+    },
+    {
+      "system": "otel",
+      "cases": 5,
+      "deepseek": true
+    },
+    {
+      "system": "aks-store",
+      "cases": 7,
+      "deepseek": true
+    },
+    {
+      "system": "onyx",
+      "cases": 8,
+      "deepseek": true
+    },
+    {
+      "system": "weknora",
+      "cases": 9,
+      "deepseek": true
+    },
+    {
+      "system": "wrenai",
+      "cases": 6,
+      "deepseek": true
+    },
+    {
+      "system": "immich",
+      "cases": 7,
+      "deepseek": false
+    }
+  ],
+  "model_scope": "本轮生成 61 个实际观测 behavior 模型：58 个来自完整通过运行，3 个来自已完成的缺陷断言但整次运行随后失败。另有 1 个 SQL-only 场景没有 HTTP 序列，保留状态证据，不补画假流程。图件按长度分页；历史证据单独标明。",
+  "findings": [
+    "OTel get_cart 参数错误已修正；超时后延迟写入已多次复现，也有未复现运行，不能宣称重试安全。",
+    "eShop seed 显式 ID 未推进序列，导致新增主键冲突；同库修复序列后新建与向量检索通过，源码初始化补丁编译通过。",
+    "AKS DocumentDB 重启重复初始化失败，原生 --skip-init-data 配置在保留卷后通过恢复和再次重启。",
+    "WrenAI JSON Schema 兼容补丁支持核心 SQL 链；推荐问题任务仍报 JSON 错误。",
+    "Onyx/Petclinic 部分 AI 失败外层返回 HTTP 200；WrenAI 重启后旧任务为 200 + failed/not found。",
+    "Banking Foundry worker/copilot、Quarkus/AKS 图片生成尚未验收；OTel 店铺镜像与统计源码版本不一致。",
+    "eShop ChatState 实测是原版组件加真实后端服务的 smoke，没有宣称浏览器 UI 验收。"
+  ],
+  "cleanup": "Three dedicated VMs stopped; experiment ports closed; credentials process terminated; all volumes and caches preserved"
+}

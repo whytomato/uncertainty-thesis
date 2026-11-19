@@ -1,0 +1,169 @@
+[
+  {
+    "kind": "database_read",
+    "time": 1794221704.0809321,
+    "database": "Valkey",
+    "query": [
+      "HGET",
+      "agent-22e7f3da76b24a8bb09f4f996bb62986",
+      "cart"
+    ],
+    "protobuf_hex": "0a266167656e742d3232653766336461373662323461386262303966346639393662623632393836120e0a0a3050554b36563645563010020a",
+    "label": "same failed-test user before repaired read"
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794221704.081236,
+    "source": "evidence/otel/20261109-185106-7402e/test-185338-9fd5/events.json",
+    "description": "original failed read used user_id and returned empty userId/items while this same cart was populated"
+  },
+  {
+    "kind": "http",
+    "time": 1794221714.952241,
+    "method": "POST",
+    "url": "http://127.0.0.1:47410/prompt",
+    "start": 1794221704.0813131,
+    "end": 1794221714.952193,
+    "seconds": 10.870879888534546,
+    "status": 200,
+    "request": {
+      "message": "Use get_cart once to read cart for user agent-22e7f3da76b24a8bb09f4f996bb62986, currency USD. Do not modify it.",
+      "history": []
+    },
+    "response": {
+      "response": {
+        "messages": [
+          {
+            "content": "Use get_cart once to read cart for user agent-22e7f3da76b24a8bb09f4f996bb62986, currency USD. Do not modify it.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "87e06380-4c57-4b0c-818f-bb68f76ac752"
+          },
+          {
+            "content": "I'll read the cart for that user now.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": "[REDACTED]",
+              "model_provider": "openai",
+              "model_name": "deepseek-flash",
+              "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+              "id": "57173d6c-2ec4-4f64-91d1-6fda39333c35",
+              "finish_reason": "tool_calls",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a1bff2-8431-7592-9d69-0c47a6cec5d4-0",
+            "tool_calls": [
+              {
+                "name": "get_cart",
+                "args": {
+                  "user_id": "agent-22e7f3da76b24a8bb09f4f996bb62986",
+                  "currency_code": "USD"
+                },
+                "id": "call_00_ET_3EPjtiqwy620723SFIiX2425",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": "[REDACTED]",
+              "output_tokens": "[REDACTED]",
+              "total_tokens": "[REDACTED]",
+              "input_token_details": "[REDACTED]",
+              "output_token_details": "[REDACTED]"
+            }
+          },
+          {
+            "content": "{\"userId\": \"agent-22e7f3da76b24a8bb09f4f996bb62986\", \"items\": [{\"productId\": \"0PUK6V6EV0\", \"quantity\": 2, \"product\": {\"id\": \"0PUK6V6EV0\", \"name\": \"Solar System Color Imager\", \"description\": \"You have your new telescope and have observed Saturn and Jupiter. Now you're ready to take the next step and start imaging them. But where do you begin? The NexImage 10 Solar System Imager is the perfect solution.\", \"picture\": \"SolarSystemColorImager.jpg\", \"priceUsd\": {\"currencyCode\": \"USD\", \"units\": 175, \"nanos\": 0}, \"categories\": [\"accessories\", \"telescopes\"]}}]}",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "get_cart",
+            "id": "65571330-9b57-42f9-8e12-f1b30773e90f",
+            "tool_call_id": "call_00_ET_3EPjtiqwy620723SFIiX2425",
+            "artifact": null,
+            "status": "success"
+          },
+          {
+            "content": "Your cart currently contains:\n\n| Item | Product ID | Qty | Unit Price | Subtotal |\n|---|---|---|---|---|\n| Solar System Color Imager | 0PUK6V6EV0 | 2 | $175.00 | $350.00 |\n\n**Cart total: $350.00 USD**\n\nNo changes were made to the cart.",
+            "additional_kwargs": {
+              "refusal": null
+            },
+            "response_metadata": {
+              "token_usage": "[REDACTED]",
+              "model_provider": "openai",
+              "model_name": "deepseek-flash",
+              "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+              "id": "ffebf9dc-8f2b-4bcd-a035-bcbde110e568",
+              "finish_reason": "stop",
+              "logprobs": null
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a1bff2-99a7-7051-b5ef-d7ae7b3820bf-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": "[REDACTED]",
+              "output_tokens": "[REDACTED]",
+              "total_tokens": "[REDACTED]",
+              "input_token_details": "[REDACTED]",
+              "output_token_details": "[REDACTED]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "kind": "database_read",
+    "time": 1794221714.9758458,
+    "database": "Valkey",
+    "query": [
+      "HGET",
+      "agent-22e7f3da76b24a8bb09f4f996bb62986",
+      "cart"
+    ],
+    "protobuf_hex": "0a266167656e742d3232653766336461373662323461386262303966346639393662623632393836120e0a0a3050554b36563645563010020a",
+    "label": "same cart after repaired read"
+  },
+  {
+    "kind": "verified",
+    "time": 1794221714.9761379,
+    "case": "get_cart_contract_same_data_recovery",
+    "facts": {
+      "user": "agent-22e7f3da76b24a8bb09f4f996bb62986",
+      "tool_cart": {
+        "userId": "agent-22e7f3da76b24a8bb09f4f996bb62986",
+        "items": [
+          {
+            "productId": "0PUK6V6EV0",
+            "quantity": 2,
+            "product": {
+              "id": "0PUK6V6EV0",
+              "name": "Solar System Color Imager",
+              "description": "You have your new telescope and have observed Saturn and Jupiter. Now you're ready to take the next step and start imaging them. But where do you begin? The NexImage 10 Solar System Imager is the perfect solution.",
+              "picture": "SolarSystemColorImager.jpg",
+              "priceUsd": {
+                "currencyCode": "USD",
+                "units": 175,
+                "nanos": 0
+              },
+              "categories": [
+                "accessories",
+                "telescopes"
+              ]
+            }
+          }
+        ]
+      },
+      "cache_unchanged": true,
+      "failed_source": "evidence/otel/20261109-185106-7402e/test-185338-9fd5/events.json"
+    }
+  }
+]

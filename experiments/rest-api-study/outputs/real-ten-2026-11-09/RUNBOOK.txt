@@ -1,0 +1,39 @@
+十套真实业务系统顺序实测（2026-11-09）
+
+工作区：/Users/whytomato/Documents/Codex/2026-10-28/zai
+交付：outputs/real-ten-2026-11-09
+桌面副本用于阅读报告与证据；运行时使用上述工作区。
+原版源码：work/real-ten-2026-11-09/repos；Gitea：work/coverage-2026-11-09/repos/gitea。
+固定版本、提交、逐文件代码分类见 evidence/repository-scale.json。
+
+1. 启动本轮专用 VM（不要启动旧 services-lab 或 travel-atlas）：
+cd /Users/whytomato/Documents/Codex/2026-10-28/zai
+LIMA_HOME="$PWD/work/lima" work/runtime/lima/bin/limactl start real-business-lab
+
+2. 每次运行一条，结束会停止该套服务、删除本次容器及网络，保留命名数据卷：
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_vikunja_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_memos_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_linkding_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_miniflux_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_kanboard_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_freshrss_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_navidrome_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_mealie_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_paperless_live.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_gitea_live.py
+
+3. 无论成功或失败，结束时清理本轮残留容器与网络，并停专用 VM（不删除卷）：
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tools/close_lab.py
+如果只需停 VM：
+LIMA_HOME="$PWD/work/lima" work/runtime/lima/bin/limactl stop real-business-lab
+
+4. 重新汇总最近完成且已清理的十套执行证据，生成并校验模型、报告：
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tools/finalize_evidence.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tools/write_findings.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tools/render_report.py
+work/real-ten-2026-11-09/venv/bin/python outputs/real-ten-2026-11-09/tests/test_delivery_integrity.py
+
+模型只来自实际 HTTP 记录，拒绝重叠时间区间，不手工添加未执行分支。每个模型的数据库读数、接口、断言、测试执行 SHA 均在 evidence/model-correspondence.json 和报告中对应。
+首次拉镜像可能耗时数分钟；端口限定 127.0.0.1，实验期间不要并发执行其他套测试。SSH、邮件、云 AI、外部转换器等未测选项不计入通过。若产品镜像路径或协议变化，以固定源码和失败证据核实，不把错误改成成功兜底。
+每次使用新合成数据，不删除历史数据。故障锁、数据库停机、队列停机属于本机隔离实验，不指向用户原有业务服务。
+原十套 demo/sample 系统保留作探索性材料，不能混入本次正式产品验收数量。

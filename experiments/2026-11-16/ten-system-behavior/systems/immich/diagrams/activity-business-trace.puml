@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title immich｜一次验证的操作记录
+start
+:上传并等待处理完成\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 否\n当前资产向量已保存 = 是;
+:语义搜索\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 否\n当前资产向量已保存 = 是;
+:语义搜索\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 否\n当前资产向量已保存 = 是;
+:重复上传相同文件\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 否\n当前资产向量已保存 = 是;
+:重复上传相同文件\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 否\n当前资产向量已保存 = 是;
+:重复上传相同文件\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 否\n当前资产向量已保存 = 是;
+:加入相册\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 是\n当前资产向量已保存 = 是;
+:语义搜索\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 是\n当前资产向量已保存 = 是;
+:语义搜索\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 是\n当前资产向量已保存 = 是;
+:语义搜索\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 是\n当前资产向量已保存 = 是;
+:移出相册\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 否\n当前资产向量已保存 = 是;
+:加入相册\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 是\n当前资产向量已保存 = 是;
+:移入回收站\n当前资产存在 = 是\n资产在回收站 = 是\n资产状态 = trashed\n当前资产关联相册 = 是\n当前资产向量已保存 = 是;
+:恢复资产\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 是\n当前资产向量已保存 = 是;
+:下载原图并核验字节\n当前资产存在 = 是\n资产在回收站 = 否\n资产状态 = active\n当前资产关联相册 = 是\n当前资产向量已保存 = 是;
+stop
+note right
+按顺序记录一次测试，重复动作来自测试输入。
+此图不是业务规定的流程；操作条件与结果见各操作活动图。
+end note
+@enduml

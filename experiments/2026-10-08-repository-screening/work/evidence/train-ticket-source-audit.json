@@ -1,0 +1,40 @@
+{
+  "scope": "Source inspection only, no Train Ticket execution",
+  "source_records": [
+    {
+      "sha": "4d660725abdc138eba1e94ea81c45d91baaa04a6",
+      "file": "ts-cancel-service/src/main/java/cancel/async/AsyncTask.java",
+      "start": 34,
+      "excerpt": "        if(op < 1.0){\n            System.out.println(\"[Cancel Order Service] Delay Process，Wrong Cancel Process\");\n            Thread.sleep(8000);\n        } else {\n            System.out.println(\"[Cancel Order Service] Normal Process，Normal Cancel Process\");\n        }"
+    },
+    {
+      "sha": "4d660725abdc138eba1e94ea81c45d91baaa04a6",
+      "file": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java",
+      "start": 117,
+      "excerpt": "                    Future<Boolean> taskDrawBackMoney = asyncTask.drawBackMoneyForOrderCancel(money,loginId,order.getId().toString(),loginToken);\n\n                    //2.change status to [canceled]\n                    Future<ChangeOrderResult> taskCancelOrder = asyncTask.updateOtherOrderStatusToCancel(changeOrderInfo);\n\n                    ChangeOrderResult changeOrderResult;"
+    },
+    {
+      "sha": "4d660725abdc138eba1e94ea81c45d91baaa04a6",
+      "file": "Document/fault_replicate_steps.txt",
+      "start": 20,
+      "excerpt": "Failure Triggering Test Case:\n\nThere is only one test case in ts-ui-test, named [TestFlowTwoCancel.java].\nJust run it and it will do as failure triggering usage steps mentioned above."
+    }
+  ],
+  "paper": {
+    "authors": [
+      "Xiang Zhou",
+      "Xin Peng",
+      "Tao Xie",
+      "Jun Sun",
+      "Chao Ji",
+      "Wenhai Li",
+      "Dan Ding"
+    ],
+    "title": "Fault Analysis and Debugging of Microservice Systems: Industrial Survey, Benchmark System, and Empirical Study",
+    "year": 2021,
+    "venue": "IEEE Transactions on Software Engineering 47(2), 243–260",
+    "doi": "10.1109/TSE.2018.2887384",
+    "url": "https://ink.library.smu.edu.sg/sis_research/4845/"
+  },
+  "finding": "F1 calls both async tasks before waiting. update sleeps 4000 ms; refund draws nextDouble then if < 1.0 sleeps 8000 ms, so the injected delay branch is always taken. These are author-constructed fault injections, not measured network distributions."
+}

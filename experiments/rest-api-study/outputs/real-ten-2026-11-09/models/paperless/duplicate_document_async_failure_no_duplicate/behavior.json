@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "duplicate_document_async_failure_no_duplicate",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/real-ten-2026-11-09/evidence/paperless/20261109-160433-5171cb/events.json",
+  "evidence_sha256": "3a66e69b858b9dc5ff35ba2a07997e21a758eac68e94984d804bbb62968845b3",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:46909/api/documents/post_document/",
+      "status": 200,
+      "evidence_pointer": "/26",
+      "request_sha256": "c1af935cf8758d18cf9b901f070ce4d780a46c5da2850ae0552b8f99d45040ee",
+      "response_sha256": "bda223ba56b45e060b9ae4aef11f6e617c601a15c7a7dc6fd48a5868a803a493",
+      "start": 1794211489.5949252,
+      "end": 1794211489.6163998
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:46909/api/tasks/?task_id=5a0275bb-3946-4143-b92f-422198e587d9",
+      "status": 200,
+      "evidence_pointer": "/27",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "9e5df981102e979c9e0ac20c1aef7d177c427eab9789ab15202b1e785808126a",
+      "start": 1794211489.616776,
+      "end": 1794211489.626103
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:46909/api/tasks/?task_id=5a0275bb-3946-4143-b92f-422198e587d9",
+      "status": 200,
+      "evidence_pointer": "/28",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "9e5df981102e979c9e0ac20c1aef7d177c427eab9789ab15202b1e785808126a",
+      "start": 1794211490.6314409,
+      "end": 1794211490.68535
+    },
+    {
+      "id": "request_4",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:46909/api/tasks/?task_id=5a0275bb-3946-4143-b92f-422198e587d9",
+      "status": 200,
+      "evidence_pointer": "/29",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "3ad613210814efee8026b9e880be51da544b87b944af51669763ca14424f253f",
+      "start": 1794211491.6908002,
+      "end": 1794211491.7120588
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

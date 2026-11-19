@@ -1,0 +1,36 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", nodesep=.22, ranksep=.45, fontname="PingFang SC"];
+node [fontname="PingFang SC",fontsize=12,color="#607887",style="filled",fillcolor="#f4f8fb"];
+edge [fontname="PingFang SC",fontsize=10,color="#54748a",arrowsize=.65,arrowhead=open];
+rankdir=LR;
+nodesep=.45;
+ranksep=.7;
+label="eshop｜业务整体活动图（分层总览）";
+labelloc=t;
+initial [shape=circle,label="",width=.15,fillcolor="#203746"];
+merge [shape=diamond,label="",width=.16,height=.16];
+wait [shape=box,style="rounded,filled",width=3.7,height=.8,label="接收下一业务请求
+保留前次操作后的上下文"];
+choice [shape=diamond,width=2.3,height=.7,label="请求与当前状态"];
+initial -> merge;
+merge -> wait;
+wait -> choice;
+a0 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="开始库存校验\n6 个已验证状态分支\n点击展开操作细节",URL="../../../../eshop-uml-behavior/diagrams/activity-SetAwaitingValidationStatus.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5"];
+choice -> a0 [label="[对应请求及已验证状态]"];
+a0 -> merge;
+a1 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="取消订单\n6 个已验证状态分支\n点击展开操作细节",URL="../../../../eshop-uml-behavior/diagrams/activity-SetCancelledStatus.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5"];
+choice -> a1 [label="[对应请求及已验证状态]"];
+a1 -> merge;
+a2 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="库存不足取消\n6 个已验证状态分支\n点击展开操作细节",URL="../../../../eshop-uml-behavior/diagrams/activity-SetCancelledStatusWhenStockIsRejected.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5"];
+choice -> a2 [label="[对应请求及已验证状态]"];
+a2 -> merge;
+a3 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="确认支付\n6 个已验证状态分支\n点击展开操作细节",URL="../../../../eshop-uml-behavior/diagrams/activity-SetPaidStatus.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5"];
+choice -> a3 [label="[对应请求及已验证状态]"];
+a3 -> merge;
+a4 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="发货\n6 个已验证状态分支\n点击展开操作细节",URL="../../../../eshop-uml-behavior/diagrams/activity-SetShippedStatus.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5"];
+choice -> a4 [label="[对应请求及已验证状态]"];
+a4 -> merge;
+a5 [shape=box,style="rounded,filled",width=3.3,height=1,fillcolor="#e9f3ef",label="确认库存\n6 个已验证状态分支\n点击展开操作细节",URL="../../../../eshop-uml-behavior/diagrams/activity-SetStockConfirmedStatus.svg",target="_blank",tooltip="前置模型状态：b0, b1, b2, b3, b4, b5"];
+choice -> a5 [label="[对应请求及已验证状态]"];
+a5 -> merge;
+}

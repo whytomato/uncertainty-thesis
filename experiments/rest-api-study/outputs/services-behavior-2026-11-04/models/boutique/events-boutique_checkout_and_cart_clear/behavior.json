@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "boutique_checkout_and_cart_clear",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/boutique/events.json",
+  "evidence_sha256": "d5f6dd912c97fc7ae2990e647d33f1f5b0aaeb6562161801d9b649bbbf7b9fa3",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:45100/cart/checkout",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "bc62b97432f2ba7a4146a957d51276b03072dd561ec0746aa2bc5d75a866039f",
+      "response_sha256": "0ba03cf8285cc7e16ffc93dfaacc0a2f2dbf21e002673644f4aef2cd6d5aeef4",
+      "start": 1793784766.235199,
+      "end": 1793784774.248566
+    },
+    {
+      "id": "request_2",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:45100/cart",
+      "status": 200,
+      "evidence_pointer": "/7",
+      "request_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "response_sha256": "beaa63f5986d0e6d43d426f910e2f3a3068bacbe396c2cb47ab0db863a802f22",
+      "start": 1793784774.3108292,
+      "end": 1793784774.3546581
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

@@ -1,0 +1,195 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName PingFang SC
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #2457A7
+skinparam stateBackgroundColor #EFF6FF
+skinparam activityBackgroundColor #EFF6FF
+title wrenai｜新业务序列的实际交互
+actor "实验客户端" as Client
+participant "API_48302" as API_48302
+participant "DatabaseObserver" as DatabaseObserver
+note over Client
+验证查询 7；只显示实际记录的请求与回读。
+内部异步消息另按关联 ID 连接，不能从 HTTP 顺序猜测。
+end note
+Client -> API_48302 : POST /api/graphql [证据 217]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 218]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 219]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 220]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 221]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 222]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 223]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 224]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 225]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 226]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 227]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 228]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 229]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 230]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 231]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 232]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 233]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 234]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 235]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 236]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 237]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 238]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 239]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 240]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 241]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 242]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 243]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 244]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 245]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 246]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 247]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 248]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 249]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 250]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 251]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 252]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 253]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 254]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 255]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 256]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 257]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 258]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 259]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 260]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 261]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 262]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 263]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 264]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 265]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 266]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 267]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 268]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 269]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 270]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 271]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 272]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 273]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 274]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 275]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 276]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 277]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 278]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 279]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 280]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 281]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 282]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 283]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 284]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 285]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 286]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 287]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 288]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 289]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 290]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 291]
+API_48302 --> Client : 200
+Client -> API_48302 : POST /api/graphql [证据 292]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 293]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 294]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 295]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 296]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 297]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 298]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 299]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 300]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 301]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 302]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 303]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+Client -> API_48302 : POST /api/graphql [证据 304]
+API_48302 --> Client : 200
+Client -> DatabaseObserver : 独立数据库回读 [证据 305]
+DatabaseObserver --> Client : 真实对象与状态，保留原始关联 ID
+@enduml

@@ -1,0 +1,165 @@
+{
+  "system": "onyx",
+  "model_sha256": "1d115cd08313d2857fd1134e559f1697afa58b398a294795a772ac6284bb0198",
+  "transitions": 11,
+  "activity_nodes": 15,
+  "activity_flows": 17,
+  "undefined_state_input_pairs": [
+    {
+      "state": "s0",
+      "input": "ask"
+    },
+    {
+      "state": "s0",
+      "input": "delete_file"
+    },
+    {
+      "state": "s0",
+      "input": "unlink"
+    },
+    {
+      "state": "s1",
+      "input": "ask"
+    },
+    {
+      "state": "s1",
+      "input": "delete_file"
+    },
+    {
+      "state": "s1",
+      "input": "unlink"
+    },
+    {
+      "state": "s1",
+      "input": "upload"
+    },
+    {
+      "state": "s2",
+      "input": "observe"
+    },
+    {
+      "state": "s2",
+      "input": "upload"
+    },
+    {
+      "state": "s3",
+      "input": "ask"
+    },
+    {
+      "state": "s3",
+      "input": "delete_file"
+    },
+    {
+      "state": "s3",
+      "input": "unlink"
+    },
+    {
+      "state": "s3",
+      "input": "upload"
+    },
+    {
+      "state": "s4",
+      "input": "ask"
+    },
+    {
+      "state": "s4",
+      "input": "delete_file"
+    },
+    {
+      "state": "s4",
+      "input": "unlink"
+    },
+    {
+      "state": "s4",
+      "input": "upload"
+    },
+    {
+      "state": "s5",
+      "input": "ask"
+    },
+    {
+      "state": "s5",
+      "input": "unlink"
+    },
+    {
+      "state": "s5",
+      "input": "upload"
+    },
+    {
+      "state": "s6",
+      "input": "ask"
+    },
+    {
+      "state": "s6",
+      "input": "delete_file"
+    },
+    {
+      "state": "s6",
+      "input": "unlink"
+    },
+    {
+      "state": "s6",
+      "input": "upload"
+    }
+  ],
+  "pair_coverage": {
+    "possible_in_model": 21,
+    "training": 15,
+    "validation": 21,
+    "observed_either": 21,
+    "not_seen_in_validation": []
+  },
+  "replayed_sequences": {
+    "training": 3,
+    "validation": 8
+  },
+  "replayed_steps": {
+    "training": 32,
+    "validation": 121
+  },
+  "raw_event_types": {
+    "http": 468,
+    "fixture": 21,
+    "database_read": 340
+  },
+  "sources": [
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/model-v1/model.json",
+      "sha256": "1d115cd08313d2857fd1134e559f1697afa58b398a294795a772ac6284bb0198"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/queries.jsonl",
+      "sha256": "297244b52d35e79e3453d8d05a3e9c92dc8b09a335d3db89d01abfafc4dbe6a4"
+    },
+    {
+      "path": "/Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/onyx/evidence/20261117-181327/events.jsonl",
+      "sha256": "bcbae25d575f4188e2f6b9b495c662469ad253e43ee1d0aabfd07919163bafcf"
+    }
+  ],
+  "activity_json_sha256": "78a5afed8531b56eadaff5878f26ee2a69b6b77c4576e16bffd9c1fc84baaa75",
+  "internal_workflow_complete": false,
+  "translation": "exact finite-state to reactive activity translation; overview is hierarchical, not a mined test trace",
+  "live_retest_this_revision": false,
+  "business_view_states": 3,
+  "business_view_transitions": 5,
+  "projection": {
+    "hidden_reads": [
+      "observe"
+    ],
+    "algorithm": "epsilon closure + subset construction + deterministic Mealy partition refinement",
+    "subset_states_before_minimization": 6,
+    "original_states": 7,
+    "scope": "Business action/output language projected from the frozen model. Hidden read paths remain in original evidence; no inference of unrecorded internal phases."
+  },
+  "business_pair_coverage": {
+    "ignored_reads": [
+      "observe"
+    ],
+    "possible_in_model": 11,
+    "training": 8,
+    "validation": 11,
+    "observed_either": 11,
+    "not_seen_in_validation": [],
+    "definition": "Pairs of business actions with both source states retained; known read transitions may intervene. Not a count of new business sequences or proof of arbitrary-length coverage."
+  }
+}

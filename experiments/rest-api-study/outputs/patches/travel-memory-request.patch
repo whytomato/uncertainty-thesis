@@ -1,0 +1,19 @@
+--- a/agent/src/main/java/com/dominikcebula/spring/ai/agent/memory/MemoryRetrievalAdvisor.java
++++ b/agent/src/main/java/com/dominikcebula/spring/ai/agent/memory/MemoryRetrievalAdvisor.java
+@@ -43,7 +43,7 @@
+                     ------------------
+                     """;
+ 
+-            chatClientRequest.prompt().augmentSystemMessage(message -> {
++            var augmentedPrompt = chatClientRequest.prompt().augmentSystemMessage(message -> {
+                 String currentPrompt = message.getText();
+ 
+                 String promptWithMemory = new StringBuilder()
+@@ -56,6 +56,7 @@
+                         .text(promptWithMemory)
+                         .build();
+             });
++            chatClientRequest = chatClientRequest.mutate().prompt(augmentedPrompt).build();
+         }
+ 
+         return callAdvisorChain.nextCall(chatClientRequest);

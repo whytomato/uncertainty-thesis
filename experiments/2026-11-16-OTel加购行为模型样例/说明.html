@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OTel 加购行为模型样例</title>
+<style>
+:root{--ink:#172e35;--muted:#576b70;--teal:#12666a;--line:#d9e3e2;--paper:#fff;--bg:#f3f6f4;--warn:#b0601c;--warnbg:#fdf3e8;--node:#eef4f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#dbe7e6;--muted:#9fb3b5;--teal:#5cc0bd;--line:#2e4245;--paper:#16252a;--bg:#0f1b1f;--warn:#f0a35e;--warnbg:#3a2a1a;--node:#1d3237}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1020px;margin:auto;padding:32px 16px 60px}
+header h1{font-size:30px;line-height:1.35;margin:6px 0 10px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--muted)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin:20px 0}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:18px 0 6px}p{margin:10px 0}
+.lead{border-left:4px solid var(--teal);padding:10px 16px;background:var(--node)}
+.warnbox{border-left:4px solid var(--warn);padding:10px 16px;background:var(--warnbg)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}th{background:var(--node)}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--node);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font-family:ui-monospace,Menlo,monospace}
+.n{fill:var(--node);stroke:var(--teal);stroke-width:1.6}.nu{fill:var(--warnbg);stroke:var(--warn);stroke-width:2.4}
+.e{stroke:var(--muted);stroke-width:1.4;fill:none}.eu{stroke:var(--warn);stroke-width:2.2;fill:none}
+.end{stroke:var(--muted);stroke-dasharray:4 3;fill:none}.lbl{font-size:12px}.sm{font-size:11px;fill:var(--muted)}
+.wl{fill:var(--warn)!important}small,.muted{color:var(--muted);font-size:13px}
+@media(max-width:640px){section{padding:16px}header h1{font-size:24px}table{font-size:12.5px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow">行为建模样例 · 2026-11-16 · 只读归档证据</div>
+<h1>OTel 加购：从多次运行学出一个行为模型</h1>
+<p class="muted">数据：2026-11-09 OTel 运行目录中的 8 次加购执行（包括整轮失败的执行）。没有启动服务，也没有调用模型，没有改动原始日志。</p>
+</header>
+
+<section>
+<h2>一句话结论</h2>
+<p class="lead">8 次运行合并学出一个 <b>11 个状态、14 条转移</b>的非确定性 Mealy 机。“报错后购物车晚些时候还会变”这个现象，在模型里体现为 <b>状态 S9 上同一输入有两种输出</b>：q=3 出现 3 次，q=2 出现 1 次。这个分支是 k-tails 算法从数据里合并出来的，不是人工画的。旧模型在同一位置只有三个 <code>HTTP → 200</code> 节点，表达不了这一点。</p>
+</section>
+
+<section>
+<h2>旧模型和新模型差在哪</h2>
+<div class="tw"><table>
+<tr><th style="width:22%"></th><th>旧模型（11-09 导出）</th><th>新模型（本样例）</th></tr>
+<tr><td>一个模型来自</td><td>一次通过的运行。OTel 迟到写入导出了 3 个模型，每个只有 3 个节点</td><td>8 次运行合并；失败、未复现、观测窗口截断的运行也算进来</td></tr>
+<tr><td>节点表示</td><td><code>POST → 200</code>、<code>GET → 200</code>，不含购物车数值</td><td>学出的状态；转移标为“输入 / 观测输出”，例如 <code>add(q=1) / http200+tool_error</code></td></tr>
+<tr><td>业务状态</td><td>只作为附表证据，不进模型</td><td>购物车数量 <code>q=N</code> 是输出的一部分；Valkey 字节变化作为印证证据挂在旁边</td></tr>
+<tr><td>时间</td><td>无</td><td>读操作按“距最近一次加购响应”分桶：[0,5)、[5,10)、[10,30)、[30,120)、≥120 秒</td></tr>
+<tr><td>分支 / 不确定性</td><td>无</td><td>自动找出“同一状态、同一输入、不同输出”的位置，并给出支持次数</td></tr>
+<tr><td>观测结束</td><td>无</td><td>标在状态上（⊣），不当成系统的终止状态</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>学出的模型</h2>
+<p class="muted">无延迟变量版本（<code>model-no-latency.json</code>），k=2。×N 表示有 N 次运行经过这条边。橙色是不确定点。虚线 ⊣ 表示观测在这里结束，不是系统状态。</p>
+<svg viewBox="0 0 760 880" role="img" aria-label="OTel 加购学出的状态机">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7d9295"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c9712a"/></marker></defs>
+<!-- main column x=300 -->
+<g>
+<line class="e" x1="300" y1="62" x2="300" y2="108" marker-end="url(#a)"/><text class="lbl" x="316" y="90">add(q=2) / http200+tool_ok ×8</text>
+<line class="e" x1="300" y1="152" x2="300" y2="198" marker-end="url(#a)"/><text class="lbl" x="316" y="180">cart_read@[0,5)s / q=2 ×8</text>
+<line class="e" x1="300" y1="242" x2="300" y2="288" marker-end="url(#a)"/><text class="lbl" x="316" y="270">get_cart_tool / tool_ok ×7</text>
+<path class="end" d="M322,220 L520,220" marker-end="url(#a)"/><text class="lbl" x="340" y="212">get_cart_tool / 空 userId ×1</text><text class="sm" x="528" y="224">⊣ 185338（修复前的 agent）</text>
+<line class="e" x1="300" y1="332" x2="300" y2="378" marker-end="url(#a)"/><text class="lbl" x="316" y="360">stop(cart) ×7</text>
+<line class="e" x1="300" y1="422" x2="300" y2="468" marker-end="url(#a)"/><text class="lbl" x="316" y="450">add(q=1) / http200+tool_error ×7</text>
+<line class="e" x1="300" y1="512" x2="300" y2="558" marker-end="url(#a)"/><text class="lbl" x="316" y="540">start(cart) ×7</text>
+<line class="e" x1="300" y1="602" x2="300" y2="648" marker-end="url(#a)"/><text class="lbl" x="316" y="630">cart_read@[5,10)s / q=2 ×5</text>
+<!-- S7 -> S8 -->
+<path class="e" d="M281,592 L130,650" marker-end="url(#a)"/><text class="lbl" x="40" y="604">add(q=1) / tool_ok ×2</text>
+<!-- S8 outputs -->
+<path class="eu" d="M112,690 L80,790" marker-end="url(#aw)"/><text class="lbl wl" x="10" y="760">q=4 ×1</text>
+<path class="eu" d="M128,690 L160,790" marker-end="url(#aw)"/><text class="lbl wl" x="150" y="760">q=3 ×1</text>
+<text class="sm" x="40" y="812">⊣ 185636　　⊣ 191155</text>
+<text class="sm" x="12" y="832">cart_read@[0,5)s 读到 4 或 3</text>
+<!-- S9 outputs -->
+<path class="eu" d="M300,692 L300,790" marker-end="url(#aw)"/><text class="lbl wl" x="236" y="745">q=3 ×3</text>
+<text class="sm" x="262" y="812">⊣ 迟到写入</text>
+<path class="eu" d="M320,684 L470,740" marker-end="url(#aw)"/><text class="lbl wl" x="380" y="700">q=2 ×1</text>
+<text class="lbl" x="390" y="684" style="font-size:11px">cart_read@[10,30)s</text>
+<line class="e" x1="500" y1="782" x2="500" y2="830" marker-end="url(#a)"/><text class="lbl" x="512" y="812">cart_read@[30,120)s / q=2 ×1</text>
+<text class="sm" x="512" y="852">⊣ 190909（93 秒内未变）</text>
+<path class="end" d="M322,662 L420,658"/><text class="sm" x="428" y="662">⊣ ×1 190220（之后没有观测）</text>
+</g>
+<g>
+<circle class="n" cx="300" cy="40" r="22"/><text x="300" y="45" text-anchor="middle" class="lbl">S0</text>
+<circle class="n" cx="300" cy="130" r="22"/><text x="300" y="135" text-anchor="middle" class="lbl">S1</text>
+<circle class="n" cx="300" cy="220" r="22"/><text x="300" y="225" text-anchor="middle" class="lbl">S2</text>
+<circle class="n" cx="300" cy="310" r="22"/><text x="300" y="315" text-anchor="middle" class="lbl">S4</text>
+<circle class="n" cx="300" cy="400" r="22"/><text x="300" y="405" text-anchor="middle" class="lbl">S5</text>
+<circle class="n" cx="300" cy="490" r="22"/><text x="300" y="495" text-anchor="middle" class="lbl">S6</text>
+<circle class="n" cx="300" cy="580" r="22"/><text x="300" y="585" text-anchor="middle" class="lbl">S7</text>
+<circle class="nu" cx="120" cy="670" r="22"/><text x="120" y="675" text-anchor="middle" class="lbl">S8</text>
+<circle class="nu" cx="300" cy="670" r="22"/><text x="300" y="675" text-anchor="middle" class="lbl">S9</text>
+<circle class="n" cx="500" cy="760" r="22"/><text x="500" y="765" text-anchor="middle" class="lbl">S10</text>
+<text class="sm" x="560" y="400">S5：cart 已停</text>
+<text class="sm" x="560" y="574">S7：cart 已恢复，</text><text class="sm" x="560" y="590">之后的动作由测试脚本决定</text>
+<text class="sm" x="560" y="706">S9：读到 q=2，和故障前</text><text class="sm" x="560" y="722">S4 看到的一样，</text><text class="sm" x="560" y="738">但后续可能变成 3</text>
+</g>
+</svg>
+<p class="muted">S3 是 k-tails 合并出的“观测已结束”节点，图中拆成多处 ⊣ 画出。S7 的两条出边输入不同（测试脚本接着发新的加购，或者只读），不算系统的不确定性。</p>
+</section>
+
+<section>
+<h2>模型自动找出的不确定点</h2>
+<div class="tw"><table>
+<tr><th>位置</th><th>输入</th><th>观测到的输出（运行次数）</th><th>怎么读</th></tr>
+<tr><td><b>S9</b></td><td><code>cart_read@[10,30)s</code></td><td>q=3（190338、190518、190732）<br>q=2（190909）</td><td>报错并恢复后，前 5–10 秒读到的都是 2，<b>和故障前一模一样</b>；到 10–30 秒却分成两种结局。说明 q=2 这个观测背后还有一个看不见的区别，也就是“未决的写入”。它是从数据里分出来的，不是人工加的状态。</td></tr>
+<tr><td><b>S8</b></td><td><code>cart_read@[0,5)s</code>（恢复后又加 1）</td><td>q=4（185636）<br>q=3（191155）</td><td>中间没有直接读取，只能靠算术归因：q=4 说明之前失败的那次也写进去了，q=3 说明没写进去。前提是假设后来的 add(1) 恰好生效一次，所以标为“推断”。</td></tr>
+<tr><td>S2</td><td><code>get_cart_tool</code></td><td>tool_ok ×7，空 userId ×1</td><td>185338 用的是修复 get_cart 参数之前的 agent，属于<b>版本差异</b>，不是运行时不确定性。正式实验应当按版本拆开训练。</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>每次失败加购之后，证据能说到哪</h2>
+<div class="tw"><table>
+<tr><th>运行</th><th>失败加购耗时</th><th>结果</th><th>证据边界</th></tr>
+<tr><td>190338</td><td>16.8 s</td><td>直接观测到变化</td><td>变化发生在响应后 5.2–10.8 s 之间</td></tr>
+<tr><td>190518</td><td>15.7 s</td><td>直接观测到变化</td><td>5.1–11.3 s 之间</td></tr>
+<tr><td>190732</td><td>15.7 s</td><td>直接观测到变化</td><td>5.1–11.1 s 之间</td></tr>
+<tr><td>185636</td><td>31.2 s</td><td>推断：写入了</td><td>没有直接读取；靠算术，结果为 4</td></tr>
+<tr><td>191155</td><td>148.3 s</td><td>推断：在后续加购前没写入</td><td>没有直接读取；靠算术，结果为 3</td></tr>
+<tr><td>190909</td><td>50.9 s</td><td>窗口内未观测到变化</td><td>直到 92.7 s 都是 2；<b>不等于以后不会写入</b></td></tr>
+<tr><td>190220</td><td>15.3 s</td><td>窗口截断</td><td>只看到 5.1 s，之后没有观测</td></tr>
+</table></div>
+<p class="warnbox">一个值得验证的模式：直接观测到迟到写入的 3 次，失败加购都在约 16 s 返回；两次没写入的，挂起了 51 s 和 148 s。这只是 7 次运行里的现象，测试脚本版本也不完全相同，<b>不能当结论</b>，但它提示正式实验应当把“故障持续时间 / 调用挂起时长”作为受控变量。</p>
+<p class="muted">另外核对了 Valkey：12 次字节变化，每次都与购物车 API 读到的数值变化一致，没有发现两者矛盾。仍然没有建立的：内部重试次数、异常类型、精确提交时间、发生概率。</p>
+</section>
+
+<section>
+<h2>留一检查（可行性检查，不算评估）</h2>
+<p>每次拿掉一个运行，用其余运行学模型，再预测被拿掉的那次在 10–30 s 读到的值。</p>
+<div class="tw"><table>
+<tr><th>拿掉的运行</th><th>真实值</th><th>无延迟变量版本</th><th>带延迟变量版本</th></tr>
+<tr><td>190338 / 190518 / 190732</td><td>q=3</td><td>{q=2, q=3}，包含真值</td><td>{q=3}，包含真值</td></tr>
+<tr><td>190909</td><td>q=2</td><td>{q=3}，<b>预测错误</b></td><td>未知：这个前缀在其余运行里没出现过</td></tr>
+</table></div>
+<p>这张表很能说明问题。无延迟变量版本把 190909 和迟到写入的那几次混为一谈，给出了错误的确定预测。带延迟变量版本知道 51 s 的失败调用没见过，于是回答“未知”。可见多加一个可观测变量，预测会更谨慎，这正是 11-10 方案里 B1/B2/B3 消融实验要用数据回答的问题。不过这里只有 4 个目标、8 次运行，不能据此说哪个版本更好。</p>
+</section>
+
+<section>
+<h2>哪些是人工定的，哪些是学出来的</h2>
+<div class="tw"><table>
+<tr><th>人工定的（可审计）</th><th>算法学出来的</th></tr>
+<tr><td>事件到符号的适配器（<code>symbolize</code>）；时间桶和耗时桶的边界；范围截到结账之前；Valkey 读取只作印证证据</td><td>状态、转移、分支结构（前缀树 + k-tails 合并）；不确定点（自动扫描）</td></tr>
+</table></div>
+<p class="muted">从不作为输入：<code>verified</code>、<code>state_snapshot</code>、测试名、断言结果、通过/失败标记。排除了 185504：它从另一次运行留下的购物车开始，没有共同的初始状态。k-tails 是自己写的约 40 行实现；正式实验仍按 11-10 方案用固定版本的 AALpy。</p>
+</section>
+
+<section>
+<h2>文件与复现</h2>
+<p><code>learn_otel_model.py</code>：学习脚本　<code>model.json</code>：带延迟变量版本（17 个状态）　<code>model-no-latency.json</code>：图中版本（11 个状态）　<code>tests/test_model.py</code>：6 项回归检查</p>
+<pre><code>PYTHONDONTWRITEBYTECODE=1 python3 -I learn_otel_model.py .
+PYTHONDONTWRITEBYTECODE=1 python3 -I learn_otel_model.py . --no-latency --name model-no-latency.json
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v</code></pre>
+<p class="muted">2026-11-16 的结果：6 项通过。</p>
+</section>
+</main></body></html>

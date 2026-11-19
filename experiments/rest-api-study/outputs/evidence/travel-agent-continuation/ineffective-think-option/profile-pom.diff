@@ -1,0 +1,33 @@
+diff --git a/agent/pom.xml b/agent/pom.xml
+index 25a08d4..5e44da5 100644
+--- a/agent/pom.xml
++++ b/agent/pom.xml
+@@ -47,6 +47,28 @@
+         </dependency>
+     </dependencies>
+ 
++    <profiles>
++        <profile>
++            <id>local-research</id>
++            <dependencies>
++                <dependency>
++                    <groupId>org.springframework.ai</groupId>
++                    <artifactId>spring-ai-starter-model-ollama</artifactId>
++                </dependency>
++            </dependencies>
++            <build><plugins><plugin>
++                <groupId>org.codehaus.mojo</groupId>
++                <artifactId>build-helper-maven-plugin</artifactId>
++                <version>3.6.1</version>
++                <executions><execution>
++                    <id>local-research-source</id><phase>generate-sources</phase>
++                    <goals><goal>add-source</goal></goals>
++                    <configuration><sources><source>src/local-research/java</source></sources></configuration>
++                </execution></executions>
++            </plugin></plugins></build>
++        </profile>
++    </profiles>
++
+     <build>
+         <plugins>
+             <plugin>

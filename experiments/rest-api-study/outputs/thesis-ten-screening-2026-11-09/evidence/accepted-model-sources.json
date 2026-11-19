@@ -1,0 +1,373 @@
+[
+  {
+    "system": "immich",
+    "source": "evidence/immich/20261109-170339-6f9307/events.json",
+    "sha256": "7dde6060e94d67300146b6a97d5c8842aa1858f36437678ea7d7311f10d8c018",
+    "result": {
+      "passed": true,
+      "system": "immich",
+      "cases": [
+        "upload_asset_sql_readback",
+        "duplicate_upload_no_extra_row",
+        "album_membership_sql_readback",
+        "original_file_integrity",
+        "real_ml_vector_and_semantic_search",
+        "database_failure_no_phantom_album_and_recovery",
+        "restart_preserves_asset_album"
+      ],
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_immich_live.py",
+      "test_sha256": "85b4eba3664d6bfaa5a84dbaba594b3d9cde771346cdc19b369547ac92b5770d",
+      "ml_verified": true,
+      "limitations": "Synthetic square tests actual inference and persistence, not semantic accuracy; face recognition/OAuth/external integrations untested."
+    },
+    "cleanup": {
+      "time": 1794215168.742017,
+      "errors": [],
+      "port": 47001,
+      "listening": false,
+      "remaining_running": [],
+      "preserved_volumes": [
+        "rt-immich-20261109-170339-6f9307-postgres",
+        "rt-immich-20261109-170339-6f9307-model-cache",
+        "rt-immich-20261109-170339-6f9307-media"
+      ],
+      "remaining_owned": []
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "onyx",
+    "source": "evidence/onyx/20261109-172744-903bd/test-174633-ba1e/events.json",
+    "sha256": "2ce1c72f8be3ccf8a4c8db6a62c89e97c951abad8b83f6c0e7e7e1f12bc64111",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_onyx_live.py",
+      "test_sha256_at_run": "7372204e603508fe0e68110d2fdb8b30b4f0e8320514d00ed4f02ebfcbc0b035",
+      "cases": [
+        "account_persistence",
+        "project_database_write",
+        "document_real_embedding_and_index",
+        "rag_answer_and_persisted_message",
+        "database_outage_write_and_recovery",
+        "restart_preserves_project_and_chat"
+      ],
+      "real_embeddings": true,
+      "real_deepseek": true,
+      "project_id": 1
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "onyx",
+    "source": "evidence/onyx/20261109-172744-903bd/test-174927-4995/events.json",
+    "sha256": "69e8afc2373d99be1e71926a4c769774ca0edf93760d1b92a859faa519c60c71",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_onyx_model_failure_live.py",
+      "test_sha256_at_run": "88a68908c0ba008b9eea9b55fa6704f7f85d8b1e29722f8e4829fe76d87f8278",
+      "cases": [
+        "provider_failure_is_not_default_success",
+        "provider_recovery_citation_and_message"
+      ],
+      "real_deepseek": true
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "weknora",
+    "source": "evidence/weknora/20261109-175141-cacac/test-175536-c40d/events.json",
+    "sha256": "17f374643f57b0125e077fc880b6897e7e57163d70d0e4ca54d819c10495db7b",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_weknora_live.py",
+      "test_sha256_at_run": "c46df7ee0ab94fda7927c5a91e00b33d8a88bf2882ec0fe1e302a642390f4eb6",
+      "cases": [
+        "account_persistence",
+        "knowledge_base_database_write",
+        "document_real_vector_retrieval",
+        "rag_answer_and_persisted_message",
+        "database_outage_write_and_recovery",
+        "restart_preserves_knowledge_and_session"
+      ],
+      "real_embeddings": true,
+      "real_deepseek": true,
+      "knowledge_base_id": "80c82224-e912-4a6c-bcf3-9da59d60830a"
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "weknora",
+    "source": "evidence/weknora/20261109-175141-cacac/test-175713-8d7a/events.json",
+    "sha256": "78d5e5572ad61bd7b5de3d8b99f7f7cdd9fe08c62f19801449a93d9cda896ead",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_weknora_docreader_live.py",
+      "test_sha256_at_run": "7601a85a6e8f35692d79b36a55e689db1c95d59129225d377f81e27d141e4ef6",
+      "cases": [
+        "docreader_outage_is_visible",
+        "docreader_reparse_vectors_and_retrieval"
+      ],
+      "real_embeddings": true,
+      "docreader_grpc_verified": true
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "weknora",
+    "source": "evidence/weknora/20261109-175141-cacac/test-180956-69e5/events.json",
+    "sha256": "500ad09cdd7ce30a2ef27bea0e45f6199f62a5a560ee592ce2f551cec430f084",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_weknora_restart_sql_live.py",
+      "test_sha256_at_run": "35434816f8a79c58f2753078d53813df4b450d48a91a11402e5e47f4978c127f",
+      "cases": [
+        "restart_direct_sql_hashes_unchanged"
+      ],
+      "real_dependencies": true
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "wrenai",
+    "source": "evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json",
+    "sha256": "a1e08082cfea0ae2ce8d4cc800853a0e8147019e7b79571974846c269e0887ea",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_wrenai_live.py",
+      "test_sha256_at_run": "bf292ac3aeb0a7f7aae7fabadbc483ca7d32eb0fec729a4ad8466fcd7b87e7c3",
+      "cases": [
+        "datasource_persisted_in_sqlite",
+        "semantic_model_persisted",
+        "real_text_to_sql_and_execution",
+        "question_thread_persistence",
+        "database_read_outage_and_recovery",
+        "ai_restart_retry_and_sqlite_persistence"
+      ],
+      "real_embeddings": true,
+      "real_deepseek": true,
+      "generated_sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')"
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "petclinic",
+    "source": "evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json",
+    "sha256": "0127bffbe2f475285e4f8408069d0d24191d5796febc3df59e709f2d8682c6ba",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_petclinic_deepseek_live.py",
+      "test_sha256_at_run": "5e14ae3f8947b8a811da5320bec2c9a238dbcd8d6850de41f52197332c73bf24",
+      "cases": [
+        "deepseek_tool_write_direct_sql",
+        "provider_failure_no_write_and_recovery",
+        "customers_restart_direct_sql_persistence"
+      ],
+      "real_deepseek": true,
+      "real_database": true,
+      "embedding_scope": "bundled upstream vectorstore not reaccepted"
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "quarkus",
+    "source": "evidence/quarkus/20261109-183714-bef27/test-183724-07e7/events.json",
+    "sha256": "0c253ab56da9405f54d28228fcb270b0b49bd707b9491fc4a277aa92271cf4f8",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_quarkus_deepseek_live.py",
+      "test_sha256_at_run": "fb08e72234756f66fa655506d7cca36afe8fbbef62dc8c6cfe2e27ede22df720",
+      "cases": [
+        "fight_mongo_kafka_statistics",
+        "deepseek_narration_original_contract",
+        "narration_outage_visible_and_recovery"
+      ],
+      "real_deepseek": true,
+      "full_core_dependencies": true,
+      "excluded": "image generation requires separate provider; fault-tolerance fallback disabled explicitly as test configuration"
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "banking",
+    "source": "evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json",
+    "sha256": "8c02c448a2ca864f49f3be80b6c6714485d9df1185f8721f7390495f750adf2b",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_banking_core_recovery_live.py",
+      "test_sha256_at_run": "59802dc457faeed70a465053e7671db6b700ec17c88fcef461498407b12a19dd",
+      "cases": [
+        "transfer_cosmos_balances_and_redis",
+        "invalid_transfer_no_balance_change",
+        "account_outage_recovery_cosmos_unchanged",
+        "foundry_missing_is_503_not_zero_risk"
+      ],
+      "real_deepseek": false,
+      "foundry_accepted": false,
+      "core_dependencies": true
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "eshop",
+    "source": "evidence/eshop/20261109-192155-6161d/test-192337-a05f/events.json",
+    "sha256": "cacd143d027f8a1fbb2deb0a75f440811bf5b1c54f2b5c6652e1894fa1d94280",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_eshop_core_live.py",
+      "test_sha256_at_run": "c96ccdc0a5c4dc89aea823ac79ba218b18c524d5f186eb7a5da0755cea7c9c15",
+      "cases": [
+        "eshop_identity_and_grpc_basket",
+        "eshop_order_processors_sql_and_basket_clear"
+      ],
+      "real_deepseek": false,
+      "core_dependencies": true
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "eshop",
+    "source": "evidence/eshop/20261109-192155-6161d/test-192627-4d4c/events.json",
+    "sha256": "9ac836195fd8d5a0ce969c580d066734cddeb2c3330beca96190172641d10a5d",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_eshop_embeddings_recovery_live.py",
+      "test_sha256_at_run": "7f8803e1ba13d2693b1603fffb9518525a81cd359fd746bbca62c4b126b6297f",
+      "cases": [
+        "catalog_real_384_vectors_and_semantic_search",
+        "postgres_outage_recovery_vectors_unchanged"
+      ],
+      "real_deepseek": false,
+      "real_embedding": true,
+      "model": "all-minilm",
+      "dimensions": 384
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "eshop",
+    "source": "evidence/eshop/20261109-192155-6161d/test-192754-a031/events.normalized.json",
+    "sha256": "d6863abf4527402425c90fe9f8b9d0ab30a6c0d41c0f73dd071e7dcd9ca782f9",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_eshop_native_chat_live.py",
+      "test_sha256_at_run": "aba10c307c98fdb2ca6a484388297b89116bbe55c39ede4925e75c171d6896a8",
+      "cases": [
+        "native_chat_provider_error_no_basket_write",
+        "native_chat_real_search_and_grpc_cart_write"
+      ],
+      "real_deepseek": true,
+      "native_components": true,
+      "ui_accepted": false
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "eshop",
+    "source": "evidence/eshop/20261109-192155-6161d/test-192833-38d5/events.json",
+    "sha256": "e349698baa0fa3044ca40f2802a7e12e6b1857a5dd3f650b72f44cf8be0d1da9",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_eshop_bff_live.py",
+      "test_sha256_at_run": "5fba79bc9d01b3cf10391d28993573d5db5e6955a3df67d318b661e79f81d053",
+      "cases": [
+        "mobile_yarp_catalog_same_data"
+      ],
+      "real_deepseek": false
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "otel",
+    "source": "evidence/otel/20261109-185106-7402e/test-185504-7482/events.json",
+    "sha256": "21e6fddd00c14f67ffd0f89aba404a59b37ea893eda1d25b7f5c637bdb518c37",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_otel_cart_parameter_recovery_live.py",
+      "test_sha256_at_run": "36405689f0df7cbfdb6ddb62bf8b6f96eff58a2c67ee1a183bdc4b986274f303",
+      "cases": [
+        "get_cart_contract_same_data_recovery"
+      ],
+      "real_deepseek": true,
+      "VCR": false
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "otel",
+    "source": "evidence/otel/20261109-185106-7402e/test-190338-8e1c/events.json",
+    "sha256": "df4c5ae7bc1fd69580cfd4cfaef97ad12e2e80355c0b382aaaebc8445a95c261",
+    "result": {
+      "passed": false,
+      "scope": "Only completed defect assertions before later test failure; whole run did not pass",
+      "test_sha256_at_run": "535158ea4e270bfe455c28b2657e7f5760f5f45b8a681b9825d669967b49ce4e",
+      "hash_origin": "executed-test.py captured at Evidence initialization, no claim of whole-run success"
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "otel",
+    "source": "evidence/otel/20261109-185106-7402e/test-190518-d15b/events.json",
+    "sha256": "07246fceaf56d25c0bf6e0cc1474b115157a0d9814e141e6b2f370aa0e18cae7",
+    "result": {
+      "passed": false,
+      "scope": "Only completed defect assertions before later test failure; whole run did not pass",
+      "test_sha256_at_run": "2eeb7c5198222832d265270623b3b63f8fbd457e6f8e237273cae58fd5842d8a",
+      "hash_origin": "executed-test.py captured at Evidence initialization, no claim of whole-run success"
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "otel",
+    "source": "evidence/otel/20261109-185106-7402e/test-190732-2866/events.json",
+    "sha256": "a60191db970944e0f6cf79dd17587cfe4772bb2b5b74bce51eec6fa3e1e9930b",
+    "result": {
+      "passed": false,
+      "scope": "Only completed defect assertions before later test failure; whole run did not pass",
+      "test_sha256_at_run": "2eeb7c5198222832d265270623b3b63f8fbd457e6f8e237273cae58fd5842d8a",
+      "hash_origin": "executed-test.py captured at Evidence initialization, no claim of whole-run success"
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "otel",
+    "source": "evidence/otel/20261109-185106-7402e/test-191155-0ce5/events.json",
+    "sha256": "d728038bd1bd87396c433c313ee1a6bac78a651f236b339bce5c74fb8354e9fd",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_otel_deepseek_live.py",
+      "test_sha256_at_run": "2a94563c79be75b759e4f7671caefdd2eb1aa5e6c91e38ff2dbf114d5a16cf3a",
+      "cases": [
+        "agent_tool_cart_write_valkey",
+        "agent_cart_read_matches_database",
+        "agent_downstream_failure_no_write_and_recovery",
+        "ai_cart_checkout_accounting_and_clear"
+      ],
+      "real_deepseek": true,
+      "VCR": false,
+      "agent_source_commit": "85c2cb253ae3519ef2b3a02984c32614106de5ea",
+      "shop_source_image_consistency": false
+    }
+  },
+  {
+    "ai_live": true,
+    "system": "aks-store",
+    "source": "evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json",
+    "sha256": "a57e1dfda5fe53bebd2ae59e137d653c4360d22565f0cc5b23bc7a64d36afb0b",
+    "result": {
+      "passed": true,
+      "test": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_aks_deepseek_live.py",
+      "test_sha256_at_run": "ad2570616f7351b790ee90f3e773b15a23badcd1205271ad0aa57d7538a76f9b",
+      "cases": [
+        "previous_failed_restart_data_recovered",
+        "deepseek_description_and_product_readback",
+        "queue_consumption_real_documentdb",
+        "order_status_1",
+        "order_status_2",
+        "ai_outage_visible_recovery_orders_unchanged",
+        "documentdb_restart_persistence"
+      ],
+      "real_deepseek": true,
+      "excluded": "image generation not accepted; product catalog remains in-memory"
+    }
+  }
+]

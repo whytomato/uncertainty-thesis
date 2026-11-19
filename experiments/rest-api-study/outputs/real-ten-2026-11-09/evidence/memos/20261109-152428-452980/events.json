@@ -1,0 +1,408 @@
+[
+  {
+    "kind": "source_gate",
+    "time": 1794209068.704764,
+    "commit": "b40d8a7b573774c52b022c8d6537d6baf2129dc0",
+    "release": "26.11.0",
+    "source_nonblank_lines": 101720,
+    "domain": "多人笔记与附件管理",
+    "entities": "user / space / memo / attachment / reaction"
+  },
+  {
+    "kind": "image",
+    "time": 1794209081.088206,
+    "reference": "neosmemo/memos:26.11.0",
+    "id": "sha256:087e7dc6b76b31fcd1107a5767398b2a310ced209adb791efd8760c745dc8034",
+    "repo_digests": [
+      "neosmemo/memos@sha256:087e7dc6b76b31fcd1107a5767398b2a310ced209adb791efd8760c745dc8034"
+    ],
+    "architecture": "arm64",
+    "labels": null
+  },
+  {
+    "kind": "container_started",
+    "time": 1794209081.1841762,
+    "role": "app",
+    "name": "rt-memos-20261109-152428-452980-app",
+    "id": "261af703cec2583744b684f6faf8a0108d24db5a3b621504efb3ed5acb49b7b8",
+    "image_id": "sha256:087e7dc6b76b31fcd1107a5767398b2a310ced209adb791efd8760c745dc8034",
+    "port": 5230,
+    "environment": {
+      "MEMOS_MODE": "prod",
+      "MEMOS_PORT": "5230",
+      "MEMOS_DATA": "/var/opt/memos"
+    },
+    "volumes": {
+      "rt-memos-20261109-152428-452980-data": {
+        "bind": "/var/opt/memos",
+        "mode": "rw"
+      }
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209082.2788281,
+    "start": 1794209082.204284,
+    "end": 1794209082.27879,
+    "seconds": 0.07450604438781738,
+    "method": "POST",
+    "url": "http://127.0.0.1:46902/api/users",
+    "status": 200,
+    "request": {
+      "username": "coverage",
+      "password": "[REDACTED]",
+      "role": "ADMIN"
+    },
+    "response": {
+      "name": "users/coverage",
+      "username": "coverage",
+      "displayName": "",
+      "email": "",
+      "avatarUrl": "",
+      "description": "",
+      "password": "[REDACTED]",
+      "role": "ADMIN",
+      "state": "NORMAL",
+      "createTime": "2026-11-09T07:24:42Z",
+      "updateTime": "2026-11-09T07:24:42Z"
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209082.328137,
+    "start": 1794209082.279116,
+    "end": 1794209082.328116,
+    "seconds": 0.04900002479553223,
+    "method": "POST",
+    "url": "http://127.0.0.1:46902/api/auth/signin",
+    "status": 200,
+    "request": {
+      "passwordCredentials": "[REDACTED]"
+    },
+    "response": {
+      "user": {
+        "name": "users/coverage",
+        "username": "coverage",
+        "displayName": "",
+        "email": "",
+        "avatarUrl": "",
+        "description": "",
+        "password": "[REDACTED]",
+        "role": "ADMIN",
+        "state": "NORMAL",
+        "createTime": "2026-11-09T07:24:42Z",
+        "updateTime": "2026-11-09T07:24:42Z"
+      },
+      "accessToken": "[REDACTED]",
+      "accessTokenExpireTime": "[REDACTED]"
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209082.3282712,
+    "case": "create_account_and_signin",
+    "facts": {}
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209082.4777758,
+    "label": "space_before",
+    "value": {
+      "space": [],
+      "space_member": [],
+      "memo": [],
+      "memo_relation": [],
+      "reaction": []
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209082.480004,
+    "start": 1794209082.477936,
+    "end": 1794209082.479987,
+    "seconds": 0.0020508766174316406,
+    "method": "POST",
+    "url": "http://127.0.0.1:46902/api/spaces",
+    "status": 200,
+    "request": {
+      "title": "Coverage space"
+    },
+    "response": {
+      "name": "spaces/7331c4ef-e8f3-4cf9-a303-d098a07c8f42",
+      "title": "Coverage space",
+      "description": "",
+      "currentUserRole": "ADMIN",
+      "memberCount": 1
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209082.621797,
+    "label": "space_after",
+    "value": {
+      "space": [
+        {
+          "id": 1,
+          "uid": "7331c4ef-e8f3-4cf9-a303-d098a07c8f42",
+          "title": "Coverage space"
+        }
+      ],
+      "space_member": [
+        {
+          "space_id": 1,
+          "user_id": 1,
+          "status": "ACTIVE",
+          "role": "ADMIN"
+        }
+      ],
+      "memo": [],
+      "memo_relation": [],
+      "reaction": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209082.62197,
+    "case": "create_space_membership",
+    "facts": {
+      "state_labels": [
+        "space_before",
+        "space_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209082.6247602,
+    "start": 1794209082.62207,
+    "end": 1794209082.624728,
+    "seconds": 0.0026578903198242188,
+    "method": "POST",
+    "url": "http://127.0.0.1:46902/api/memos",
+    "status": 200,
+    "request": {
+      "content": "Synthetic maintenance note #coverage",
+      "visibility": "SPACE",
+      "space": "spaces/7331c4ef-e8f3-4cf9-a303-d098a07c8f42"
+    },
+    "response": {
+      "name": "memos/KGce6hvVN8DGix5iuRwPvM",
+      "creator": "users/coverage",
+      "space": "spaces/7331c4ef-e8f3-4cf9-a303-d098a07c8f42",
+      "content": "Synthetic maintenance note #coverage",
+      "visibility": "SPACE",
+      "state": "NORMAL",
+      "pinned": false,
+      "attachments": [],
+      "relations": [],
+      "reactions": [],
+      "tags": [
+        "coverage"
+      ],
+      "property": {
+        "title": "",
+        "hasLink": false,
+        "hasCode": false,
+        "hasTaskList": false,
+        "hasIncompleteTasks": false,
+        "hasInlineImage": false
+      },
+      "snippet": "Synthetic maintenance note #coverage",
+      "createTime": "2026-11-09T07:24:42Z",
+      "updateTime": "2026-11-09T07:24:42Z"
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209082.765711,
+    "label": "memo_after",
+    "value": {
+      "space": [
+        {
+          "id": 1,
+          "uid": "7331c4ef-e8f3-4cf9-a303-d098a07c8f42",
+          "title": "Coverage space"
+        }
+      ],
+      "space_member": [
+        {
+          "space_id": 1,
+          "user_id": 1,
+          "status": "ACTIVE",
+          "role": "ADMIN"
+        }
+      ],
+      "memo": [
+        {
+          "id": 1,
+          "uid": "KGce6hvVN8DGix5iuRwPvM",
+          "creator_id": 1,
+          "row_status": "NORMAL",
+          "content": "Synthetic maintenance note #coverage",
+          "visibility": "SPACE",
+          "space_id": 1
+        }
+      ],
+      "memo_relation": [],
+      "reaction": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209082.7658932,
+    "case": "create_space_memo",
+    "facts": {
+      "state_labels": [
+        "space_after",
+        "memo_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209082.768988,
+    "start": 1794209082.765992,
+    "end": 1794209082.7689521,
+    "seconds": 0.002960205078125,
+    "method": "POST",
+    "url": "http://127.0.0.1:46902/api/memos/KGce6hvVN8DGix5iuRwPvM/comments",
+    "status": 200,
+    "request": {
+      "content": "Recorded inspection complete",
+      "visibility": "PRIVATE"
+    },
+    "response": {
+      "name": "memos/duWgER2FSWVAYssvDgoTN6",
+      "creator": "users/coverage",
+      "content": "Recorded inspection complete",
+      "visibility": "PRIVATE",
+      "state": "NORMAL",
+      "pinned": false,
+      "attachments": [],
+      "relations": [
+        {
+          "memo": {
+            "name": "memos/duWgER2FSWVAYssvDgoTN6",
+            "snippet": "Recorded inspection complete"
+          },
+          "relatedMemo": {
+            "name": "memos/KGce6hvVN8DGix5iuRwPvM",
+            "snippet": "Synthetic maintenance note #coverage"
+          },
+          "type": "COMMENT"
+        }
+      ],
+      "reactions": [],
+      "tags": [],
+      "property": {
+        "title": "",
+        "hasLink": false,
+        "hasCode": false,
+        "hasTaskList": false,
+        "hasIncompleteTasks": false,
+        "hasInlineImage": false
+      },
+      "snippet": "Recorded inspection complete",
+      "createTime": "2026-11-09T07:24:42Z",
+      "updateTime": "2026-11-09T07:24:42Z"
+    }
+  },
+  {
+    "kind": "state_snapshot",
+    "time": 1794209082.912236,
+    "label": "comment_after",
+    "value": {
+      "space": [
+        {
+          "id": 1,
+          "uid": "7331c4ef-e8f3-4cf9-a303-d098a07c8f42",
+          "title": "Coverage space"
+        }
+      ],
+      "space_member": [
+        {
+          "space_id": 1,
+          "user_id": 1,
+          "status": "ACTIVE",
+          "role": "ADMIN"
+        }
+      ],
+      "memo": [
+        {
+          "id": 1,
+          "uid": "KGce6hvVN8DGix5iuRwPvM",
+          "creator_id": 1,
+          "row_status": "NORMAL",
+          "content": "Synthetic maintenance note #coverage",
+          "visibility": "SPACE",
+          "space_id": 1
+        },
+        {
+          "id": 2,
+          "uid": "duWgER2FSWVAYssvDgoTN6",
+          "creator_id": 1,
+          "row_status": "NORMAL",
+          "content": "Recorded inspection complete",
+          "visibility": "PRIVATE",
+          "space_id": null
+        }
+      ],
+      "memo_relation": [
+        {
+          "memo_id": 2,
+          "related_memo_id": 1,
+          "type": "COMMENT"
+        }
+      ],
+      "reaction": []
+    }
+  },
+  {
+    "kind": "verified",
+    "time": 1794209082.912472,
+    "case": "comment_and_relation",
+    "facts": {
+      "state_labels": [
+        "memo_after",
+        "comment_after"
+      ]
+    }
+  },
+  {
+    "kind": "http",
+    "time": 1794209082.9149492,
+    "start": 1794209082.9126332,
+    "end": 1794209082.914919,
+    "seconds": 0.0022857189178466797,
+    "method": "POST",
+    "url": "http://127.0.0.1:46902/api/memos",
+    "status": 200,
+    "request": {
+      "content": "Invalid visibility",
+      "visibility": "NOT_A_VISIBILITY"
+    },
+    "response": {
+      "name": "memos/Ltkh8hKfoywRQcPLSM3iTj",
+      "creator": "users/coverage",
+      "content": "Invalid visibility",
+      "visibility": "PRIVATE",
+      "state": "NORMAL",
+      "pinned": false,
+      "attachments": [],
+      "relations": [],
+      "reactions": [],
+      "tags": [],
+      "property": {
+        "title": "",
+        "hasLink": false,
+        "hasCode": false,
+        "hasTaskList": false,
+        "hasIncompleteTasks": false,
+        "hasInlineImage": false
+      },
+      "snippet": "Invalid visibility",
+      "createTime": "2026-11-09T07:24:43Z",
+      "updateTime": "2026-11-09T07:24:43Z"
+    }
+  }
+]

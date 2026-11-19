@@ -1,0 +1,79 @@
+Traceback (most recent call last):
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_banking_core_recovery_live.py", line 21, in <module>
+    a,b=accounts;specs=[('Accounts',a['id']),('Accounts',b['id'])];before=cosmos(specs,'before transfer');assert [x['balance'] for x in before]==[1000,100]
+                                                                          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/tests/test_banking_core_recovery_live.py", line 14, in cosmos
+    x=d.role('account-opening-service');r=x.exec_run(['python','-c',code]);assert r.exit_code==0,r.output.decode();rows=json.loads(r.output);e.record('database_read',database='Cosmos BankingDemo',query=accounts,rows=rows,label=label);return rows
+                                                                                  ^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/cosmos_client.py", line 245, in __init__
+    self.client_connection = CosmosClientConnection(
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py", line 298, in __init__
+    database_account = self._global_endpoint_manager._GetDatabaseAccount(**kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_global_endpoint_manager.py", line 214, in _GetDatabaseAccount
+    database_account = self._GetDatabaseAccountStub(self.DefaultEndpoint, **kwargs)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_global_endpoint_manager.py", line 269, in _GetDatabaseAccountStub
+    return self.client.GetDatabaseAccount(endpoint, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py", line 2733, in GetDatabaseAccount
+    result, last_response_headers = self.__Get("", request_params, headers, **kwargs)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_cosmos_client_connection.py", line 3058, in __Get
+    return synchronized_request.SynchronizedRequest(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py", line 420, in SynchronizedRequest
+    return _retry_utility.Execute(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py", line 286, in Execute
+    raise e
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py", line 138, in Execute
+    result = ExecuteFunction(function, global_endpoint_manager, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py", line 329, in ExecuteFunction
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py", line 261, in _Request
+    response = _PipelineRunFunction(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_synchronized_request.py", line 353, in _PipelineRunFunction
+    return pipeline_client._pipeline.run(request, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py", line 242, in run
+    return first_node.send(pipeline_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py", line 455, in send
+    raise err
+  File "/usr/lib/python3.12/site-packages/azure/cosmos/_retry_utility.py", line 432, in send
+    response = self.next.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/_base.py", line 130, in send
+    self._sender.send(request.http_request, **request.context.options),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/site-packages/azure/core/pipeline/transport/_requests_basic.py", line 428, in send
+    raise error
+azure.core.exceptions.ServiceRequestError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)
+

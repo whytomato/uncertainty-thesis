@@ -1,0 +1,166 @@
+info: eShop.Catalog.API.Infrastructure.CatalogContext[0]
+      Migrating database associated with context CatalogContext
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20231009153249_Initial'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20231018163051_RemoveHiLoAndIndexCatalogName'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20231026091140_Outbox'.
+info: eShop.Catalog.API.Infrastructure.CatalogContextSeed[0]
+      Seeded catalog with 0 brands
+info: eShop.Catalog.API.Infrastructure.CatalogContextSeed[0]
+      Seeded catalog with 0 types
+info: eShop.Catalog.API.Infrastructure.CatalogContextSeed[0]
+      Seeded catalog with 0 items
+info: eShop.EventBusRabbitMQ.RabbitMQEventBus[0]
+      Starting RabbitMQ connection on a background thread
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:49222
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /Users/whytomato/Documents/Codex/2026-11-16/new-chat/outputs/ten-system-behavior/systems/eshop/evidence/20261117-172928/native/Catalog.API
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)
+      FROM "Catalog" AS c
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Int32), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT c1."Id", c1."AvailableStock", c1."CatalogBrandId", c1."CatalogTypeId", c1."Description", c1."Embedding", c1."MaxStockThreshold", c1."Name", c1."OnReorder", c1."PictureFileName", c1."Price", c1."RestockThreshold", c0."Id", c0."Brand"
+      FROM (
+          SELECT c."Id", c."AvailableStock", c."CatalogBrandId", c."CatalogTypeId", c."Description", c."Embedding", c."MaxStockThreshold", c."Name", c."OnReorder", c."PictureFileName", c."Price", c."RestockThreshold"
+          FROM "Catalog" AS c
+          ORDER BY c."Name"
+          LIMIT @p1 OFFSET @p
+      ) AS c1
+      INNER JOIN "CatalogBrand" AS c0 ON c1."CatalogBrandId" = c0."Id"
+      ORDER BY c1."Name"
+info: eShop.Catalog.API.IntegrationEvents.EventHandling.OrderStatusChangedToAwaitingValidationIntegrationEventHandler[0]
+      Handling integration event: ff095ddb-1cc4-4402-86fe-b1d2f25fa16b - (OrderStatusChangedToAwaitingValidationIntegrationEvent { Id = ff095ddb-1cc4-4402-86fe-b1d2f25fa16b, CreationDate = 2026/11/17 09:29:34, OrderId = 2, OrderStockItems = System.Collections.Generic.List`1[eShop.Catalog.API.IntegrationEvents.Events.OrderStockItem] })
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT c."Id", c."AvailableStock", c."CatalogBrandId", c."CatalogTypeId", c."Description", c."Embedding", c."MaxStockThreshold", c."Name", c."OnReorder", c."PictureFileName", c."Price", c."RestockThreshold"
+      FROM "Catalog" AS c
+      WHERE c."Id" = @p
+      LIMIT 1
+info: eShop.Catalog.API.IntegrationEvents.CatalogIntegrationEventService[0]
+      CatalogIntegrationEventService - Saving changes and integrationEvent: a588f5f2-c16c-496c-ac10-b06e5aaaea75
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "IntegrationEventLog" ("EventId", "Content", "CreationTime", "EventTypeName", "State", "TimesSent", "TransactionId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+info: eShop.Catalog.API.IntegrationEvents.CatalogIntegrationEventService[0]
+      Publishing integration event: a588f5f2-c16c-496c-ac10-b06e5aaaea75 - (OrderStockConfirmedIntegrationEvent { Id = a588f5f2-c16c-496c-ac10-b06e5aaaea75, CreationDate = 2026/11/17 09:29:34, OrderId = 2 })
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@eventId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT i."EventId", i."Content", i."CreationTime", i."EventTypeName", i."State", i."TimesSent", i."TransactionId"
+      FROM "IntegrationEventLog" AS i
+      WHERE i."EventId" = @eventId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "IntegrationEventLog" SET "State" = @p0, "TimesSent" = @p1
+      WHERE "EventId" = @p2;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@eventId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT i."EventId", i."Content", i."CreationTime", i."EventTypeName", i."State", i."TimesSent", i."TransactionId"
+      FROM "IntegrationEventLog" AS i
+      WHERE i."EventId" = @eventId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "IntegrationEventLog" SET "State" = @p0
+      WHERE "EventId" = @p1;
+info: eShop.Catalog.API.IntegrationEvents.EventHandling.OrderStatusChangedToPaidIntegrationEventHandler[0]
+      Handling integration event: 7f7b7c5d-ee41-41d9-b8bc-8e2c65e0c91a - (OrderStatusChangedToPaidIntegrationEvent { Id = 7f7b7c5d-ee41-41d9-b8bc-8e2c65e0c91a, CreationDate = 2026/11/17 09:29:54, OrderId = 2, OrderStockItems = System.Collections.Generic.List`1[eShop.Catalog.API.IntegrationEvents.Events.OrderStockItem] })
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT c."Id", c."AvailableStock", c."CatalogBrandId", c."CatalogTypeId", c."Description", c."Embedding", c."MaxStockThreshold", c."Name", c."OnReorder", c."PictureFileName", c."Price", c."RestockThreshold"
+      FROM "Catalog" AS c
+      WHERE c."Id" = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Catalog" SET "AvailableStock" = @p0
+      WHERE "Id" = @p1;
+info: eShop.Catalog.API.IntegrationEvents.EventHandling.OrderStatusChangedToAwaitingValidationIntegrationEventHandler[0]
+      Handling integration event: 77b4b3a9-c378-453d-b0db-77ece131d8a2 - (OrderStatusChangedToAwaitingValidationIntegrationEvent { Id = 77b4b3a9-c378-453d-b0db-77ece131d8a2, CreationDate = 2026/11/17 09:29:55, OrderId = 3, OrderStockItems = System.Collections.Generic.List`1[eShop.Catalog.API.IntegrationEvents.Events.OrderStockItem] })
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT c."Id", c."AvailableStock", c."CatalogBrandId", c."CatalogTypeId", c."Description", c."Embedding", c."MaxStockThreshold", c."Name", c."OnReorder", c."PictureFileName", c."Price", c."RestockThreshold"
+      FROM "Catalog" AS c
+      WHERE c."Id" = @p
+      LIMIT 1
+info: eShop.Catalog.API.IntegrationEvents.CatalogIntegrationEventService[0]
+      CatalogIntegrationEventService - Saving changes and integrationEvent: 4161e5b5-fd0e-47b4-8116-3e82135997f4
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "IntegrationEventLog" ("EventId", "Content", "CreationTime", "EventTypeName", "State", "TimesSent", "TransactionId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+info: eShop.Catalog.API.IntegrationEvents.CatalogIntegrationEventService[0]
+      Publishing integration event: 4161e5b5-fd0e-47b4-8116-3e82135997f4 - (OrderStockRejectedIntegrationEvent { Id = 4161e5b5-fd0e-47b4-8116-3e82135997f4, CreationDate = 2026/11/17 09:29:55, OrderId = 3, OrderStockItems = System.Collections.Generic.List`1[eShop.Catalog.API.IntegrationEvents.Events.ConfirmedOrderStockItem] })
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@eventId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT i."EventId", i."Content", i."CreationTime", i."EventTypeName", i."State", i."TimesSent", i."TransactionId"
+      FROM "IntegrationEventLog" AS i
+      WHERE i."EventId" = @eventId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "IntegrationEventLog" SET "State" = @p0, "TimesSent" = @p1
+      WHERE "EventId" = @p2;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@eventId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT i."EventId", i."Content", i."CreationTime", i."EventTypeName", i."State", i."TimesSent", i."TransactionId"
+      FROM "IntegrationEventLog" AS i
+      WHERE i."EventId" = @eventId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "IntegrationEventLog" SET "State" = @p0
+      WHERE "EventId" = @p1;
+info: eShop.Catalog.API.IntegrationEvents.EventHandling.OrderStatusChangedToAwaitingValidationIntegrationEventHandler[0]
+      Handling integration event: 36b8e305-3d16-44cb-942a-1f153774b085 - (OrderStatusChangedToAwaitingValidationIntegrationEvent { Id = 36b8e305-3d16-44cb-942a-1f153774b085, CreationDate = 2026/11/17 09:30:06, OrderId = 4, OrderStockItems = System.Collections.Generic.List`1[eShop.Catalog.API.IntegrationEvents.Events.OrderStockItem] })
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT c."Id", c."AvailableStock", c."CatalogBrandId", c."CatalogTypeId", c."Description", c."Embedding", c."MaxStockThreshold", c."Name", c."OnReorder", c."PictureFileName", c."Price", c."RestockThreshold"
+      FROM "Catalog" AS c
+      WHERE c."Id" = @p
+      LIMIT 1
+info: eShop.Catalog.API.IntegrationEvents.CatalogIntegrationEventService[0]
+      CatalogIntegrationEventService - Saving changes and integrationEvent: 22422998-f16d-4cfd-b25b-d8580b6eb5aa
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "IntegrationEventLog" ("EventId", "Content", "CreationTime", "EventTypeName", "State", "TimesSent", "TransactionId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+info: eShop.Catalog.API.IntegrationEvents.CatalogIntegrationEventService[0]
+      Publishing integration event: 22422998-f16d-4cfd-b25b-d8580b6eb5aa - (OrderStockConfirmedIntegrationEvent { Id = 22422998-f16d-4cfd-b25b-d8580b6eb5aa, CreationDate = 2026/11/17 09:30:06, OrderId = 4 })
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@eventId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT i."EventId", i."Content", i."CreationTime", i."EventTypeName", i."State", i."TimesSent", i."TransactionId"
+      FROM "IntegrationEventLog" AS i
+      WHERE i."EventId" = @eventId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "IntegrationEventLog" SET "State" = @p0, "TimesSent" = @p1
+      WHERE "EventId" = @p2;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@eventId='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT i."EventId", i."Content", i."CreationTime", i."EventTypeName", i."State", i."TimesSent", i."TransactionId"
+      FROM "IntegrationEventLog" AS i
+      WHERE i."EventId" = @eventId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "IntegrationEventLog" SET "State" = @p0
+      WHERE "EventId" = @p1;
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...

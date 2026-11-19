@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "kind": "observed_external_behavior",
+  "scenario": "travel_cars_create_update_cancel",
+  "evidence_file": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/services-behavior-2026-11-04/evidence/travel/events.json",
+  "evidence_sha256": "4d674d70cc00ac97173a1e06b0bc225f9a404525a6c7ed7fc44f34d37aac6664",
+  "steps": [
+    {
+      "id": "request_1",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41200/api/v1/cars",
+      "status": 200,
+      "evidence_pointer": "/0",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "1e0eca39ad5fc214ecf18ade67ff3ac44a9e7137ef1c1d0bb0f5989b5a661633",
+      "start": 1793785370.452126,
+      "end": 1793785370.467378
+    },
+    {
+      "id": "request_2",
+      "method": "POST",
+      "endpoint": "http://127.0.0.1:41200/api/v1/bookings",
+      "status": 201,
+      "evidence_pointer": "/1",
+      "request_sha256": "3f8b66024045d0b2b92d546a5801c1db2487cb686b80d74bf992b33e367ba548",
+      "response_sha256": "15afad81f03e0683a126180dae33e79344071dae9decc1bdb399c101195e54d9",
+      "start": 1793785370.467836,
+      "end": 1793785370.533982
+    },
+    {
+      "id": "request_3",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41200/api/v1/bookings/FBEAA332",
+      "status": 200,
+      "evidence_pointer": "/2",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "15afad81f03e0683a126180dae33e79344071dae9decc1bdb399c101195e54d9",
+      "start": 1793785370.534416,
+      "end": 1793785370.5405078
+    },
+    {
+      "id": "request_4",
+      "method": "PUT",
+      "endpoint": "http://127.0.0.1:41200/api/v1/bookings/FBEAA332",
+      "status": 200,
+      "evidence_pointer": "/3",
+      "request_sha256": "819f94ca72536b505b45491c6cc7d4493ea635d09733d2555e1ac092244f046a",
+      "response_sha256": "e6a9202079f6caeef6036ab1dbdfa0b090616d37cc95e707acd85f97747b70e4",
+      "start": 1793785370.5408971,
+      "end": 1793785370.5453591
+    },
+    {
+      "id": "request_5",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41200/api/v1/bookings/FBEAA332",
+      "status": 200,
+      "evidence_pointer": "/4",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "e6a9202079f6caeef6036ab1dbdfa0b090616d37cc95e707acd85f97747b70e4",
+      "start": 1793785370.5457659,
+      "end": 1793785370.546977
+    },
+    {
+      "id": "request_6",
+      "method": "DELETE",
+      "endpoint": "http://127.0.0.1:41200/api/v1/bookings/FBEAA332",
+      "status": 200,
+      "evidence_pointer": "/5",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "2b0ecd79096e5ad9abe9008deba70e047237ecf8bc969f5d2abed9225acf675c",
+      "start": 1793785370.547341,
+      "end": 1793785370.549053
+    },
+    {
+      "id": "request_7",
+      "method": "GET",
+      "endpoint": "http://127.0.0.1:41200/api/v1/bookings/FBEAA332",
+      "status": 200,
+      "evidence_pointer": "/6",
+      "request_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "response_sha256": "2b0ecd79096e5ad9abe9008deba70e047237ecf8bc969f5d2abed9225acf675c",
+      "start": 1793785370.549453,
+      "end": 1793785370.550983
+    }
+  ],
+  "limits": [
+    "Only observed external HTTP sequence, not internal server causality",
+    "No inferred branches, probabilities, transaction boundaries or state machines",
+    "A response code alone does not establish business success"
+  ]
+}

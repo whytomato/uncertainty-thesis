@@ -1,0 +1,27 @@
+2026-11-09 补测、模型和样本筛选
+
+阅读入口：report.html。桌面文件夹是报告和证据副本，源码、模型权重、二进制和数据库保存在工作区；不要从桌面副本直接执行依赖相对目录的测试。
+工作区：/Users/whytomato/Documents/Codex/2026-10-28/zai
+本轮源码：work/coverage-2026-11-09/repos/gitea（v1.25.5 固定提交）
+SmartFix 源码：work/services-behavior-2026-11-04/repos/smartfix
+本轮数据：work/coverage-2026-11-09/data/；每次测试使用新目录，不清理以前的数据。
+专用进程记录：work/coverage-2026-11-09/processes/processes.json
+
+依次运行，前一条成功并清理完成再执行下一条：
+cd /Users/whytomato/Documents/Codex/2026-10-28/zai
+work/services-behavior-2026-11-04/venv/bin/python outputs/coverage-2026-11-09/tests/test_smartfix_database_recovery_live.py
+work/services-behavior-2026-11-04/venv/bin/python outputs/coverage-2026-11-09/tests/test_gitea_database_recovery_live.py
+work/services-behavior-2026-11-04/venv/bin/python outputs/coverage-2026-11-09/tests/test_stopped_environment_status_live.py
+work/services-behavior-2026-11-04/venv/bin/python outputs/coverage-2026-11-09/tools/verify_cleanup.py
+
+前置依赖：现有 SmartFix venv、真实 Ollama 模型 qwen2.5-coder:1.5b / llama-guard3:1b / nomic-embed-text、已校验官方 Gitea 二进制、Git。未安装的诊断模型 codellama:7b 用于负例；安全缺模型用专门配置 coverage-deliberately-missing:1b，不删除用户已有模型。如日后安装了上述缺失模型，负例前置条件发生变化，应报告并明确调整故障配置，不放宽断言。
+SmartFix 使用 11435、45701、45703、45707；Gitea 使用 46800。所有监听为本机。测试启动器不接管已有监听，不调用 lab.py start，不启动 VM。测试进程 finally 执行按所有权和启动指纹清理；如果人为中断或机器崩溃，先检查登记文件和端口再恢复，不按端口盲目 kill。
+Gitea CLI 生成临时随机密码，仅在测试进程内用于 HTTP Basic；证据不保存凭据。数据库保留本地认证哈希，不复制到桌面报告。
+
+重新统计、从成功观测生成模型并更新报告：
+work/services-behavior-2026-11-04/venv/bin/python outputs/coverage-2026-11-09/tools/measure_sources.py
+work/services-behavior-2026-11-04/venv/bin/python outputs/coverage-2026-11-09/tools/finalize_evidence.py
+work/services-behavior-2026-11-04/venv/bin/python outputs/coverage-2026-11-09/tools/render_report.py
+work/services-behavior-2026-11-04/venv/bin/python outputs/coverage-2026-11-09/tests/test_delivery_evidence.py
+
+所有失败或中止尝试保留。模型只选各系统最后一次完整通过的执行，不混合跨运行状态，不改写旧事件文件。报告里的源码行数为 git 跟踪文件的非空物理行（含注释），测试、模板、样式、工具、生成物分别列出。契约数与真实访问数量不能相加，也不能把少量场景外推成全系统覆盖率。

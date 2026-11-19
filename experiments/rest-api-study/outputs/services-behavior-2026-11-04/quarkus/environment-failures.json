@@ -1,0 +1,20 @@
+[
+  {
+    "component": "Postgres image pull",
+    "failure": "TLS handshake timeout fetching Docker Hub anonymous token; retry DNS auth.docker.io no such host",
+    "resolution": "Host DNS working198.19.2.66; VM systemd-resolved negative cache cleared with sudo resolvectl flush-caches; getent restored; retry same official image",
+    "source_defect": false
+  },
+  {
+    "component": "Task MariaDB startup script",
+    "failure": "mariadb-admin ping returned success while user initialization still pending; SHOW TABLES auth error was mistaken for nonempty table output; original app correctly refused missing locations table",
+    "resolution": "Readiness uses authenticated SELECT1 and table lookup requires exit0; then original SQL import",
+    "source_defect": false
+  },
+  {
+    "component": "UI install",
+    "failure": "npm install ETIMEDOUT",
+    "resolution": "Exact lock npm ci with cached official artifacts and longer timeout; original Quinoa build succeeded afterward",
+    "source_defect": false
+  }
+]

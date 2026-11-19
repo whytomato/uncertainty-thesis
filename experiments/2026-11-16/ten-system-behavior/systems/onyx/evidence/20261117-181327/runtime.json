@@ -1,0 +1,79 @@
+{
+  "run": "uml-onyx-20261117-181327-1a105",
+  "system": "onyx",
+  "roles": {
+    "db": "2cbabf7eac3d7311904894b4645f9c51cdd207efab75ae173e10f3a72ed7066e",
+    "cache": "40e18bf647ffa863e6dc6903fa6db8ef9889aa14e26a202a7406b7db73688561",
+    "search": "187898f69e939c519126ec2ed563825471525b444a9f22b6e6fbbf11122683c8",
+    "store": "0b4c1670122af6f3d2b8ce3f0c4e9ec54be6802d2bebf042b83419597cd1b057",
+    "inference": "364b75212d8882c8ba8592f1a7ef97c0ee7a45825012057555f5d7d1015b0d51",
+    "indexing": "d81544ee4dcdaa8ae6ea3418924965cc058b9cb31806c8cf5dd31d3112811209",
+    "api": "9c9723330a923e51fb0a7fe0acba03ecab7aa09e033cc78aaf8d63e358edc6ee",
+    "background": "8e468fada0fc9020953f990548ce33dcb1ceca6cbb02e702363835fae17c0305"
+  },
+  "volumes": [
+    "uml-onyx-20261117-181327-1a105-db-0",
+    "uml-onyx-20261117-181327-1a105-cache-0",
+    "uml-onyx-20261117-181327-1a105-search-0",
+    "uml-onyx-20261117-181327-1a105-store-0",
+    "uml-onyx-20261117-181327-1a105-inference-0",
+    "uml-onyx-20261117-181327-1a105-indexing-0"
+  ],
+  "ports": [
+    48101
+  ],
+  "network": "193c0523cf03a2f2187223fa1993a2d68f0993a43c45269f3d5c7570f331f79f",
+  "events": [
+    {
+      "role": "db",
+      "image": "postgres:15.2-alpine",
+      "image_id": "sha256:d9c304353c031b21e9a7e33dc4781e272a9fa802a2ab9703fe4199d72ba1422c",
+      "ports": null
+    },
+    {
+      "role": "cache",
+      "image": "redis:7.4-alpine",
+      "image_id": "sha256:c5d34a98396a4775e223c74e929162c35c5a2182901ba26b50ade939941ce14b",
+      "ports": null
+    },
+    {
+      "role": "search",
+      "image": "opensearchproject/opensearch:3.6.0",
+      "image_id": "sha256:b5dd1512af2a99748c942cfbbd7f32162623336b210667d0fc6333c6321f171d",
+      "ports": null
+    },
+    {
+      "role": "store",
+      "image": "onyxdotapp/minio:RELEASE.2025-07-23T15-54-02Z-cpuv1",
+      "image_id": "sha256:7330be2e7320a7a699b36f72bd06a94d8a21ec9f6f397345d9c38fc6751141f5",
+      "ports": null
+    },
+    {
+      "role": "inference",
+      "image": "onyxdotapp/onyx-model-server:v5.1.0",
+      "image_id": "sha256:e1fdd00ce38e06300d616901d443d9a525d98ff03846f07d5bd3dd1e7b37719f",
+      "ports": null
+    },
+    {
+      "role": "indexing",
+      "image": "onyxdotapp/onyx-model-server:v5.1.0",
+      "image_id": "sha256:e1fdd00ce38e06300d616901d443d9a525d98ff03846f07d5bd3dd1e7b37719f",
+      "ports": null
+    },
+    {
+      "role": "api",
+      "image": "onyxdotapp/onyx-backend:v5.1.0",
+      "image_id": "sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f",
+      "ports": [
+        48101,
+        8080
+      ]
+    },
+    {
+      "role": "background",
+      "image": "onyxdotapp/onyx-backend:v5.1.0",
+      "image_id": "sha256:6e5bd8da68e45ad9b41c2f58a548556ad63e7a19a84de525fd69117a2f842a5f",
+      "ports": null
+    }
+  ]
+}
