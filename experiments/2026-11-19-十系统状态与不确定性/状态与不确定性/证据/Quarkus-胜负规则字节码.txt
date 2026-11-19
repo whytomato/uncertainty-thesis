@@ -1,0 +1,64 @@
+rest-fights-1.0.jar SHA-256 1b4b201da168a369dcc6aedb4ce8bcf93b558667c0f48d2cce5a39b83cd2a5da
+  boolean shouldHeroWin(io.quarkus.sample.superheroes.fight.FightRequest);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field random:Ljava/util/Random;
+         4: aload_0
+         5: getfield      #36                 // Field fightConfig:Lio/quarkus/sample/superheroes/fight/config/FightConfig;
+         8: invokeinterface #304,  1          // InterfaceMethod io/quarkus/sample/superheroes/fight/config/FightConfig.hero:()Lio/quarkus/sample/superheroes/fight/config/FightConfig$Hero;
+        13: invokeinterface #457,  1          // InterfaceMethod io/quarkus/sample/superheroes/fight/config/FightConfig$Hero.adjustBound:()I
+        18: invokevirtual #460                // Method java/util/Random.nextInt:(I)I
+        21: istore_2
+        22: aload_0
+        23: getfield      #10                 // Field random:Ljava/util/Random;
+        26: aload_0
+        27: getfield      #36                 // Field fightConfig:Lio/quarkus/sample/superheroes/fight/config/FightConfig;
+        30: invokeinterface #381,  1          // InterfaceMethod io/quarkus/sample/superheroes/fight/config/FightConfig.villain:()Lio/quarkus/sample/superheroes/fight/config/FightConfig$Villain;
+        35: invokeinterface #464,  1          // InterfaceMethod io/quarkus/sample/superheroes/fight/config/FightConfig$Villain.adjustBound:()I
+        40: invokevirtual #460                // Method java/util/Random.nextInt:(I)I
+        43: istore_3
+        44: aload_1
+        45: invokevirtual #465                // Method io/quarkus/sample/superheroes/fight/FightRequest.hero:()Lio/quarkus/sample/superheroes/fight/client/Hero;
+        48: invokevirtual #469                // Method io/quarkus/sample/superheroes/fight/client/Hero.level:()I
+        51: iload_2
+        52: iadd
+        53: aload_1
+        54: invokevirtual #470                // Method io/quarkus/sample/superheroes/fight/FightRequest.villain:()Lio/quarkus/sample/superheroes/fight/client/Villain;
+        57: invokevirtual #472                // Method io/quarkus/sample/superheroes/fight/client/Villain.level:()I
+        60: iload_3
+        61: iadd
+        62: if_icmple     69
+        65: iconst_1
+        66: goto          70
+        69: iconst_0
+        70: ireturn
+
+  boolean shouldVillainWin(io.quarkus.sample.superheroes.fight.FightRequest);
+    Code:
+         0: aload_1
+         1: invokevirtual #465                // Method io/quarkus/sample/superheroes/fight/FightRequest.hero:()Lio/quarkus/sample/superheroes/fight/client/Hero;
+         4: invokevirtual #469                // Method io/quarkus/sample/superheroes/fight/client/Hero.level:()I
+         7: aload_1
+         8: invokevirtual #470                // Method io/quarkus/sample/superheroes/fight/FightRequest.villain:()Lio/quarkus/sample/superheroes/fight/client/Villain;
+        11: invokevirtual #472                // Method io/quarkus/sample/superheroes/fight/client/Villain.level:()I
+        14: if_icmpge     21
+        17: iconst_1
+        18: goto          22
+        21: iconst_0
+        22: ireturn
+
+  io.quarkus.sample.superheroes.fight.Fight getRandomWinner(io.quarkus.sample.superheroes.fight.FightRequest);
+    Code:
+         0: aload_0
+         1: getfield      #10                 // Field random:Ljava/util/Random;
+         4: invokevirtual #473                // Method java/util/Random.nextBoolean:()Z
+         7: ifeq          18
+        10: aload_0
+        11: aload_1
+        12: invokevirtual #477                // Method heroWonFight:(Lio/quarkus/sample/superheroes/fight/FightRequest;)Lio/quarkus/sample/superheroes/fight/Fight;
+        15: goto          23
+        18: aload_0
+        19: aload_1
+        20: invokevirtual #481                // Method villainWonFight:(Lio/quarkus/sample/superheroes/fight/FightRequest;)Lio/quarkus/sample/superheroes/fight/Fight;
+        23: areturn
+

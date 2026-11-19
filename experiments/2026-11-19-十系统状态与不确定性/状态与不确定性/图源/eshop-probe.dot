@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"已提交" [id="n0", width="1.014", label="已提交"];
+"等待库存校验" [id="n1", width="1.639", label="等待库存校验"];
+"库存已确认" [id="n2", width="1.431", label="库存已确认"];
+"已支付" [id="n3", width="1.014", label="已支付"];
+"已发货" [id="n4", width="1.014", label="已发货"];
+"已取消" [id="n5", width="1.014", label="已取消"];
+"已提交" -> "等待库存校验" [id="e0", label="进入库存校验"];
+"等待库存校验" -> "库存已确认" [id="e1", label="确认库存"];
+"库存已确认" -> "已支付" [id="e2", label="登记付款"];
+"已支付" -> "已发货" [id="e3", label="发货"];
+"等待库存校验" -> "已取消" [id="e4", label="库存拒绝后取消"];
+"已取消" -> "已取消" [id="e5", label="登记付款"];
+"已取消" -> "已取消" [id="e6", label="发货 / 异常"];
+}

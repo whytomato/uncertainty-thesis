@@ -1,0 +1,14 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"固定双方与地点\n相同战斗请求" [id="n0", width="1.847", label="固定双方与地点\n相同战斗请求"];
+"英雄获胜" [id="n1", width="1.222", label="英雄获胜"];
+"英雄胜场 +1" [id="n2", width="1.622", label="英雄胜场 +1"];
+"反派获胜" [id="n3", width="1.222", label="反派获胜"];
+"反派胜场 +1" [id="n4", width="1.622", label="反派胜场 +1"];
+"固定双方与地点\n相同战斗请求" -> "英雄获胜" [id="e0", label="发起战斗"];
+"英雄获胜" -> "英雄胜场 +1" [id="e1", label="核对同一战斗事件及胜场"];
+"固定双方与地点\n相同战斗请求" -> "反派获胜" [id="e2", label="发起战斗"];
+"反派获胜" -> "反派胜场 +1" [id="e3", label="核对同一战斗事件及胜场"];
+}

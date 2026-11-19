@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"检索前\npending" [id="n0", width="1.322", label="检索前\npending"];
+"未命中编号\n回读 processing" [id="n1", width="2.272", label="未命中编号\n回读 processing"];
+"检索前\nprocessing" [id="n2", width="1.722", label="检索前\nprocessing"];
+"命中编号\n回读 processing" [id="n3", width="2.272", label="命中编号\n回读 processing"];
+"检索前\nfinalizing" [id="n4", width="1.722", label="检索前\nfinalizing"];
+"命中编号\n回读 finalizing" [id="n5", width="2.272", label="命中编号\n回读 finalizing"];
+"未命中编号\n回读 pending" [id="n6", width="1.872", label="未命中编号\n回读 pending"];
+"检索前\npending" -> "未命中编号\n回读 processing" [id="e0", label="同一文档的向量检索"];
+"检索前\nprocessing" -> "命中编号\n回读 processing" [id="e1", label="同一文档的向量检索"];
+"检索前\nfinalizing" -> "命中编号\n回读 finalizing" [id="e2", label="同一文档的向量检索"];
+"检索前\npending" -> "未命中编号\n回读 pending" [id="e3", label="同一文档的向量检索"];
+}

@@ -1,0 +1,23 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"s0" [id="n0", width="1.906", label="s0　无选中文件"];
+"s1" [id="n1", width="2.247", label="s1　文件 索引完成\n关联本项目"];
+"s2" [id="n2", width="2.247", label="s2　文件 索引完成\n关联本项目"];
+"s3" [id="n3", width="2.247", label="s3　文件 索引完成\n关联本项目"];
+"s4" [id="n4", width="2.247", label="s4　文件 索引完成\n关联本项目"];
+"s5" [id="n5", width="2.247", label="s5　文件 索引完成\n未关联本项目"];
+"s6" [id="n6", width="1.906", label="s6　无选中文件"];
+"s0" -> "s0" [id="e0", label="回读状态"];
+"s0" -> "s1" [id="e1", label="上传并等索引完成"];
+"s1" -> "s2" [id="e2", label="回读状态"];
+"s2" -> "s3" [id="e3", label="提问"];
+"s2" -> "s4" [id="e4", label="删除文件"];
+"s2" -> "s5" [id="e5", label="解除项目关联"];
+"s3" -> "s2" [id="e6", label="回读状态"];
+"s4" -> "s2" [id="e7", label="回读状态"];
+"s5" -> "s5" [id="e8", label="回读状态"];
+"s5" -> "s6" [id="e9", label="删除文件"];
+"s6" -> "s0" [id="e10", label="回读状态"];
+}

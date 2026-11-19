@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"原始 3 行" [id="n0", width="1.414", label="原始 3 行"];
+"对得上\n查询 200.75 / 基准 200.75" [id="n1", width="3.489", label="对得上\n查询 200.75 / 基准 200.75"];
+"增加一笔已付" [id="n2", width="1.639", label="增加一笔已付"];
+"对得上\n查询 207.75 / 基准 207.75" [id="n3", width="3.489", label="对得上\n查询 207.75 / 基准 207.75"];
+"对不上\n查询 200.75 / 基准 207.75" [id="n4", width="3.489", label="对不上\n查询 200.75 / 基准 207.75"];
+"再增一笔已取消" [id="n5", width="1.847", label="再增一笔已取消"];
+"原始 3 行" -> "对得上\n查询 200.75 / 基准 200.75" [id="e0", label="按已付条件"];
+"原始 3 行" -> "对得上\n查询 200.75 / 基准 200.75" [id="e1", label="固定两条记录 ID"];
+"增加一笔已付" -> "对得上\n查询 207.75 / 基准 207.75" [id="e2", label="按已付条件"];
+"增加一笔已付" -> "对不上\n查询 200.75 / 基准 207.75" [id="e3", label="固定两条记录 ID"];
+"再增一笔已取消" -> "对得上\n查询 207.75 / 基准 207.75" [id="e4", label="按已付条件"];
+"再增一笔已取消" -> "对不上\n查询 200.75 / 基准 207.75" [id="e5", label="固定两条记录 ID"];
+}

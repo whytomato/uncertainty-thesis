@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"无主人 · 0 宠\n未选中宠物 · 0 就诊" [id="n0", width="2.514", label="无主人 · 0 宠\n未选中宠物 · 0 就诊"];
+"已有主人 · 0 宠\n未选中宠物 · 0 就诊" [id="n1", width="2.514", label="已有主人 · 0 宠\n未选中宠物 · 0 就诊"];
+"已有主人 · 1 宠\n原名 · 0 就诊" [id="n2", width="2.097", label="已有主人 · 1 宠\n原名 · 0 就诊"];
+"已有主人 · 1 宠\n原名 · 1 就诊" [id="n3", width="2.097", label="已有主人 · 1 宠\n原名 · 1 就诊"];
+"已有主人 · 0 宠\n未选中宠物 · 1 就诊" [id="n4", width="2.514", label="已有主人 · 0 宠\n未选中宠物 · 1 就诊"];
+"无主人 · 0 宠\n未选中宠物 · 0 就诊" -> "已有主人 · 0 宠\n未选中宠物 · 0 就诊" [id="e0", label="创建主人 / 201"];
+"已有主人 · 0 宠\n未选中宠物 · 0 就诊" -> "已有主人 · 1 宠\n原名 · 0 就诊" [id="e1", label="新增宠物 / 201"];
+"已有主人 · 1 宠\n原名 · 0 就诊" -> "已有主人 · 1 宠\n原名 · 1 就诊" [id="e2", label="登记就诊 / 201"];
+"已有主人 · 1 宠\n原名 · 1 就诊" -> "已有主人 · 1 宠\n原名 · 1 就诊" [id="e3", label="读取主人档案 / 200"];
+"已有主人 · 0 宠\n未选中宠物 · 0 就诊" -> "已有主人 · 0 宠\n未选中宠物 · 0 就诊" [id="e4", label="提交无效宠物 / 400"];
+"已有主人 · 0 宠\n未选中宠物 · 0 就诊" -> "已有主人 · 0 宠\n未选中宠物 · 1 就诊" [id="e5", label="登记就诊 / 201"];
+"已有主人 · 0 宠\n未选中宠物 · 1 就诊" -> "已有主人 · 0 宠\n未选中宠物 · 1 就诊" [id="e6", label="读取主人档案 / 200"];
+}

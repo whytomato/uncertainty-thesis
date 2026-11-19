@@ -1,0 +1,348 @@
+{
+ "petclinic": [
+  {
+   "actions": [
+    "new_owner",
+    "add_pet",
+    "add_visit",
+    "aggregate"
+   ],
+   "outputs": [
+    {
+     "body_kind": "object",
+     "observed": {
+      "owner_pet_count": "0",
+      "owner_present": true,
+      "selected_pet_name": null,
+      "selected_pet_present": false,
+      "selected_pet_visit_count": "0"
+     },
+     "status": 201
+    },
+    {
+     "body_kind": "object",
+     "observed": {
+      "owner_pet_count": "1",
+      "owner_present": true,
+      "selected_pet_name": "ModelPet",
+      "selected_pet_present": true,
+      "selected_pet_visit_count": "0"
+     },
+     "status": 201
+    },
+    {
+     "body_kind": "object",
+     "observed": {
+      "owner_pet_count": "1",
+      "owner_present": true,
+      "selected_pet_name": "ModelPet",
+      "selected_pet_present": true,
+      "selected_pet_visit_count": "1"
+     },
+     "status": 201
+    },
+    {
+     "aggregate": {
+      "pet_count": "1",
+      "selected_pet_name": "ModelPet",
+      "selected_pet_visits": "1"
+     },
+     "body_kind": "object",
+     "observed": {
+      "owner_pet_count": "1",
+      "owner_present": true,
+      "selected_pet_name": "ModelPet",
+      "selected_pet_present": true,
+      "selected_pet_visit_count": "1"
+     },
+     "status": 200
+    }
+   ]
+  },
+  {
+   "actions": [
+    "new_owner",
+    "invalid_pet",
+    "add_visit",
+    "aggregate"
+   ],
+   "outputs": [
+    {
+     "body_kind": "object",
+     "observed": {
+      "owner_pet_count": "0",
+      "owner_present": true,
+      "selected_pet_name": null,
+      "selected_pet_present": false,
+      "selected_pet_visit_count": "0"
+     },
+     "status": 201
+    },
+    {
+     "body_kind": "object",
+     "observed": {
+      "owner_pet_count": "0",
+      "owner_present": true,
+      "selected_pet_name": null,
+      "selected_pet_present": false,
+      "selected_pet_visit_count": "0"
+     },
+     "status": 400
+    },
+    {
+     "body_kind": "object",
+     "observed": {
+      "owner_pet_count": "0",
+      "owner_present": true,
+      "selected_pet_name": null,
+      "selected_pet_present": false,
+      "selected_pet_visit_count": "1"
+     },
+     "status": 201
+    },
+    {
+     "aggregate": {
+      "pet_count": "0",
+      "selected_pet_name": null,
+      "selected_pet_visits": null
+     },
+     "body_kind": "object",
+     "observed": {
+      "owner_pet_count": "0",
+      "owner_present": true,
+      "selected_pet_name": null,
+      "selected_pet_present": false,
+      "selected_pet_visit_count": "1"
+     },
+     "status": 200
+    }
+   ]
+  }
+ ],
+ "eshop": [
+  {
+   "actions": [
+    "SetAwaitingValidationStatus",
+    "SetStockConfirmedStatus",
+    "SetPaidStatus",
+    "SetShippedStatus"
+   ],
+   "outputs": [
+    {
+     "events": [
+      "OrderStatusChangedToAwaitingValidationDomainEvent"
+     ],
+     "exception": null,
+     "status": "AwaitingValidation"
+    },
+    {
+     "events": [
+      "OrderStatusChangedToStockConfirmedDomainEvent"
+     ],
+     "exception": null,
+     "status": "StockConfirmed"
+    },
+    {
+     "events": [
+      "OrderStatusChangedToPaidDomainEvent"
+     ],
+     "exception": null,
+     "status": "Paid"
+    },
+    {
+     "events": [
+      "OrderShippedDomainEvent"
+     ],
+     "exception": null,
+     "status": "Shipped"
+    }
+   ]
+  },
+  {
+   "actions": [
+    "SetAwaitingValidationStatus",
+    "SetCancelledStatusWhenStockIsRejected",
+    "SetPaidStatus",
+    "SetShippedStatus"
+   ],
+   "outputs": [
+    {
+     "events": [
+      "OrderStatusChangedToAwaitingValidationDomainEvent"
+     ],
+     "exception": null,
+     "status": "AwaitingValidation"
+    },
+    {
+     "events": [],
+     "exception": null,
+     "status": "Cancelled"
+    },
+    {
+     "events": [],
+     "exception": null,
+     "status": "Cancelled"
+    },
+    {
+     "events": [],
+     "exception": "OrderingDomainException",
+     "status": "Cancelled"
+    }
+   ]
+  }
+ ],
+ "banking": [
+  {
+   "actions": [
+    "a_to_b",
+    "b_to_a"
+   ],
+   "outputs": [
+    {
+     "http_status": 201,
+     "observed": {
+      "a_balance": 0,
+      "b_balance": 25
+     },
+     "transfer_status": "Completed"
+    },
+    {
+     "http_status": 201,
+     "observed": {
+      "a_balance": 25,
+      "b_balance": 0
+     },
+     "transfer_status": "Completed"
+    }
+   ]
+  },
+  {
+   "actions": [
+    "self_transfer",
+    "b_to_a"
+   ],
+   "outputs": [
+    {
+     "http_status": 400,
+     "observed": {
+      "a_balance": 25,
+      "b_balance": 0
+     },
+     "transfer_status": null
+    },
+    {
+     "http_status": 400,
+     "observed": {
+      "a_balance": 25,
+      "b_balance": 0
+     },
+     "transfer_status": null
+    }
+   ]
+  }
+ ],
+ "immich": [
+  {
+   "repeat": 0,
+   "asset": "9a42e08d-f4b9-45ea-b2a4-bca9bd653f18",
+   "before": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": false,
+    "embedding_persisted": false
+   },
+   "early": false,
+   "early_state": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": false,
+    "embedding_persisted": false
+   },
+   "direct_member": true,
+   "late": true,
+   "after": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": true,
+    "embedding_persisted": true
+   }
+  },
+  {
+   "repeat": 1,
+   "asset": "58705784-ddd4-4128-a80b-1c1905f4e3e1",
+   "before": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": false,
+    "embedding_persisted": false
+   },
+   "early": false,
+   "early_state": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": false,
+    "embedding_persisted": false
+   },
+   "direct_member": true,
+   "late": true,
+   "after": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": true,
+    "embedding_persisted": true
+   }
+  },
+  {
+   "repeat": 2,
+   "asset": "7f34fcd9-089b-472a-8ac0-cf0c09c46a1b",
+   "before": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": false,
+    "embedding_persisted": false
+   },
+   "early": false,
+   "early_state": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": false,
+    "embedding_persisted": false
+   },
+   "direct_member": true,
+   "late": true,
+   "after": {
+    "selected_asset_exists": true,
+    "trashed": false,
+    "asset_status": "active",
+    "album_linked": true,
+    "embedding_persisted": true
+   }
+  }
+ ],
+ "wrenai": [
+  {
+   "match": true,
+   "total": "200.75",
+   "truth": "200.75",
+   "thread": 1,
+   "persisted": true,
+   "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')"
+  },
+  {
+   "match": false,
+   "total": "299.75",
+   "truth": "200.75",
+   "thread": 2,
+   "persisted": true,
+   "sql": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\""
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"s0" [id="n0", width="3.314", label="s0　车内 0 件 · 入账 0 单\n返回空用户标识"];
+"s1" [id="n1", width="3.314", label="s1　车内 1 件 · 入账 0 单\n返回当前用户"];
+"s2" [id="n2", width="3.314", label="s2　车内 0 件 · 入账 0 单\n返回空用户标识"];
+"s3" [id="n3", width="3.314", label="s3　车内 0 件 · 入账 0 单\n返回空用户标识"];
+"s4" [id="n4", width="3.314", label="s4　车内 0 件 · 入账 1 单\n返回空用户标识"];
+"s5" [id="n5", width="3.447", label="s5　车内 2+ 件 · 入账 0 单\n返回当前用户"];
+"s6" [id="n6", width="3.314", label="s6　车内 1 件 · 入账 0 单\n返回空用户标识"];
+"s7" [id="n7", width="3.314", label="s7　车内 1 件 · 入账 1 单\n返回空用户标识"];
+"s8" [id="n8", width="3.447", label="s8　车内 0 件 · 入账 2+ 单\n返回空用户标识"];
+"s0" -> "s0" [id="e0", label="回读状态"];
+"s0" -> "s1" [id="e1", label="加购一件"];
+"s0" -> "s2" [id="e2", label="清空购物车"];
+"s1" -> "s1" [id="e3", label="回读状态"];
+"s1" -> "s4" [id="e4", label="结算"];
+"s1" -> "s5" [id="e5", label="加购一件"];
+"s1" -> "s2" [id="e6", label="清空购物车"];
+"s2" -> "s3" [id="e7", label="回读状态"];
+"s3" -> "s6" [id="e8", label="加购一件"];
+"s4" -> "s4" [id="e9", label="回读状态"];
+"s4" -> "s7" [id="e10", label="加购一件"];
+"s5" -> "s5" [id="e11", label="回读状态"];
+"s5" -> "s2" [id="e12", label="清空购物车"];
+"s6" -> "s6" [id="e13", label="回读状态"];
+"s6" -> "s4" [id="e14", label="结算"];
+"s7" -> "s7" [id="e15", label="回读状态"];
+"s7" -> "s8" [id="e16", label="结算"];
+"s8" -> "s8" [id="e17", label="回读状态"];
+}

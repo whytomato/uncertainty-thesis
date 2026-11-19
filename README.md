@@ -4,7 +4,7 @@
 
 当前工作主线来自较新的开题报告和选库记录：从代码、需求文档与相关工程资料中识别不确定性来源、受影响元素和传播关系，保留证据，以 SysML v2 表达模型。正式题名尚未在现有材料中确认；早期 Agent 信息传播选题保留在[选题记录](proposal/选题记录.md)中。
 
-截至 11 月 18 日，已对选定业务流程开展行为建模，并保存源码版本、测试、成功与失败记录。下一阶段拟验证搜索可用性等不确定因素是否改变后续业务操作。最近一次汇报见[研究进展报告（PDF）](reports/progress/2026-11-18/不确定性模型研究进展报告.pdf)，实验入口见[实验目录](experiments/README.md)。
+11 月 19 日完成十套系统的业务对照与补测。四页简报用 Immich 的搜图、Onyx 的文件删除和 Quarkus 的计分说明不同结果会改变哪一步业务。每套系统的已知状态、转移和逐条证据均可查看。[最新报告与图谱](reports/progress/2026-11-19/README.md) · [实验目录](experiments/README.md)
 
 11 月 19 日补充核对的材料可按原工作区查找，含修改过的仓库、测试脚本、数据库业务行和保留在本地的原件说明。[开题材料核对清单](catalog/2026-11-19-audit/README.md)
 
@@ -30,7 +30,7 @@
 - [开题相关调研](proposal/sysmlv2-uncertainty-proposal-review-2026-10.html)：背景、相关工作、研究问题与验证思路。
 - [10 月选库报告](reports/repository-screening/2026-10-21/restapi-uncertainty-research.html)：16 页正文，覆盖 10 个候选仓库。
 - [仓库与源码版本](data/repositories/README.md)记录各工作副本、提交和本地补丁。
-- [11 月专题文献](papers/2026-11-10-modeling-testing/阅读讲解.html)与[阶段报告的三个版本](reports/progress/README.md)。
+- [11 月专题文献](papers/2026-11-10-modeling-testing/阅读讲解.html)与[历次阶段报告](reports/progress/README.md)。
 - [文献与报告目录](catalog/文件目录.md)：初始导入资料及版本状态。
 
 下载或克隆后，在根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开 <http://127.0.0.1:8000/reports/repository-screening/2026-10-21/restapi-uncertainty-research.html> 阅读 HTML。GitHub 文件页显示的是 HTML 源码。

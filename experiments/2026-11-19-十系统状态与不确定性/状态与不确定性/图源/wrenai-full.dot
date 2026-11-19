@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"s0" [id="n0", width="3.347", label="s0　无选中任务 · 无选中会话"];
+"s1" [id="n1", width="3.922", label="s1　任务 FINISHED · 无选中会话"];
+"s2" [id="n2", width="3.922", label="s2　任务 FINISHED · 无选中会话"];
+"s3" [id="n3", width="3.922", label="s3　任务 FINISHED · 无选中会话"];
+"s4" [id="n4", width="3.714", label="s4　任务 FINISHED · 会话已存"];
+"s5" [id="n5", width="3.714", label="s5　任务 FINISHED · 会话已存"];
+"s6" [id="n6", width="3.714", label="s6　任务 FINISHED · 会话已存"];
+"s7" [id="n7", width="3.714", label="s7　任务 FINISHED · 会话已存"];
+"s0" -> "s0" [id="e0", label="回读状态"];
+"s0" -> "s1" [id="e1", label="生成 SQL"];
+"s1" -> "s2" [id="e2", label="回读状态"];
+"s2" -> "s3" [id="e3", label="执行 SQL"];
+"s2" -> "s4" [id="e4", label="保存会话"];
+"s3" -> "s2" [id="e5", label="回读状态"];
+"s4" -> "s5" [id="e6", label="回读状态"];
+"s5" -> "s6" [id="e7", label="执行 SQL"];
+"s5" -> "s7" [id="e8", label="生成 SQL"];
+"s5" -> "s4" [id="e9", label="保存会话"];
+"s6" -> "s5" [id="e10", label="回读状态"];
+"s7" -> "s5" [id="e11", label="回读状态"];
+}

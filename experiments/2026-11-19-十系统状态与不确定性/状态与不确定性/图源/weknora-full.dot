@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"s0" [id="n0", width="1.889", label="s0　文档 0 份\n无选中文档"];
+"s1" [id="n1", width="1.889", label="s1　文档 1 份\ncompleted"];
+"s2" [id="n2", width="1.889", label="s2　文档 1 份\ncompleted"];
+"s3" [id="n3", width="1.889", label="s3　文档 1 份\ncompleted"];
+"s4" [id="n4", width="1.889", label="s4　文档 1 份\ncompleted"];
+"s0" -> "s0" [id="e0", label="回读状态"];
+"s0" -> "s1" [id="e1", label="上传并等解析完成"];
+"s1" -> "s2" [id="e2", label="回读状态"];
+"s2" -> "s3" [id="e3", label="知识检索"];
+"s2" -> "s4" [id="e4", label="提问"];
+"s2" -> "s0" [id="e5", label="删除文档"];
+"s3" -> "s2" [id="e6", label="回读状态"];
+"s4" -> "s2" [id="e7", label="回读状态"];
+}

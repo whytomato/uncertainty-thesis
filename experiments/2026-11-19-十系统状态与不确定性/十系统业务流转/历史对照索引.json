@@ -1,0 +1,62 @@
+{
+  "petclinic": {
+    "case": "provider_failure_no_write_and_recovery",
+    "statement": "自然语言入口调用模型失败时仍返回 HTTP 200。测试核对主人数据，没有观察到这次请求写入。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/petclinic/20261109-182923-8ec0b/test-182923-d346/events.json",
+    "json_pointer": "/13"
+  },
+  "quarkus": {
+    "case": "narration_outage_visible_and_recovery",
+    "statement": "战报生成服务不可用时请求报错，恢复后可再次生成战报。战斗和战报有各自的结果。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/quarkus/20261109-183714-bef27/test-183724-07e7/events.json",
+    "json_pointer": "/31"
+  },
+  "banking": {
+    "case": "account_outage_recovery_cosmos_unchanged",
+    "statement": "账户服务不可用时出现 502，服务恢复后从 Cosmos 与接口读到的余额与故障前一致。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/banking/20261109-191946-00c75/test-192054-2abd/events.json",
+    "json_pointer": "/20"
+  },
+  "eshop": {
+    "case": "native_chat_provider_error_no_basket_write",
+    "statement": "从购物助手入口加购时，模型服务报错，前后购物篮读数相同。该记录属于加购环节。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/eshop/20261109-192155-6161d/test-192754-a031/events.json",
+    "json_pointer": "/8"
+  },
+  "otel": {
+    "case": "agent_downstream_failure_no_write_and_recovery",
+    "statement": "购物助手下游故障的一次运行中，错误返回前后购物车底层读数相同。另一次历史运行在错误返回后观察到稍晚的数量变化。单看报错无法判定车内最终数量。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/otel/20261109-185106-7402e/test-191155-0ce5/events.json",
+    "json_pointer": "/18"
+  },
+  "aks-store": {
+    "case": "ai_outage_visible_recovery_orders_unchanged",
+    "statement": "商品描述生成失败时出现错误，恢复前后订单记录仍然一致。故障影响商品文案入口，测试中没有观察到订单被改写。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/aks-store/20261109-184544-5e122/test-185026-4ccb/events.json",
+    "json_pointer": "/32"
+  },
+  "onyx": {
+    "case": "provider_failure_is_not_default_success",
+    "statement": "模型服务鉴权失败时，有一条带错误信息的消息写入会话，回答字段为空。因此，会话多了一条消息也不能确认用户已拿到答案。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/onyx/20261109-172744-903bd/test-174927-4995/events.json",
+    "json_pointer": "/8"
+  },
+  "weknora": {
+    "case": "docreader_reparse_vectors_and_retrieval",
+    "statement": "独立记录中，解析服务故障时文档进入 failed。恢复后重解析同一文档，状态变为 completed，分块和向量可读，检索找回了文档内容。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/weknora/20261109-175141-cacac/test-175713-8d7a/events.json",
+    "json_pointer": "/89"
+  },
+  "wrenai": {
+    "case": "database_read_outage_and_recovery",
+    "statement": "业务数据库不可用期间预览失败，恢复后同一业务问题再次查得 200.75。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/wrenai/20261109-181206-cc0d9/test-182437-ae63/events.json",
+    "json_pointer": "/26"
+  },
+  "immich": {
+    "case": "database_failure_no_phantom_album_and_recovery",
+    "statement": "此前还有一次独立的相册创建实验：数据库故障时创建失败，恢复后回读并检查相册，再执行创建。",
+    "source": "/Users/whytomato/Documents/Codex/2026-10-28/zai/outputs/thesis-ten-screening-2026-11-09/evidence/immich/20261109-170339-6f9307/events.json",
+    "json_pointer": "/60"
+  }
+}

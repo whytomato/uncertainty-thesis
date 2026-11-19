@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.30", ranksep="0.72", outputorder=edgesfirst];
+node [shape=box, style="rounded,filled", fillcolor="#eff6f3", color="#548175", fontname="PingFang SC", fontsize=15, margin="0.17,0.10"];
+edge [color="#5c7481", fontcolor="#233f4e",fontname="PingFang SC",fontsize=12,arrowsize=0.72];
+"目标订单状态 1" [id="n0", width="1.906", label="目标订单状态 1"];
+"接口返回 null" [id="n1", width="1.889", label="接口返回 null"];
+"有列表，未列出目标" [id="n2", width="2.264", label="有列表，未列出目标"];
+"目标订单状态 99" [id="n3", width="2.039", label="目标订单状态 99"];
+"目标订单状态 2" [id="n4", width="1.906", label="目标订单状态 2"];
+"目标订单状态 1" -> "接口返回 null" [id="e0", label="单独查询待处理列表"];
+"目标订单状态 1" -> "有列表，未列出目标" [id="e1", label="新建另一张待处理单后查询"];
+"目标订单状态 99" -> "接口返回 null" [id="e2", label="单独查询待处理列表"];
+"目标订单状态 99" -> "有列表，未列出目标" [id="e3", label="新建另一张待处理单后查询"];
+"目标订单状态 2" -> "接口返回 null" [id="e4", label="单独查询待处理列表"];
+"目标订单状态 2" -> "有列表，未列出目标" [id="e5", label="新建另一张待处理单后查询"];
+}
