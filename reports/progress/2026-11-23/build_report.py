@@ -72,7 +72,7 @@ CHALLENGE = read_json(NEW / "challenge.json")
 UI = EXPERIMENTS / "2026-11-23-immich-ui"
 GUARD = read_json(NEW / "guard-probe.json")
 FOLLOW = read_json(NEW / "follow-outcome.json")
-LABELS = ["本轮实测", "Immich", "下游读回", "候选与反例", "轨迹验证", "研究与补测"]
+LABELS = ["本周进展", "Immich", "下游读回", "候选与反例", "轨迹验证", "研究与补测", "源码定位"]
 
 # What actually ran in the component checks, and where the evidence stops.
 FRESH = {
@@ -92,23 +92,49 @@ FRESH = {
 def sheet(index, title, content, footer):
     return (f'<article class="sheet" id="page-{index}"><header><span>软件系统不确定性模型自动生成研究</span>'
             f'<span>{LABELS[index-1]}　{index:02} / {len(LABELS):02}</span></header><h1>{title}</h1>{content}'
-            f'<footer>2026年11月23日　·　{footer}</footer></article>')
+            f'<footer>更新至 2026 年 11 月 25 日　·　{footer}</footer></article>')
 
 
 def overview():
-    rows = [(jumps(k, case[0]), FRESH[k][0], TRIALS["counts"][k], FRESH[k][1]) for k,case in CASES.items()]
-    return sheet(1, "这周在十个仓库里测到了什么", """
-<p class="lead">Onyx 的旧测试里，文件从当前项目解绑后，删除接口每次都说它已没有关联。补测时，把当前项目都设为已解绑，只让一个助手引用文件，再调用删除接口，它就报告仍有关联。旧记录里的关联字段只记了当前项目。要提前判断这次删除会怎样，还得知道谁在用这份文件。</p>
-<h2>自动化做到了哪一步</h2>
-<p><b>11 月 25 日补测。</b> 59 组候选已逐条执行新输入。eShop 的 28 组和 Petclinic 的 30 组在组件上两边吻合；Onyx 只看当前项目的判断遇到反例。<a href="../2026-11-25/review.html">查看 59 组原预测、实际结果和证据</a>。</p>
-<p>用同一套筛选程序检查十个仓库的运行记录，找到了 59 组值得复查的条件，都来自 Onyx、eShop 和 Petclinic。其余七库也做了实验，只是现有记录里凑不出符合筛选条件的两组输入。</p>
-<p>目前，人要先选定输入格式和业务字段。指定 Onyx 的删除函数和响应字段后，程序能沿源码找到项目和助手两类引用。另一个程序读取 Immich 的搜索记录和事件摘录，生成两条动作流程，每一步都能查回原记录，共引用 48 个事件。换一个新仓库，能否从候选直接找到源码，再把验证过的关系写进模型，这一步还没跑通。</p>
-<p class="sources">""" + link(ROOT/"src/find_business_contrasts.py","十库候选提取") + "　" + link(NEW/"guard-probe.json","Onyx 源码分支与预测") + "　" + link(EXPERIMENTS/"2026-11-23-immich-search/search.sysml","Immich 生成的动作流程") + """</p>
-<h2>11 月 17 至 23 日的工作</h2>
-<p>17–18 日核对十库的 78 个状态和 305 条已知转移。19 日做服务或领域层业务对照，另在三库执行 537 条验证序列。23 日先用归档轨迹研究状态字段，再对十库的原业务函数或归档 SQL 给新输入，运行下表的组件实验。同时写了一个从轨迹提出候选关系、再用留出轨迹和新输入核查的原型。</p>
-""" + table(["系统与明细", "新测环节", "输入组合数", "本轮实际结果"], rows) + """
-<p class="small">Quarkus 穷举 126 种随机输入，其余九库合计 51 种。表外另补了 Immich 四种上传条件、五种浏览器采集情形和 Onyx 的 16 个新文件。11 月 24 日补入十库两步响应的跨批核对，以及 Petclinic 从反例出发的 12 组改名与档案读回。第六页有结论，点系统名可查逐次结果。</p>
-""", "本表是本轮新执行的组件或 SQL 实验。19 日服务端记录在各库明细中按批次保留。")
+    rows = [(jumps(k, case[0]), FRESH[k][0], TRIALS["counts"][k], FRESH[k][1]) for k, case in CASES.items()]
+    return sheet(1, "上传成功后，为什么还要再搜一次？", """
+<p class="lead">老师上次问，同一个操作出现不同结果，后面的业务会怎么走？我从 Immich 的一个任务查起：上传一张红色方块图，搜 <code>red square</code>，再从结果里把它加入相册。</p>
+<p>19 日的记录里，上传接口返回后立即搜的 4 张图，第一次都没出现在前 20 项。脚本没有发出加入相册的请求，随后查相册也没有这张图。用同一个词再搜，4 张都找到了，也都进了相册。另 8 张图分别等待 0.25 秒或 2 秒，第一次就完成。只看最后的相册，12 张全在，恰好把这次分歧漏掉了。<a href="#page-2">看第 2 张图的逐步记录</a></p>
+<p>这回答了从上传回执起算时，首搜结果怎样改变入册动作。用户看到的还有两个时点：单张图片变绿、整批上传提示成功。界面代码的对照实验已经区分了这两个信号，真实页面在这两个时点发出首搜的命中情况仍待实测。</p>
+<h2>这周怎样把观察写进模型</h2>
+""" + table(["研究问题", "做了什么", "得到什么"], [
+        ["状态是否改变后续操作？", "在十库的归档记录里核对动作、对象 ID 和后续读回。另给十库的业务代码或 SQL 输入新的条件。", 'Immich 首搜漏检会少发一次入册请求。eShop 首次发货和重复发货都可能以 Shipped 结束，只有首次产生新发货事件。<a href="#page-3">组件实验</a>'],
+        ["从记录归纳出的条件，换一批对象还成立吗？", "逐组复查十库中筛出的 59 组候选。新建 56 份订单，重建 60 组宠物档案条件，另用 5 个文件执行删除。", 'eShop 的 28 组和 Petclinic 的 30 组，两边都符合原预测。Onyx 提供了反例：当前项目虽已解绑，助手仍可引用文件。<a href="../2026-11-25/review.html">逐组复查</a>'],
+        ["能否让程序自己找出源码条件？", "在 7 个仓库用 23 种业务输出查找对应语句，再用 47 组受控输入核对执行路径。", '仅用输出定位时，8 种能唯一找到语句及其直接条件。加上执行轨迹后，找到了 11 个能区分结果的条件。<a href="#page-7">方法、分母和误判例子</a>'],
+    ]) + """
+<p>在 SysML v2 表达上，已有原型把 Immich 的两条动作流程连回 48 个事件。本周补上的证据有两类：什么结果会改变下一步，以及源码里哪条判断能解释这次分流。把两者连成跨服务的传播关系，还要核对同一对象在上下游的记录。</p>
+<h2>十个仓库分别测了什么</h2>
+""" + table(["系统与明细", "11 月 23 日测试环节", "输入组合数", "观察结果"], rows) + """
+<p class="small">17–18 日核对了 78 个状态和 305 条已知转移。19 日保留了服务或领域层读回，并在三库执行 537 条验证序列。上表只数 23 日的组件或 SQL 输入，其中 126 种是 Quarkus 枚举的随机输入，其他九库合计 51 种。另有 Immich 四种上传条件、五种浏览器采集情形和 Onyx 的 16 个新文件。24 日补查两步响应和 Petclinic 的 12 组改名实验，25 日完成候选复查和七库源码定位。</p>
+<p class="sources">""" + link(ROOT/"src/find_business_contrasts.py", "候选提取程序") + "　" + link(NEW/"guard-probe.json", "Onyx 引用条件与删前预测") + "　" + link(EXPERIMENTS/"2026-11-23-immich-search/search.sysml", "Immich 动作模型") + "</p>",
+    "十库明细可按系统查阅。59 组候选、23 种输出和 47 组输入来自不同实验，分别计数。")
+
+
+def automation_page():
+    return sheet(7, "给程序一条运行记录，它能找到哪行代码？", """
+<p class="lead">在 eShop 里，订单发货成功会产生一个事件。程序可以从事件找到发出它的语句。要在状态图上写下“已付款才能发货”，还得找到执行这条语句前检查了什么，并看一份不满足条件的订单会怎样。</p>
+<h2>先只给运行记录和源码</h2>
+<p>七库定位实验覆盖 eShop、Immich、Onyx、Petclinic、Banking、AKS 和 OTel。按 23 种业务输出分别查找可能产生该输出的语句，再检查附近是否能读出直接条件。每种输出在下表只计一次。</p>
+""" + table(["找到的证据", "输出种数", "模型里可以记下什么"], [
+        ["唯一语句，且能读到直接条件", 8, "记下语句和源码里的判断，再用满足及不满足条件的输入检验。"],
+        ["唯一语句，尚缺触发条件", 7, "保留输出出处，暂不填写分支条件。"],
+        ["同一输出有多个候选出处", 2, "保留候选，继续查本次实际经过的语句。"],
+        ["未找到出处", 6, "保留原始业务输出，源码位置留空。"],
+    ]) + """
+<h2>同一个返回值，会把程序带到哪里？</h2>
+<p><b>Immich。</b>智能搜索关闭、资产隐藏、编码期间切换模型，都可能返回 <code>skipped</code>。如果遇到同名返回值就取第一个出处，五次判断只猜对一次。记录编码方法实际经过的分支后，三次实测分别找到了各自跳过的原因。它们解释的是这三次编码结果；此前 4 张图首次漏检的具体原因仍待核对。</p>
+<p><b>Onyx。</b>删除结束后再查文件，有时会得到 404。把这次查询也交给定位器，它会把后面查询文件的判断当作删除原因。把轨迹截在删除响应返回处，定位才回到对项目和助手引用的判断。删除后的 404 仍有用，它用来核对结果。</p>
+<p><b>eShop。</b>已付款订单实际走到状态检查，随后发出发货事件。另四种订单状态触发了领域异常。这一对照给出了两类可查的记录：哪种前态允许发货，哪种前态会被拦住。</p>
+<h2>哪些步骤还需要人做</h2>
+<p>第二轮共用了 47 组受控输入，沿实际执行路径找到了 11 个能区分结果的条件。47 数的是输入，11 数的是条件。人仍要选业务字段，指定从哪个函数或操作开始重放。对有两侧记录的条件，模型可以附上源码位置和各自的运行记录。若要说某个条件改变了下游服务，还缺下游对同一对象的独立读回。</p>
+<p>下一步先拿 Onyx 检验这条关系：删除响应作为定位的截止点，用另一批文件核对引用条件，随后分别记录查询变为不可见和数据库行实际消失的时刻。Immich 则从页面提示触发首搜，按上传图片 ID 检查搜索结果、入册请求和相册关联。</p>
+<p class="small">本页汇总 11 月 25 日独立定位实验的结题记录。定位器为 <code>src/locate_record_branch.py</code>。本次周报修订未重跑这批实验。</p>
+""", "23 种输出衡量仅凭记录能定位到哪一步；47 组受控输入用于核对实际执行分支。")
 
 
 def intervention_page():
@@ -147,6 +173,7 @@ def contrast_page():
 <p>轨迹中原样复制到下一步的状态字段不计为动作输出。验证时整条动作串与学习样本完全相同的序列剔除，两边都出现且没有相反读回才算吻合，缺一边就记证据不足。不同序列仍可能共享局部片段。</p>
 """ + rows + """
 <p>十库中共提出 59 条候选，旧留出轨迹有 49 条两边均吻合。其余七库没有满足当前筛选条件的成对记录。例如 Banking 的两个余额同时变化，无法凭该组轨迹分别归因。另用 19 日三库的 528 条序列复核，eShop 与 Petclinic 共 58 条候选中有 56 条吻合、2 条缺证；Banking 没有候选可验。</p>
+<p>25 日按这 59 组原预测逐一准备新输入。eShop 用 56 个订单跑完 28 组，Petclinic 重建 60 个条件跑完 30 组，两边预测均吻合。Petclinic 本轮执行的是业务函数，HTTP 响应另从归档核对。Onyx 的 1 组遇到反例。<a href="../2026-11-25/review.html">查看原预测和本轮读回</a></p>
 <h2>Onyx：一条通过旧验证的判断，被新文件推翻</h2>
 <p>学习记录中，文件已处理、已存在时，只有“当前项目仍关联”这个字段不同，删除响应就不同。在原留出集，已解绑的 3 次均响应无关联，仍关联的 4 次均响应有关联。现在固定当前项目一律已解绑，改用新文件，改变其他项目或助手是否引用，执行原删除函数，再用新数据库会话查询。</p>
 """ + challenged + """
@@ -348,7 +375,7 @@ details{border-top:1px solid #dce5ed;padding:8px 0}summary{color:#285a83;cursor:
 .sheet{padding:20px 14px}.compact-figure figure{display:block}.compact-figure .enlarge{width:100%}
 .compact-figure img{height:auto}td,th{overflow-wrap:anywhere}.zoom-bar{flex-wrap:wrap}.sheet header span{max-width:55%}}
 @media print{main>.sheet,main>.sheet[hidden]{display:flex!important;height:auto;min-height:265mm;break-after:page}
-main>#page-6{break-after:auto}main>.appendix,main>.appendix[hidden],nav,.pager,dialog{display:none!important}.table-wrap{overflow:visible}
+main>#page-7{break-after:auto}main>.appendix,main>.appendix[hidden],nav,.pager,dialog{display:none!important}.table-wrap{overflow:visible}
 .compact-figure img{height:27mm}.enlarge{border:0;padding:0}.sheet{page-break-inside:avoid}.sources{margin-top:6px}footer{padding-top:8px}}
 """
 
@@ -406,9 +433,9 @@ def build():
     options = "".join(f'<option value="case-{k}">{v[0]}</option>' for k,v in CASES.items())
     nav = (f'<nav aria-label="报告导航">{tabs}<select aria-label="十库实验明细" id="case-picker">'
            f'<option value="">十库实验明细</option>{options}</select><button class="print" onclick="window.print()">打印正文</button></nav>')
-    content = overview() + case_study() + intervention_page() + contrast_page() + results_page() + research_page()
+    content = overview() + case_study() + intervention_page() + contrast_page() + results_page() + research_page() + automation_page()
     appendix = "".join(case_appendix(k) for k in CASES)
-    return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>不确定性模型研究进展报告 · 2026年11月23日</title><style>{BRIEF.style.get_text()}{EXTRA_STYLE}</style></head>'
+    return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>不确定性模型研究进展报告 · 2026年11月25日</title><style>{BRIEF.style.get_text()}{EXTRA_STYLE}</style></head>'
             f'<body>{nav}<main>{content}{appendix}</main>{BRIEF.select_one(".pager")}{BRIEF.dialog}<script>{NAV_SCRIPT}</script></body></html>')
 
 
