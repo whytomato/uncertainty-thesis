@@ -1,0 +1,5047 @@
+{
+  "sourceSha256LF": {
+    "experiments/2026-11-23-business-interventions/contrasts.json": "95b74d97f2a7a053dbc36167fa4fe0c6632d13057e49641ccd8ecb9f5164d1c2",
+    "experiments/2026-11-16/petclinic-behavior/source-evidence/PetResource.java": "edf77e98418a184a944f0ecfe7d9aaaa4e4f5a5dd76725cc80a82044aa647f5a",
+    "experiments/2026-11-16/petclinic-behavior/source-evidence/OwnerResource.java": "c72a9c611a46ab96db76421646fdde93ff8b1530bfb57ff29b847ed9e7b8d2fe",
+    "experiments/2026-11-16/petclinic-behavior/source-evidence/ApiGatewayController.java": "d1c421ef464aab27acb12f889a61de1ab9c0c3dc79be3087069391352ac0151c",
+    "data/repositories/2026-11-23-components/onyx.py": "018ec69f77452270140ab601bde745c21c496d1ef20a0584930397a083fdea01"
+  },
+  "systems": {
+    "aks-store": [],
+    "banking": [],
+    "eshop": [
+      {
+        "id": "eshop-01",
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-01",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "AwaitingValidation",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-01",
+              "side": 1,
+              "before": "Submitted",
+              "after": "AwaitingValidation",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToAwaitingValidationDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-02",
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-02",
+              "side": 0,
+              "before": "Cancelled",
+              "after": "Cancelled",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-02",
+              "side": 1,
+              "before": "Submitted",
+              "after": "AwaitingValidation",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToAwaitingValidationDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-03",
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-03",
+              "side": 0,
+              "before": "Paid",
+              "after": "Paid",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-03",
+              "side": 1,
+              "before": "Submitted",
+              "after": "AwaitingValidation",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToAwaitingValidationDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-04",
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-04",
+              "side": 0,
+              "before": "Shipped",
+              "after": "Shipped",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-04",
+              "side": 1,
+              "before": "Submitted",
+              "after": "AwaitingValidation",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToAwaitingValidationDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-05",
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-05",
+              "side": 0,
+              "before": "StockConfirmed",
+              "after": "StockConfirmed",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-05",
+              "side": 1,
+              "before": "Submitted",
+              "after": "AwaitingValidation",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToAwaitingValidationDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-06",
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-06",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "Cancelled",
+              "output": {
+                "events": [
+                  "OrderCancelledDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-06",
+              "side": 1,
+              "before": "Paid",
+              "after": "Paid",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-07",
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-07",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "Cancelled",
+              "output": {
+                "events": [
+                  "OrderCancelledDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-07",
+              "side": 1,
+              "before": "Shipped",
+              "after": "Shipped",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-08",
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "expected": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-08",
+              "side": 0,
+              "before": "Cancelled",
+              "after": "Cancelled",
+              "output": {
+                "events": [
+                  "OrderCancelledDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-08",
+              "side": 1,
+              "before": "Paid",
+              "after": "Paid",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-09",
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "expected": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-09",
+              "side": 0,
+              "before": "Cancelled",
+              "after": "Cancelled",
+              "output": {
+                "events": [
+                  "OrderCancelledDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-09",
+              "side": 1,
+              "before": "Shipped",
+              "after": "Shipped",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-10",
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-10",
+              "side": 0,
+              "before": "Paid",
+              "after": "Paid",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-10",
+              "side": 1,
+              "before": "StockConfirmed",
+              "after": "Cancelled",
+              "output": {
+                "events": [
+                  "OrderCancelledDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-11",
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-11",
+              "side": 0,
+              "before": "Paid",
+              "after": "Paid",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-11",
+              "side": 1,
+              "before": "Submitted",
+              "after": "Cancelled",
+              "output": {
+                "events": [
+                  "OrderCancelledDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-12",
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-12",
+              "side": 0,
+              "before": "Shipped",
+              "after": "Shipped",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-12",
+              "side": 1,
+              "before": "StockConfirmed",
+              "after": "Cancelled",
+              "output": {
+                "events": [
+                  "OrderCancelledDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-13",
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-13",
+              "side": 0,
+              "before": "Shipped",
+              "after": "Shipped",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-13",
+              "side": 1,
+              "before": "Submitted",
+              "after": "Cancelled",
+              "output": {
+                "events": [
+                  "OrderCancelledDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-14",
+        "action": "SetPaidStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-14",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "AwaitingValidation",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-14",
+              "side": 1,
+              "before": "StockConfirmed",
+              "after": "Paid",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToPaidDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-15",
+        "action": "SetPaidStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-15",
+              "side": 0,
+              "before": "Cancelled",
+              "after": "Cancelled",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-15",
+              "side": 1,
+              "before": "StockConfirmed",
+              "after": "Paid",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToPaidDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-16",
+        "action": "SetPaidStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-16",
+              "side": 0,
+              "before": "Paid",
+              "after": "Paid",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-16",
+              "side": 1,
+              "before": "StockConfirmed",
+              "after": "Paid",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToPaidDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-17",
+        "action": "SetPaidStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-17",
+              "side": 0,
+              "before": "Shipped",
+              "after": "Shipped",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-17",
+              "side": 1,
+              "before": "StockConfirmed",
+              "after": "Paid",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToPaidDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-18",
+        "action": "SetPaidStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-18",
+              "side": 0,
+              "before": "StockConfirmed",
+              "after": "Paid",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToPaidDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-18",
+              "side": 1,
+              "before": "Submitted",
+              "after": "Submitted",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-19",
+        "action": "SetShippedStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-19",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "AwaitingValidation",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-19",
+              "side": 1,
+              "before": "Paid",
+              "after": "Shipped",
+              "output": {
+                "events": [
+                  "OrderShippedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-20",
+        "action": "SetShippedStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-20",
+              "side": 0,
+              "before": "Cancelled",
+              "after": "Cancelled",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-20",
+              "side": 1,
+              "before": "Paid",
+              "after": "Shipped",
+              "output": {
+                "events": [
+                  "OrderShippedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-21",
+        "action": "SetShippedStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-21",
+              "side": 0,
+              "before": "Paid",
+              "after": "Shipped",
+              "output": {
+                "events": [
+                  "OrderShippedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-21",
+              "side": 1,
+              "before": "Shipped",
+              "after": "Shipped",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-22",
+        "action": "SetShippedStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-22",
+              "side": 0,
+              "before": "Paid",
+              "after": "Shipped",
+              "output": {
+                "events": [
+                  "OrderShippedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-22",
+              "side": 1,
+              "before": "StockConfirmed",
+              "after": "StockConfirmed",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-23",
+        "action": "SetShippedStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-23",
+              "side": 0,
+              "before": "Paid",
+              "after": "Shipped",
+              "output": {
+                "events": [
+                  "OrderShippedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "execution": {
+              "id": "eshop-23",
+              "side": 1,
+              "before": "Submitted",
+              "after": "Submitted",
+              "output": {
+                "events": [],
+                "exception": "OrderingDomainException"
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-24",
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-24",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "StockConfirmed",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToStockConfirmedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-24",
+              "side": 1,
+              "before": "Cancelled",
+              "after": "Cancelled",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-25",
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-25",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "StockConfirmed",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToStockConfirmedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-25",
+              "side": 1,
+              "before": "Paid",
+              "after": "Paid",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-26",
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-26",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "StockConfirmed",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToStockConfirmedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-26",
+              "side": 1,
+              "before": "Shipped",
+              "after": "Shipped",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-27",
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-27",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "StockConfirmed",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToStockConfirmedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-27",
+              "side": 1,
+              "before": "StockConfirmed",
+              "after": "StockConfirmed",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "eshop-28",
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "oldHoldout": "incomplete",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "expected": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-28",
+              "side": 0,
+              "before": "AwaitingValidation",
+              "after": "StockConfirmed",
+              "output": {
+                "events": [
+                  "OrderStatusChangedToStockConfirmedDomainEvent"
+                ],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "expected": {
+              "events": [],
+              "exception": null
+            },
+            "execution": {
+              "id": "eshop-28",
+              "side": 1,
+              "before": "Submitted",
+              "after": "Submitted",
+              "output": {
+                "events": [],
+                "exception": null
+              }
+            },
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "matched"
+      }
+    ],
+    "immich": [],
+    "onyx": [
+      {
+        "id": "onyx-01",
+        "action": "delete_file",
+        "field": "selected_linked",
+        "oldHoldout": "both_confirmed",
+        "oldLater": null,
+        "arms": [
+          {
+            "before": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": false
+            },
+            "expected": {
+              "has_associations": false
+            },
+            "executions": [
+              {
+                "system": "onyx",
+                "before": {
+                  "selected_file_exists": true,
+                  "selected_file_status": "COMPLETED",
+                  "selected_linked": false
+                },
+                "projects": 0,
+                "assistants": 0,
+                "rowStatus": "DELETING",
+                "getFile": 404,
+                "queued": 1,
+                "hasAssociations": false
+              },
+              {
+                "system": "onyx",
+                "before": {
+                  "selected_file_exists": true,
+                  "selected_file_status": "COMPLETED",
+                  "selected_linked": false
+                },
+                "projects": 1,
+                "assistants": 0,
+                "rowStatus": "COMPLETED",
+                "getFile": "COMPLETED",
+                "queued": 0,
+                "hasAssociations": true
+              },
+              {
+                "system": "onyx",
+                "before": {
+                  "selected_file_exists": true,
+                  "selected_file_status": "COMPLETED",
+                  "selected_linked": false
+                },
+                "projects": 0,
+                "assistants": 1,
+                "rowStatus": "COMPLETED",
+                "getFile": "COMPLETED",
+                "queued": 0,
+                "hasAssociations": true
+              }
+            ],
+            "matchesAtComponent": false
+          },
+          {
+            "before": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": true
+            },
+            "expected": {
+              "has_associations": true
+            },
+            "executions": [
+              {
+                "system": "onyx",
+                "before": {
+                  "selected_file_exists": true,
+                  "selected_file_status": "COMPLETED",
+                  "selected_linked": true
+                },
+                "projects": 1,
+                "assistants": 0,
+                "rowStatus": "COMPLETED",
+                "getFile": "COMPLETED",
+                "queued": 0,
+                "hasAssociations": true
+              },
+              {
+                "system": "onyx",
+                "before": {
+                  "selected_file_exists": true,
+                  "selected_file_status": "COMPLETED",
+                  "selected_linked": true
+                },
+                "projects": 1,
+                "assistants": 2,
+                "rowStatus": "COMPLETED",
+                "getFile": "COMPLETED",
+                "queued": 0,
+                "hasAssociations": true
+              }
+            ],
+            "matchesAtComponent": true
+          }
+        ],
+        "verdict": "counterexample"
+      }
+    ],
+    "otel": [],
+    "petclinic": [
+      {
+        "id": "petclinic-01",
+        "action": "add_pet",
+        "field": "owner_present",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "incomplete",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "execution": {
+              "id": "petclinic-01",
+              "side": 0,
+              "output": {
+                "terminal": "not_found"
+              },
+              "concretePets": 0,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "run": "conformance-20261116-182659",
+                "query": 2,
+                "beforeEvents": [
+                  15,
+                  16
+                ],
+                "actionEvent": 17
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "execution": {
+              "id": "petclinic-01",
+              "side": 1,
+              "output": {
+                "terminal": "created"
+              },
+              "concretePets": 0,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "run": "conformance-20261116-182659",
+                "query": 10,
+                "beforeEvents": [
+                  112,
+                  113
+                ],
+                "actionEvent": 114
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-02",
+        "action": "add_pet",
+        "field": "owner_present",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "execution": {
+              "id": "petclinic-02",
+              "side": 0,
+              "output": {
+                "terminal": "not_found"
+              },
+              "concretePets": 0,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "run": "conformance-20261116-182659",
+                "query": 18,
+                "beforeEvents": [
+                  230,
+                  231
+                ],
+                "actionEvent": 232
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "execution": {
+              "id": "petclinic-02",
+              "side": 1,
+              "output": {
+                "terminal": "created"
+              },
+              "concretePets": 0,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "run": "conformance-20261116-182659",
+                "query": 34,
+                "beforeEvents": [
+                  496,
+                  497
+                ],
+                "actionEvent": 498
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-03",
+        "action": "add_pet",
+        "field": "owner_present",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "execution": {
+              "id": "petclinic-03",
+              "side": 0,
+              "output": {
+                "terminal": "not_found"
+              },
+              "concretePets": 0,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "run": "conformance-20261116-182659",
+                "query": 42,
+                "beforeEvents": [
+                  635,
+                  636
+                ],
+                "actionEvent": 637
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "execution": {
+              "id": "petclinic-03",
+              "side": 1,
+              "output": {
+                "terminal": "created"
+              },
+              "concretePets": 0,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "run": "conformance-20261116-182659",
+                "query": 74,
+                "beforeEvents": [
+                  1269,
+                  1270
+                ],
+                "actionEvent": 1271
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-04",
+        "action": "aggregate",
+        "field": "owner_present",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "incomplete",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-04",
+              "side": 0,
+              "output": {
+                "terminal": "empty"
+              },
+              "concretePets": 0,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 2,
+                "beforeEvents": [
+                  18,
+                  19
+                ],
+                "actionEvent": 20
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-04",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "0",
+                  "selected_pet_name": null,
+                  "selected_pet_visits": null
+                }
+              },
+              "concretePets": 0,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 1,
+                "beforeEvents": [
+                  4,
+                  5
+                ],
+                "actionEvent": 6
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-05",
+        "action": "aggregate",
+        "field": "owner_present",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-05",
+              "side": 0,
+              "output": {
+                "terminal": "empty"
+              },
+              "concretePets": 0,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 3,
+                "beforeEvents": [
+                  29,
+                  30
+                ],
+                "actionEvent": 31
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-05",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "0",
+                  "selected_pet_name": null,
+                  "selected_pet_visits": null
+                }
+              },
+              "concretePets": 0,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 11,
+                "beforeEvents": [
+                  132,
+                  133
+                ],
+                "actionEvent": 134
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-06",
+        "action": "aggregate",
+        "field": "owner_present",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-06",
+              "side": 0,
+              "output": {
+                "terminal": "empty"
+              },
+              "concretePets": 0,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 19,
+                "beforeEvents": [
+                  247,
+                  248
+                ],
+                "actionEvent": 249
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-06",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "0",
+                  "selected_pet_name": null,
+                  "selected_pet_visits": null
+                }
+              },
+              "concretePets": 0,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 35,
+                "beforeEvents": [
+                  516,
+                  517
+                ],
+                "actionEvent": 518
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-07",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-07",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 30,
+                "beforeEvents": [
+                  428,
+                  429
+                ],
+                "actionEvent": 430
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-07",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 62,
+                "beforeEvents": [
+                  1029,
+                  1030
+                ],
+                "actionEvent": 1031
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-08",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-08",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 30,
+                "beforeEvents": [
+                  428,
+                  429
+                ],
+                "actionEvent": 430
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-08",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 102,
+                "beforeEvents": [
+                  1904,
+                  1905
+                ],
+                "actionEvent": 1906
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-09",
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-09",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 30,
+                "beforeEvents": [
+                  428,
+                  429
+                ],
+                "actionEvent": 430
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-09",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 10,
+                "beforeEvents": [
+                  115,
+                  116
+                ],
+                "actionEvent": 117
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-10",
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-10",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 30,
+                "beforeEvents": [
+                  428,
+                  429
+                ],
+                "actionEvent": 430
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-10",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 54,
+                "beforeEvents": [
+                  863,
+                  864
+                ],
+                "actionEvent": 865
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-11",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-11",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 62,
+                "beforeEvents": [
+                  1029,
+                  1030
+                ],
+                "actionEvent": 1031
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-11",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 102,
+                "beforeEvents": [
+                  1904,
+                  1905
+                ],
+                "actionEvent": 1906
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-12",
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-12",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 62,
+                "beforeEvents": [
+                  1029,
+                  1030
+                ],
+                "actionEvent": 1031
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-12",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 27,
+                "beforeEvents": [
+                  374,
+                  375
+                ],
+                "actionEvent": 376
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-13",
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-13",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 62,
+                "beforeEvents": [
+                  1029,
+                  1030
+                ],
+                "actionEvent": 1031
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-13",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 86,
+                "beforeEvents": [
+                  1533,
+                  1534
+                ],
+                "actionEvent": 1535
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-14",
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-14",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 102,
+                "beforeEvents": [
+                  1904,
+                  1905
+                ],
+                "actionEvent": 1906
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-14",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 59,
+                "beforeEvents": [
+                  966,
+                  967
+                ],
+                "actionEvent": 968
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-15",
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-15",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 102,
+                "beforeEvents": [
+                  1904,
+                  1905
+                ],
+                "actionEvent": 1906
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-15",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 118,
+                "beforeEvents": [
+                  2293,
+                  2294
+                ],
+                "actionEvent": 2295
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-16",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-16",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 10,
+                "beforeEvents": [
+                  115,
+                  116
+                ],
+                "actionEvent": 117
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-16",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 27,
+                "beforeEvents": [
+                  374,
+                  375
+                ],
+                "actionEvent": 376
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-17",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-17",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 10,
+                "beforeEvents": [
+                  115,
+                  116
+                ],
+                "actionEvent": 117
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-17",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 59,
+                "beforeEvents": [
+                  966,
+                  967
+                ],
+                "actionEvent": 968
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-18",
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-18",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 10,
+                "beforeEvents": [
+                  115,
+                  116
+                ],
+                "actionEvent": 117
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-18",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 26,
+                "beforeEvents": [
+                  354,
+                  355
+                ],
+                "actionEvent": 356
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-19",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-19",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 27,
+                "beforeEvents": [
+                  374,
+                  375
+                ],
+                "actionEvent": 376
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-19",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 59,
+                "beforeEvents": [
+                  966,
+                  967
+                ],
+                "actionEvent": 968
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-20",
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-20",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 27,
+                "beforeEvents": [
+                  374,
+                  375
+                ],
+                "actionEvent": 376
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-20",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 51,
+                "beforeEvents": [
+                  800,
+                  801
+                ],
+                "actionEvent": 802
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-21",
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-21",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "1",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 1,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 59,
+                "beforeEvents": [
+                  966,
+                  967
+                ],
+                "actionEvent": 968
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-21",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 83,
+                "beforeEvents": [
+                  1461,
+                  1462
+                ],
+                "actionEvent": 1463
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-22",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-22",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 54,
+                "beforeEvents": [
+                  863,
+                  864
+                ],
+                "actionEvent": 865
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-22",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 86,
+                "beforeEvents": [
+                  1533,
+                  1534
+                ],
+                "actionEvent": 1535
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-23",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-23",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 54,
+                "beforeEvents": [
+                  863,
+                  864
+                ],
+                "actionEvent": 865
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-23",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 118,
+                "beforeEvents": [
+                  2293,
+                  2294
+                ],
+                "actionEvent": 2295
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-24",
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-24",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 54,
+                "beforeEvents": [
+                  863,
+                  864
+                ],
+                "actionEvent": 865
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-24",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 26,
+                "beforeEvents": [
+                  354,
+                  355
+                ],
+                "actionEvent": 356
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-25",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-25",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 86,
+                "beforeEvents": [
+                  1533,
+                  1534
+                ],
+                "actionEvent": 1535
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-25",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 118,
+                "beforeEvents": [
+                  2293,
+                  2294
+                ],
+                "actionEvent": 2295
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-26",
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-26",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 86,
+                "beforeEvents": [
+                  1533,
+                  1534
+                ],
+                "actionEvent": 1535
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-26",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 51,
+                "beforeEvents": [
+                  800,
+                  801
+                ],
+                "actionEvent": 802
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-27",
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-27",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "EditedPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 118,
+                "beforeEvents": [
+                  2293,
+                  2294
+                ],
+                "actionEvent": 2295
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-27",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 83,
+                "beforeEvents": [
+                  1461,
+                  1462
+                ],
+                "actionEvent": 1463
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-28",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-28",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 26,
+                "beforeEvents": [
+                  354,
+                  355
+                ],
+                "actionEvent": 356
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-28",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 51,
+                "beforeEvents": [
+                  800,
+                  801
+                ],
+                "actionEvent": 802
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-29",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-29",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "0"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 0
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 26,
+                "beforeEvents": [
+                  354,
+                  355
+                ],
+                "actionEvent": 356
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-29",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 83,
+                "beforeEvents": [
+                  1461,
+                  1462
+                ],
+                "actionEvent": 1463
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      },
+      {
+        "id": "petclinic-30",
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "oldHoldout": "both_confirmed",
+        "oldLater": "both_confirmed",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-30",
+              "side": 0,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "1"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 1
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 51,
+                "beforeEvents": [
+                  800,
+                  801
+                ],
+                "actionEvent": 802
+              }
+            ],
+            "httpComparison": "matched"
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "expected": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "execution": {
+              "id": "petclinic-30",
+              "side": 1,
+              "output": {
+                "terminal": "object",
+                "aggregate": {
+                  "pet_count": "2+",
+                  "selected_pet_name": "ModelPet",
+                  "selected_pet_visits": "2+"
+                }
+              },
+              "concretePets": 4,
+              "concreteVisits": 4
+            },
+            "matchesAtComponent": true,
+            "archivedHTTP": [
+              {
+                "response": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "run": "conformance-20261116-182659",
+                "query": 83,
+                "beforeEvents": [
+                  1461,
+                  1462
+                ],
+                "actionEvent": 1463
+              }
+            ],
+            "httpComparison": "matched"
+          }
+        ],
+        "verdict": "matched"
+      }
+    ],
+    "quarkus": [],
+    "weknora": [],
+    "wrenai": []
+  }
+}

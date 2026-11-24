@@ -1,0 +1,90 @@
+import java.nio.file.*;
+import java.sql.*;
+import java.util.*;
+import java.util.function.Function;
+
+class PetRename {
+    @interface Valid {}
+    @interface RequestBody {}
+    static class ResourceNotFoundException extends RuntimeException {
+        ResourceNotFoundException(String message) { super(message); }
+    }
+    record PetRequest(int id, String name, String birthDate, int typeId) {}
+    record Visit(int petId) {}
+    record Visits(List<Visit> items) {}
+    record OwnerDetails(List<Pet> pets) {}
+    static class Pet {
+        int id;
+        String name, birth;
+        int type;
+        List<Visit> visits = new ArrayList<>();
+        Pet(int id, String name) { this.id = id; this.name = name; }
+        void setName(String v) { name = v; }
+        void setBirthDate(String v) { birth = v; }
+        void setType(Integer v) { type = v; }
+        int id() { return id; }
+        List<Visit> visits() { return visits; }
+    }
+    static class Log { void info(String message, Object obj) {} }
+    Log log = new Log();
+    static final String DB = "jdbc:h2:mem:rename;MODE=LEGACY";
+    static class Repository {
+        Optional<Pet> findById(int id) {
+            try (var c = DriverManager.getConnection(DB); var q = c.prepareStatement("select name from pets where id=?")) {
+                q.setInt(1,id);
+                try (var r=q.executeQuery()) { return r.next() ? Optional.of(new Pet(id,r.getString(1))) : Optional.empty(); }
+            } catch (SQLException e) { throw new IllegalStateException(e); }
+        }
+        Optional<Integer> findPetTypeById(int id) { return Optional.of(id); }
+        Pet save(Pet pet) {
+            try (var c = DriverManager.getConnection(DB); var q=c.prepareStatement("update pets set name=? where id=?")) {
+                q.setString(1,pet.name); q.setInt(2,pet.id);
+                if (q.executeUpdate()!=1) throw new AssertionError();
+                return pet;
+            } catch (SQLException e) { throw new IllegalStateException(e); }
+        }
+    }
+    Repository petRepository = new Repository();
+    /* ORIGINAL_METHODS */
+
+    void trial(Connection seed, int pets, int visits, boolean existing) throws Exception {
+        try (var s=seed.createStatement()) {
+            s.executeUpdate("delete from visits");
+            s.executeUpdate("delete from pets");
+            s.executeUpdate("insert into pets values(11,'OldName')");
+            if (pets==2) s.executeUpdate("insert into pets values(22,'OtherPet')");
+            for (int i=0; i<visits; i++) s.executeUpdate("insert into visits(pet_id) values(11)");
+            s.executeUpdate("insert into visits(pet_id) values(22),(77)");
+        }
+        boolean rejected = false;
+        try { processUpdateForm(new PetRequest(existing ? 11 : 99,"EditedPet","2020-01-01",1)); }
+        catch (ResourceNotFoundException e) { rejected=true; }
+        List<Pet> memberRows = new ArrayList<>();
+        List<Visit> visitRows = new ArrayList<>();
+        try (var read=DriverManager.getConnection(DB); var q=read.createStatement()) {
+            try (var r=q.executeQuery("select id,name from pets order by id")) {
+                while (r.next()) memberRows.add(new Pet(r.getInt(1),r.getString(2)));
+            }
+            try (var r=q.executeQuery("select pet_id from visits order by id")) {
+                while (r.next()) visitRows.add(new Visit(r.getInt(1)));
+            }
+        }
+        var owner=addVisitsToOwner(new OwnerDetails(memberRows)).apply(new Visits(visitRows));
+        var first=owner.pets().get(0);
+        if (rejected==existing || owner.pets().size()!=pets || !first.name.equals(existing ? "EditedPet":"OldName")
+            || first.visits().size()!=visits || first.visits().stream().anyMatch(v -> v.petId()!=11)) throw new AssertionError();
+        if (pets==2 && (!memberRows.get(1).name.equals("OtherPet") || memberRows.get(1).visits().size()!=1)) throw new AssertionError();
+        System.out.printf("{\"requestPet\":%d,\"readPet\":11,\"update\":\"%s\",\"pets\":%d,\"inputVisits\":%d,\"readName\":\"%s\",\"readVisits\":%d}%n",
+            existing ? 11 : 99, rejected ? "not-found" : "returned", pets, visits, first.name, first.visits().size());
+    }
+    public static void main(String[] args) throws Exception {
+        var app=new PetRename();
+        try (var c=DriverManager.getConnection(DB); var s=c.createStatement()) {
+            s.execute(Files.readString(Path.of(args[0])));
+            s.execute("create table pets(id int primary key, name varchar(64))");
+            for(int pets:List.of(1,2)) for(int visits:List.of(0,1,3)) for(boolean exists:List.of(true,false))
+                app.trial(c,pets,visits,exists);
+        }
+    }
+}
+

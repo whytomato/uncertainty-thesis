@@ -1,0 +1,7197 @@
+{
+  "aks-store": {
+    "candidates": [],
+    "number": 0,
+    "later_sequences_used": null,
+    "heldout": {},
+    "later": null
+  },
+  "banking": {
+    "candidates": [],
+    "number": 0,
+    "later_sequences_used": 8,
+    "heldout": {},
+    "later": {}
+  },
+  "eshop": {
+    "candidates": [
+      {
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "43",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "1",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "422",
+                  2
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 17,
+                "first": [
+                  "eshop-probe.jsonl",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToAwaitingValidationDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 60,
+                "first": [
+                  "eshop-probe.jsonl",
+                  296
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "36",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "1",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "429",
+                  2
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 22,
+                "first": [
+                  "eshop-probe.jsonl",
+                  24
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToAwaitingValidationDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 60,
+                "first": [
+                  "eshop-probe.jsonl",
+                  296
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "169",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "1",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "443",
+                  4
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1173
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToAwaitingValidationDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 60,
+                "first": [
+                  "eshop-probe.jsonl",
+                  296
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "211",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "1",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "450",
+                  5
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1223
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToAwaitingValidationDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 60,
+                "first": [
+                  "eshop-probe.jsonl",
+                  296
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetAwaitingValidationStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "106",
+                3
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToAwaitingValidationDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "1",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "436",
+                  3
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1130
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToAwaitingValidationDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 60,
+                "first": [
+                  "eshop-probe.jsonl",
+                  296
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "44",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "170",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "423",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "444",
+                  4
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 17,
+                "first": [
+                  "eshop-probe.jsonl",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1180
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "44",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "212",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "423",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "451",
+                  5
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 17,
+                "first": [
+                  "eshop-probe.jsonl",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1231
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "output": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "37",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "170",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "430",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "444",
+                  4
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 22,
+                "first": [
+                  "eshop-probe.jsonl",
+                  27
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1180
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "output": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "37",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "212",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "430",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "451",
+                  5
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 22,
+                "first": [
+                  "eshop-probe.jsonl",
+                  27
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1231
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "170",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "107",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "444",
+                  4
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "437",
+                  3
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1180
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1136
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "170",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "2",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "444",
+                  4
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1180
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 60,
+                "first": [
+                  "eshop-probe.jsonl",
+                  317
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "212",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "107",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "451",
+                  5
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "437",
+                  3
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1231
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1136
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetCancelledStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "212",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "2",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "451",
+                  5
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1231
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderCancelledDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 60,
+                "first": [
+                  "eshop-probe.jsonl",
+                  317
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetPaidStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "46",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 15,
+              "first": [
+                "domain-20261117-162343",
+                "109",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "425",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 13,
+                "first": [
+                  "domain-20261117-162343",
+                  "439",
+                  3
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 22,
+                "first": [
+                  "eshop-probe.jsonl",
+                  12
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1131
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetPaidStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "39",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 15,
+              "first": [
+                "domain-20261117-162343",
+                "109",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "432",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 13,
+                "first": [
+                  "domain-20261117-162343",
+                  "439",
+                  3
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 33,
+                "first": [
+                  "eshop-probe.jsonl",
+                  33
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1131
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetPaidStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "172",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 15,
+              "first": [
+                "domain-20261117-162343",
+                "109",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "446",
+                  4
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 13,
+                "first": [
+                  "domain-20261117-162343",
+                  "439",
+                  3
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 8,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1149
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1131
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetPaidStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "214",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 15,
+              "first": [
+                "domain-20261117-162343",
+                "109",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "453",
+                  5
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 13,
+                "first": [
+                  "domain-20261117-162343",
+                  "439",
+                  3
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 9,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1202
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1131
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetPaidStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 15,
+              "first": [
+                "domain-20261117-162343",
+                "109",
+                3
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "4",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 13,
+                "first": [
+                  "domain-20261117-162343",
+                  "439",
+                  3
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToPaidDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1131
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 65,
+                "first": [
+                  "eshop-probe.jsonl",
+                  348
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetShippedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "47",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 8,
+              "first": [
+                "domain-20261117-162343",
+                "173",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "426",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 7,
+                "first": [
+                  "domain-20261117-162343",
+                  "447",
+                  4
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 22,
+                "first": [
+                  "eshop-probe.jsonl",
+                  15
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1132
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetShippedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "40",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 8,
+              "first": [
+                "domain-20261117-162343",
+                "173",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "433",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 7,
+                "first": [
+                  "domain-20261117-162343",
+                  "447",
+                  4
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 33,
+                "first": [
+                  "eshop-probe.jsonl",
+                  36
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1132
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetShippedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 8,
+              "first": [
+                "domain-20261117-162343",
+                "173",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "215",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 7,
+                "first": [
+                  "domain-20261117-162343",
+                  "447",
+                  4
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "454",
+                  5
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1132
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 9,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1203
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetShippedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 8,
+              "first": [
+                "domain-20261117-162343",
+                "173",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "110",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 7,
+                "first": [
+                  "domain-20261117-162343",
+                  "447",
+                  4
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "440",
+                  3
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1132
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1154
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetShippedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 8,
+              "first": [
+                "domain-20261117-162343",
+                "173",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "5",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 7,
+                "first": [
+                  "domain-20261117-162343",
+                  "447",
+                  4
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderShippedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 20,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1132
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": "OrderingDomainException"
+                },
+                "n": 65,
+                "first": [
+                  "eshop-probe.jsonl",
+                  351
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 22,
+              "first": [
+                "domain-20261117-162343",
+                "48",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Cancelled"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "41",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 19,
+                "first": [
+                  "domain-20261117-162343",
+                  "427",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "434",
+                  2
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 30,
+                "first": [
+                  "eshop-probe.jsonl",
+                  18
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 22,
+                "first": [
+                  "eshop-probe.jsonl",
+                  39
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 22,
+              "first": [
+                "domain-20261117-162343",
+                "48",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Paid"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "174",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 19,
+                "first": [
+                  "domain-20261117-162343",
+                  "427",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "448",
+                  4
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 30,
+                "first": [
+                  "eshop-probe.jsonl",
+                  18
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1208
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 22,
+              "first": [
+                "domain-20261117-162343",
+                "48",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Shipped"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "216",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 19,
+                "first": [
+                  "domain-20261117-162343",
+                  "427",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "455",
+                  5
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 30,
+                "first": [
+                  "eshop-probe.jsonl",
+                  18
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1263
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 22,
+              "first": [
+                "domain-20261117-162343",
+                "48",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "111",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 19,
+                "first": [
+                  "domain-20261117-162343",
+                  "427",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "domain-20261117-162343",
+                  "441",
+                  3
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 30,
+                "first": [
+                  "eshop-probe.jsonl",
+                  18
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 1,
+                "first": [
+                  "eshop-probe.jsonl",
+                  1160
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "SetStockConfirmedStatus",
+        "field": "status",
+        "arms": [
+          {
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "output": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "training": {
+              "n": 22,
+              "first": [
+                "domain-20261117-162343",
+                "48",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "status": "Submitted"
+            },
+            "output": {
+              "events": [],
+              "exception": null
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "domain-20261117-162343",
+                "6",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "incomplete",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 19,
+                "first": [
+                  "domain-20261117-162343",
+                  "427",
+                  2
+                ]
+              }
+            ],
+            []
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "events": [
+                    "OrderStatusChangedToStockConfirmedDomainEvent"
+                  ],
+                  "exception": null
+                },
+                "n": 30,
+                "first": [
+                  "eshop-probe.jsonl",
+                  18
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "n": 60,
+                "first": [
+                  "eshop-probe.jsonl",
+                  354
+                ]
+              }
+            ]
+          ]
+        }
+      }
+    ],
+    "number": 28,
+    "later_sequences_used": 377,
+    "heldout": {
+      "incomplete": 10,
+      "both_confirmed": 18
+    },
+    "later": {
+      "both_confirmed": 28
+    }
+  },
+  "immich": {
+    "candidates": [],
+    "number": 0,
+    "later_sequences_used": null,
+    "heldout": {},
+    "later": null
+  },
+  "onyx": {
+    "candidates": [
+      {
+        "action": "delete_file",
+        "field": "selected_linked",
+        "arms": [
+          {
+            "before": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": false
+            },
+            "output": {
+              "has_associations": false
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "20261117-181327",
+                "1",
+                11
+              ]
+            }
+          },
+          {
+            "before": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": true
+            },
+            "output": {
+              "has_associations": true
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "20261117-181327",
+                "1",
+                7
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "has_associations": false
+                },
+                "n": 3,
+                "first": [
+                  "20261117-181327",
+                  "4",
+                  5
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "has_associations": true
+                },
+                "n": 4,
+                "first": [
+                  "20261117-181327",
+                  "4",
+                  11
+                ]
+              }
+            ]
+          ]
+        }
+      }
+    ],
+    "number": 1,
+    "later_sequences_used": null,
+    "heldout": {
+      "both_confirmed": 1
+    },
+    "later": null
+  },
+  "otel": {
+    "candidates": [],
+    "number": 0,
+    "later_sequences_used": null,
+    "heldout": {},
+    "later": null
+  },
+  "petclinic": {
+    "candidates": [
+      {
+        "action": "add_pet",
+        "field": "owner_present",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "3",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "training": {
+              "n": 95,
+              "first": [
+                "learn-20261116-182437",
+                "1",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "n": 5,
+                "first": [
+                  "learn-20261116-182437",
+                  "1249",
+                  2
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "n": 49,
+                "first": [
+                  "conformance-20261116-182659",
+                  "98",
+                  2
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "incomplete",
+          "observations": [
+            [],
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "n": 113,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  39
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "add_pet",
+        "field": "owner_present",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "43",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "170",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "n": 1,
+                "first": [
+                  "learn-20261116-182437",
+                  "1254",
+                  8
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1251",
+                  9
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "n": 3,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  10
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "n": 10,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  24
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "add_pet",
+        "field": "owner_present",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "106",
+                3
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "297",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "n": 1,
+                "first": [
+                  "learn-20261116-182437",
+                  "1264",
+                  11
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "n": 1,
+                "first": [
+                  "learn-20261116-182437",
+                  "1248",
+                  17
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "n": 8,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  107
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "n": 4,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  190
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_present",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "5",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "60",
+                2
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "learn-20261116-182437",
+                  "1249",
+                  7
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 14,
+                "first": [
+                  "learn-20261116-182437",
+                  "1247",
+                  7
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "incomplete",
+          "observations": [
+            [],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  49
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_present",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "45",
+                2
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "172",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1254",
+                  3
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1250",
+                  14
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  89
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  181
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_present",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "108",
+                3
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "299",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1264",
+                  7
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 7,
+                "first": [
+                  "learn-20261116-182437",
+                  "1248",
+                  15
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  229
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  449
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "339",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "490",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1250",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "learn-20261116-182437",
+                  "1290",
+                  12
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  393
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  701
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "339",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "682",
+                6
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1250",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1334",
+                  12
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  393
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  913
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "339",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "179",
+                3
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1250",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 14,
+                "first": [
+                  "learn-20261116-182437",
+                  "1242",
+                  7
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  393
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  133
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "339",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "594",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1250",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "learn-20261116-182437",
+                  "1273",
+                  15
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  393
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  573
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "490",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "682",
+                6
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "learn-20261116-182437",
+                  "1290",
+                  12
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1334",
+                  12
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  701
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  913
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "490",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "1",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "learn-20261116-182437",
+                  "1290",
+                  12
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 6,
+                "first": [
+                  "learn-20261116-182437",
+                  "1261",
+                  10
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  701
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  337
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "490",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "810",
+                6
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "learn-20261116-182437",
+                  "1290",
+                  12
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 5,
+                "first": [
+                  "learn-20261116-182437",
+                  "1256",
+                  17
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  701
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  841
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "682",
+                6
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "554",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1334",
+                  12
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1281",
+                  6
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  913
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  637
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "682",
+                6
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "1002",
+                7
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1334",
+                  12
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "conformance-20261116-182659",
+                  "143",
+                  8
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  913
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  989
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "179",
+                3
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "1",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 14,
+                "first": [
+                  "learn-20261116-182437",
+                  "1242",
+                  7
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 6,
+                "first": [
+                  "learn-20261116-182437",
+                  "1261",
+                  10
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  133
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  337
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "179",
+                3
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "554",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 14,
+                "first": [
+                  "learn-20261116-182437",
+                  "1242",
+                  7
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1281",
+                  6
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  133
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  637
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "179",
+                3
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "370",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 14,
+                "first": [
+                  "learn-20261116-182437",
+                  "1242",
+                  7
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 10,
+                "first": [
+                  "conformance-20261116-182659",
+                  "98",
+                  6
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  133
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  281
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "1",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "554",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 6,
+                "first": [
+                  "learn-20261116-182437",
+                  "1261",
+                  10
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1281",
+                  6
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  337
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  637
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "1",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "618",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 6,
+                "first": [
+                  "learn-20261116-182437",
+                  "1261",
+                  10
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1297",
+                  19
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  337
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  509
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "owner_pet_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "554",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "874",
+                6
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 2,
+                "first": [
+                  "learn-20261116-182437",
+                  "1281",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "conformance-20261116-182659",
+                  "119",
+                  7
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  637
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  769
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "594",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "810",
+                6
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "learn-20261116-182437",
+                  "1273",
+                  15
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 5,
+                "first": [
+                  "learn-20261116-182437",
+                  "1256",
+                  17
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  573
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  841
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "594",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "1002",
+                7
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "learn-20261116-182437",
+                  "1273",
+                  15
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "conformance-20261116-182659",
+                  "143",
+                  8
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  573
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  989
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "594",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "370",
+                4
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "learn-20261116-182437",
+                  "1273",
+                  15
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 10,
+                "first": [
+                  "conformance-20261116-182659",
+                  "98",
+                  6
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  573
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  281
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "810",
+                6
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "1002",
+                7
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 5,
+                "first": [
+                  "learn-20261116-182437",
+                  "1256",
+                  17
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "conformance-20261116-182659",
+                  "143",
+                  8
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  841
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  989
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "810",
+                6
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "618",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 5,
+                "first": [
+                  "learn-20261116-182437",
+                  "1256",
+                  17
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1297",
+                  19
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  841
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  509
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_name",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "1002",
+                7
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "874",
+                6
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 4,
+                "first": [
+                  "conformance-20261116-182659",
+                  "143",
+                  8
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "conformance-20261116-182659",
+                  "119",
+                  7
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  989
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  769
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "370",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "618",
+                5
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 10,
+                "first": [
+                  "conformance-20261116-182659",
+                  "98",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1297",
+                  19
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  281
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  509
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "370",
+                4
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "874",
+                6
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 10,
+                "first": [
+                  "conformance-20261116-182659",
+                  "98",
+                  6
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "conformance-20261116-182659",
+                  "119",
+                  7
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  281
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  769
+                ]
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "action": "aggregate",
+        "field": "selected_pet_visit_count",
+        "arms": [
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "1"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "618",
+                5
+              ]
+            }
+          },
+          {
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "output": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "training": {
+              "n": 1,
+              "first": [
+                "learn-20261116-182437",
+                "874",
+                6
+              ]
+            }
+          }
+        ],
+        "heldout": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "learn-20261116-182437",
+                  "1297",
+                  19
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 3,
+                "first": [
+                  "conformance-20261116-182659",
+                  "119",
+                  7
+                ]
+              }
+            ]
+          ]
+        },
+        "later": {
+          "verdict": "both_confirmed",
+          "observations": [
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  509
+                ]
+              }
+            ],
+            [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "n": 1,
+                "first": [
+                  "petclinic-probe.jsonl",
+                  769
+                ]
+              }
+            ]
+          ]
+        }
+      }
+    ],
+    "number": 30,
+    "later_sequences_used": 143,
+    "heldout": {
+      "both_confirmed": 30
+    },
+    "later": {
+      "incomplete": 2,
+      "both_confirmed": 28
+    }
+  },
+  "quarkus": {
+    "candidates": [],
+    "number": 0,
+    "later_sequences_used": null,
+    "heldout": {},
+    "later": null
+  },
+  "weknora": {
+    "candidates": [],
+    "number": 0,
+    "later_sequences_used": null,
+    "heldout": {},
+    "later": null
+  },
+  "wrenai": {
+    "candidates": [],
+    "number": 0,
+    "later_sequences_used": null,
+    "heldout": {},
+    "later": null
+  }
+}

@@ -1,0 +1,111 @@
+import java.nio.file.*;
+import java.util.*;
+import java.util.function.Function;
+import java.sql.*;
+import reactor.core.publisher.Mono;
+
+class ClinicFixture {
+    @interface Valid {} @interface RequestBody {} @interface Min {int value();}
+    @interface PathVariable {String value() default "";}
+    static class ResourceNotFoundException extends RuntimeException {ResourceNotFoundException(String m){super(m);}}
+    enum HttpStatus {SERVICE_UNAVAILABLE}
+    static class ResponseStatusException extends RuntimeException {
+        ResponseStatusException(HttpStatus s, String msg, Throwable cause){super(msg,cause);}
+    }
+    record Visit(int petId) {} record Visits(List<Visit> items) {}
+    record OwnerDetails(List<Pet> pets) {List<Integer> getPetIds(){return pets.stream().map(Pet::id).toList();}}
+    static class Pet {
+        int key; String name; List<Visit> visits = new ArrayList<>();
+        int id(){return key;} List<Visit> visits(){return visits;}
+        void setName(String n){name=n;} void setBirthDate(String d){} void setType(Integer t){}
+    }
+    record PetRequest(String name,String birthDate,int typeId){}
+    static class Owner {void addPet(Pet p){}}
+    static class Log {void info(String m,Pet p){}}
+    Log log=new Log();
+    Connection db;
+    List<Pet> pets() throws SQLException {
+        var result=new ArrayList<Pet>();
+        try(var s=db.createStatement();var rs=s.executeQuery("select id,name from pets order by id")){
+            while(rs.next()){var p=new Pet();p.key=rs.getInt(1);p.name=rs.getString(2);result.add(p);}
+        }
+        return result;
+    }
+    class OwnerRepo {
+        Optional<Owner> findById(int id){
+            try(var s=db.prepareStatement("select id from owners where id=?")){
+                s.setInt(1,id);try(var rs=s.executeQuery()){return rs.next()?Optional.of(new Owner()):Optional.empty();}
+            }catch(SQLException e){throw new IllegalStateException(e);}
+        }
+    }
+    class PetRepo {
+        Optional<Integer> findPetTypeById(int id){return Optional.of(id);}
+        Pet save(Pet p){
+            try(var s=db.prepareStatement("insert into pets values(777,?)")){
+                s.setString(1,p.name);s.executeUpdate();p.key=777;return p;
+            }catch(SQLException e){throw new IllegalStateException(e);}
+        }
+    }
+    OwnerRepo ownerRepository=new OwnerRepo(); PetRepo petRepository=new PetRepo();
+    class Customers {
+        Mono<OwnerDetails> getOwner(int id){
+            return Mono.justOrEmpty(findOwner(id)).map(o->{
+                try{return new OwnerDetails(pets());}catch(SQLException e){throw new IllegalStateException(e);}
+            });
+        }
+    }
+    class VisitsClient {
+        Mono<Visits> getVisitsForPets(List<Integer> ids){
+            var all=new ArrayList<Visit>();
+            try(var s=db.createStatement();var rs=s.executeQuery("select pet_id from visits order by id")){
+                while(rs.next())if(ids.contains(rs.getInt(1)))all.add(new Visit(rs.getInt(1)));
+            }catch(SQLException e){throw new IllegalStateException(e);}
+            return Mono.just(new Visits(all));
+        }
+    }
+    static class ReactiveCircuitBreaker {<T> Mono<T> run(Mono<T> in,Function<Throwable,Mono<T>> fallback){return in.onErrorResume(fallback);}}
+    static class Factory {ReactiveCircuitBreaker create(String name){return new ReactiveCircuitBreaker();}}
+    Customers customersServiceClient=new Customers();VisitsClient visitsServiceClient=new VisitsClient();Factory cbFactory=new Factory();
+    /* ORIGINAL */
+    void trial(String[] a) throws Exception {
+        String label=a[0],action=a[2],name=a[5];
+        int side=Integer.parseInt(a[1]), count=Integer.parseInt(a[4]),n=Integer.parseInt(a[6]);
+        try(var s=db.createStatement()){
+            s.executeUpdate("delete from visits");s.executeUpdate("delete from pets");s.executeUpdate("delete from owners");
+            if(Boolean.parseBoolean(a[3]))s.executeUpdate("insert into owners values(19)");
+            for(int i=0;i<count;i++){
+                try(var q=db.prepareStatement("insert into pets values(?,?)")){
+                    q.setInt(1,50+i);q.setString(2,i==0?name:"Other");q.executeUpdate();
+                }
+            }
+            for(int i=0;i<n;i++)s.executeUpdate("insert into visits(pet_id) values(50)");
+            s.executeUpdate("insert into visits(pet_id) values(840)");
+        }
+        String kind="empty", observedName="-"; int observedCount=-1,observedVisits=-1;
+        if(action.equals("aggregate")){
+            OwnerDetails owner=getOwnerDetails(19).block();
+            if(owner!=null){
+                kind="object";observedCount=owner.pets().size();
+                for(var p:owner.pets())if(p.id()==50){observedName=p.name;observedVisits=p.visits().size();}
+            }
+        }else if(action.equals("add_pet")){
+            int before=pets().size();
+            try{
+                Pet p=processCreationForm(new PetRequest("FreshPet","2020-02-01",1),19);
+                if(p.key!=777 || pets().size()!=before+1)throw new AssertionError();
+                kind="created";
+            }catch(ResourceNotFoundException e){
+                if(pets().size()!=before)throw new AssertionError(); kind="not_found";
+            }
+        }else throw new IllegalArgumentException(action);
+        System.out.printf("%s\t%d\t%s\t%d\t%s\t%d%n",label,side,kind,observedCount,observedName,observedVisits);
+    }
+    public static void main(String[] args)throws Exception{
+        ClinicFixture f=new ClinicFixture();
+        try(var c=DriverManager.getConnection("jdbc:h2:mem:arms;MODE=LEGACY");var s=c.createStatement()){
+            f.db=c;s.execute("create table owners(id int primary key)");s.execute("create table pets(id int primary key,name varchar(80))");
+            s.execute(Files.readString(Path.of(args[0])));
+            for(String line:Files.readAllLines(Path.of(args[1])))f.trial(line.split("\t",-1));
+        }
+    }
+}

@@ -1,0 +1,661 @@
+{
+  "guard": {
+    "function": "delete_user_file",
+    "guard": "len(project_names) > 0 or len(assistant_names) > 0",
+    "line": 541,
+    "anyOf": [
+      {
+        "name": "projects",
+        "source": "project_names = [project.name for project in user_file.projects]",
+        "line": 538
+      },
+      {
+        "name": "assistants",
+        "source": "assistant_names = [assistant.name for assistant in user_file.assistants]",
+        "line": 539
+      }
+    ],
+    "trueReturnLine": 542,
+    "falseReturnLine": 573
+  },
+  "totals": {
+    "neither": {
+      "correct": 0,
+      "unknown": 16,
+      "wrong": 0,
+      "relationshipReads": 0
+    },
+    "projectOnly": {
+      "correct": 12,
+      "unknown": 4,
+      "wrong": 0,
+      "relationshipReads": 16
+    },
+    "assistantOnly": {
+      "correct": 12,
+      "unknown": 4,
+      "wrong": 0,
+      "relationshipReads": 16
+    },
+    "both": {
+      "correct": 16,
+      "unknown": 0,
+      "wrong": 0,
+      "relationshipReads": 20
+    }
+  },
+  "cases": [
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 0,
+      "assistants": 0,
+      "rowStatus": "DELETING",
+      "getFile": 404,
+      "queued": 1,
+      "hasAssociations": false,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": null,
+          "reads": {
+            "projects": false
+          }
+        },
+        "assistantOnly": {
+          "value": null,
+          "reads": {
+            "assistants": false
+          }
+        },
+        "both": {
+          "value": false,
+          "reads": {
+            "projects": false,
+            "assistants": false
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 0,
+      "assistants": 1,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": null,
+          "reads": {
+            "projects": false
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": false,
+            "assistants": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 0,
+      "assistants": 2,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": null,
+          "reads": {
+            "projects": false
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": false,
+            "assistants": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 0,
+      "assistants": 3,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": null,
+          "reads": {
+            "projects": false
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": false,
+            "assistants": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 1,
+      "assistants": 0,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": null,
+          "reads": {
+            "assistants": false
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 1,
+      "assistants": 1,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 1,
+      "assistants": 2,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 1,
+      "assistants": 3,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 2,
+      "assistants": 0,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": null,
+          "reads": {
+            "assistants": false
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 2,
+      "assistants": 1,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 2,
+      "assistants": 2,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 2,
+      "assistants": 3,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 3,
+      "assistants": 0,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": null,
+          "reads": {
+            "assistants": false
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 3,
+      "assistants": 1,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 3,
+      "assistants": 2,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    },
+    {
+      "system": "onyx",
+      "before": {
+        "selected_file_exists": true,
+        "selected_file_status": "COMPLETED",
+        "selected_linked": false
+      },
+      "projects": 3,
+      "assistants": 3,
+      "rowStatus": "COMPLETED",
+      "getFile": "COMPLETED",
+      "queued": 0,
+      "hasAssociations": true,
+      "predictionBeforeDelete": {
+        "neither": {
+          "value": null,
+          "reads": {}
+        },
+        "projectOnly": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        },
+        "assistantOnly": {
+          "value": true,
+          "reads": {
+            "assistants": true
+          }
+        },
+        "both": {
+          "value": true,
+          "reads": {
+            "projects": true
+          }
+        }
+      }
+    }
+  ]
+}

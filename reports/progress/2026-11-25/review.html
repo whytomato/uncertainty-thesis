@@ -1,0 +1,4328 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>59 组候选逐条复查 · 11 月 25 日</title><style>
+*{box-sizing:border-box}body{font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif;color:#172b36;background:#f2f5f5;margin:0}main{max-width:1060px;margin:auto;background:white;padding:clamp(20px,5vw,60px)}h1{font-size:clamp(26px,4vw,42px);line-height:1.2}h2{margin-top:2em}a{color:#155878}summary{cursor:pointer;padding:8px 0}details{border-top:1px solid #d3dddf}pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f7;padding:1em}th,td{border-bottom:1px solid #d3dddf;padding:.5em;text-align:left;vertical-align:top}table{border-collapse:collapse;width:100%}.scroll{overflow:auto}small{color:#485f68}article{margin:0 0 1.2em}.lead{font-size:19px}nav a{margin-right:1em}@media print{main{max-width:none;padding:0}details{break-inside:avoid}nav{display:none}}</style>
+<main><small>毕业设计组会 · 2026 年 11 月 25 日</small><h1>59 组候选逐条复查</h1>
+<p class="lead">上次从十库旧记录里筛出了 59 组条件。这次冻结这份名单，按每组的两种前态给原业务代码新输入，再比较实际输出。58 组在本轮组件条件下两边吻合，Onyx 的一组出现反例。</p>
+<nav><a href="#eshop">eShop 28 组</a><a href="#petclinic">Petclinic 30 组</a><a href="#onyx">Onyx 1 组</a><a href="../2026-11-23/weekly.html">返回十库周报</a></nav>
+<h2>这次实际执行了什么</h2>
+<div class=scroll><table><tr><th>系统</th><th>新输入</th><th>本轮能核对的结果</th></tr>
+<tr><td>eShop</td><td>56 份新订单。用原构造函数创建订单，调用原领域方法使它进入指定前态，再执行被检验的动作。</td><td>28 组的新增事件与异常类别都符合候选。旧留出记录缺一边的 10 组，这次两边都执行了。消息消费和库存服务未参与。</td></tr>
+<tr><td>Petclinic</td><td>60 次重建 H2 数据，运行原客户服务和网关方法。数量为 2+ 的条件具体放入 4 条，并另放一条其他编号的就诊。</td><td>30 组的新增宠物结果或档案字段符合预期。另用原 HTTP 记录校对状态码和正文，60 个条件都有对应事件。本轮组件实验没有重新启动 Web 服务。</td></tr>
+<tr><td>Onyx</td><td>5 个新文件，改变当前项目、其他项目和助手是否引用；执行原删除方法，用新数据库会话查询。</td><td>当前项目已解绑时，其他项目或一个助手单独引用都足以阻止删除。两类引用全空时才登记删除任务。后台物理删除未执行。</td></tr></table></div>
+<h2>为什么不能把 58/59 当成准确率</h2><p>这些候选由同一批旧轨迹筛出，共用部分状态和动作。组件实验能说明给定前态下的程序行为，尚未检验任意输入，也没有独立标注整库里所有应当找到的关系。其余七库在原筛选条件下没有成对样本，各库的业务实验仍在十库周报中。</p>
+<h2>两条缺证记录具体缺什么</h2><p>Petclinic 后一批记录里，<code>add_pet</code> 和 <code>aggregate</code> 有两组缺少“主人不存在、已选编号没有就诊”这一边。新组件实验分别得到找不到主人的异常、空的聚合结果。较早独立一致性批次的第 2 条序列保留了原 HTTP 记录：事件 17 返回 404 和对象正文，事件 20 返回 200 和空正文。另一边是主人存在但没有宠物，此时聚合返回一个宠物数为 0 的主人对象。</p>
+<p><a href="../../../experiments/2026-11-25-review/review.json">本轮逐条结果 JSON</a> · <a href="../../../experiments/2026-11-25-review/README.md">实验方法和复算命令</a></p><section id="eshop"><h2>eshop · 28 组</h2><details id="eshop-01"><summary>eshop-01　SetAwaitingValidationStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → AwaitingValidation。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-01&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;AwaitingValidation&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → AwaitingValidation。方法返回。事件 OrderStatusChangedToAwaitingValidationDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-01&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;AwaitingValidation&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-02"><summary>eshop-02　SetAwaitingValidationStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Cancelled<p>Cancelled → Cancelled。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Cancelled&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-02&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Cancelled&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → AwaitingValidation。方法返回。事件 OrderStatusChangedToAwaitingValidationDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-02&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;AwaitingValidation&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-03"><summary>eshop-03　SetAwaitingValidationStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Paid<p>Paid → Paid。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-03&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → AwaitingValidation。方法返回。事件 OrderStatusChangedToAwaitingValidationDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-03&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;AwaitingValidation&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-04"><summary>eshop-04　SetAwaitingValidationStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Shipped<p>Shipped → Shipped。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Shipped&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-04&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Shipped&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → AwaitingValidation。方法返回。事件 OrderStatusChangedToAwaitingValidationDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-04&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;AwaitingValidation&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-05"><summary>eshop-05　SetAwaitingValidationStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = StockConfirmed<p>StockConfirmed → StockConfirmed。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-05&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;StockConfirmed&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → AwaitingValidation。方法返回。事件 OrderStatusChangedToAwaitingValidationDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-05&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;AwaitingValidation&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToAwaitingValidationDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-06"><summary>eshop-06　SetCancelledStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → Cancelled。方法返回。事件 OrderCancelledDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderCancelledDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-06&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderCancelledDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Paid<p>Paid → Paid。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-06&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-07"><summary>eshop-07　SetCancelledStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → Cancelled。方法返回。事件 OrderCancelledDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderCancelledDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-07&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderCancelledDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Shipped<p>Shipped → Shipped。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Shipped&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-07&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Shipped&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-08"><summary>eshop-08　SetCancelledStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Cancelled<p>Cancelled → Cancelled。方法返回。事件 OrderCancelledDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Cancelled&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderCancelledDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-08&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Cancelled&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderCancelledDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Paid<p>Paid → Paid。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-08&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-09"><summary>eshop-09　SetCancelledStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Cancelled<p>Cancelled → Cancelled。方法返回。事件 OrderCancelledDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Cancelled&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderCancelledDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-09&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Cancelled&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderCancelledDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Shipped<p>Shipped → Shipped。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Shipped&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-09&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Shipped&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-10"><summary>eshop-10　SetCancelledStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Paid<p>Paid → Paid。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-10&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = StockConfirmed<p>StockConfirmed → Cancelled。方法返回。事件 OrderCancelledDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderCancelledDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-10&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderCancelledDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-11"><summary>eshop-11　SetCancelledStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Paid<p>Paid → Paid。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-11&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → Cancelled。方法返回。事件 OrderCancelledDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderCancelledDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-11&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderCancelledDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-12"><summary>eshop-12　SetCancelledStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Shipped<p>Shipped → Shipped。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Shipped&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-12&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Shipped&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = StockConfirmed<p>StockConfirmed → Cancelled。方法返回。事件 OrderCancelledDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderCancelledDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-12&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderCancelledDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-13"><summary>eshop-13　SetCancelledStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Shipped<p>Shipped → Shipped。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Shipped&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-13&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Shipped&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → Cancelled。方法返回。事件 OrderCancelledDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderCancelledDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-13&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderCancelledDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-14"><summary>eshop-14　SetPaidStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → AwaitingValidation。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-14&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;AwaitingValidation&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = StockConfirmed<p>StockConfirmed → Paid。方法返回。事件 OrderStatusChangedToPaidDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToPaidDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-14&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToPaidDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-15"><summary>eshop-15　SetPaidStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Cancelled<p>Cancelled → Cancelled。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Cancelled&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-15&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Cancelled&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = StockConfirmed<p>StockConfirmed → Paid。方法返回。事件 OrderStatusChangedToPaidDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToPaidDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-15&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToPaidDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-16"><summary>eshop-16　SetPaidStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Paid<p>Paid → Paid。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-16&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = StockConfirmed<p>StockConfirmed → Paid。方法返回。事件 OrderStatusChangedToPaidDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToPaidDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-16&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToPaidDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-17"><summary>eshop-17　SetPaidStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Shipped<p>Shipped → Shipped。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Shipped&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-17&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Shipped&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = StockConfirmed<p>StockConfirmed → Paid。方法返回。事件 OrderStatusChangedToPaidDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToPaidDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-17&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToPaidDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-18"><summary>eshop-18　SetPaidStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = StockConfirmed<p>StockConfirmed → Paid。方法返回。事件 OrderStatusChangedToPaidDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToPaidDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-18&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToPaidDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → Submitted。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-18&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;Submitted&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-19"><summary>eshop-19　SetShippedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → AwaitingValidation。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-19&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;AwaitingValidation&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Paid<p>Paid → Shipped。方法返回。事件 OrderShippedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderShippedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-19&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderShippedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-20"><summary>eshop-20　SetShippedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Cancelled<p>Cancelled → Cancelled。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Cancelled&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-20&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Cancelled&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Paid<p>Paid → Shipped。方法返回。事件 OrderShippedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderShippedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-20&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderShippedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-21"><summary>eshop-21　SetShippedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Paid<p>Paid → Shipped。方法返回。事件 OrderShippedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderShippedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-21&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderShippedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Shipped<p>Shipped → Shipped。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Shipped&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-21&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Shipped&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-22"><summary>eshop-22　SetShippedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Paid<p>Paid → Shipped。方法返回。事件 OrderShippedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderShippedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-22&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderShippedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = StockConfirmed<p>StockConfirmed → StockConfirmed。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-22&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;StockConfirmed&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-23"><summary>eshop-23　SetShippedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = Paid<p>Paid → Shipped。方法返回。事件 OrderShippedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderShippedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-23&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderShippedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → Submitted。抛出 OrderingDomainException。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: &quot;OrderingDomainException&quot;
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-23&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;Submitted&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: &quot;OrderingDomainException&quot;
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-24"><summary>eshop-24　SetStockConfirmedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → StockConfirmed。方法返回。事件 OrderStatusChangedToStockConfirmedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-24&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;StockConfirmed&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Cancelled<p>Cancelled → Cancelled。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Cancelled&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-24&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Cancelled&quot;,
+    &quot;after&quot;: &quot;Cancelled&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-25"><summary>eshop-25　SetStockConfirmedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → StockConfirmed。方法返回。事件 OrderStatusChangedToStockConfirmedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-25&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;StockConfirmed&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Paid<p>Paid → Paid。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Paid&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-25&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Paid&quot;,
+    &quot;after&quot;: &quot;Paid&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-26"><summary>eshop-26　SetStockConfirmedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → StockConfirmed。方法返回。事件 OrderStatusChangedToStockConfirmedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-26&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;StockConfirmed&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Shipped<p>Shipped → Shipped。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Shipped&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-26&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Shipped&quot;,
+    &quot;after&quot;: &quot;Shipped&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-27"><summary>eshop-27　SetStockConfirmedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → StockConfirmed。方法返回。事件 OrderStatusChangedToStockConfirmedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-27&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;StockConfirmed&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = StockConfirmed<p>StockConfirmed → StockConfirmed。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;StockConfirmed&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-27&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;StockConfirmed&quot;,
+    &quot;after&quot;: &quot;StockConfirmed&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details><details id="eshop-28"><summary>eshop-28　SetStockConfirmedStatus　订单状态　<b>两边均吻合</b></summary><article><b>条件 1</b>　订单状态 = AwaitingValidation<p>AwaitingValidation → StockConfirmed。方法返回。事件 OrderStatusChangedToStockConfirmedDomainEvent。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;AwaitingValidation&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [
+      &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+    ],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-28&quot;,
+    &quot;side&quot;: 0,
+    &quot;before&quot;: &quot;AwaitingValidation&quot;,
+    &quot;after&quot;: &quot;StockConfirmed&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [
+        &quot;OrderStatusChangedToStockConfirmedDomainEvent&quot;
+      ],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article><article><b>条件 2</b>　订单状态 = Submitted<p>Submitted → Submitted。方法返回。事件 无。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;status&quot;: &quot;Submitted&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;events&quot;: [],
+    &quot;exception&quot;: null
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;eshop-28&quot;,
+    &quot;side&quot;: 1,
+    &quot;before&quot;: &quot;Submitted&quot;,
+    &quot;after&quot;: &quot;Submitted&quot;,
+    &quot;output&quot;: {
+      &quot;events&quot;: [],
+      &quot;exception&quot;: null
+    }
+  },
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details></section><section id="petclinic"><h2>petclinic · 30 组</h2><details id="petclinic-01"><summary>petclinic-01　add_pet　主人是否存在　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人是否存在 = False<p>抛出缺少主人的异常</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 2，前态事件 [15, 16]，动作事件 17，HTTP 404。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: false,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 404
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-01&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;not_found&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 404
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 2,
+      &quot;beforeEvents&quot;: [
+        15,
+        16
+      ],
+      &quot;actionEvent&quot;: 17
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人是否存在 = True<p>新宠物已保存</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 10，前态事件 [112, 113]，动作事件 114，HTTP 201。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 201
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-01&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;created&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 201
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 10,
+      &quot;beforeEvents&quot;: [
+        112,
+        113
+      ],
+      &quot;actionEvent&quot;: 114
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-02"><summary>petclinic-02　add_pet　主人是否存在　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人是否存在 = False<p>抛出缺少主人的异常</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 18，前态事件 [230, 231]，动作事件 232，HTTP 404。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: false,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 404
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-02&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;not_found&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 404
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 18,
+      &quot;beforeEvents&quot;: [
+        230,
+        231
+      ],
+      &quot;actionEvent&quot;: 232
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人是否存在 = True<p>新宠物已保存</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 34，前态事件 [496, 497]，动作事件 498，HTTP 201。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 201
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-02&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;created&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 201
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 34,
+      &quot;beforeEvents&quot;: [
+        496,
+        497
+      ],
+      &quot;actionEvent&quot;: 498
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-03"><summary>petclinic-03　add_pet　主人是否存在　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人是否存在 = False<p>抛出缺少主人的异常</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 42，前态事件 [635, 636]，动作事件 637，HTTP 404。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: false,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 404
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-03&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;not_found&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 404
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 42,
+      &quot;beforeEvents&quot;: [
+        635,
+        636
+      ],
+      &quot;actionEvent&quot;: 637
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人是否存在 = True<p>新宠物已保存</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 74，前态事件 [1269, 1270]，动作事件 1271，HTTP 201。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 201
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-03&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;created&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 201
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 74,
+      &quot;beforeEvents&quot;: [
+        1269,
+        1270
+      ],
+      &quot;actionEvent&quot;: 1271
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-04"><summary>petclinic-04　aggregate　主人是否存在　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人是否存在 = False<p>完成时没有主人对象</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 2，前态事件 [18, 19]，动作事件 20，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: false,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;empty&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-04&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;empty&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;empty&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 2,
+      &quot;beforeEvents&quot;: [
+        18,
+        19
+      ],
+      &quot;actionEvent&quot;: 20
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人是否存在 = True<p>返回主人档案。宠物数 0，选中宠物名 无，就诊数 无选中宠物</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 1，前态事件 [4, 5]，动作事件 6，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;0&quot;,
+      &quot;selected_pet_name&quot;: null,
+      &quot;selected_pet_visits&quot;: null
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-04&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;0&quot;,
+        &quot;selected_pet_name&quot;: null,
+        &quot;selected_pet_visits&quot;: null
+      }
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;0&quot;,
+          &quot;selected_pet_name&quot;: null,
+          &quot;selected_pet_visits&quot;: null
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 1,
+      &quot;beforeEvents&quot;: [
+        4,
+        5
+      ],
+      &quot;actionEvent&quot;: 6
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-05"><summary>petclinic-05　aggregate　主人是否存在　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人是否存在 = False<p>完成时没有主人对象</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 3，前态事件 [29, 30]，动作事件 31，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: false,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;empty&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-05&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;empty&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;empty&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 3,
+      &quot;beforeEvents&quot;: [
+        29,
+        30
+      ],
+      &quot;actionEvent&quot;: 31
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人是否存在 = True<p>返回主人档案。宠物数 0，选中宠物名 无，就诊数 无选中宠物</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 11，前态事件 [132, 133]，动作事件 134，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;0&quot;,
+      &quot;selected_pet_name&quot;: null,
+      &quot;selected_pet_visits&quot;: null
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-05&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;0&quot;,
+        &quot;selected_pet_name&quot;: null,
+        &quot;selected_pet_visits&quot;: null
+      }
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;0&quot;,
+          &quot;selected_pet_name&quot;: null,
+          &quot;selected_pet_visits&quot;: null
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 11,
+      &quot;beforeEvents&quot;: [
+        132,
+        133
+      ],
+      &quot;actionEvent&quot;: 134
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-06"><summary>petclinic-06　aggregate　主人是否存在　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人是否存在 = False<p>完成时没有主人对象</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 19，前态事件 [247, 248]，动作事件 249，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: false,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;body_kind&quot;: &quot;empty&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-06&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;empty&quot;
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;body_kind&quot;: &quot;empty&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 19,
+      &quot;beforeEvents&quot;: [
+        247,
+        248
+      ],
+      &quot;actionEvent&quot;: 249
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人是否存在 = True<p>返回主人档案。宠物数 0，选中宠物名 无，就诊数 无选中宠物</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 35，前态事件 [516, 517]，动作事件 518，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;0&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: null,
+    &quot;selected_pet_present&quot;: false,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;0&quot;,
+      &quot;selected_pet_name&quot;: null,
+      &quot;selected_pet_visits&quot;: null
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-06&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;0&quot;,
+        &quot;selected_pet_name&quot;: null,
+        &quot;selected_pet_visits&quot;: null
+      }
+    },
+    &quot;concretePets&quot;: 0,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;0&quot;,
+          &quot;selected_pet_name&quot;: null,
+          &quot;selected_pet_visits&quot;: null
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 35,
+      &quot;beforeEvents&quot;: [
+        516,
+        517
+      ],
+      &quot;actionEvent&quot;: 518
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-07"><summary>petclinic-07　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 0<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 30，前态事件 [428, 429]，动作事件 430，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-07&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 30,
+      &quot;beforeEvents&quot;: [
+        428,
+        429
+      ],
+      &quot;actionEvent&quot;: 430
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 1<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 62，前态事件 [1029, 1030]，动作事件 1031，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-07&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 62,
+      &quot;beforeEvents&quot;: [
+        1029,
+        1030
+      ],
+      &quot;actionEvent&quot;: 1031
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-08"><summary>petclinic-08　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 0<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 30，前态事件 [428, 429]，动作事件 430，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-08&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 30,
+      &quot;beforeEvents&quot;: [
+        428,
+        429
+      ],
+      &quot;actionEvent&quot;: 430
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 2+<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 102，前态事件 [1904, 1905]，动作事件 1906，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-08&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 102,
+      &quot;beforeEvents&quot;: [
+        1904,
+        1905
+      ],
+      &quot;actionEvent&quot;: 1906
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-09"><summary>petclinic-09　aggregate　选中宠物名　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物名 = EditedPet<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 30，前态事件 [428, 429]，动作事件 430，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-09&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 30,
+      &quot;beforeEvents&quot;: [
+        428,
+        429
+      ],
+      &quot;actionEvent&quot;: 430
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物名 = ModelPet<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 10，前态事件 [115, 116]，动作事件 117，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-09&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 10,
+      &quot;beforeEvents&quot;: [
+        115,
+        116
+      ],
+      &quot;actionEvent&quot;: 117
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-10"><summary>petclinic-10　aggregate　主人的宠物数　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人的宠物数 = 1<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 30，前态事件 [428, 429]，动作事件 430，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-10&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 30,
+      &quot;beforeEvents&quot;: [
+        428,
+        429
+      ],
+      &quot;actionEvent&quot;: 430
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人的宠物数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 54，前态事件 [863, 864]，动作事件 865，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-10&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 54,
+      &quot;beforeEvents&quot;: [
+        863,
+        864
+      ],
+      &quot;actionEvent&quot;: 865
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-11"><summary>petclinic-11　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 1<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 62，前态事件 [1029, 1030]，动作事件 1031，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-11&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 62,
+      &quot;beforeEvents&quot;: [
+        1029,
+        1030
+      ],
+      &quot;actionEvent&quot;: 1031
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 2+<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 102，前态事件 [1904, 1905]，动作事件 1906，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-11&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 102,
+      &quot;beforeEvents&quot;: [
+        1904,
+        1905
+      ],
+      &quot;actionEvent&quot;: 1906
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-12"><summary>petclinic-12　aggregate　选中宠物名　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物名 = EditedPet<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 62，前态事件 [1029, 1030]，动作事件 1031，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-12&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 62,
+      &quot;beforeEvents&quot;: [
+        1029,
+        1030
+      ],
+      &quot;actionEvent&quot;: 1031
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物名 = ModelPet<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 27，前态事件 [374, 375]，动作事件 376，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-12&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 27,
+      &quot;beforeEvents&quot;: [
+        374,
+        375
+      ],
+      &quot;actionEvent&quot;: 376
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-13"><summary>petclinic-13　aggregate　主人的宠物数　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人的宠物数 = 1<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 62，前态事件 [1029, 1030]，动作事件 1031，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-13&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 62,
+      &quot;beforeEvents&quot;: [
+        1029,
+        1030
+      ],
+      &quot;actionEvent&quot;: 1031
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人的宠物数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 86，前态事件 [1533, 1534]，动作事件 1535，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-13&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 86,
+      &quot;beforeEvents&quot;: [
+        1533,
+        1534
+      ],
+      &quot;actionEvent&quot;: 1535
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-14"><summary>petclinic-14　aggregate　选中宠物名　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物名 = EditedPet<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 102，前态事件 [1904, 1905]，动作事件 1906，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-14&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 102,
+      &quot;beforeEvents&quot;: [
+        1904,
+        1905
+      ],
+      &quot;actionEvent&quot;: 1906
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物名 = ModelPet<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 59，前态事件 [966, 967]，动作事件 968，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-14&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 59,
+      &quot;beforeEvents&quot;: [
+        966,
+        967
+      ],
+      &quot;actionEvent&quot;: 968
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-15"><summary>petclinic-15　aggregate　主人的宠物数　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人的宠物数 = 1<p>返回主人档案。宠物数 1，选中宠物名 EditedPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 102，前态事件 [1904, 1905]，动作事件 1906，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-15&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 102,
+      &quot;beforeEvents&quot;: [
+        1904,
+        1905
+      ],
+      &quot;actionEvent&quot;: 1906
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人的宠物数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 118，前态事件 [2293, 2294]，动作事件 2295，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-15&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 118,
+      &quot;beforeEvents&quot;: [
+        2293,
+        2294
+      ],
+      &quot;actionEvent&quot;: 2295
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-16"><summary>petclinic-16　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 0<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 10，前态事件 [115, 116]，动作事件 117，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-16&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 10,
+      &quot;beforeEvents&quot;: [
+        115,
+        116
+      ],
+      &quot;actionEvent&quot;: 117
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 1<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 27，前态事件 [374, 375]，动作事件 376，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-16&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 27,
+      &quot;beforeEvents&quot;: [
+        374,
+        375
+      ],
+      &quot;actionEvent&quot;: 376
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-17"><summary>petclinic-17　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 0<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 10，前态事件 [115, 116]，动作事件 117，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-17&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 10,
+      &quot;beforeEvents&quot;: [
+        115,
+        116
+      ],
+      &quot;actionEvent&quot;: 117
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 2+<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 59，前态事件 [966, 967]，动作事件 968，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-17&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 59,
+      &quot;beforeEvents&quot;: [
+        966,
+        967
+      ],
+      &quot;actionEvent&quot;: 968
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-18"><summary>petclinic-18　aggregate　主人的宠物数　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人的宠物数 = 1<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 10，前态事件 [115, 116]，动作事件 117，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-18&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 10,
+      &quot;beforeEvents&quot;: [
+        115,
+        116
+      ],
+      &quot;actionEvent&quot;: 117
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人的宠物数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 26，前态事件 [354, 355]，动作事件 356，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-18&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 26,
+      &quot;beforeEvents&quot;: [
+        354,
+        355
+      ],
+      &quot;actionEvent&quot;: 356
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-19"><summary>petclinic-19　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 1<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 27，前态事件 [374, 375]，动作事件 376，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-19&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 27,
+      &quot;beforeEvents&quot;: [
+        374,
+        375
+      ],
+      &quot;actionEvent&quot;: 376
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 2+<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 59，前态事件 [966, 967]，动作事件 968，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-19&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 59,
+      &quot;beforeEvents&quot;: [
+        966,
+        967
+      ],
+      &quot;actionEvent&quot;: 968
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-20"><summary>petclinic-20　aggregate　主人的宠物数　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人的宠物数 = 1<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 27，前态事件 [374, 375]，动作事件 376，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-20&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 27,
+      &quot;beforeEvents&quot;: [
+        374,
+        375
+      ],
+      &quot;actionEvent&quot;: 376
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人的宠物数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 51，前态事件 [800, 801]，动作事件 802，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-20&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 51,
+      &quot;beforeEvents&quot;: [
+        800,
+        801
+      ],
+      &quot;actionEvent&quot;: 802
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-21"><summary>petclinic-21　aggregate　主人的宠物数　<b>两边均吻合</b></summary><article><b>条件 1</b>　主人的宠物数 = 1<p>返回主人档案。宠物数 1，选中宠物名 ModelPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 59，前态事件 [966, 967]，动作事件 968，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;1&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;1&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-21&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;1&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 1,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;1&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 59,
+      &quot;beforeEvents&quot;: [
+        966,
+        967
+      ],
+      &quot;actionEvent&quot;: 968
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　主人的宠物数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 83，前态事件 [1461, 1462]，动作事件 1463，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-21&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 83,
+      &quot;beforeEvents&quot;: [
+        1461,
+        1462
+      ],
+      &quot;actionEvent&quot;: 1463
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-22"><summary>petclinic-22　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 0<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 54，前态事件 [863, 864]，动作事件 865，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-22&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 54,
+      &quot;beforeEvents&quot;: [
+        863,
+        864
+      ],
+      &quot;actionEvent&quot;: 865
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 1<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 86，前态事件 [1533, 1534]，动作事件 1535，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-22&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 86,
+      &quot;beforeEvents&quot;: [
+        1533,
+        1534
+      ],
+      &quot;actionEvent&quot;: 1535
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-23"><summary>petclinic-23　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 0<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 54，前态事件 [863, 864]，动作事件 865，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-23&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 54,
+      &quot;beforeEvents&quot;: [
+        863,
+        864
+      ],
+      &quot;actionEvent&quot;: 865
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 118，前态事件 [2293, 2294]，动作事件 2295，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-23&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 118,
+      &quot;beforeEvents&quot;: [
+        2293,
+        2294
+      ],
+      &quot;actionEvent&quot;: 2295
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-24"><summary>petclinic-24　aggregate　选中宠物名　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物名 = EditedPet<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 54，前态事件 [863, 864]，动作事件 865，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-24&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 54,
+      &quot;beforeEvents&quot;: [
+        863,
+        864
+      ],
+      &quot;actionEvent&quot;: 865
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物名 = ModelPet<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 26，前态事件 [354, 355]，动作事件 356，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-24&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 26,
+      &quot;beforeEvents&quot;: [
+        354,
+        355
+      ],
+      &quot;actionEvent&quot;: 356
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-25"><summary>petclinic-25　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 1<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 86，前态事件 [1533, 1534]，动作事件 1535，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-25&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 86,
+      &quot;beforeEvents&quot;: [
+        1533,
+        1534
+      ],
+      &quot;actionEvent&quot;: 1535
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 118，前态事件 [2293, 2294]，动作事件 2295，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-25&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 118,
+      &quot;beforeEvents&quot;: [
+        2293,
+        2294
+      ],
+      &quot;actionEvent&quot;: 2295
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-26"><summary>petclinic-26　aggregate　选中宠物名　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物名 = EditedPet<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 86，前态事件 [1533, 1534]，动作事件 1535，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-26&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 86,
+      &quot;beforeEvents&quot;: [
+        1533,
+        1534
+      ],
+      &quot;actionEvent&quot;: 1535
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物名 = ModelPet<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 51，前态事件 [800, 801]，动作事件 802，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-26&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 51,
+      &quot;beforeEvents&quot;: [
+        800,
+        801
+      ],
+      &quot;actionEvent&quot;: 802
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-27"><summary>petclinic-27　aggregate　选中宠物名　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物名 = EditedPet<p>返回主人档案。宠物数 2+，选中宠物名 EditedPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 118，前态事件 [2293, 2294]，动作事件 2295，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-27&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;EditedPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 118,
+      &quot;beforeEvents&quot;: [
+        2293,
+        2294
+      ],
+      &quot;actionEvent&quot;: 2295
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物名 = ModelPet<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 83，前态事件 [1461, 1462]，动作事件 1463，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-27&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 83,
+      &quot;beforeEvents&quot;: [
+        1461,
+        1462
+      ],
+      &quot;actionEvent&quot;: 1463
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-28"><summary>petclinic-28　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 0<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 26，前态事件 [354, 355]，动作事件 356，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-28&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 26,
+      &quot;beforeEvents&quot;: [
+        354,
+        355
+      ],
+      &quot;actionEvent&quot;: 356
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 1<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 51，前态事件 [800, 801]，动作事件 802，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-28&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 51,
+      &quot;beforeEvents&quot;: [
+        800,
+        801
+      ],
+      &quot;actionEvent&quot;: 802
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-29"><summary>petclinic-29　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 0<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 0</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 26，前态事件 [354, 355]，动作事件 356，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;0&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;0&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-29&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;0&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 0
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;0&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 26,
+      &quot;beforeEvents&quot;: [
+        354,
+        355
+      ],
+      &quot;actionEvent&quot;: 356
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 83，前态事件 [1461, 1462]，动作事件 1463，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-29&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 83,
+      &quot;beforeEvents&quot;: [
+        1461,
+        1462
+      ],
+      &quot;actionEvent&quot;: 1463
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details><details id="petclinic-30"><summary>petclinic-30　aggregate　选中宠物的就诊次数　<b>两边均吻合</b></summary><article><b>条件 1</b>　选中宠物的就诊次数 = 1<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 1</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 51，前态事件 [800, 801]，动作事件 802，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;1&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;1&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-30&quot;,
+    &quot;side&quot;: 0,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;1&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 1
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;1&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 51,
+      &quot;beforeEvents&quot;: [
+        800,
+        801
+      ],
+      &quot;actionEvent&quot;: 802
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article><article><b>条件 2</b>　选中宠物的就诊次数 = 2+<p>返回主人档案。宠物数 2+，选中宠物名 ModelPet，就诊数 2+</p><p><a href="../../../experiments/2026-11-16/petclinic-behavior/evidence/conformance-20261116-182659/http.jsonl">历史 HTTP</a>　序列 83，前态事件 [1461, 1462]，动作事件 1463，HTTP 200。</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;owner_pet_count&quot;: &quot;2+&quot;,
+    &quot;owner_present&quot;: true,
+    &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+    &quot;selected_pet_present&quot;: true,
+    &quot;selected_pet_visit_count&quot;: &quot;2+&quot;
+  },
+  &quot;expected&quot;: {
+    &quot;aggregate&quot;: {
+      &quot;pet_count&quot;: &quot;2+&quot;,
+      &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+      &quot;selected_pet_visits&quot;: &quot;2+&quot;
+    },
+    &quot;body_kind&quot;: &quot;object&quot;,
+    &quot;status&quot;: 200
+  },
+  &quot;execution&quot;: {
+    &quot;id&quot;: &quot;petclinic-30&quot;,
+    &quot;side&quot;: 1,
+    &quot;output&quot;: {
+      &quot;terminal&quot;: &quot;object&quot;,
+      &quot;aggregate&quot;: {
+        &quot;pet_count&quot;: &quot;2+&quot;,
+        &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+        &quot;selected_pet_visits&quot;: &quot;2+&quot;
+      }
+    },
+    &quot;concretePets&quot;: 4,
+    &quot;concreteVisits&quot;: 4
+  },
+  &quot;matchesAtComponent&quot;: true,
+  &quot;archivedHTTP&quot;: [
+    {
+      &quot;response&quot;: {
+        &quot;aggregate&quot;: {
+          &quot;pet_count&quot;: &quot;2+&quot;,
+          &quot;selected_pet_name&quot;: &quot;ModelPet&quot;,
+          &quot;selected_pet_visits&quot;: &quot;2+&quot;
+        },
+        &quot;body_kind&quot;: &quot;object&quot;,
+        &quot;status&quot;: 200
+      },
+      &quot;run&quot;: &quot;conformance-20261116-182659&quot;,
+      &quot;query&quot;: 83,
+      &quot;beforeEvents&quot;: [
+        1461,
+        1462
+      ],
+      &quot;actionEvent&quot;: 1463
+    }
+  ],
+  &quot;httpComparison&quot;: &quot;matched&quot;
+}</pre></details></article></details></section><section id="onyx"><h2>onyx · 1 组</h2><details id="onyx-01"><summary>onyx-01　delete_file　当前项目是否引用文件　<b>找到反例</b></summary><article><b>条件 1</b>　当前项目是否引用文件 = False<p>项目 0、助手 0，查询 404，登记任务 1 个；项目 1、助手 0，查询 COMPLETED，登记任务 0 个；项目 0、助手 1，查询 COMPLETED，登记任务 0 个</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;selected_file_exists&quot;: true,
+    &quot;selected_file_status&quot;: &quot;COMPLETED&quot;,
+    &quot;selected_linked&quot;: false
+  },
+  &quot;expected&quot;: {
+    &quot;has_associations&quot;: false
+  },
+  &quot;executions&quot;: [
+    {
+      &quot;system&quot;: &quot;onyx&quot;,
+      &quot;before&quot;: {
+        &quot;selected_file_exists&quot;: true,
+        &quot;selected_file_status&quot;: &quot;COMPLETED&quot;,
+        &quot;selected_linked&quot;: false
+      },
+      &quot;projects&quot;: 0,
+      &quot;assistants&quot;: 0,
+      &quot;rowStatus&quot;: &quot;DELETING&quot;,
+      &quot;getFile&quot;: 404,
+      &quot;queued&quot;: 1,
+      &quot;hasAssociations&quot;: false
+    },
+    {
+      &quot;system&quot;: &quot;onyx&quot;,
+      &quot;before&quot;: {
+        &quot;selected_file_exists&quot;: true,
+        &quot;selected_file_status&quot;: &quot;COMPLETED&quot;,
+        &quot;selected_linked&quot;: false
+      },
+      &quot;projects&quot;: 1,
+      &quot;assistants&quot;: 0,
+      &quot;rowStatus&quot;: &quot;COMPLETED&quot;,
+      &quot;getFile&quot;: &quot;COMPLETED&quot;,
+      &quot;queued&quot;: 0,
+      &quot;hasAssociations&quot;: true
+    },
+    {
+      &quot;system&quot;: &quot;onyx&quot;,
+      &quot;before&quot;: {
+        &quot;selected_file_exists&quot;: true,
+        &quot;selected_file_status&quot;: &quot;COMPLETED&quot;,
+        &quot;selected_linked&quot;: false
+      },
+      &quot;projects&quot;: 0,
+      &quot;assistants&quot;: 1,
+      &quot;rowStatus&quot;: &quot;COMPLETED&quot;,
+      &quot;getFile&quot;: &quot;COMPLETED&quot;,
+      &quot;queued&quot;: 0,
+      &quot;hasAssociations&quot;: true
+    }
+  ],
+  &quot;matchesAtComponent&quot;: false
+}</pre></details></article><article><b>条件 2</b>　当前项目是否引用文件 = True<p>项目 1、助手 0，查询 COMPLETED，登记任务 0 个；项目 1、助手 2，查询 COMPLETED，登记任务 0 个</p><details><summary>前态、原预测和本次读回</summary><pre>{
+  &quot;before&quot;: {
+    &quot;selected_file_exists&quot;: true,
+    &quot;selected_file_status&quot;: &quot;COMPLETED&quot;,
+    &quot;selected_linked&quot;: true
+  },
+  &quot;expected&quot;: {
+    &quot;has_associations&quot;: true
+  },
+  &quot;executions&quot;: [
+    {
+      &quot;system&quot;: &quot;onyx&quot;,
+      &quot;before&quot;: {
+        &quot;selected_file_exists&quot;: true,
+        &quot;selected_file_status&quot;: &quot;COMPLETED&quot;,
+        &quot;selected_linked&quot;: true
+      },
+      &quot;projects&quot;: 1,
+      &quot;assistants&quot;: 0,
+      &quot;rowStatus&quot;: &quot;COMPLETED&quot;,
+      &quot;getFile&quot;: &quot;COMPLETED&quot;,
+      &quot;queued&quot;: 0,
+      &quot;hasAssociations&quot;: true
+    },
+    {
+      &quot;system&quot;: &quot;onyx&quot;,
+      &quot;before&quot;: {
+        &quot;selected_file_exists&quot;: true,
+        &quot;selected_file_status&quot;: &quot;COMPLETED&quot;,
+        &quot;selected_linked&quot;: true
+      },
+      &quot;projects&quot;: 1,
+      &quot;assistants&quot;: 2,
+      &quot;rowStatus&quot;: &quot;COMPLETED&quot;,
+      &quot;getFile&quot;: &quot;COMPLETED&quot;,
+      &quot;queued&quot;: 0,
+      &quot;hasAssociations&quot;: true
+    }
+  ],
+  &quot;matchesAtComponent&quot;: true
+}</pre></details></article></details></section></main></html>

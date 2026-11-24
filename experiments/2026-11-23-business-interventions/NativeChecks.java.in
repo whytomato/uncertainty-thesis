@@ -1,0 +1,81 @@
+import java.nio.file.*;
+import java.sql.*;
+import java.time.Instant;
+import java.util.*;
+import java.util.function.*;
+
+class NativeChecks {
+    record Side(int level) { int adjustBound() {return 3;} }
+    record FightRequest(Side hero, Side villain) {}
+    record FightConfig(Side hero, Side villain) {}
+    final FightConfig fightConfig = new FightConfig(new Side(0), new Side(0));
+    static final class Draws extends Random {
+        final ArrayDeque<Integer> offsets = new ArrayDeque<>();
+        boolean coin, usedCoin;
+        public int nextInt(int bound) {
+            int value = offsets.remove();
+            if(value >= bound) throw new AssertionError("invalid fixture");
+            return value;
+        }
+        public boolean nextBoolean() {usedCoin=true;return coin;}
+    }
+    Draws random = new Draws();
+    @interface SpanAttribute {String value();}
+    static class Log {static void debugf(String format, Object o){}}
+    static class Fight {
+        String team;
+        Instant fightDate;
+        Fight(String team){this.team=team;}
+    }
+    static class Uni<T> {
+        T value;
+        Uni(T v){value=v;}
+        static Factory createFrom(){return new Factory();}
+        static class Factory {<T> Uni<T> item(Supplier<T> supplier){return new Uni<>(supplier.get());}}
+    }
+    Fight heroWonFight(FightRequest req){return new Fight("hero");}
+    Fight villainWonFight(FightRequest req){return new Fight("villain");}
+    /* FIGHT_METHODS */
+
+    record Visit(int petId, String description) {}
+    record Pet(int id, List<Visit> visits) {}
+    record OwnerDetails(List<Pet> pets) {}
+    record Visits(List<Visit> items) {}
+    /* MERGE_METHOD */
+
+    void fightCases() {
+        for (int gap=-3;gap<=3;gap++) for(int h=0;h<3;h++) for(int v=0;v<3;v++) for(boolean coin:List.of(false,true)) {
+            random=new Draws();random.offsets.add(h);random.offsets.add(v);random.coin=coin;
+            FightRequest req=new FightRequest(new Side(10+gap),new Side(10));
+            Fight result=determineWinner(req).value;
+            if(!random.offsets.isEmpty() || result.fightDate==null) throw new AssertionError();
+            if(gap<=-3 && !result.team.equals("villain") || gap>=3 && !result.team.equals("hero")) throw new AssertionError();
+            System.out.printf("{\"system\":\"quarkus\",\"levelGap\":%d,\"heroAdjust\":%d,\"villainAdjust\":%d,\"coin\":%b,\"usedCoin\":%b,\"winner\":\"%s\"}%n",gap,h,v,coin,random.usedCoin,result.team);
+        }
+    }
+    void clinicCases(Path schema) throws Exception {
+        try(Connection db=DriverManager.getConnection("jdbc:h2:mem:visits;MODE=LEGACY")) {
+            try(Statement s=db.createStatement()){s.execute(Files.readString(schema));}
+            for (int[] selected: List.of(new int[]{},new int[]{11},new int[]{22},new int[]{11,22})) {
+                try(Statement s=db.createStatement()){s.execute("DELETE FROM visits");}
+                for(int id:List.of(11,22,22,99))try(PreparedStatement ps=db.prepareStatement("INSERT INTO visits(pet_id,description) VALUES(?,?)")) {
+                    ps.setInt(1,id);ps.setString(2,"visit-"+id);ps.executeUpdate();
+                }
+                var read=new ArrayList<Visit>();
+                try(Statement s=db.createStatement(); ResultSet rs=s.executeQuery("SELECT pet_id, description FROM visits ORDER BY id")) {
+                    while(rs.next())read.add(new Visit(rs.getInt(1),rs.getString(2)));
+                }
+                var pets=Arrays.stream(selected).mapToObj(id->new Pet(id,new ArrayList<>())).toList();
+                var owner=addVisitsToOwner(new OwnerDetails(pets)).apply(new Visits(read));
+                var counts=owner.pets().stream().map(p->p.visits().size()).toList();
+                for(Pet p:owner.pets()) if(p.visits().size()!=(p.id()==11?1:2) || p.visits().stream().anyMatch(v->v.petId()!=p.id()))throw new AssertionError();
+                if(read.size()!=4)throw new AssertionError();
+                System.out.printf("{\"system\":\"petclinic\",\"ownerPets\":%s,\"visitRows\":4,\"visitsPerPet\":%s}%n",Arrays.toString(selected),counts);
+            }
+        }
+    }
+    public static void main(String[] argv) throws Exception {
+        NativeChecks run=new NativeChecks();run.fightCases();run.clinicCases(Path.of(argv[0]));
+    }
+}
+

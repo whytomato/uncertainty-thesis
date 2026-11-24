@@ -1,0 +1,38 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+public class CatalogDomainException : Exception {public CatalogDomainException(string message) : base(message) {}}
+public class CatalogItem {
+    public int AvailableStock;
+    public string Name="test-item";
+    /* REMOVE_STOCK */
+}
+public record Line(int ProductId, int Units);
+public record OrderStatusChangedToPaidIntegrationEvent(int Id, Line[] OrderStockItems);
+public class Items : Dictionary<int,CatalogItem> { public CatalogItem Find(int id) => TryGetValue(id,out var item) ? item : null; }
+public class Store {
+    public Items CatalogItems = new Items();
+    public int SavedStock;
+    public int Saves;
+    public Task SaveChangesAsync(){Saves++;SavedStock=CatalogItems[1].AvailableStock;return Task.CompletedTask;}
+}
+public class Log {public void LogInformation(string message,params object[] args){}}
+public class InventoryCheck {
+    readonly Store catalogContext=new Store();
+    readonly Log logger=new Log();
+    /* PAID_HANDLER */
+    public static object Run(int initial,int[] ids,int[] units){
+        var x=new InventoryCheck();
+        x.catalogContext.CatalogItems.Add(1,new CatalogItem{AvailableStock=initial});
+        x.catalogContext.SavedStock=initial;
+        string error=null;
+        var lines=ids.Select((id,i)=>new Line(id,units[i])).ToArray();
+        try{x.Handle(new OrderStatusChangedToPaidIntegrationEvent(1,lines)).GetAwaiter().GetResult();}
+        catch(CatalogDomainException){error="CatalogDomainException";}
+        return new { initial,ids,units,tracked=x.catalogContext.CatalogItems[1].AvailableStock,
+            saved=x.catalogContext.SavedStock,saves=x.catalogContext.Saves,error };
+    }
+}
+

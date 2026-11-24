@@ -1,0 +1,3050 @@
+{
+  "aks-store": {
+    "eligibleWindows": {
+      "training": 18,
+      "heldout": 65
+    },
+    "coverage": {
+      "training": {
+        "actionPairs": 18,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 21,
+        "multipleFirstOutputs": 0
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": null,
+    "heldoutDesignTargets": []
+  },
+  "banking": {
+    "eligibleWindows": {
+      "heldout": 10
+    },
+    "coverage": {
+      "training": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 4,
+        "multipleFirstOutputs": 0
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": null,
+    "heldoutDesignTargets": []
+  },
+  "eshop": {
+    "eligibleWindows": {
+      "training": 42,
+      "heldout": 107
+    },
+    "coverage": {
+      "training": {
+        "actionPairs": 21,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 25,
+        "multipleFirstOutputs": 4
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": {
+      "totalSequences": 385,
+      "eligibleSequences": 373,
+      "targetVerdicts": {
+        "missing_arm": 1,
+        "all_arms_seen_within_set": 3
+      }
+    },
+    "heldoutDesignTargets": [
+      {
+        "actions": [
+          "SetCancelledStatus",
+          "Read"
+        ],
+        "arms": [
+          {
+            "first": {
+              "events": [
+                "OrderCancelledDomainEvent"
+              ],
+              "exception": null
+            },
+            "next": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "witness": [
+                  "domain-20261117-162343",
+                  "423",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "firstProbeLine": 41
+              }
+            ]
+          },
+          {
+            "first": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "next": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "witness": [
+                  "domain-20261117-162343",
+                  "444",
+                  4,
+                  5
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "SetPaidStatus",
+          "Read"
+        ],
+        "arms": [
+          {
+            "first": {
+              "events": [
+                "OrderStatusChangedToPaidDomainEvent"
+              ],
+              "exception": null
+            },
+            "next": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "witness": [
+                  "domain-20261117-162343",
+                  "439",
+                  3,
+                  4
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "firstProbeLine": 1214
+              }
+            ]
+          },
+          {
+            "first": {
+              "events": [],
+              "exception": null
+            },
+            "next": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "witness": [
+                  "domain-20261117-162343",
+                  "425",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "firstProbeLine": 83
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "SetShippedStatus",
+          "Read"
+        ],
+        "arms": [
+          {
+            "first": {
+              "events": [
+                "OrderShippedDomainEvent"
+              ],
+              "exception": null
+            },
+            "next": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "witness": [
+                  "domain-20261117-162343",
+                  "447",
+                  4,
+                  5
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "firstProbeLine": 1132
+              }
+            ]
+          },
+          {
+            "first": {
+              "events": [],
+              "exception": "OrderingDomainException"
+            },
+            "next": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "witness": [
+                  "domain-20261117-162343",
+                  "426",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "firstProbeLine": 104
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "SetStockConfirmedStatus",
+          "Read"
+        ],
+        "arms": [
+          {
+            "first": {
+              "events": [
+                "OrderStatusChangedToStockConfirmedDomainEvent"
+              ],
+              "exception": null
+            },
+            "next": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "witness": [
+                  "domain-20261117-162343",
+                  "427",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "firstProbeLine": 1165
+              }
+            ]
+          },
+          {
+            "first": {
+              "events": [],
+              "exception": null
+            },
+            "next": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "witness": [
+                  "domain-20261117-162343",
+                  "434",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "events": [],
+                  "exception": null
+                },
+                "firstProbeLine": 272
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      }
+    ]
+  },
+  "immich": {
+    "eligibleWindows": {},
+    "coverage": {
+      "training": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": null,
+    "heldoutDesignTargets": []
+  },
+  "onyx": {
+    "eligibleWindows": {},
+    "coverage": {
+      "training": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": null,
+    "heldoutDesignTargets": []
+  },
+  "otel": {
+    "eligibleWindows": {
+      "training": 32,
+      "heldout": 46
+    },
+    "coverage": {
+      "training": {
+        "actionPairs": 6,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 11,
+        "multipleFirstOutputs": 0
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": null,
+    "heldoutDesignTargets": []
+  },
+  "petclinic": {
+    "eligibleWindows": {
+      "heldout": 580,
+      "training": 319
+    },
+    "coverage": {
+      "training": {
+        "actionPairs": 24,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 64,
+        "multipleFirstOutputs": 21
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": {
+      "totalSequences": 144,
+      "eligibleSequences": 143,
+      "targetVerdicts": {
+        "missing_arm": 12,
+        "all_arms_seen_within_set": 8,
+        "new_next_output": 1
+      }
+    },
+    "heldoutDesignTargets": [
+      {
+        "actions": [
+          "add_pet",
+          "aggregate"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "conformance-20261116-182659",
+                  "98",
+                  5,
+                  6
+                ]
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1242",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "firstProbeLine": 132
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "firstProbeLine": 280
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1249",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "add_pet",
+          "invalid_pet"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1248",
+                  17,
+                  18
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 128
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1249",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 11
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "add_pet",
+          "new_owner"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1257",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 40
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1296",
+                  4,
+                  5
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 79
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "add_pet",
+          "read_visits"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1248",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "firstProbeLine": 138
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1254",
+                  8,
+                  9
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "add_pet",
+          "rename_pet"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 201
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1247",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "firstProbeLine": 144
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1249",
+                  10,
+                  11
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "aggregate",
+          "add_pet"
+        ],
+        "arms": [
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1247",
+                  7,
+                  8
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 449
+              }
+            ]
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1290",
+                  15,
+                  16
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 701
+              }
+            ]
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1249",
+                  14,
+                  15
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 133
+              }
+            ]
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1273",
+                  19,
+                  20
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 841
+              }
+            ]
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1278",
+                  18,
+                  19
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1297",
+                  12,
+                  13
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "aggregate",
+          "add_visit"
+        ],
+        "arms": [
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1247",
+                  14,
+                  15
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 49
+              }
+            ]
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1334",
+                  7,
+                  8
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1334",
+                  14,
+                  15
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1256",
+                  3,
+                  4
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1273",
+                  17,
+                  18
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1263",
+                  11,
+                  12
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 281
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "aggregate",
+          "aggregate"
+        ],
+        "arms": [
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1259",
+                  10,
+                  11
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1290",
+                  14,
+                  15
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1297",
+                  3,
+                  4
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1261",
+                  16,
+                  17
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1281",
+                  16,
+                  17
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1256",
+                  17,
+                  18
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "ModelPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1312",
+                  8,
+                  9
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1264",
+                  7,
+                  8
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "aggregate",
+          "invalid_owner"
+        ],
+        "arms": [
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1265",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1273",
+                  3,
+                  4
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1273",
+                  15,
+                  16
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 573
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1249",
+                  7,
+                  8
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 89
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "aggregate",
+          "invalid_pet"
+        ],
+        "arms": [
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1296",
+                  12,
+                  13
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1250",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1290",
+                  12,
+                  13
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1297",
+                  4,
+                  5
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1261",
+                  10,
+                  11
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 337
+              }
+            ]
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1256",
+                  7,
+                  8
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1312",
+                  9,
+                  10
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1254",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "aggregate",
+          "new_owner"
+        ],
+        "arms": [
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1250",
+                  14,
+                  15
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1272",
+                  8,
+                  9
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1263",
+                  17,
+                  18
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1251",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "aggregate",
+          "read_visits"
+        ],
+        "arms": [
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1334",
+                  12,
+                  13
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1302",
+                  4,
+                  5
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1334",
+                  4,
+                  5
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1281",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "conformance-20261116-182659",
+                  "143",
+                  8,
+                  9
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "conformance-20261116-182659",
+                  "98",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "conformance-20261116-182659",
+                  "119",
+                  7,
+                  8
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1254",
+                  3,
+                  4
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "aggregate",
+          "rename_pet"
+        ],
+        "arms": [
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "0",
+                "selected_pet_name": null,
+                "selected_pet_visits": null
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1248",
+                  15,
+                  16
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "firstProbeLine": 181
+              }
+            ]
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1263",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1250",
+                  4,
+                  5
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1280",
+                  5,
+                  6
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "1",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1281",
+                  10,
+                  11
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "EditedPet",
+                "selected_pet_visits": "1"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1256",
+                  18,
+                  19
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1273",
+                  13,
+                  14
+                ]
+              }
+            ],
+            "later": []
+          },
+          {
+            "first": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "2+"
+              },
+              "body_kind": "object",
+              "status": 200
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1241",
+                  8,
+                  9
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "rename_pet",
+          "add_pet"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 204
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1263",
+                  7,
+                  8
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 145
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1248",
+                  16,
+                  17
+                ]
+              },
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1260",
+                  3,
+                  4
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 36
+              },
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "firstProbeLine": 241
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "rename_pet",
+          "add_visit"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 204
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1256",
+                  11,
+                  12
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 297
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1301",
+                  16,
+                  17
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 71
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "rename_pet",
+          "aggregate"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 204
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1241",
+                  9,
+                  10
+                ]
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1250",
+                  5,
+                  6
+                ]
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1273",
+                  14,
+                  15
+                ]
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1334",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "firstProbeLine": 392
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "0"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "firstProbeLine": 572
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "firstProbeLine": 700
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "1"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "firstProbeLine": 840
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "1",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "firstProbeLine": 912
+              },
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "2+",
+                    "selected_pet_name": "EditedPet",
+                    "selected_pet_visits": "2+"
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "firstProbeLine": 988
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "aggregate": {
+                    "pet_count": "0",
+                    "selected_pet_name": null,
+                    "selected_pet_visits": null
+                  },
+                  "body_kind": "object",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1251",
+                  13,
+                  14
+                ]
+              },
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1254",
+                  5,
+                  6
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "new_next_output"
+      },
+      {
+        "actions": [
+          "rename_pet",
+          "invalid_owner"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 204
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "conformance-20261116-182659",
+                  "143",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 413
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1249",
+                  4,
+                  5
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 99
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "rename_pet",
+          "invalid_pet"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 204
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "conformance-20261116-182659",
+                  "144",
+                  6,
+                  7
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 420
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1248",
+                  10,
+                  11
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 400
+                },
+                "firstProbeLine": 7
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "rename_pet",
+          "new_owner"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 204
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1247",
+                  5,
+                  6
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 171
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1247",
+                  17,
+                  18
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 201
+                },
+                "firstProbeLine": 463
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      },
+      {
+        "actions": [
+          "rename_pet",
+          "read_visits"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 204
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1252",
+                  8,
+                  9
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "firstProbeLine": 399
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "array",
+                  "status": 200
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1254",
+                  16,
+                  17
+                ]
+              }
+            ],
+            "later": []
+          }
+        ],
+        "laterVerdict": "missing_arm"
+      },
+      {
+        "actions": [
+          "rename_pet",
+          "rename_pet"
+        ],
+        "arms": [
+          {
+            "first": {
+              "body_kind": "empty",
+              "status": 204
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1250",
+                  10,
+                  11
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "empty",
+                  "status": 204
+                },
+                "firstProbeLine": 159
+              }
+            ]
+          },
+          {
+            "first": {
+              "body_kind": "object",
+              "status": 404
+            },
+            "next": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "witness": [
+                  "learn-20261116-182437",
+                  "1260",
+                  2,
+                  3
+                ]
+              }
+            ],
+            "later": [
+              {
+                "output": {
+                  "body_kind": "object",
+                  "status": 404
+                },
+                "firstProbeLine": 59
+              }
+            ]
+          }
+        ],
+        "laterVerdict": "all_arms_seen_within_set"
+      }
+    ]
+  },
+  "quarkus": {
+    "eligibleWindows": {
+      "training": 10,
+      "heldout": 24
+    },
+    "coverage": {
+      "training": {
+        "actionPairs": 4,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 4,
+        "multipleFirstOutputs": 0
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": null,
+    "heldoutDesignTargets": []
+  },
+  "weknora": {
+    "eligibleWindows": {},
+    "coverage": {
+      "training": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": null,
+    "heldoutDesignTargets": []
+  },
+  "wrenai": {
+    "eligibleWindows": {},
+    "coverage": {
+      "training": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      },
+      "heldout": {
+        "actionPairs": 0,
+        "multipleFirstOutputs": 0
+      }
+    },
+    "counts": {
+      "actions": {},
+      "actions_and_initial_state": {}
+    },
+    "pairs": [],
+    "later": null,
+    "heldoutDesignTargets": []
+  }
+}

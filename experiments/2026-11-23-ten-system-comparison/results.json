@@ -1,0 +1,2623 @@
+{
+  "validation": {
+    "aks-store": {
+      "1": {
+        "windows": 91,
+        "training_action_patterns": 6,
+        "actions_only": {
+          "ambiguous_match": 78,
+          "unique_match": 13
+        },
+        "with_state": {
+          "unique_match": 91
+        },
+        "paired_changes": {
+          "ambiguous_match -> unique_match": 78,
+          "unique_match -> unique_match": 13
+        },
+        "by_action": {
+          "read_order": {
+            "ambiguous_match -> unique_match": 56
+          },
+          "submit_order": {
+            "unique_match -> unique_match": 4
+          },
+          "status_pending": {
+            "ambiguous_match -> unique_match": 4
+          },
+          "status_processing": {
+            "ambiguous_match -> unique_match": 9
+          },
+          "status_completed": {
+            "ambiguous_match -> unique_match": 9
+          },
+          "status_unknown": {
+            "unique_match -> unique_match": 9
+          }
+        },
+        "examples": {
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-172037",
+              "206",
+              2
+            ],
+            "actions": [
+              "read_order"
+            ],
+            "before": {
+              "selected_exists": true,
+              "status": 0
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "selected_exists": true,
+                "status": 0
+              }
+            }
+          },
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-172037",
+              "212",
+              2
+            ],
+            "actions": [
+              "submit_order"
+            ],
+            "before": {
+              "selected_exists": true,
+              "status": 0
+            },
+            "actual": {
+              "http_status": 201,
+              "observed": {
+                "selected_exists": true,
+                "status": 0
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 65,
+        "training_action_patterns": 18,
+        "actions_only": {
+          "unseen": 38,
+          "unique_match": 27
+        },
+        "with_state": {
+          "unseen": 47,
+          "unique_match": 18
+        },
+        "paired_changes": {
+          "unseen -> unseen": 38,
+          "unique_match -> unique_match": 18,
+          "unique_match -> unseen": 9
+        },
+        "by_action": {
+          "read_order / read_order": {
+            "unseen -> unseen": 30
+          },
+          "submit_order / read_order": {
+            "unseen -> unseen": 4
+          },
+          "status_pending / read_order": {
+            "unseen -> unseen": 4
+          },
+          "status_processing / read_order": {
+            "unique_match -> unique_match": 1,
+            "unique_match -> unseen": 3
+          },
+          "status_completed / read_order": {
+            "unique_match -> unique_match": 1,
+            "unique_match -> unseen": 3
+          },
+          "status_unknown / read_order": {
+            "unique_match -> unique_match": 1,
+            "unique_match -> unseen": 3
+          },
+          "status_processing / submit_order": {
+            "unique_match -> unique_match": 1
+          },
+          "status_processing / status_pending": {
+            "unique_match -> unique_match": 1
+          },
+          "status_processing / status_processing": {
+            "unique_match -> unique_match": 1
+          },
+          "status_processing / status_completed": {
+            "unique_match -> unique_match": 1
+          },
+          "status_processing / status_unknown": {
+            "unique_match -> unique_match": 1
+          },
+          "status_completed / submit_order": {
+            "unique_match -> unique_match": 1
+          },
+          "status_completed / status_pending": {
+            "unique_match -> unique_match": 1
+          },
+          "status_completed / status_processing": {
+            "unique_match -> unique_match": 1
+          },
+          "status_completed / status_completed": {
+            "unique_match -> unique_match": 1
+          },
+          "status_completed / status_unknown": {
+            "unique_match -> unique_match": 1
+          },
+          "status_unknown / submit_order": {
+            "unique_match -> unique_match": 1
+          },
+          "status_unknown / status_pending": {
+            "unique_match -> unique_match": 1
+          },
+          "status_unknown / status_processing": {
+            "unique_match -> unique_match": 1
+          },
+          "status_unknown / status_completed": {
+            "unique_match -> unique_match": 1
+          },
+          "status_unknown / status_unknown": {
+            "unique_match -> unique_match": 1
+          }
+        },
+        "examples": {
+          "unseen -> unseen": {
+            "location": [
+              "20261117-172037",
+              "206",
+              2
+            ],
+            "actions": [
+              "read_order",
+              "read_order"
+            ],
+            "before": {
+              "selected_exists": true,
+              "status": 0
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "selected_exists": true,
+                "status": 0
+              }
+            }
+          },
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-172037",
+              "215",
+              2
+            ],
+            "actions": [
+              "status_processing",
+              "read_order"
+            ],
+            "before": {
+              "selected_exists": true,
+              "status": 0
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "selected_exists": true,
+                "status": 1
+              }
+            }
+          },
+          "unique_match -> unseen": {
+            "location": [
+              "20261117-172037",
+              "221",
+              3
+            ],
+            "actions": [
+              "status_processing",
+              "read_order"
+            ],
+            "before": {
+              "selected_exists": true,
+              "status": 1
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "selected_exists": true,
+                "status": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "banking": {
+      "1": {
+        "windows": 16,
+        "training_action_patterns": 4,
+        "actions_only": {
+          "unique_match": 7,
+          "incompatible": 6,
+          "ambiguous_match": 3
+        },
+        "with_state": {
+          "unique_match": 10,
+          "unseen": 6
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 7,
+          "incompatible -> unseen": 6,
+          "ambiguous_match -> unique_match": 3
+        },
+        "by_action": {
+          "read_balances": {
+            "unique_match -> unique_match": 7,
+            "incompatible -> unseen": 6
+          },
+          "a_to_b": {
+            "ambiguous_match -> unique_match": 1
+          },
+          "b_to_a": {
+            "ambiguous_match -> unique_match": 1
+          },
+          "self_transfer": {
+            "ambiguous_match -> unique_match": 1
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-174422",
+              "43",
+              2
+            ],
+            "actions": [
+              "read_balances"
+            ],
+            "before": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "a_balance": 0,
+                "b_balance": 25
+              },
+              "transfer_status": null
+            }
+          },
+          "incompatible -> unseen": {
+            "location": [
+              "20261117-174422",
+              "44",
+              2
+            ],
+            "actions": [
+              "read_balances"
+            ],
+            "before": {
+              "a_balance": 25,
+              "b_balance": 0
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "a_balance": 25,
+                "b_balance": 0
+              },
+              "transfer_status": null
+            }
+          },
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-174422",
+              "47",
+              2
+            ],
+            "actions": [
+              "a_to_b"
+            ],
+            "before": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "actual": {
+              "http_status": 400,
+              "observed": {
+                "a_balance": 0,
+                "b_balance": 25
+              },
+              "transfer_status": null
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 10,
+        "training_action_patterns": 0,
+        "actions_only": {
+          "unseen": 10
+        },
+        "with_state": {
+          "unseen": 10
+        },
+        "paired_changes": {
+          "unseen -> unseen": 10
+        },
+        "by_action": {
+          "read_balances / read_balances": {
+            "unseen -> unseen": 7
+          },
+          "a_to_b / read_balances": {
+            "unseen -> unseen": 1
+          },
+          "b_to_a / read_balances": {
+            "unseen -> unseen": 1
+          },
+          "self_transfer / read_balances": {
+            "unseen -> unseen": 1
+          }
+        },
+        "examples": {
+          "unseen -> unseen": {
+            "location": [
+              "20261117-174422",
+              "43",
+              2
+            ],
+            "actions": [
+              "read_balances",
+              "read_balances"
+            ],
+            "before": {
+              "a_balance": 0,
+              "b_balance": 25
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "a_balance": 0,
+                "b_balance": 25
+              },
+              "transfer_status": null
+            }
+          }
+        }
+      }
+    },
+    "eshop": {
+      "1": {
+        "windows": 143,
+        "training_action_patterns": 7,
+        "actions_only": {
+          "ambiguous_match": 135,
+          "incompatible": 8
+        },
+        "with_state": {
+          "unique_match": 135,
+          "unseen": 8
+        },
+        "paired_changes": {
+          "ambiguous_match -> unique_match": 135,
+          "incompatible -> unseen": 8
+        },
+        "by_action": {
+          "Read": {
+            "ambiguous_match -> unique_match": 69,
+            "incompatible -> unseen": 8
+          },
+          "SetAwaitingValidationStatus": {
+            "ambiguous_match -> unique_match": 5
+          },
+          "SetCancelledStatus": {
+            "ambiguous_match -> unique_match": 5
+          },
+          "SetCancelledStatusWhenStockIsRejected": {
+            "ambiguous_match -> unique_match": 5
+          },
+          "SetPaidStatus": {
+            "ambiguous_match -> unique_match": 17
+          },
+          "SetShippedStatus": {
+            "ambiguous_match -> unique_match": 11
+          },
+          "SetStockConfirmedStatus": {
+            "ambiguous_match -> unique_match": 23
+          }
+        },
+        "examples": {
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "domain-20261117-162343",
+              "415",
+              2
+            ],
+            "actions": [
+              "Read"
+            ],
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "actual": {
+              "events": [],
+              "exception": null,
+              "status": "AwaitingValidation"
+            }
+          },
+          "incompatible -> unseen": {
+            "location": [
+              "domain-20261117-162343",
+              "417",
+              2
+            ],
+            "actions": [
+              "Read"
+            ],
+            "before": {
+              "status": "Submitted"
+            },
+            "actual": {
+              "events": [],
+              "exception": null,
+              "status": "Submitted"
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 107,
+        "training_action_patterns": 21,
+        "actions_only": {
+          "unseen": 56,
+          "incompatible": 9,
+          "unique_match": 42
+        },
+        "with_state": {
+          "unseen": 68,
+          "unique_match": 39
+        },
+        "paired_changes": {
+          "unseen -> unseen": 56,
+          "incompatible -> unseen": 9,
+          "unique_match -> unique_match": 39,
+          "unique_match -> unseen": 3
+        },
+        "by_action": {
+          "Read / Read": {
+            "unseen -> unseen": 41
+          },
+          "SetAwaitingValidationStatus / Read": {
+            "unseen -> unseen": 5
+          },
+          "SetCancelledStatus / Read": {
+            "unseen -> unseen": 5
+          },
+          "SetCancelledStatusWhenStockIsRejected / Read": {
+            "unseen -> unseen": 5
+          },
+          "SetPaidStatus / Read": {
+            "incompatible -> unseen": 3,
+            "unique_match -> unique_match": 1,
+            "unique_match -> unseen": 1
+          },
+          "SetShippedStatus / Read": {
+            "incompatible -> unseen": 3,
+            "unique_match -> unique_match": 1,
+            "unique_match -> unseen": 1
+          },
+          "SetStockConfirmedStatus / Read": {
+            "unique_match -> unique_match": 1,
+            "incompatible -> unseen": 3,
+            "unique_match -> unseen": 1
+          },
+          "SetStockConfirmedStatus / SetAwaitingValidationStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetStockConfirmedStatus / SetCancelledStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetStockConfirmedStatus / SetCancelledStatusWhenStockIsRejected": {
+            "unique_match -> unique_match": 1
+          },
+          "SetStockConfirmedStatus / SetPaidStatus": {
+            "unique_match -> unique_match": 13
+          },
+          "SetStockConfirmedStatus / SetShippedStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetStockConfirmedStatus / SetStockConfirmedStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetPaidStatus / SetAwaitingValidationStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetPaidStatus / SetCancelledStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetPaidStatus / SetCancelledStatusWhenStockIsRejected": {
+            "unique_match -> unique_match": 1
+          },
+          "SetPaidStatus / SetPaidStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetPaidStatus / SetShippedStatus": {
+            "unique_match -> unique_match": 7
+          },
+          "SetPaidStatus / SetStockConfirmedStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetShippedStatus / SetAwaitingValidationStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetShippedStatus / SetCancelledStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetShippedStatus / SetCancelledStatusWhenStockIsRejected": {
+            "unique_match -> unique_match": 1
+          },
+          "SetShippedStatus / SetPaidStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetShippedStatus / SetShippedStatus": {
+            "unique_match -> unique_match": 1
+          },
+          "SetShippedStatus / SetStockConfirmedStatus": {
+            "unique_match -> unique_match": 1
+          }
+        },
+        "examples": {
+          "unseen -> unseen": {
+            "location": [
+              "domain-20261117-162343",
+              "415",
+              2
+            ],
+            "actions": [
+              "Read",
+              "Read"
+            ],
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "actual": {
+              "events": [],
+              "exception": null,
+              "status": "AwaitingValidation"
+            }
+          },
+          "incompatible -> unseen": {
+            "location": [
+              "domain-20261117-162343",
+              "425",
+              2
+            ],
+            "actions": [
+              "SetPaidStatus",
+              "Read"
+            ],
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "actual": {
+              "events": [],
+              "exception": null,
+              "status": "AwaitingValidation"
+            }
+          },
+          "unique_match -> unique_match": {
+            "location": [
+              "domain-20261117-162343",
+              "427",
+              2
+            ],
+            "actions": [
+              "SetStockConfirmedStatus",
+              "Read"
+            ],
+            "before": {
+              "status": "AwaitingValidation"
+            },
+            "actual": {
+              "events": [],
+              "exception": null,
+              "status": "StockConfirmed"
+            }
+          },
+          "unique_match -> unseen": {
+            "location": [
+              "domain-20261117-162343",
+              "441",
+              3
+            ],
+            "actions": [
+              "SetStockConfirmedStatus",
+              "Read"
+            ],
+            "before": {
+              "status": "StockConfirmed"
+            },
+            "actual": {
+              "events": [],
+              "exception": null,
+              "status": "StockConfirmed"
+            }
+          }
+        }
+      }
+    },
+    "immich": {
+      "1": {
+        "windows": 93,
+        "training_action_patterns": 9,
+        "actions_only": {
+          "unique_match": 29,
+          "ambiguous_match": 64
+        },
+        "with_state": {
+          "unique_match": 93
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 29,
+          "ambiguous_match -> unique_match": 64
+        },
+        "by_action": {
+          "upload": {
+            "unique_match -> unique_match": 5
+          },
+          "observe": {
+            "ambiguous_match -> unique_match": 43
+          },
+          "trash": {
+            "ambiguous_match -> unique_match": 4
+          },
+          "search": {
+            "ambiguous_match -> unique_match": 15
+          },
+          "link_album": {
+            "unique_match -> unique_match": 8
+          },
+          "unlink_album": {
+            "unique_match -> unique_match": 4
+          },
+          "duplicate_upload": {
+            "unique_match -> unique_match": 9
+          },
+          "restore": {
+            "ambiguous_match -> unique_match": 2
+          },
+          "read_original": {
+            "unique_match -> unique_match": 3
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-184204",
+              "4",
+              2
+            ],
+            "actions": [
+              "upload"
+            ],
+            "before": {
+              "selected_asset_exists": false,
+              "trashed": false,
+              "asset_status": null,
+              "album_linked": false,
+              "embedding_persisted": false
+            },
+            "actual": {
+              "observed": {
+                "album_linked": false,
+                "asset_status": "active",
+                "embedding_persisted": true,
+                "selected_asset_exists": true,
+                "trashed": false
+              },
+              "upload_status": "created"
+            }
+          },
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-184204",
+              "4",
+              3
+            ],
+            "actions": [
+              "observe"
+            ],
+            "before": {
+              "selected_asset_exists": true,
+              "trashed": false,
+              "asset_status": "active",
+              "album_linked": false,
+              "embedding_persisted": true
+            },
+            "actual": {
+              "observed": {
+                "album_linked": false,
+                "asset_status": "active",
+                "embedding_persisted": true,
+                "selected_asset_exists": true,
+                "trashed": false
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 86,
+        "training_action_patterns": 16,
+        "actions_only": {
+          "unique_match": 35,
+          "unseen": 21,
+          "ambiguous_match": 30
+        },
+        "with_state": {
+          "unique_match": 65,
+          "unseen": 21
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 35,
+          "unseen -> unseen": 21,
+          "ambiguous_match -> unique_match": 30
+        },
+        "by_action": {
+          "upload / observe": {
+            "unique_match -> unique_match": 5
+          },
+          "observe / observe": {
+            "unseen -> unseen": 7
+          },
+          "observe / trash": {
+            "ambiguous_match -> unique_match": 2
+          },
+          "trash / search": {
+            "unseen -> unseen": 2
+          },
+          "search / observe": {
+            "ambiguous_match -> unique_match": 14
+          },
+          "observe / search": {
+            "ambiguous_match -> unique_match": 11
+          },
+          "observe / link_album": {
+            "unique_match -> unique_match": 7
+          },
+          "link_album / unlink_album": {
+            "unseen -> unseen": 2
+          },
+          "unlink_album / duplicate_upload": {
+            "unseen -> unseen": 2
+          },
+          "duplicate_upload / observe": {
+            "unique_match -> unique_match": 8
+          },
+          "observe / duplicate_upload": {
+            "unique_match -> unique_match": 7
+          },
+          "observe / upload": {
+            "unique_match -> unique_match": 2
+          },
+          "unlink_album / search": {
+            "unseen -> unseen": 1
+          },
+          "observe / restore": {
+            "ambiguous_match -> unique_match": 1
+          },
+          "restore / observe": {
+            "ambiguous_match -> unique_match": 1
+          },
+          "link_album / search": {
+            "unseen -> unseen": 1
+          },
+          "observe / unlink_album": {
+            "unique_match -> unique_match": 2
+          },
+          "unlink_album / link_album": {
+            "unseen -> unseen": 1
+          },
+          "link_album / trash": {
+            "unseen -> unseen": 2
+          },
+          "trash / restore": {
+            "unseen -> unseen": 1
+          },
+          "restore / read_original": {
+            "unseen -> unseen": 1
+          },
+          "link_album / read_original": {
+            "unseen -> unseen": 1
+          },
+          "read_original / observe": {
+            "unique_match -> unique_match": 2
+          },
+          "observe / read_original": {
+            "unique_match -> unique_match": 1
+          },
+          "link_album / observe": {
+            "unique_match -> unique_match": 1
+          },
+          "trash / observe": {
+            "ambiguous_match -> unique_match": 1
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-184204",
+              "4",
+              2
+            ],
+            "actions": [
+              "upload",
+              "observe"
+            ],
+            "before": {
+              "selected_asset_exists": false,
+              "trashed": false,
+              "asset_status": null,
+              "album_linked": false,
+              "embedding_persisted": false
+            },
+            "actual": {
+              "observed": {
+                "album_linked": false,
+                "asset_status": "active",
+                "embedding_persisted": true,
+                "selected_asset_exists": true,
+                "trashed": false
+              }
+            }
+          },
+          "unseen -> unseen": {
+            "location": [
+              "20261117-184204",
+              "4",
+              3
+            ],
+            "actions": [
+              "observe",
+              "observe"
+            ],
+            "before": {
+              "selected_asset_exists": true,
+              "trashed": false,
+              "asset_status": "active",
+              "album_linked": false,
+              "embedding_persisted": true
+            },
+            "actual": {
+              "observed": {
+                "album_linked": false,
+                "asset_status": "active",
+                "embedding_persisted": true,
+                "selected_asset_exists": true,
+                "trashed": false
+              }
+            }
+          },
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-184204",
+              "4",
+              4
+            ],
+            "actions": [
+              "observe",
+              "trash"
+            ],
+            "before": {
+              "selected_asset_exists": true,
+              "trashed": false,
+              "asset_status": "active",
+              "album_linked": false,
+              "embedding_persisted": true
+            },
+            "actual": {
+              "observed": {
+                "album_linked": false,
+                "asset_status": "trashed",
+                "embedding_persisted": true,
+                "selected_asset_exists": true,
+                "trashed": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "onyx": {
+      "1": {
+        "windows": 39,
+        "training_action_patterns": 5,
+        "actions_only": {
+          "unique_match": 12,
+          "ambiguous_match": 27
+        },
+        "with_state": {
+          "unique_match": 39
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 12,
+          "ambiguous_match -> unique_match": 27
+        },
+        "by_action": {
+          "upload": {
+            "unique_match -> unique_match": 6
+          },
+          "observe": {
+            "ambiguous_match -> unique_match": 20
+          },
+          "unlink": {
+            "unique_match -> unique_match": 4
+          },
+          "delete_file": {
+            "ambiguous_match -> unique_match": 7
+          },
+          "ask": {
+            "unique_match -> unique_match": 2
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-181327",
+              "4",
+              2
+            ],
+            "actions": [
+              "upload"
+            ],
+            "before": {
+              "selected_file_exists": false,
+              "selected_file_status": null,
+              "selected_linked": false
+            },
+            "actual": {
+              "indexed_chunks": true,
+              "observed": {
+                "selected_file_exists": true,
+                "selected_file_status": "COMPLETED",
+                "selected_linked": true
+              }
+            }
+          },
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-181327",
+              "4",
+              3
+            ],
+            "actions": [
+              "observe"
+            ],
+            "before": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": true
+            },
+            "actual": {
+              "observed": {
+                "selected_file_exists": true,
+                "selected_file_status": "COMPLETED",
+                "selected_linked": true
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 36,
+        "training_action_patterns": 8,
+        "actions_only": {
+          "unique_match": 19,
+          "unseen": 5,
+          "ambiguous_match": 12
+        },
+        "with_state": {
+          "unique_match": 31,
+          "unseen": 5
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 19,
+          "unseen -> unseen": 5,
+          "ambiguous_match -> unique_match": 12
+        },
+        "by_action": {
+          "upload / observe": {
+            "unique_match -> unique_match": 6
+          },
+          "observe / unlink": {
+            "unique_match -> unique_match": 4
+          },
+          "unlink / delete_file": {
+            "unseen -> unseen": 1
+          },
+          "delete_file / observe": {
+            "ambiguous_match -> unique_match": 6
+          },
+          "observe / observe": {
+            "unseen -> unseen": 4
+          },
+          "observe / upload": {
+            "unique_match -> unique_match": 3
+          },
+          "observe / delete_file": {
+            "ambiguous_match -> unique_match": 6
+          },
+          "unlink / observe": {
+            "unique_match -> unique_match": 2
+          },
+          "observe / ask": {
+            "unique_match -> unique_match": 2
+          },
+          "ask / observe": {
+            "unique_match -> unique_match": 2
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-181327",
+              "4",
+              2
+            ],
+            "actions": [
+              "upload",
+              "observe"
+            ],
+            "before": {
+              "selected_file_exists": false,
+              "selected_file_status": null,
+              "selected_linked": false
+            },
+            "actual": {
+              "observed": {
+                "selected_file_exists": true,
+                "selected_file_status": "COMPLETED",
+                "selected_linked": true
+              }
+            }
+          },
+          "unseen -> unseen": {
+            "location": [
+              "20261117-181327",
+              "4",
+              4
+            ],
+            "actions": [
+              "unlink",
+              "delete_file"
+            ],
+            "before": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": true
+            },
+            "actual": {
+              "has_associations": false,
+              "observed": {
+                "selected_file_exists": false,
+                "selected_file_status": null,
+                "selected_linked": false
+              }
+            }
+          },
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-181327",
+              "4",
+              5
+            ],
+            "actions": [
+              "delete_file",
+              "observe"
+            ],
+            "before": {
+              "selected_file_exists": true,
+              "selected_file_status": "COMPLETED",
+              "selected_linked": false
+            },
+            "actual": {
+              "observed": {
+                "selected_file_exists": false,
+                "selected_file_status": null,
+                "selected_linked": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "otel": {
+      "1": {
+        "windows": 51,
+        "training_action_patterns": 4,
+        "actions_only": {
+          "unique_match": 3,
+          "ambiguous_match": 48
+        },
+        "with_state": {
+          "unique_match": 44,
+          "ambiguous_match": 7
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 3,
+          "ambiguous_match -> unique_match": 41,
+          "ambiguous_match -> ambiguous_match": 7
+        },
+        "by_action": {
+          "clear_cart": {
+            "unique_match -> unique_match": 3
+          },
+          "observe": {
+            "ambiguous_match -> unique_match": 28
+          },
+          "add_one": {
+            "ambiguous_match -> ambiguous_match": 7,
+            "ambiguous_match -> unique_match": 6
+          },
+          "checkout": {
+            "ambiguous_match -> unique_match": 7
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-180511",
+              "6",
+              2
+            ],
+            "actions": [
+              "clear_cart"
+            ],
+            "before": {
+              "cart_user_id": "empty",
+              "cart_quantity": "0",
+              "completed_orders": "0"
+            },
+            "actual": {
+              "http_status": 204,
+              "observed": {
+                "cart_quantity": "0",
+                "cart_user_id": "empty",
+                "completed_orders": "0"
+              }
+            }
+          },
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-180511",
+              "6",
+              3
+            ],
+            "actions": [
+              "observe"
+            ],
+            "before": {
+              "cart_user_id": "empty",
+              "cart_quantity": "0",
+              "completed_orders": "0"
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "cart_quantity": "0",
+                "cart_user_id": "empty",
+                "completed_orders": "0"
+              }
+            }
+          },
+          "ambiguous_match -> ambiguous_match": {
+            "location": [
+              "20261117-180511",
+              "6",
+              4
+            ],
+            "actions": [
+              "add_one"
+            ],
+            "before": {
+              "cart_user_id": "empty",
+              "cart_quantity": "0",
+              "completed_orders": "0"
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "cart_quantity": "1",
+                "cart_user_id": "empty",
+                "completed_orders": "0"
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 46,
+        "training_action_patterns": 6,
+        "actions_only": {
+          "unique_match": 4,
+          "ambiguous_match": 18,
+          "unseen": 24
+        },
+        "with_state": {
+          "unique_match": 14,
+          "ambiguous_match": 8,
+          "unseen": 24
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 4,
+          "ambiguous_match -> ambiguous_match": 8,
+          "unseen -> unseen": 24,
+          "ambiguous_match -> unique_match": 10
+        },
+        "by_action": {
+          "clear_cart / observe": {
+            "unique_match -> unique_match": 3
+          },
+          "observe / add_one": {
+            "ambiguous_match -> ambiguous_match": 5,
+            "ambiguous_match -> unique_match": 2
+          },
+          "add_one / observe": {
+            "ambiguous_match -> ambiguous_match": 3,
+            "ambiguous_match -> unique_match": 2
+          },
+          "observe / observe": {
+            "unseen -> unseen": 14
+          },
+          "observe / checkout": {
+            "ambiguous_match -> unique_match": 2
+          },
+          "checkout / add_one": {
+            "unseen -> unseen": 3
+          },
+          "add_one / checkout": {
+            "unseen -> unseen": 5
+          },
+          "checkout / observe": {
+            "ambiguous_match -> unique_match": 4
+          },
+          "add_one / add_one": {
+            "unseen -> unseen": 1
+          },
+          "observe / clear_cart": {
+            "unique_match -> unique_match": 1
+          },
+          "add_one / clear_cart": {
+            "unseen -> unseen": 1
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-180511",
+              "6",
+              2
+            ],
+            "actions": [
+              "clear_cart",
+              "observe"
+            ],
+            "before": {
+              "cart_user_id": "empty",
+              "cart_quantity": "0",
+              "completed_orders": "0"
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "cart_quantity": "0",
+                "cart_user_id": "empty",
+                "completed_orders": "0"
+              }
+            }
+          },
+          "ambiguous_match -> ambiguous_match": {
+            "location": [
+              "20261117-180511",
+              "6",
+              3
+            ],
+            "actions": [
+              "observe",
+              "add_one"
+            ],
+            "before": {
+              "cart_user_id": "empty",
+              "cart_quantity": "0",
+              "completed_orders": "0"
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "cart_quantity": "1",
+                "cart_user_id": "empty",
+                "completed_orders": "0"
+              }
+            }
+          },
+          "unseen -> unseen": {
+            "location": [
+              "20261117-180511",
+              "6",
+              5
+            ],
+            "actions": [
+              "observe",
+              "observe"
+            ],
+            "before": {
+              "cart_user_id": "empty",
+              "cart_quantity": "1",
+              "completed_orders": "0"
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "cart_quantity": "1",
+                "cart_user_id": "empty",
+                "completed_orders": "0"
+              }
+            }
+          },
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-180511",
+              "6",
+              6
+            ],
+            "actions": [
+              "observe",
+              "checkout"
+            ],
+            "before": {
+              "cart_user_id": "empty",
+              "cart_quantity": "1",
+              "completed_orders": "0"
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "cart_quantity": "0",
+                "cart_user_id": "empty",
+                "completed_orders": "1"
+              }
+            }
+          }
+        }
+      }
+    },
+    "petclinic": {
+      "1": {
+        "windows": 624,
+        "training_action_patterns": 8,
+        "actions_only": {
+          "ambiguous_match": 564,
+          "unique_match": 57,
+          "incompatible": 3
+        },
+        "with_state": {
+          "unique_match": 621,
+          "unseen": 3
+        },
+        "paired_changes": {
+          "ambiguous_match -> unique_match": 564,
+          "unique_match -> unique_match": 57,
+          "incompatible -> unseen": 3
+        },
+        "by_action": {
+          "add_pet": {
+            "ambiguous_match -> unique_match": 103
+          },
+          "add_visit": {
+            "ambiguous_match -> unique_match": 93
+          },
+          "aggregate": {
+            "ambiguous_match -> unique_match": 89
+          },
+          "read_visits": {
+            "ambiguous_match -> unique_match": 74
+          },
+          "invalid_owner": {
+            "ambiguous_match -> unique_match": 66
+          },
+          "rename_pet": {
+            "ambiguous_match -> unique_match": 77
+          },
+          "invalid_pet": {
+            "ambiguous_match -> unique_match": 62,
+            "incompatible -> unseen": 3
+          },
+          "new_owner": {
+            "unique_match -> unique_match": 57
+          }
+        },
+        "examples": {
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "conformance-20261116-182659",
+              "98",
+              2
+            ],
+            "actions": [
+              "add_pet"
+            ],
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "actual": {
+              "body_kind": "object",
+              "observed": {
+                "owner_pet_count": "1",
+                "owner_present": true,
+                "selected_pet_name": "ModelPet",
+                "selected_pet_present": true,
+                "selected_pet_visit_count": "0"
+              },
+              "status": 201
+            }
+          },
+          "unique_match -> unique_match": {
+            "location": [
+              "learn-20261116-182437",
+              "1242",
+              5
+            ],
+            "actions": [
+              "new_owner"
+            ],
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "2+"
+            },
+            "actual": {
+              "body_kind": "object",
+              "observed": {
+                "owner_pet_count": "0",
+                "owner_present": true,
+                "selected_pet_name": null,
+                "selected_pet_present": false,
+                "selected_pet_visit_count": "0"
+              },
+              "status": 201
+            }
+          },
+          "incompatible -> unseen": {
+            "location": [
+              "learn-20261116-182437",
+              "1249",
+              3
+            ],
+            "actions": [
+              "invalid_pet"
+            ],
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": false,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "actual": {
+              "body_kind": "object",
+              "observed": {
+                "owner_pet_count": "0",
+                "owner_present": false,
+                "selected_pet_name": null,
+                "selected_pet_present": false,
+                "selected_pet_visit_count": "0"
+              },
+              "status": 400
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 580,
+        "training_action_patterns": 24,
+        "actions_only": {
+          "ambiguous_match": 171,
+          "unseen": 326,
+          "unique_match": 41,
+          "incompatible": 42
+        },
+        "with_state": {
+          "unique_match": 151,
+          "unseen": 429
+        },
+        "paired_changes": {
+          "ambiguous_match -> unique_match": 132,
+          "ambiguous_match -> unseen": 39,
+          "unseen -> unseen": 326,
+          "unique_match -> unique_match": 19,
+          "incompatible -> unseen": 42,
+          "unique_match -> unseen": 22
+        },
+        "by_action": {
+          "add_pet / add_visit": {
+            "ambiguous_match -> unique_match": 15,
+            "ambiguous_match -> unseen": 5
+          },
+          "add_visit / add_visit": {
+            "ambiguous_match -> unique_match": 20,
+            "ambiguous_match -> unseen": 2
+          },
+          "add_visit / add_pet": {
+            "ambiguous_match -> unique_match": 9,
+            "ambiguous_match -> unseen": 1
+          },
+          "add_pet / aggregate": {
+            "ambiguous_match -> unseen": 3,
+            "ambiguous_match -> unique_match": 12,
+            "incompatible -> unseen": 1
+          },
+          "aggregate / read_visits": {
+            "unseen -> unseen": 10
+          },
+          "add_pet / add_pet": {
+            "unique_match -> unique_match": 10,
+            "unique_match -> unseen": 4
+          },
+          "add_visit / invalid_owner": {
+            "ambiguous_match -> unique_match": 9,
+            "ambiguous_match -> unseen": 2
+          },
+          "invalid_owner / aggregate": {
+            "unseen -> unseen": 14
+          },
+          "add_visit / rename_pet": {
+            "ambiguous_match -> unique_match": 10,
+            "ambiguous_match -> unseen": 3
+          },
+          "rename_pet / invalid_owner": {
+            "incompatible -> unseen": 9,
+            "ambiguous_match -> unique_match": 3
+          },
+          "rename_pet / invalid_pet": {
+            "incompatible -> unseen": 4,
+            "ambiguous_match -> unique_match": 1,
+            "ambiguous_match -> unseen": 1
+          },
+          "invalid_pet / aggregate": {
+            "unseen -> unseen": 12
+          },
+          "add_visit / aggregate": {
+            "ambiguous_match -> unseen": 5,
+            "ambiguous_match -> unique_match": 7
+          },
+          "aggregate / rename_pet": {
+            "unseen -> unseen": 13
+          },
+          "rename_pet / aggregate": {
+            "incompatible -> unseen": 6,
+            "ambiguous_match -> unique_match": 5
+          },
+          "add_visit / read_visits": {
+            "ambiguous_match -> unseen": 1,
+            "ambiguous_match -> unique_match": 6
+          },
+          "read_visits / new_owner": {
+            "unseen -> unseen": 5
+          },
+          "new_owner / add_pet": {
+            "unseen -> unseen": 11
+          },
+          "add_pet / rename_pet": {
+            "ambiguous_match -> unique_match": 2,
+            "incompatible -> unseen": 2,
+            "ambiguous_match -> unseen": 1
+          },
+          "invalid_owner / rename_pet": {
+            "unseen -> unseen": 9
+          },
+          "rename_pet / new_owner": {
+            "unique_match -> unseen": 10
+          },
+          "new_owner / aggregate": {
+            "unseen -> unseen": 6
+          },
+          "aggregate / add_pet": {
+            "unseen -> unseen": 8
+          },
+          "add_pet / invalid_owner": {
+            "ambiguous_match -> unique_match": 6,
+            "ambiguous_match -> unseen": 5
+          },
+          "invalid_owner / new_owner": {
+            "unseen -> unseen": 7
+          },
+          "new_owner / invalid_owner": {
+            "unseen -> unseen": 7
+          },
+          "invalid_owner / invalid_pet": {
+            "unseen -> unseen": 8
+          },
+          "invalid_pet / read_visits": {
+            "unseen -> unseen": 11
+          },
+          "read_visits / aggregate": {
+            "unseen -> unseen": 5
+          },
+          "aggregate / add_visit": {
+            "unseen -> unseen": 13
+          },
+          "add_visit / new_owner": {
+            "unique_match -> unique_match": 4,
+            "unique_match -> unseen": 1
+          },
+          "new_owner / rename_pet": {
+            "unseen -> unseen": 8
+          },
+          "add_pet / read_visits": {
+            "ambiguous_match -> unique_match": 6,
+            "ambiguous_match -> unseen": 5,
+            "incompatible -> unseen": 1
+          },
+          "new_owner / new_owner": {
+            "unseen -> unseen": 7
+          },
+          "new_owner / read_visits": {
+            "unseen -> unseen": 7
+          },
+          "read_visits / add_visit": {
+            "unseen -> unseen": 11
+          },
+          "rename_pet / add_pet": {
+            "incompatible -> unseen": 3,
+            "unique_match -> unseen": 1,
+            "unique_match -> unique_match": 2
+          },
+          "add_pet / invalid_pet": {
+            "ambiguous_match -> unseen": 2,
+            "incompatible -> unseen": 1,
+            "ambiguous_match -> unique_match": 7
+          },
+          "invalid_pet / rename_pet": {
+            "unseen -> unseen": 9
+          },
+          "invalid_owner / add_pet": {
+            "unseen -> unseen": 8
+          },
+          "aggregate / invalid_owner": {
+            "unseen -> unseen": 7
+          },
+          "invalid_pet / add_pet": {
+            "unseen -> unseen": 7
+          },
+          "aggregate / invalid_pet": {
+            "unseen -> unseen": 11
+          },
+          "invalid_pet / invalid_pet": {
+            "unseen -> unseen": 6
+          },
+          "invalid_pet / add_visit": {
+            "unseen -> unseen": 5
+          },
+          "rename_pet / rename_pet": {
+            "incompatible -> unseen": 5,
+            "ambiguous_match -> unique_match": 2,
+            "ambiguous_match -> unseen": 1
+          },
+          "new_owner / add_visit": {
+            "unseen -> unseen": 6
+          },
+          "aggregate / new_owner": {
+            "unseen -> unseen": 6
+          },
+          "rename_pet / read_visits": {
+            "ambiguous_match -> unique_match": 1,
+            "incompatible -> unseen": 8,
+            "ambiguous_match -> unseen": 1
+          },
+          "read_visits / rename_pet": {
+            "unseen -> unseen": 11
+          },
+          "read_visits / read_visits": {
+            "unseen -> unseen": 10
+          },
+          "read_visits / add_pet": {
+            "unseen -> unseen": 6
+          },
+          "rename_pet / add_visit": {
+            "ambiguous_match -> unique_match": 3,
+            "incompatible -> unseen": 2,
+            "ambiguous_match -> unseen": 1
+          },
+          "read_visits / invalid_pet": {
+            "unseen -> unseen": 13
+          },
+          "aggregate / aggregate": {
+            "unseen -> unseen": 12
+          },
+          "add_pet / new_owner": {
+            "unique_match -> unique_match": 3,
+            "unique_match -> unseen": 6
+          },
+          "invalid_owner / read_visits": {
+            "unseen -> unseen": 6
+          },
+          "read_visits / invalid_owner": {
+            "unseen -> unseen": 7
+          },
+          "invalid_owner / add_visit": {
+            "unseen -> unseen": 7
+          },
+          "new_owner / invalid_pet": {
+            "unseen -> unseen": 2
+          },
+          "invalid_pet / new_owner": {
+            "unseen -> unseen": 6
+          },
+          "invalid_pet / invalid_owner": {
+            "unseen -> unseen": 5
+          },
+          "add_visit / invalid_pet": {
+            "ambiguous_match -> unique_match": 8
+          },
+          "invalid_owner / invalid_owner": {
+            "unseen -> unseen": 4
+          }
+        },
+        "examples": {
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "conformance-20261116-182659",
+              "98",
+              2
+            ],
+            "actions": [
+              "add_pet",
+              "add_visit"
+            ],
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "actual": {
+              "body_kind": "object",
+              "observed": {
+                "owner_pet_count": "1",
+                "owner_present": true,
+                "selected_pet_name": "ModelPet",
+                "selected_pet_present": true,
+                "selected_pet_visit_count": "1"
+              },
+              "status": 201
+            }
+          },
+          "ambiguous_match -> unseen": {
+            "location": [
+              "conformance-20261116-182659",
+              "98",
+              5
+            ],
+            "actions": [
+              "add_pet",
+              "aggregate"
+            ],
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "actual": {
+              "aggregate": {
+                "pet_count": "2+",
+                "selected_pet_name": "ModelPet",
+                "selected_pet_visits": "0"
+              },
+              "body_kind": "object",
+              "observed": {
+                "owner_pet_count": "2+",
+                "owner_present": true,
+                "selected_pet_name": "ModelPet",
+                "selected_pet_present": true,
+                "selected_pet_visit_count": "0"
+              },
+              "status": 200
+            }
+          },
+          "unseen -> unseen": {
+            "location": [
+              "conformance-20261116-182659",
+              "98",
+              6
+            ],
+            "actions": [
+              "aggregate",
+              "read_visits"
+            ],
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "actual": {
+              "body_kind": "array",
+              "observed": {
+                "owner_pet_count": "2+",
+                "owner_present": true,
+                "selected_pet_name": "ModelPet",
+                "selected_pet_present": true,
+                "selected_pet_visit_count": "0"
+              },
+              "status": 200
+            }
+          },
+          "unique_match -> unique_match": {
+            "location": [
+              "conformance-20261116-182659",
+              "119",
+              2
+            ],
+            "actions": [
+              "add_pet",
+              "add_pet"
+            ],
+            "before": {
+              "owner_pet_count": "0",
+              "owner_present": true,
+              "selected_pet_name": null,
+              "selected_pet_present": false,
+              "selected_pet_visit_count": "0"
+            },
+            "actual": {
+              "body_kind": "object",
+              "observed": {
+                "owner_pet_count": "2+",
+                "owner_present": true,
+                "selected_pet_name": "ModelPet",
+                "selected_pet_present": true,
+                "selected_pet_visit_count": "0"
+              },
+              "status": 201
+            }
+          },
+          "incompatible -> unseen": {
+            "location": [
+              "conformance-20261116-182659",
+              "143",
+              6
+            ],
+            "actions": [
+              "rename_pet",
+              "invalid_owner"
+            ],
+            "before": {
+              "owner_pet_count": "2+",
+              "owner_present": true,
+              "selected_pet_name": "ModelPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "2+"
+            },
+            "actual": {
+              "body_kind": "object",
+              "observed": {
+                "owner_pet_count": "2+",
+                "owner_present": true,
+                "selected_pet_name": "EditedPet",
+                "selected_pet_present": true,
+                "selected_pet_visit_count": "2+"
+              },
+              "status": 400
+            }
+          },
+          "unique_match -> unseen": {
+            "location": [
+              "learn-20261116-182437",
+              "1247",
+              5
+            ],
+            "actions": [
+              "rename_pet",
+              "new_owner"
+            ],
+            "before": {
+              "owner_pet_count": "1",
+              "owner_present": true,
+              "selected_pet_name": "EditedPet",
+              "selected_pet_present": true,
+              "selected_pet_visit_count": "0"
+            },
+            "actual": {
+              "body_kind": "object",
+              "observed": {
+                "owner_pet_count": "0",
+                "owner_present": true,
+                "selected_pet_name": null,
+                "selected_pet_present": false,
+                "selected_pet_visit_count": "0"
+              },
+              "status": 201
+            }
+          }
+        }
+      }
+    },
+    "quarkus": {
+      "1": {
+        "windows": 26,
+        "training_action_patterns": 3,
+        "actions_only": {
+          "ambiguous_match": 26
+        },
+        "with_state": {
+          "unique_match": 26
+        },
+        "paired_changes": {
+          "ambiguous_match -> unique_match": 26
+        },
+        "by_action": {
+          "fight": {
+            "ambiguous_match -> unique_match": 4
+          },
+          "observe": {
+            "ambiguous_match -> unique_match": 13
+          },
+          "narrate": {
+            "ambiguous_match -> unique_match": 9
+          }
+        },
+        "examples": {
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-185100",
+              "5",
+              2
+            ],
+            "actions": [
+              "fight"
+            ],
+            "before": {
+              "fight_count": "0",
+              "selected_fight_exists": false
+            },
+            "actual": {
+              "http_status": 200,
+              "kafka_correlated": true,
+              "observed": {
+                "fight_count": "1",
+                "selected_fight_exists": true
+              },
+              "statistics_visible": true
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 24,
+        "training_action_patterns": 4,
+        "actions_only": {
+          "ambiguous_match": 24
+        },
+        "with_state": {
+          "unique_match": 24
+        },
+        "paired_changes": {
+          "ambiguous_match -> unique_match": 24
+        },
+        "by_action": {
+          "fight / observe": {
+            "ambiguous_match -> unique_match": 4
+          },
+          "observe / fight": {
+            "ambiguous_match -> unique_match": 2
+          },
+          "observe / narrate": {
+            "ambiguous_match -> unique_match": 9
+          },
+          "narrate / observe": {
+            "ambiguous_match -> unique_match": 9
+          }
+        },
+        "examples": {
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-185100",
+              "5",
+              2
+            ],
+            "actions": [
+              "fight",
+              "observe"
+            ],
+            "before": {
+              "fight_count": "0",
+              "selected_fight_exists": false
+            },
+            "actual": {
+              "http_status": 200,
+              "observed": {
+                "fight_count": "1",
+                "selected_fight_exists": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "weknora": {
+      "1": {
+        "windows": 10,
+        "training_action_patterns": 5,
+        "actions_only": {
+          "unique_match": 6,
+          "ambiguous_match": 4
+        },
+        "with_state": {
+          "unique_match": 10
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 6,
+          "ambiguous_match -> unique_match": 4
+        },
+        "by_action": {
+          "upload": {
+            "unique_match -> unique_match": 2
+          },
+          "observe": {
+            "ambiguous_match -> unique_match": 4
+          },
+          "delete_document": {
+            "unique_match -> unique_match": 1
+          },
+          "retrieve": {
+            "unique_match -> unique_match": 1
+          },
+          "ask": {
+            "unique_match -> unique_match": 2
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-180804",
+              "5",
+              2
+            ],
+            "actions": [
+              "upload"
+            ],
+            "before": {
+              "documents": "0",
+              "selected_document_exists": false,
+              "parse_status": null
+            },
+            "actual": {
+              "observed": {
+                "documents": "1",
+                "parse_status": "completed",
+                "selected_document_exists": true
+              },
+              "persisted_fact_in_chunks": true
+            }
+          },
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-180804",
+              "5",
+              3
+            ],
+            "actions": [
+              "observe"
+            ],
+            "before": {
+              "documents": "1",
+              "selected_document_exists": true,
+              "parse_status": "completed"
+            },
+            "actual": {
+              "observed": {
+                "documents": "1",
+                "parse_status": "completed",
+                "selected_document_exists": true
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 9,
+        "training_action_patterns": 8,
+        "actions_only": {
+          "unique_match": 8,
+          "unseen": 1
+        },
+        "with_state": {
+          "unique_match": 8,
+          "unseen": 1
+        },
+        "paired_changes": {
+          "unique_match -> unique_match": 8,
+          "unseen -> unseen": 1
+        },
+        "by_action": {
+          "upload / observe": {
+            "unique_match -> unique_match": 2
+          },
+          "observe / delete_document": {
+            "unique_match -> unique_match": 1
+          },
+          "delete_document / upload": {
+            "unseen -> unseen": 1
+          },
+          "observe / retrieve": {
+            "unique_match -> unique_match": 1
+          },
+          "retrieve / observe": {
+            "unique_match -> unique_match": 1
+          },
+          "observe / ask": {
+            "unique_match -> unique_match": 2
+          },
+          "ask / observe": {
+            "unique_match -> unique_match": 1
+          }
+        },
+        "examples": {
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-180804",
+              "5",
+              2
+            ],
+            "actions": [
+              "upload",
+              "observe"
+            ],
+            "before": {
+              "documents": "0",
+              "selected_document_exists": false,
+              "parse_status": null
+            },
+            "actual": {
+              "observed": {
+                "documents": "1",
+                "parse_status": "completed",
+                "selected_document_exists": true
+              }
+            }
+          },
+          "unseen -> unseen": {
+            "location": [
+              "20261117-180804",
+              "5",
+              4
+            ],
+            "actions": [
+              "delete_document",
+              "upload"
+            ],
+            "before": {
+              "documents": "1",
+              "selected_document_exists": true,
+              "parse_status": "completed"
+            },
+            "actual": {
+              "observed": {
+                "documents": "1",
+                "parse_status": "completed",
+                "selected_document_exists": true
+              },
+              "persisted_fact_in_chunks": true
+            }
+          }
+        }
+      }
+    },
+    "wrenai": {
+      "1": {
+        "windows": 49,
+        "training_action_patterns": 4,
+        "actions_only": {
+          "ambiguous_match": 42,
+          "unique_match": 7
+        },
+        "with_state": {
+          "unique_match": 49
+        },
+        "paired_changes": {
+          "ambiguous_match -> unique_match": 42,
+          "unique_match -> unique_match": 7
+        },
+        "by_action": {
+          "ask_sql": {
+            "ambiguous_match -> unique_match": 12
+          },
+          "observe": {
+            "ambiguous_match -> unique_match": 24
+          },
+          "save_thread": {
+            "unique_match -> unique_match": 7
+          },
+          "execute_sql": {
+            "ambiguous_match -> unique_match": 6
+          }
+        },
+        "examples": {
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-182640",
+              "5",
+              2
+            ],
+            "actions": [
+              "ask_sql"
+            ],
+            "before": {
+              "selected_task_status": null,
+              "selected_thread_exists": false
+            },
+            "actual": {
+              "candidate_sql_present": true,
+              "observed": {
+                "selected_task_status": "FINISHED",
+                "selected_thread_exists": false
+              }
+            }
+          },
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-182640",
+              "5",
+              4
+            ],
+            "actions": [
+              "save_thread"
+            ],
+            "before": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": false
+            },
+            "actual": {
+              "observed": {
+                "selected_task_status": "FINISHED",
+                "selected_thread_exists": true
+              },
+              "thread_response_persisted": true
+            }
+          }
+        }
+      },
+      "2": {
+        "windows": 46,
+        "training_action_patterns": 6,
+        "actions_only": {
+          "ambiguous_match": 33,
+          "unique_match": 13
+        },
+        "with_state": {
+          "unique_match": 46
+        },
+        "paired_changes": {
+          "ambiguous_match -> unique_match": 33,
+          "unique_match -> unique_match": 13
+        },
+        "by_action": {
+          "ask_sql / observe": {
+            "ambiguous_match -> unique_match": 12
+          },
+          "observe / save_thread": {
+            "unique_match -> unique_match": 7
+          },
+          "save_thread / observe": {
+            "unique_match -> unique_match": 6
+          },
+          "observe / execute_sql": {
+            "ambiguous_match -> unique_match": 6
+          },
+          "execute_sql / observe": {
+            "ambiguous_match -> unique_match": 6
+          },
+          "observe / ask_sql": {
+            "ambiguous_match -> unique_match": 9
+          }
+        },
+        "examples": {
+          "ambiguous_match -> unique_match": {
+            "location": [
+              "20261117-182640",
+              "5",
+              2
+            ],
+            "actions": [
+              "ask_sql",
+              "observe"
+            ],
+            "before": {
+              "selected_task_status": null,
+              "selected_thread_exists": false
+            },
+            "actual": {
+              "observed": {
+                "selected_task_status": "FINISHED",
+                "selected_thread_exists": false
+              }
+            }
+          },
+          "unique_match -> unique_match": {
+            "location": [
+              "20261117-182640",
+              "5",
+              3
+            ],
+            "actions": [
+              "observe",
+              "save_thread"
+            ],
+            "before": {
+              "selected_task_status": "FINISHED",
+              "selected_thread_exists": false
+            },
+            "actual": {
+              "observed": {
+                "selected_task_status": "FINISHED",
+                "selected_thread_exists": true
+              },
+              "thread_response_persisted": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "business": {
+    "aks-store": {
+      "status_processing": {
+        "(True, False, True)": {
+          "count": 1,
+          "example_line": 1
+        }
+      },
+      "status_unknown": {
+        "(True, False, True)": {
+          "count": 1,
+          "example_line": 2
+        }
+      },
+      "status_completed": {
+        "(True, False, True)": {
+          "count": 1,
+          "example_line": 3
+        }
+      }
+    },
+    "banking": {
+      "25": {
+        "201": {
+          "count": 9,
+          "example_line": 1
+        }
+      },
+      "0": {
+        "400": {
+          "count": 5,
+          "example_line": 2
+        }
+      }
+    },
+    "eshop": {
+      "AwaitingValidation": {
+        "('AwaitingValidation', [], 'OrderingDomainException')": {
+          "count": 22,
+          "example_line": 15
+        }
+      },
+      "Cancelled": {
+        "('Cancelled', [], 'OrderingDomainException')": {
+          "count": 33,
+          "example_line": 36
+        }
+      },
+      "StockConfirmed": {
+        "('StockConfirmed', [], 'OrderingDomainException')": {
+          "count": 2,
+          "example_line": 120
+        }
+      },
+      "Submitted": {
+        "('Submitted', [], 'OrderingDomainException')": {
+          "count": 115,
+          "example_line": 351
+        }
+      },
+      "Paid": {
+        "('Shipped', ['OrderShippedDomainEvent'], None)": {
+          "count": 21,
+          "example_line": 1086
+        }
+      },
+      "Shipped": {
+        "('Shipped', [], 'OrderingDomainException')": {
+          "count": 9,
+          "example_line": 1203
+        }
+      }
+    },
+    "immich": {
+      "(2, 0)": {
+        "(True, True)": {
+          "count": 4,
+          "example_line": 1
+        }
+      },
+      "(0, 0)": {
+        "(False, False)": {
+          "count": 4,
+          "example_line": 2
+        }
+      },
+      "(0, 1)": {
+        "(True, True)": {
+          "count": 4,
+          "example_line": 3
+        }
+      },
+      "(0.25, 0)": {
+        "(True, True)": {
+          "count": 4,
+          "example_line": 4
+        }
+      }
+    },
+    "onyx": {
+      "False": {
+        "False": {
+          "count": 2,
+          "example_line": 1
+        }
+      },
+      "True": {
+        "True": {
+          "count": 2,
+          "example_line": 2
+        }
+      }
+    },
+    "otel": {
+      "(2, False)": {
+        "2": {
+          "count": 1,
+          "example_line": 1
+        }
+      },
+      "(2, True)": {
+        "1": {
+          "count": 1,
+          "example_line": 2
+        }
+      },
+      "(3, False)": {
+        "3": {
+          "count": 1,
+          "example_line": 3
+        }
+      },
+      "(3, True)": {
+        "1": {
+          "count": 1,
+          "example_line": 4
+        }
+      },
+      "(5, False)": {
+        "5": {
+          "count": 1,
+          "example_line": 5
+        }
+      },
+      "(5, True)": {
+        "1": {
+          "count": 1,
+          "example_line": 6
+        }
+      }
+    },
+    "petclinic": {
+      "False": {
+        "(200, 'empty')": {
+          "count": 3,
+          "example_line": 13
+        }
+      },
+      "True": {
+        "(200, 'object')": {
+          "count": 15,
+          "example_line": 49
+        }
+      }
+    },
+    "quarkus": {
+      "('73a496878a4dbcfc1ee12c9dabb107c4da1f27bba89cfa5edd72fa3edc354257', 'heroes')": {
+        "(1, 0)": {
+          "count": 30,
+          "example_line": 1
+        }
+      },
+      "('73a496878a4dbcfc1ee12c9dabb107c4da1f27bba89cfa5edd72fa3edc354257', 'villains')": {
+        "(0, 1)": {
+          "count": 2,
+          "example_line": 18
+        }
+      }
+    },
+    "weknora": {
+      "pending": {
+        "False": {
+          "count": 3,
+          "example_line": 1
+        }
+      },
+      "processing": {
+        "True": {
+          "count": 2,
+          "example_line": 2
+        }
+      },
+      "finalizing": {
+        "True": {
+          "count": 7,
+          "example_line": 3
+        }
+      }
+    },
+    "wrenai": {
+      "('original', 'generated')": {
+        "('200.75', '200.75')": {
+          "count": 1,
+          "example_line": 1
+        }
+      },
+      "('original', 'fixed_ids')": {
+        "('200.75', '200.75')": {
+          "count": 1,
+          "example_line": 2
+        }
+      },
+      "('extra-paid', 'generated')": {
+        "('207.75', '207.75')": {
+          "count": 1,
+          "example_line": 3
+        }
+      },
+      "('extra-paid', 'fixed_ids')": {
+        "('200.75', '207.75')": {
+          "count": 1,
+          "example_line": 4
+        }
+      },
+      "('extra-cancelled', 'generated')": {
+        "('207.75', '207.75')": {
+          "count": 1,
+          "example_line": 5
+        }
+      },
+      "('extra-cancelled', 'fixed_ids')": {
+        "('200.75', '207.75')": {
+          "count": 1,
+          "example_line": 6
+        }
+      }
+    }
+  }
+}

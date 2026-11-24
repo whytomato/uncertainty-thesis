@@ -1,0 +1,1354 @@
+{
+  "field_checks": {
+    "aks-store": {
+      "windows": 91,
+      "full": {
+        "unique_match": 91
+      },
+      "without_field": {
+        "selected_exists": {
+          "unique_match": 91
+        },
+        "status": {
+          "ambiguous_match": 46,
+          "unique_match": 45
+        }
+      }
+    },
+    "banking": {
+      "windows": 16,
+      "full": {
+        "unique_match": 10,
+        "unseen": 6
+      },
+      "without_field": {
+        "a_balance": {
+          "unique_match": 10,
+          "unseen": 6
+        },
+        "b_balance": {
+          "unique_match": 10,
+          "unseen": 6
+        }
+      }
+    },
+    "eshop": {
+      "windows": 143,
+      "full": {
+        "unique_match": 135,
+        "unseen": 8
+      },
+      "without_field": {
+        "status": {
+          "ambiguous_match": 135,
+          "incompatible": 8
+        }
+      }
+    },
+    "immich": {
+      "windows": 93,
+      "full": {
+        "unique_match": 93
+      },
+      "without_field": {
+        "album_linked": {
+          "unique_match": 37,
+          "ambiguous_match": 56
+        },
+        "asset_status": {
+          "unique_match": 93
+        },
+        "embedding_persisted": {
+          "unique_match": 93
+        },
+        "selected_asset_exists": {
+          "unique_match": 93
+        },
+        "trashed": {
+          "unique_match": 93
+        }
+      }
+    },
+    "onyx": {
+      "windows": 39,
+      "full": {
+        "unique_match": 39
+      },
+      "without_field": {
+        "selected_file_exists": {
+          "unique_match": 39
+        },
+        "selected_file_status": {
+          "unique_match": 39
+        },
+        "selected_linked": {
+          "unique_match": 17,
+          "ambiguous_match": 22
+        }
+      }
+    },
+    "otel": {
+      "windows": 51,
+      "full": {
+        "unique_match": 44,
+        "ambiguous_match": 7
+      },
+      "without_field": {
+        "cart_quantity": {
+          "unique_match": 30,
+          "ambiguous_match": 21
+        },
+        "cart_user_id": {
+          "unique_match": 40,
+          "ambiguous_match": 11
+        },
+        "completed_orders": {
+          "unique_match": 10,
+          "ambiguous_match": 41
+        }
+      }
+    },
+    "petclinic": {
+      "windows": 624,
+      "full": {
+        "unique_match": 621,
+        "unseen": 3
+      },
+      "without_field": {
+        "owner_pet_count": {
+          "unique_match": 324,
+          "ambiguous_match": 297,
+          "unseen": 3
+        },
+        "owner_present": {
+          "ambiguous_match": 212,
+          "unique_match": 409,
+          "incompatible": 3
+        },
+        "selected_pet_name": {
+          "unique_match": 373,
+          "ambiguous_match": 248,
+          "unseen": 3
+        },
+        "selected_pet_present": {
+          "unique_match": 621,
+          "unseen": 3
+        },
+        "selected_pet_visit_count": {
+          "unique_match": 153,
+          "ambiguous_match": 468,
+          "incompatible": 3
+        }
+      }
+    },
+    "quarkus": {
+      "windows": 26,
+      "full": {
+        "unique_match": 26
+      },
+      "without_field": {
+        "fight_count": {
+          "unique_match": 4,
+          "ambiguous_match": 22
+        },
+        "selected_fight_exists": {
+          "unique_match": 26
+        }
+      }
+    },
+    "weknora": {
+      "windows": 10,
+      "full": {
+        "unique_match": 10
+      },
+      "without_field": {
+        "documents": {
+          "unique_match": 10
+        },
+        "parse_status": {
+          "unique_match": 10
+        },
+        "selected_document_exists": {
+          "unique_match": 10
+        }
+      }
+    },
+    "wrenai": {
+      "windows": 49,
+      "full": {
+        "unique_match": 49
+      },
+      "without_field": {
+        "selected_task_status": {
+          "unique_match": 45,
+          "ambiguous_match": 4
+        },
+        "selected_thread_exists": {
+          "unique_match": 19,
+          "ambiguous_match": 30
+        }
+      }
+    }
+  },
+  "sql_checks": {
+    "sql": {
+      "generated": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\"\nWHERE\n  lower(\"public_orders\".\"status\") = lower('paid')\n  AND lower(\"public_orders\".\"status\") <> lower('cancelled')",
+      "fixed_ids": "SELECT\n  SUM(\"public_orders\".\"amount\") AS \"total_amount\"\nFROM\n  \"public_orders\" WHERE \"public_orders\".\"id\" IN (1,2)"
+    },
+    "sqlite_version": "3.45.3",
+    "cases": [
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P40",
+          "P60",
+          "C30",
+          "C80"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P40",
+          "P60",
+          "C80",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P40",
+          "C30",
+          "P60",
+          "C80"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 70
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P40",
+          "C30",
+          "C80",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 70
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P40",
+          "C80",
+          "P60",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 120
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "C80"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P40",
+          "C80",
+          "C30",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 120
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "C80"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P60",
+          "P40",
+          "C30",
+          "C80"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P60",
+          "P40",
+          "C80",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P60",
+          "C30",
+          "P40",
+          "C80"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 90
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P60",
+          "C30",
+          "C80",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 90
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P60",
+          "C80",
+          "P40",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 140
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "C80"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "P60",
+          "C80",
+          "C30",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 140
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "C80"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C30",
+          "P40",
+          "P60",
+          "C80"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 70
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C30",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C30",
+          "P40",
+          "C80",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 70
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C30",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C30",
+          "P60",
+          "P40",
+          "C80"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 90
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C30",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C30",
+          "P60",
+          "C80",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 90
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C30",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C30",
+          "C80",
+          "P40",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 110
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C30",
+            "C80"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C30",
+          "C80",
+          "P60",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 110
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C30",
+            "C80"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C80",
+          "P40",
+          "P60",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 120
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C80",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C80",
+          "P40",
+          "C30",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 120
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C80",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C80",
+          "P60",
+          "P40",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 140
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C80",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C80",
+          "P60",
+          "C30",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 140
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C80",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C80",
+          "C30",
+          "P40",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 110
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C80",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "distinct_sums",
+        "by_id": [
+          "C80",
+          "C30",
+          "P60",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 110
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C80",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P40",
+          "P60",
+          "C30",
+          "C70"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P40",
+          "P60",
+          "C70",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P40",
+          "C30",
+          "P60",
+          "C70"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 70
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P40",
+          "C30",
+          "C70",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 70
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P40",
+          "C70",
+          "P60",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 110
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "C70"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P40",
+          "C70",
+          "C30",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 110
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "P40",
+            "C70"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P60",
+          "P40",
+          "C30",
+          "C70"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P60",
+          "P40",
+          "C70",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P60",
+          "C30",
+          "P40",
+          "C70"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 90
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P60",
+          "C30",
+          "C70",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 90
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P60",
+          "C70",
+          "P40",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 130
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "C70"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "P60",
+          "C70",
+          "C30",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 130
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "P60",
+            "C70"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C30",
+          "P40",
+          "P60",
+          "C70"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 70
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C30",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C30",
+          "P40",
+          "C70",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 70
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C30",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C30",
+          "P60",
+          "P40",
+          "C70"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 90
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C30",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C30",
+          "P60",
+          "C70",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 90
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C30",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C30",
+          "C70",
+          "P40",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C30",
+            "C70"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C30",
+          "C70",
+          "P60",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C30",
+            "C70"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C70",
+          "P40",
+          "P60",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 110
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C70",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C70",
+          "P40",
+          "C30",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 110
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C70",
+            "P40"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C70",
+          "P60",
+          "P40",
+          "C30"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 130
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C70",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C70",
+          "P60",
+          "C30",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 130
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C70",
+            "P60"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C70",
+          "C30",
+          "P40",
+          "P60"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P40",
+            "P60"
+          ],
+          "fixed_ids": [
+            "C70",
+            "C30"
+          ]
+        }
+      },
+      {
+        "scenario": "equal_sums",
+        "by_id": [
+          "C70",
+          "C30",
+          "P60",
+          "P40"
+        ],
+        "expected": 100,
+        "values": {
+          "generated": 100,
+          "fixed_ids": 100
+        },
+        "contributors": {
+          "generated": [
+            "P60",
+            "P40"
+          ],
+          "fixed_ids": [
+            "C70",
+            "C30"
+          ]
+        }
+      }
+    ]
+  }
+}

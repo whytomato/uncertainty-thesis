@@ -4,7 +4,9 @@
 
 当前工作主线来自较新的开题报告和选库记录：从代码、需求文档与相关工程资料中识别不确定性来源、受影响元素和传播关系，保留证据，以 SysML v2 表达模型。正式题名尚未在现有材料中确认；早期 Agent 信息传播选题保留在[选题记录](proposal/选题记录.md)中。
 
-11 月 19 日完成十套系统的业务对照与补测。四页简报用 Immich 的搜图、Onyx 的文件删除和 Quarkus 的计分说明不同结果会改变哪一步业务。每套系统的已知状态、转移和逐条证据均可查看。[最新报告与图谱](reports/progress/2026-11-19/README.md) · [实验目录](experiments/README.md)
+11 月 23 日在十个仓库的原业务函数或归档 SQL 上执行新输入，定位到索引写入、文件可见性、库存扣减和结账响应等分歧。新增轨迹原型提出 59 组候选，并用新文件条件找到了 Onyx 旧判断的反例。[本周 HTML 报告](reports/progress/2026-11-23/weekly.html) · [组件实验和复算](experiments/2026-11-23-business-interventions/README.md) · [11 月 19 日报告与图谱](reports/progress/2026-11-19/README.md)
+
+11 月 25 日用新输入逐条复查 59 组候选。eShop 和 Petclinic 的 58 组在组件条件下两边吻合，Onyx 找到反例。报告逐项列出原预测、实测和 HTTP 证据的来源。[59 组逐条复查报告](reports/progress/2026-11-25/review.html)
 
 11 月 19 日补充核对的材料可按原工作区查找，含修改过的仓库、测试脚本、数据库业务行和保留在本地的原件说明。[开题材料核对清单](catalog/2026-11-19-audit/README.md)
 
@@ -16,7 +18,7 @@
 | [papers/](papers/README.md) | 参考论文原文与索引 | 初始 7 篇全文及 11 月专题的 12 条文献 |
 | [reports/](reports/) | 文献调研、选库分析、阶段研究报告 | 已导入文献笔记与选库报告 |
 | [docs/](docs/项目进展.md) | 项目进展、方案与关键决策 | 已记录当前状态和后续顺序 |
-| [src/](src/README.md) | 方法实现与可运行入口 | 通用实现预留目录，研究脚本按实验保存在 experiments/ |
+| [src/](src/README.md) | 方法实现与可运行入口 | 已能从 Immich 搜索记录与事件摘录生成带证据引用的动作流程 |
 | [data/](data/README.md) | 样本、来源、标注与参考模型 | 上游仓库与提交、研究样本和来源 |
 | [experiments/](experiments/README.md) | 实验配置、执行入口、结果与分析 | 选库实测、行为学习、迟到写入与回放对照 |
 | [tests/](tests/) | smoke、单元与集成测试 | 维护测试、离线证据回放；各实验另附测试 |
