@@ -80,7 +80,7 @@ main>#page-7{break-after:auto}main>.appendix,main>.appendix[hidden],nav,.pager,d
 <div class="sources"><p>文献怎样进入实验：PSUM 的无人机示例区分“收到就绪信号”与“资源确实就绪”，这里对应上传回执与可检索。UncerTest 分开检查来源和结果，因此搜后读到向量只作事后证据。</p><a href="../../../papers/modeling/psum-sysml-v2.pdf">PSUM，示例 3，页 25–27</a>　<a href="../../../papers/testing/uncertest-jss.pdf">UncerTest，页 12–13</a>　<a href="../../../docs/下一阶段研究与实验设计.md">十库下一轮实验设计</a></div><footer>更新至 2026 年 11 月 25 日　·　两步结果来自历史记录复算，跨批剔除了完整动作序列相同的用例。共享动作片段仍可能重叠。</footer></article><article class="sheet" id="page-7"><header><span>软件系统不确定性模型自动生成研究</span><span>源码定位　07 / 07</span></header><h1>给程序一条运行记录，它能找到哪行代码？</h1>
 <p class="lead">在 eShop 里，订单发货成功会产生一个事件。程序可以从事件找到发出它的语句。要在状态图上写下“已付款才能发货”，还得找到执行这条语句前检查了什么，并看一份不满足条件的订单会怎样。</p>
 <h2>先只给运行记录和源码</h2>
-<p>七库定位实验覆盖 eShop、Immich、Onyx、Petclinic、Banking、AKS 和 OTel。按 23 种业务输出分别查找可能产生该输出的语句，再检查附近是否能读出直接条件。每种输出在下表只计一次。</p>
+<p>七库定位实验覆盖 eShop、Immich、Onyx、WeKnora、Banking、AKS 和 OTel。按 23 种业务输出分别查找可能产生该输出的语句，再检查附近是否能读出直接条件。每种输出在下表只计一次。</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">找到的证据</th><th scope="col">输出种数</th><th scope="col">模型里可以记下什么</th></tr></thead><tbody><tr><td>唯一语句，且能读到直接条件</td><td>8</td><td>记下语句和源码里的判断，再用满足及不满足条件的输入检验。</td></tr><tr><td>唯一语句，尚缺触发条件</td><td>7</td><td>保留输出出处，暂不填写分支条件。</td></tr><tr><td>同一输出有多个候选出处</td><td>2</td><td>保留候选，继续查本次实际经过的语句。</td></tr><tr><td>未找到出处</td><td>6</td><td>保留原始业务输出，源码位置留空。</td></tr></tbody></table></div>
 <h2>同一个返回值，会把程序带到哪里？</h2>
 <p><b>Immich。</b>智能搜索关闭、资产隐藏、编码期间切换模型，都可能返回 <code>skipped</code>。如果遇到同名返回值就取第一个出处，五次判断只猜对一次。记录编码方法实际经过的分支后，三次实测分别找到了各自跳过的原因。它们解释的是这三次编码结果；此前 4 张图首次漏检的具体原因仍待核对。</p>
@@ -89,7 +89,7 @@ main>#page-7{break-after:auto}main>.appendix,main>.appendix[hidden],nav,.pager,d
 <h2>哪些步骤还需要人做</h2>
 <p>第二轮共用了 47 组受控输入，沿实际执行路径找到了 11 个能区分结果的条件。47 数的是输入，11 数的是条件。人仍要选业务字段，指定从哪个函数或操作开始重放。对有两侧记录的条件，模型可以附上源码位置和各自的运行记录。若要说某个条件改变了下游服务，还缺下游对同一对象的独立读回。</p>
 <p>下一步先拿 Onyx 检验这条关系：删除响应作为定位的截止点，用另一批文件核对引用条件，随后分别记录查询变为不可见和数据库行实际消失的时刻。Immich 则从页面提示触发首搜，按上传图片 ID 检查搜索结果、入册请求和相册关联。</p>
-<p class="small">本页汇总 11 月 25 日独立定位实验的结题记录。定位器为 <code>src/locate_record_branch.py</code>。本次周报修订未重跑这批实验。</p>
+<p class="small">11 月 25 日定位实验的<a href="../2026-11-25/localization.html">七库报告</a>列出了每项判断。<a href="../../../experiments/2026-11-25-record-localization/results.json">逐项结果</a>、<a href="../../../src/locate_record_branch.py">定位程序</a>和<a href="../../../experiments/2026-11-25-record-localization/README.md">复算说明</a>均已归档。</p>
 <footer>更新至 2026 年 11 月 25 日　·　23 种输出衡量仅凭记录能定位到哪一步；47 组受控输入用于核对实际执行分支。</footer></article><article class="sheet appendix" id="case-immich" hidden><header><span>十系统实验明细</span><span>Immich</span></header><h1>Immich：搜图再入册</h1><h2>23 日新增 · 索引任务</h2><p class="lead">编码中或等锁时切换模型，两次均跳过写入。配置稳定后对同一目标重跑，均写入。</p><p>执行原任务方法；编码器、锁和配置可控，写入用真实 SQLite。没有计量线上搜索延迟。</p><details><summary>查看本轮 7 种输入及逐次输出</summary><pre>[
   {
     &quot;system&quot;: &quot;immich&quot;,
