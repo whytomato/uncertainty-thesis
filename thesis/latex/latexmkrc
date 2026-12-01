@@ -1,0 +1,8 @@
+# Run xelatex with -no-pdf on intermediate passes and run xdvipdfmx only once
+$pdf_mode = 5;
+$dvi_mode = 0;
+$postscript_mode = 0;
+$xelatex = 'xelatex -no-pdf -interaction=nonstopmode -synctex=0 %O %S';
+$xdvipdfmx = 'xdvipdfmx -q -E -o %D %O %S';
+$max_repeat = 2;
+$bibtex_use = 0;

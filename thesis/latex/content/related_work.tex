@@ -1,0 +1,221 @@
+
+\section{研究方向概述}
+
+\subsection{研究背景与问题提出}
+现代软件与信息物理融合系统（Cyber-Physical Systems, CPS）、分布式微服务系统以及融合智能组件的复杂业务系统，正越来越多地运行在开放、动态、异步且高度互联的环境中。与传统封闭、确定性的单体软件不同，复杂软件系统的运行行为不再仅仅由静态代码逻辑唯一决定，而是受到外部环境扰动、网络延迟与分区、异步消息队列、最终一致性存储、第三方服务可用性波动、并发竞争以及人工智能组件概率性输出等多重因素的共同影响\upcite{zhang2016umodel,tan2021uncertainty}。由此产生的“不确定性”（Uncertainty）已成为影响复杂软件系统可靠性、安全性与可维护性的核心挑战之一。
+
+在软件工程与基于模型的系统工程（Model-Based Systems Engineering, MBSE）领域，显式地对不确定性进行建模、分析与验证，已被视为保障复杂系统质量的关键途径。一方面，国际对象管理组织（Object Management Group, OMG）先后发布了《不确定性建模精确语义规范》（Precise Semantics for Uncertainty Modeling, PSUM 1.0）\upcite{omg2025psum}与新一代《系统建模语言规范》（Systems Modeling Language, SysML v2.0）\upcite{omg2025sysmlv2}。SysML v2 摆脱了早期 SysML v1 对 UML 扩展机制的强依赖，以内核建模语言（KerML）为基础，提供了形式化语义、文本/图形双语法及标准 API，使系统模型能够像代码一样接受自动化解析、版本控制与工具验证\upcite{omg2025sysmlv2}。学术界也已提出将 PSUM 概念集成到 SysML v2 中的表达框架（如 PSUM-SysMLv2）\upcite{zhang2026psumsysmlv2}，为规范化描述不确定性来源、信念主体、证据与影响传播提供了语言支撑。
+
+然而，在真实的软件与系统工程实践中，\textbf{“有表达语言”并不等同于“能自动建立可信模型”}。当前的不确定性建模高度依赖领域专家结合需求文档、设计规范与经验手工编写，建模成本高、易遗漏隐蔽的运行期交互，且随着代码库与服务依赖的持续迭代，手工模型极易与真实系统行为脱节\upcite{zhang2019uncertum,zhang2017uncertolve}。近年来，大语言模型（Large Language Models, LLMs）被广泛尝试用于从自然语言需求自动生成 SysML v2 等系统模型\upcite{jin2025sysmbench,cibrian2025agent,lavoie2026conformance,qualis2025kg}，但现有工作主要关注普通系统架构的语法正确性与工具可加载性，尚无法保证模型中每一条不确定性来源与传播关系都具有可核验的工程证据支撑；当原始资料存在缺失或矛盾时，生成模型容易出现无依据臆断（如凭空补全概率值或夸大传播链路）。另一方面，在真实软件运行过程中，面对同一笔业务，调用方在决策时刻依据当前可见信息究竟能确定什么、上游结果的差异是否真正改变下游动作与最终业务状态，往往需要结合源码分支、接口契约与受控运行观测才能准确界定。
+
+因此，围绕“如何从代码、需求文档、配置及运行观测等工程资料中自动识别不确定性来源、受影响元素与传播关系，保留可追溯证据并区分未知边界，进而生成可被标准工具验证的 SysML v2 不确定性模型”这一核心问题，系统梳理国内外相关理论、方法与工程实践具有重要的学术意义与应用价值。
+
+
+\subsection{核心概念界定}
+为避免后续综述中将不确定性原因、知识缺口、运行风险与概率分布混为一谈，首先依据 U-Model\upcite{zhang2016umodel}、PSUM 1.0 规范\upcite{omg2025psum}及复杂软件系统不确定性综述\upcite{tan2021uncertainty}界定以下核心概念：
+
+\begin{enumerate}
+\item \textbf{不确定性（Uncertainty）}：指由于知识匮乏（Lack of Knowledge）或系统/环境固有的随机性，导致观察者（Belief Agent）无法对某一命题（Belief Statement）的真值或系统某一属性/行为的精确结果作出完全确定判断的状态\upcite{zhang2016umodel,omg2025psum}。通常可划分为\textbf{认知不确定性（Epistemic Uncertainty）}与\textbf{偶然不确定性（Aleatory Uncertainty）}两类：前者源于信息不完整、观测窗口受限或对隐藏状态未知，理论上可通过补充观测或细化规格加以消解或缩减；后者源于系统或环境的内在随机性（如硬件噪声、随机算法），通常只能通过分布或统计规律加以刻画，而无法彻底消除\upcite{tan2021uncertainty,omg2025psum}。
+\item \textbf{观察者视角与信念陈述（Belief Agent \& Belief Statement）}：不确定性并非脱离观察者的绝对属性。对于同一业务对象，服务端数据库可能已处于确定状态，但前端用户或上游调用方在某一截止时刻仅凭手头收到的响应与有限读回，仍可能无法判定关键命题（例如“刚上传的资源在首次检索时是否已进入结果集”或“某资源是否被其他项目隐式引用”）的真假\upcite{zhang2016umodel,omg2025psum}。明确观察者、证据截止时点与可核查命题，是区分真实不确定性与普通确定性业务分支的前提。
+\item \textbf{不确定性传播（Uncertainty Propagation）}：指上游组件、步骤或状态中的不确定性，经由数据流、控制流、条件守卫（Guard）或跨服务调用传递至下游，进而影响下游决策分支、动作执行对象或最终业务状态的过程\upcite{zhang2026psumsysmlv2,trubiani2018pce,liu2026propuqmas}。若下游根本未使用该上游信息，或中间步骤通过补读/重试消解了先前的未知，则不确定性传播在该处终止或收敛。
+\item \textbf{SysML v2 与 PSUM}：SysML v2 是 OMG 推出的新一代系统建模语言，具备独立的元模型（KerML）、精确文本语法与标准化 REST API\upcite{omg2025sysmlv2}；PSUM 是 OMG 定义的不确定性建模精确语义规范，通过概念模型与一致性要求界定不确定性、证据、测量、不确定性来源及传播关系\upcite{omg2025psum}。两者结合为“工程资料 → 不确定性模型 → 工具解析与验证”提供了标准化载体\upcite{zhang2026psumsysmlv2}。
+\end{enumerate}
+
+\subsection{研究分支与文献综述范围}
+围绕上述研究目标，本文系统查阅并精读了国内外 49 篇代表性学术文献与国际技术规范（其中外文文献 41 篇、中文核心期刊文献 8 篇；2022—2026 年近五年文献 25 篇，2025—2026 年近两年文献 18 篇），涵盖软件工程顶会/顶刊（ICSE、RE、ICST、TOSEM、JSS、SoSyM、IST、ASPLOS、SoCC、TACAS、MODELS）、人工智能与自然语言处理顶会（ICLR、ICML、NeurIPS、ACL）、国内权威期刊《软件学报》以及 OMG 官方技术规范。
+
+按研究对象与技术路径的演进逻辑，本文将所属研究方向划分为四个紧密关联的核心分支（如\cref{fig_direction}所示）：
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_direction}
+\caption{复杂软件系统不确定性建模与自动生成研究分支分类图}
+\label{fig_direction}
+\end{figure}
+其中：
+
+\begin{itemize}
+\item \textbf{分支一（概念建模与语言表达）} 解决“不确定性是什么、应该用什么语义和语法写进模型”的问题；
+\item \textbf{分支二（模型自动生成与知识约束）} 解决“如何从文本需求、代码等工程资料自动产出合法系统模型并抑制幻觉”的问题；
+\item \textbf{分支三（不确定性感知测试、演化与动态验证）} 解决“如何利用模型指导测试、借助运行观测反驳并修正既有模型”的问题；
+\item \textbf{分支四（分布式服务与多步链路传播分析）} 解决“在真实微服务与多步骤交互系统中，局部不确定性或故障如何沿调用链传播与归因”的问题。
+\end{itemize}
+下文第二章将按上述四个分支详细综述国内外理论、方法与技术研究现状，第三章在此基础上深入剖析领域尚未解决的问题、行业企业工程难点、发展趋势及本论文拟解决的核心问题。
+
+
+\section{国内外研究现状}
+
+\subsection{不确定性概念建模与语言表达研究现状}
+不确定性建模的首要任务是建立清晰、无歧义的概念体系，并将其嵌入工程可用的建模语言中。国内外学者围绕概念本体、需求阶段表达以及面向 UML/SysML 的语言扩展开展了系统研究。
+
+
+\subsubsection{不确定性概念模型与系统分类体系}
+在信息物理系统与复杂软件领域，Zhang 等人\upcite{zhang2016umodel}于 2016 年提出概念模型 \textbf{U-Model}，首次以 UML 类图与 OCL 约束的形式，将不确定性拆解为信念主体（BeliefAgent）、信念陈述（BeliefStatement）、证据（Evidence）、不确定性来源（IndeterminacySource）、度量（Measurement）与风险（Risk）等核心元类，并区分了应用层、基础设施层与集成层三个抽象层级。U-Model 的核心贡献在于打破了以往仅用单一概率数值粗略代替不确定性的做法，明确了“观察者—命题—证据—来源”的可追踪关系；但其本身属于知识组织框架，不直接提供从工程代码或运行日志中自动识别因果传播的算法。
+
+在国内研究方面，檀超、张静宣、王铁鑫与岳涛\upcite{tan2021uncertainty}在《软件学报》2021 年“面向非确定性的软件质量保障方法与技术”专题中发表系统映射综述，对 142 篇涉及 CPS、物联网与自适应软件的核心文献进行了全景式分类。该研究从来源维度将复杂软件系统的不确定性划分为外部不确定性（环境、基础设施、用户行为、经济属性）、内部不确定性（系统结构、内部交互、支撑技术）以及传感器/数据不确定性，从开发制品维度归纳了模型、数据、参数等 8 类载体，并系统对比了不确定性规约、推理与决策方法，为国内该领域研究奠定了统一的术语与分类基础\upcite{tan2021uncertainty}。
+
+在国际标准化层面，OMG 于 2025 年正式通过 \textbf{PSUM 1.0}（Precise Semantics for Uncertainty Modeling）规范\upcite{omg2025psum}。PSUM 吸收了 U-Model 等前期学术成果，从元模型语义层面严格界定了不确定性、测量、证据、可能性/概率度量以及规范符合性（Conformance）要求，使跨工具、跨领域的模型交换具备了统一的语义基准\upcite{omg2025psum}。
+
+
+\subsubsection{部分模型与需求阶段的不确定性表达}
+在软件开发早期，设计决策尚未敲定或需求文档本身存在歧义，构成了典型的认知不确定性。Famelis、Salay 与 Chechik\upcite{famelis2012partial}在 ICSE 2012 上提出\textbf{部分模型（Partial Models）}方法，允许在单一模型中保留多种尚未决定的具体设计备选方案（May/Abs/Var/Set 等 MAVO 注记），并支持在不完全信息下直接进行性质推理与模型检查；该方法在 UMLet 图形建模工具的缺陷修复切片（12 个对象、53 条消息）及最高 2,550 个模型元素的合成模型上验证了可行性\upcite{famelis2012partial}。随后，Salay 等人\upcite{salay2012requirements}在 RE 2012 上进一步将部分模型引入需求工程，结合 i* 目标模型与 UML 模型，形式化定义了需求细化（Refinement）操作，使得新证据的加入能够合法地排除部分备选解释并保留细化理由\upcite{salay2012requirements}。
+
+面向工业用例需求，Zhang 等人\upcite{zhang2018urucm}于 2018 年在 \textit{Journal of Systems and Software} 提出 \textbf{U-RUCM}（Uncertainty-wise Restricted Use Case Modeling）。该方法在受限自然语言用例模板（RUCM）中扩展了信念语句模板（BUCS）与 BeliefUCMeta 元模型，区分了确定性分支条件（RFS）与对行为或条件缺乏充分把握时的不确定备选流（URFS）。在 Automated Warehouse 与 GeoSports 两个工业案例的评估中，经多轮精炼后的不确定性规格实例分别从 33 项细化至 134 项、从 26 项细化至 159 项\upcite{zhang2018urucm}。然而，U-RUCM 仍以人工编写的用例文本为输入，尚未打通从源码、配置与运行数据自动生成系统模型的通路，且模型到下游测试的自动转换仍留作后续工作。
+
+在国内需求工程与一致性验证领域，陈小红、刘少彬与金芝\upcite{chen2025embeddedreq}于 2025 年在《软件学报》系统综述了嵌入式系统的需求描述方法，剖析了自然语言需求、半形式化模型与形式化规约之间的语义鸿沟；杨晓、王小齐、陈小红与金芝\upcite{yang2025compositional}于 2025 年进一步提出复杂嵌入式系统需求一致性的组合验证方法，通过分解与组合机制缓解状态空间爆炸，为从多源需求中识别冲突与隐含前提提供了重要参考。
+
+
+\subsubsection{面向测试的 UML 扩展与 SysML v2 不确定性集成}
+为了将不确定性概念落地到可执行测试模型，Zhang 等人\upcite{zhang2019uncertum,zhang2017uncertumv4}构建了 \textbf{UncerTum} 框架及其集成层规范手册（V.4）。UncerTum 将 U-Model 映射为 UML 不确定性扩展配置（UUP，包含 Belief、Uncertainty、IndeterminacySource、Measurement 等 Profile），并结合 MARTE 实时库与 UTP 2 测试配置，构建带有状态不变量、转移守卫与事件触发的可执行状态机模型\upcite{zhang2019uncertum}。在 GeoSports、Automated Warehouse、视频会议系统与 SafeHome 四个案例上的实证表明，应用 UUP 构造型平均增加约 18.5\% 的建模时间，即可显式捕获已识别的不确定性\upcite{zhang2019uncertum}。不过，UncerTum 根植于 UML/SysML v1 的重量级 Profile 机制，工具链耦合度高，且明确限定为面向测试的局部模型（test-ready models）\upcite{zhang2017uncertumv4}。
+
+随着 OMG 发布 \textbf{SysML v2.0} 规范\upcite{omg2025sysmlv2}，系统建模语言迎来了范式级跃迁。SysML v2 基于一阶逻辑与内核建模语言 KerML 重新设计，具备精确的形式化语义、简洁可读的文本语法（Textual Syntax）以及标准化的模型访问 API\upcite{omg2025sysmlv2}。这一变革使模型能够直接纳入 Git 版本管理、持续集成流水线与大语言模型生成流程。在此背景下，Zhang、Li 与 Yue\upcite{zhang2026psumsysmlv2}于 2026 年提出 \textbf{PSUM-SysMLv2}，系统地将 PSUM 概念集成到 SysML v2 中，并通过 1 个构造案例与 6 个公开系统模型案例（含原始模型与扩展模型，如无人机资源就绪误报导致不同后续动作的传播示例）展示了如何在 SysML v2 中表达不确定性来源、信念评估、受影响元素与跨动作传播关系\upcite{zhang2026psumsysmlv2}。PSUM-SysMLv2 解决了“在 SysML v2 中怎么写不确定性”的表达先例问题，但开源案例主要为手工构建的模型样例，缺少配套的真实软件源码、需求文档与运行日志，\textbf{如何从原始工程资料中自动识别应该写入哪些不确定性关系并核验其证据}，仍是该方向亟待突破的空白。
+
+
+\subsection{基于工程资料与大语言模型的系统模型自动生成研究现状}
+为降低系统建模的人工门槛，近年来国内外学界开始将大语言模型（LLMs）、检索增强生成（RAG）、知识图谱与静态验证器引入 SysML v2 等系统模型的自动生成任务中。
+
+
+\subsubsection{自然语言到 SysML v2 的自动生成与评测基准}
+在评测基准构建方面，Jin 等人\upcite{jin2025sysmbench}于 2025 年发布 \textbf{SysMBench}，构建了包含 151 个从自然语言需求生成系统模型场景的评测基准，覆盖需求理解、架构元素抽取与模型一致性检查，为系统模型自动生成方法提供了初步的量化评估框架\upcite{jin2025sysmbench}。但 SysMBench 面向的是一般确定性系统架构，并未包含不确定性来源、观察者视角、跨步骤传播关系以及原文证据定位的标注体系。
+
+在生成方法方面，针对大语言模型直接生成 SysML v2 文本时频繁出现语法错误、元模型概念误用与跨引用断裂的问题，Cibrián 等人\upcite{cibrian2025agent}于 2025 年在 \textit{Computers in Industry} 提出一种面向工业场景的 Agent 驱动 SysML v2 自动生成方法。该方法融合领域文档检索、多角色智能体协作与语法解析器迭代反馈，将工具报错回传给模型进行多轮修复，显著提升了生成模型的语法有效率\upcite{cibrian2025agent}。LaVoie 等人\upcite{lavoie2026conformance}于 2026 年提出符合性驱动的迭代精炼方法（Conformance-Driven Iterative Refinement），将自然语言需求到 SysML v2 的翻译过程与严格的形式化检查器闭环耦合，通过迭代修正逐步逼近规范符合性要求\upcite{lavoie2026conformance}。
+
+
+\subsubsection{外部知识约束与幻觉缓解}
+仅依赖语法检查器只能保证“模型能被工具加载”，却无法阻止模型编造不存在的系统组件或因果关系。针对这一语义幻觉问题，Qualis\upcite{qualis2025kg}于 2025 年在 MODELS-C 提出结合大语言模型与三层知识图谱推理框架（Tri-Layered Knowledge Graph Reasoning）的 SysML v2 生成方法，通过外部结构化领域知识约束模型元素的实体关系与属性取值，有效抑制了生成过程中的事实性幻觉\upcite{qualis2025kg}。
+
+与此同时，另一类密切相关的前沿研究开始关注输入资料本身的不完备性与欠规约（Underspecification）问题。在软件开发与配置场景中，2026 年的多项最新研究——包括针对编程需求缺失与追问澄清的 \textbf{ClarifyCodeBench}（419 道删去必要信息的编程题）\upcite{fang2026clarifycodebench}、针对 DevOps 任务指令模糊导致越界执行的 \textbf{UnderSpecBench}（69 类任务、2,208 个提示）\upcite{underspecbench2026}，以及结合功能模型区分“有依据、未确定、违反约束”的\textbf{三值不确定性评分（Three-Valued Uncertainty Scoring）}\upcite{threevalued2026}——共同揭示了一个关键现象：当输入工程资料缺失关键前提时，现有大模型倾向于“过度自信地补全假设”而非显式保留未知（Unknown）。这一发现对不确定性模型自动生成具有直接警示意义：如果生成流程缺乏逐条证据核对与“资料不足即留空”的机制，生成的模型反而会掩盖系统中真正存在的认知不确定性。
+
+\cref{tab_modeling}总结了上述代表性系统建模与自动生成方法在输入资料、表达语言、不确定性支持及证据验证机制上的核心差异。
+
+\begin{table}[!htbp]
+\centering
+\zihao{-5}
+\caption{典型系统建模与模型自动生成方法对比}
+\label{tab_modeling}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{p{2.3cm}c p{1.8cm} p{1.8cm} X X X}
+\toprule
+\textbf{代表工作} & \textbf{年份} & \textbf{输入资料} & \textbf{表达语言/规范} & \textbf{不确定性建模支持} & \textbf{自动化程度与验证机制} & \textbf{主要局限} \\
+\midrule
+Partial Models / MAVO \cite{famelis2012partial,salay2012requirements} & 2012 & 需求目标图、设计模型 & i* / UML + MAVO & 支持设计/需求多备选细化 & 半自动推理与模型检查 & 聚焦静态设计决策，未处理运行期传播 \\
+U-Model \cite{zhang2016umodel} & 2016 & 领域知识与 CPS 案例 & UML 类图 + OCL & 完整概念模型（主体/命题/证据） & 手工概念建模 & 无从代码/日志自动抽取算法 \\
+U-RUCM \cite{zhang2018urucm} & 2018 & 受限自然语言用例 & BeliefUCMeta & 支持需求分支与不确定备选流 & 人工模板编写+语法检查 & 不处理源码与运行观测，未接入 SysML v2 \\
+UncerTum / UUP \cite{zhang2019uncertum,zhang2017uncertumv4} & 2017–2019 & 领域规格与测试需求 & UML Profile (UUP) & 支持状态不变量、守卫与来源 & 手工建模+模型执行检查 & 依赖重量级 UML Profile，手工成本高 \\
+SysMBench \cite{jin2025sysmbench} & 2025 & 自然语言需求文本 & 系统建模语言 & 无专门不确定性标注 & 自动化生成评测基准 & 缺少源码、运行证据及传播关系真值 \\
+Cibrián 等 \cite{cibrian2025agent} / LaVoie 等 \cite{lavoie2026conformance} & 2025–2026 & 工业文档 / 自然语言 & SysML v2 & 未专门针对不确定性语义 & Agent+解析器/检查器迭代 & 语法可加载不代表语义与证据真实 \\
+Qualis \cite{qualis2025kg} & 2025 & 自然语言 + 知识图谱 & SysML v2 & 侧重抑制生成幻觉 & 知识图谱约束推理 & 依赖预建知识图谱，未结合源码与实测 \\
+PSUM-SysMLv2 \cite{zhang2026psumsysmlv2} & 2026 & 已有系统模型案例 & SysML v2 + PSUM & 支持来源、评估与传播表达 & 手工扩展+上游工具解析 & 缺少从工程资料自动提取关系的流程 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{基于模型的不确定性感知测试、演化与动态验证研究现状}
+建立不确定性模型并非终点，模型需要通过测试与运行数据加以检验、校准与演化。国内外在基于模型的不确定性测试（Uncertainty-wise Model-Based Testing, MBT）、运行数据驱动模型演化以及随机行为假设检验方面积累了丰富成果。
+
+
+\subsubsection{不确定性感知的测试生成、最小化与优先级排序}
+在 CPS 测试领域，Zhang、Ali 与 Yue\upcite{zhang2019uncertest,ali2017uwt}围绕 UncerTum 模型形成了一条完整的“建模—生成—最小化—排序”研究主线。其 2017 年在 \textit{Advances in Computers} 发表的综述章节\upcite{ali2017uwt}系统串联了模型设计、演化、测试生成、集合最小化、执行排序与运行判定全流程，并明确指出不确定性测试必须同时兼顾两项目标：一是检验系统如何应对\textbf{已知不确定性}，二是主动发现模型之外的\textbf{未知不确定性}\upcite{ali2017uwt}。
+
+在此基础上，\textbf{UncerTest}（JSS 2019）\upcite{zhang2019uncertest}提出了两类基于不确定状态机的路径生成策略与四类多目标测试最小化目标，在转移执行前显式配置不确定性来源的触发方式，并在执行后分别记录来源是否出现、预期或替代结果是否发生。该方法在 GeoSports 与 Automated Warehouse 两个工业 CPS 的 5 个用例上对比了 8 种多目标进化算法，证明显式建模不确定性有助于以可控成本触发更多不确定性观测\upcite{zhang2019uncertest}；同时，相关研究还专门针对多目标测试最小化中的 NSGA-II 交叉与变异算子开展了实证评估\upcite{zhang2017sbst}。
+
+针对测试与需求审查预算受限的实际约束，学者们进一步研究了不确定性感知的排序问题：在需求审查阶段，Zhang 等人\upcite{zhang2017iceccs,zhang2021urp}综合需求重要性、依赖数、实现成本与基于 Monte Carlo 模拟的成本超支概率，提出基于搜索的不确定性感知需求优先级排序方法（ICECCS 2017 与 TOSEM 2021 的 URP 框架），利用 IBEA、NSGA-III 等多目标算法优先审查高风险需求；在测试执行阶段，\textbf{UncerPrio}（2023）\upcite{zhang2023uncerprio}结合执行成本、模型覆盖率与四类不确定性度量指标（AUM、PUS、ANU、PUU）构造多目标优化问题，在有限时间预算下加速对不确定行为的早期观测。不过，上述方法仍以“预先存在高质量手工测试模型”为前提，且主要衡量不确定性观测效率，不确定性观测与真实软件缺陷检出之间的严格相关性仍有待进一步实证\upcite{zhang2023uncerprio}。
+
+
+\subsubsection{运行数据驱动的模型演化与主动探索}
+针对初始手工模型与真实系统运行行为存在偏差的问题，Zhang 等人\upcite{zhang2017uncertolve}提出 \textbf{UncerTolve}（IST 2017），将系统真实运行数据回放至可执行测试模型中，检查状态与转移的一致性，并利用 Daikon 动态不变量推断工具生成 OCL 表达式，辅助建模者调整状态不变量、转移守卫和信念元素。在 GeoSports 工业案例中，该方法演化了 51\% 的信念元素、18\% 的状态与 21\% 的转移\upcite{zhang2017uncertolve}。然而，UncerTolve 本质上是交互式半自动方法，状态的保留、拆分与合并仍高度依赖人工决策，尚未实现从原始日志到模型结构的全自动无偏差恢复。
+
+为突破被动等待运行日志的局限，\textbf{UncerPlore}\upcite{zhang2023uncerplore}（早期见于 U-Test D3.3 技术报告，后续扩展发表于 QRS-C 2023）尝试引入遗传编程（Genetic Programming）演化测试探索策略树，结合可执行测试接口主动触发模型未覆盖的转移与环境扰动，进而发现并扩展未知不确定性状态\upcite{zhang2023uncerplore}。但受限于预定义变量集合与可调用测试 API，其探索边界仍受人工初始模型框架的约束。
+
+
+\subsubsection{随机行为模型的假设检验与国内动态验证研究}
+与上述面向 CPS 状态机和 OCL 守卫的路线不同，Camilli、Gargantini、Scandurra 等人\upcite{camilli2019hyppotest,camilli2020metric,camilli2021exploration}聚焦于服务型软件与马尔可夫决策过程（MDP）中的\textbf{参数不确定性}（即已知系统状态与动作结构，但状态转移概率、服务失败率或延迟参数未知）。在 \textbf{HYPpOTesT}（iFM 2019）\upcite{camilli2019hyppotest}中，作者构建了包含 6 个服务的电商 Web 应用样例 U-Store，通过向配送与支付模拟组件注入失败率与随机延迟，利用基于模型的假设检验在有限测试预算下动态收敛对服务质量参数的估计；在 \textbf{METRIC}（STVR 2020）\upcite{camilli2020metric}与 ICST 2021 的不确定性感知探索研究\upcite{camilli2021exploration}中，作者在远程医疗服务（TAS）、SafeHome 及最高 10,000 条转移的合成 MDP 模型上，系统比较了随机、历史与不确定性感知探索策略在降低概率估计误差和提高故障发现率方面的权衡。此外，Walkinshaw 与 Fraser\upcite{walkinshaw2017blackbox}在 ICST 2017 提出基于推断模型认知不确定性的黑盒测试数据生成方法，在 Commons Math 与 JodaTime 的真实 Java 单元上表明，即便程序本身是确定性的，优先测试“行为模型最不确定的输入区域”也能更高效地发现变异缺陷\upcite{walkinshaw2017blackbox}。
+
+国内学者在不确定环境下的形式化动态验证与自适应软件保障方面也取得了一系列代表性成果。安冬冬、刘静、陈小红与孙海英\upcite{an2021hcps}在《软件学报》2021 年针对不确定环境下的混成信息物理系统（hCPS），提出了融合环境不确定性刻画的形式化建模与运行时动态验证方法；李念语、陈正胤、刘坤与焦文品\upcite{li2021adaptive}受心理学归因理论启发，提出基于内归因与外归因分层适应逻辑的自适应系统实现框架，解耦了部署环境不确定性与核心适应决策，并在电商网络应用与机器人系统上验证了适应逻辑的可复用性；王璐、李青山等人\upcite{wang2021event}针对开放环境下事件识别质量波动问题，提出基于事件关系的自适应分析方法以保障识别可靠性；赵恒军、李权忠、曾霞与刘志明\upcite{zhao2022saferl}在《软件学报》2022 年结合安全强化学习与增广拉格朗日约束，探讨了高维非线性不确定性下 CPS 智能控制的最优性与形式化安全验证的折中路径。上述国内工作为理解不确定性如何影响系统控制与动态演化提供了扎实的理论支撑，但大多聚焦于控制层或自适应架构层，较少直接面向通用企业级业务软件的 SysML v2 不确定性模型自动构建。
+
+
+\subsection{分布式微服务、性能传播与多步决策链路中的不确定性传播分析研究现状}
+当系统规模从单机模块扩展到分布式微服务集群或多步骤智能体工作流时，局部的异常、延迟、读写竞态或推理偏差会沿着调用链不断放大或转化。该分支的研究重点在于刻画和追踪跨组件、跨步骤的传播机制。
+
+
+\subsubsection{概率模型检测与性能不确定性传播}
+在定量传播分析方面，Calinescu 等人\upcite{calinescu2016fact}在 TACAS 2016 提出 \textbf{FACT}（Formal verification with confidence intervals），针对离散时间马尔可夫链中转移概率存在采样误差的场景，通过代数表达式与凸优化直接计算系统可靠性/性能属性的置信区间，在 Web 服务、TAS 与通信协议模型上验证了输入参数不确定性向系统级指标的传播界\upcite{calinescu2016fact}。针对大规模软件性能评估的计算开销问题，Jamshidi 等人（Trubiani 等）\upcite{trubiani2018pce}在 JSS 2018 提出基于多项式混沌展开（Polynomial Chaos Expansion, PCE）的不确定性传播方法，在电商分层排队网络、JPetStore 及流处理程序 WordCount 上大幅降低了从输入负载与参数分布推导端到端性能分布的仿真代价，但在极小样本场景下近似精度仍有限\upcite{trubiani2018pce}。这两类方法擅长连续数值与概率参数的定量传播，却难以直接描述企业业务软件中离散的“数据可见性分歧”“跨对象引用守卫”等语义级传播关系。
+
+
+\subsubsection{微服务架构的依赖发现、故障注入与根因定位}
+分布式微服务系统是现代企业软件不确定性的高发载体。Gan 等人\upcite{gan2019deathstarbench}在 ASPLOS 2019 发布端到端开源微服务基准套件 \textbf{DeathStarBench}，涵盖社交网络、媒体、电商与银行等应用，实证揭示了服务间远程调用与异步队列对尾延迟与级联抖动的显著放大效应\upcite{gan2019deathstarbench}。在故障传播测试方面，Meiklejohn 等人\upcite{meiklejohn2021filibuster}在 ACM SoCC 2021 提出 \textbf{Filibuster} 服务级故障注入框架，通过静态分析与受控故障注入系统性检验微服务在下游依赖返回错误或超时下的容错分支，在 4 个按工业公开案例（如 Audible、Expedia）重建的应用中检出了全部已知弹性缺陷\upcite{meiklejohn2021filibuster}。针对工业级 RPC/REST API 的自动化测试，Zhang 等人\upcite{zhang2023evomaster}在 TOSEM 2023 扩展 \textbf{EvoMaster} 实现白盒模糊测试，在 4 个重点工业 API 中确认并修复了 41 个真实缺陷\upcite{zhang2023evomaster}。
+
+在运行期异常检测与故障传播追踪方面，Lee 等人\upcite{lee2023eadro}在 ICSE 2023 提出 \textbf{Eadro}，通过融合微服务运行时日志（Logs）、指标（Metrics）与调用链（Traces）三类多模态遥测数据，联合完成端到端异常检测与根因定位，并在 Train Ticket（162 次注入故障）与 Social Network（72 次注入故障）上验证了有效性\upcite{lee2023eadro}。在国内研究方面，张齐勋、吴一凡、杨勇、贾统、李影与吴中海\upcite{zhang2024microservice}于 2024 年在《软件学报》发表《微服务系统服务依赖发现技术综述》，系统梳理了基于监控指标、日志与分布式追踪构建服务依赖图的技术脉络，指出微服务频繁变更与隐式逻辑依赖（如共享数据库、消息队列、异步缓存）导致传统静态调用图难以完整刻画真实故障传播路径\upcite{zhang2024microservice}。需要指出的是，微服务 AIOps 与根因定位研究主要关注“已发生故障后的事后溯源”，而较少在模型层面显式刻画“未触发崩溃但业务状态出现歧义或分支偏移”的不确定性传播（例如 200 OK 响应下的空聚合、异步索引未就绪导致的漏检或迟到写入）。
+
+
+\subsubsection{多步骤推理与多智能体链路中的不确定性量化与传播}
+2023—2026 年间，随着大语言模型智能体（LLM Agents）在代码修复、检索问答与终端操作等长程任务中的应用，学术界围绕“单步置信度”向“多步传播量化”展开了密集探索。Kuhn 等人\upcite{kuhn2023semantic}在 ICLR 2023 提出\textbf{语义不确定性（Semantic Uncertainty / 语义熵）}，通过按语义等价类聚类多次采样输出，克服了传统词元概率对措辞变化敏感的缺陷，为单步语义不确定性度量奠定了基础\upcite{kuhn2023semantic}。
+
+在单智能体多步骤执行场景下，\textbf{SAUP}（ACL 2025）\upcite{zhao2025saup}结合每一步的执行情境权重聚合多步不确定性，显著提升了检索问答与知识推理中的错误识别能力；\textbf{UProp}（2025）\upcite{uprop2025}在 AgentBench-OS 与多跳问答基准上显式区分了当前步骤新产生的不确定性与从前序步骤继承的不确定性。在多智能体协作失败归因方面，\textbf{MAST}（NeurIPS 2025）\upcite{cemri2025mast}对 7 个多智能体框架的 1,600 余条轨迹进行标注，归纳出涵盖系统设计、协作偏差与任务核验的 14 类失效模式；\textbf{Who\&When}（ICML 2025）\upcite{zhang2025whowhen}标注了 127 个多智能体失败案例中“哪个智能体在哪个步骤引发任务失败”，并揭示现有最佳方法在责任智能体定位上仅达 53.5\%、步骤定位仅达 14.2\%，凸显了跨步骤因果归因的极高难度\upcite{zhang2025whowhen}。进入 2026 年，\textbf{PropUQ-MAS}\upcite{liu2026propuqmas}与 \textbf{RUPA}\upcite{rupa2026}进一步在编程测试（MBPP-Plus）与终端工具交互（Terminal-Bench-2）基准上，建模了上游风险在多智能体或“推理—工具—反馈”环路中的显式传播。尽管这些工作主要以 LLM 智能体本身为被测对象，其“区分局部新发与上游继承”“核查上游错误是否真正损害最终业务目标”的分析视角，对复杂软件业务链路中的不确定性传播建模具有重要启发意义。
+
+\cref{tab_testing}汇总了不确定性测试、模型演化、微服务诊断与多步传播分析四类代表性方法的对比情况。
+
+\begin{table}[!htbp]
+\centering
+\zihao{-5}
+\caption{典型不确定性测试、演化与传播分析方法对比}
+\label{tab_testing}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{p{2.5cm}c p{2.0cm} X X X}
+\toprule
+\textbf{代表工作} & \textbf{年份} & \textbf{研究对象} & \textbf{核心机制} & \textbf{传播与证据刻画能力} & \textbf{主要局限} \\
+\midrule
+FACT \cite{calinescu2016fact} / PCE \cite{trubiani2018pce} & 2016–2018 & 概率模型 / 性能模型 & 置信区间传播 / 多项式混沌展开 & 定量计算参数到系统指标的分布传播 & 难以刻画离散业务状态与条件守卫分歧 \\
+UncerTolve \cite{zhang2017uncertolve} / UncerPlore \cite{zhang2023uncerplore} & 2017–2023 & CPS 可执行状态机 & Daikon 推断 OCL / GP 主动探索 & 用运行数据修正守卫与扩展未知状态 & 高度依赖手工初始模型与人工交互抉择 \\
+UncerTest \cite{zhang2019uncertest} / UncerPrio \cite{zhang2023uncerprio} & 2019–2023 & 工业 CPS 用例 & 多目标进化测试生成、最小化与排序 & 显式注入来源并区分已知/未知观测 & 前提是已有手工模型，与真实缺陷关联待证 \\
+HYPpOTesT \cite{camilli2019hyppotest} / METRIC \cite{camilli2020metric} / ICST21 \cite{camilli2021exploration} & 2019–2021 & 服务型 Web / MDP 模型 & 贝叶斯/统计假设检验与主动探索 & 动态校准转移概率与服务质量参数 & 聚焦概率参数估计，未验证跨组件语义传播 \\
+Filibuster \cite{meiklejohn2021filibuster} / Eadro \cite{lee2023eadro} / EvoMaster \cite{zhang2023evomaster} & 2021–2023 & 分布式微服务 / RPC API & 故障注入 / 多模态诊断 / 白盒模糊测试 & 覆盖服务依赖故障与异常根因定位 & 侧重崩溃与报错，缺少正常响应下的状态歧义建模 \\
+SAUP \cite{zhao2025saup} / UProp \cite{uprop2025} / PropUQ-MAS \cite{liu2026propuqmas} & 2025–2026 & 单/多 LLM 智能体轨迹 & 情境加权聚合 / 继承风险分解 & 区分当前步与上游继承的不确定性 & 被测对象为智能体任务集，非企业工程系统建模 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{研究现状总结与分析}
+
+\subsection{论文研究领域存在的问题}
+综合国内外四个研究分支的进展可以看出，学术界已在不确定性概念本体（U-Model、PSUM 1.0）、系统级表达语言（SysML v2、PSUM-SysMLv2）、基于模型的测试与演化（UncerTum、UncerTest、UncerTolve）以及微服务与多步链路的传播分析方面取得了显著突破。然而，面向“从真实工程资料与运行观测自动生成可信、可验证的不确定性模型”这一核心目标，现有研究在关键问题上仍存在以下五个尚未解决的瓶颈：
+
+\begin{enumerate}
+\item \textbf{规范化建模语言与真实工程资料之间存在“自动构建鸿沟”}。以 U-Model\upcite{zhang2016umodel}、UncerTum\upcite{zhang2019uncertum} 和 PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 为代表的建模体系已经具备较为完备的表达能力，但模型构建仍依赖专家手工抽象。真实软件系统由海量源代码、配置文件、API 契约、需求文档和运行日志组成，如何自动识别其中的不确定性来源、受影响状态变量及触发条件，目前缺乏端到端的系统化方法。
+\item \textbf{大语言模型生成系统模型存在“语法可加载但语义无证据”的脱节}。近期基于 Agent、检索增强与语法检查器的 SysML v2 自动生成方法\upcite{cibrian2025agent,lavoie2026conformance,qualis2025kg}显著提高了模型的语法通过率，但“通过解析器检查”并不等价于“模型断言符合系统事实”。在需求欠规约或源码局部可见的情况下\upcite{fang2026clarifycodebench,underspecbench2026}，生成模型容易编造不存在的传播关系，或凭空填充原始资料中并未给出的概率与误差分布，缺乏逐条关系绑定原文/源码/运行记录证据并显式保留“未知（Unknown）”的机制。
+\item \textbf{观察者视角下的条件不确定性与确定性业务分支容易混淆}。现有多数静态分析或状态机提取方法仅依据函数调用边或代码中的 \texttt{if/else} 分支推断依赖关系，忽略了“决策时刻观察者究竟能看到哪些信息”这一关键约束。一方面，容易把明确的确定性领域规则（如订单状态守卫）误报为不确定性；另一方面，当同一可见前态在不同隐藏状态或异步时序下产生截然不同的业务输出时，粗粒度的 HTTP 状态码或服务调用图又无法精准刻画具体受影响的业务字段与下游动作。
+\item \textbf{缺少基于反例与受控干预的自动化模型精炼闭环}。虽然 UncerTolve\upcite{zhang2017uncertolve} 和 Partial Models\upcite{famelis2012partial,salay2012requirements} 指出了利用新证据修订模型的重要性，但前者仍需大量人工裁决，后者多停留在设计期静态细化。当初始归纳出的不确定性解释或传播条件在真实新输入下遭遇反例时，如何自动定位导致分歧的源码守卫条件、提出需要补读的隐藏字段并验证该补读是否真正消解不确定性，尚未形成自动化闭环。
+\item \textbf{缺乏面向真实软件系统不确定性传播的配对评测基准}。SysMBench\upcite{jin2025sysmbench} 缺少不确定性及源码证据标注；PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 的公开案例缺少配套代码与运行日志；微服务基准（DeathStarBench\upcite{gan2019deathstarbench}、Eadro\upcite{lee2023eadro}）聚焦性能与显式故障注入；多智能体基准（MAST\upcite{cemri2025mast}、PropUQ-MAS\upcite{liu2026propuqmas}）针对的是智能体推理任务而非业务软件。领域内尚缺少将真实开源软件版本、源码切片、业务观测记录、人工核验反例与标准 SysML v2 参考模型配对管理的公开评测集。
+\end{enumerate}
+
+\subsection{行业、企业难点问题调研}
+为深入把握学术问题与产业实践之间的真实痛点，结合当前云原生微服务、企业级知识检索（RAG）、智能多媒体管理及研发工具链等典型行业场景，并依托前期对 10 个真实开源工业级软件系统（涵盖多媒体管理 Immich、企业知识库 Onyx 与 WeKnora、电商微服务 eShop 与 OpenTelemetry Demo、宠物医院微服务 Spring Petclinic、银行与订单系统 AKS Store / Banking、智能 SQL 分析 WrenAI、事件驱动游戏服务 Quarkus Super Heroes）以及版本控制工具 Git 的源码调研与受控实测，归纳出行业与企业在不确定性管理方面面临的四大核心难点：
+
+\begin{enumerate}
+\item \textbf{异步流水线与最终一致性引发的“可见性窗口”难题}。在现代企业级多媒体与知识库系统中，文件上传、向量嵌入计算、索引提交与检索查询通常分布在异步任务队列与独立存储引擎中。例如，在 Immich 等智能相册系统中，上传接口返回成功（甚至界面提示完成）仅能证明原始文件已落盘，而语义搜索所需的向量索引仍在后台异步生成；若用户或下游自动化流程在索引就绪前发起首次搜索，将因未命中目标而跳过后续入册动作，直至重试后才恢复一致。类似地，在 WeKnora 等文档知识库中，文档处于 \texttt{processing} 或 \texttt{finalizing} 阶段时部分文本块已可被检索到，但完整问答上下文尚未稳定。企业在生产环境中难以仅靠接口返回码判断下游业务流究竟会走向哪一分支，导致间歇性漏处理或重复操作难以复现与排查。
+\item \textbf{隐式跨对象关联与权限隔离导致的“局部观测盲区”}。企业多租户或跨模块系统普遍存在复杂的隐式引用约束。例如，在 Onyx 企业知识库中，某文件在当前项目视角下已解除绑定，但可能仍被其他项目或 AI 助手引用，且无引用时查询接口已返回 404 而数据库底层会话仍可读到处于 \texttt{DELETING} 状态的行记录。运维与测试人员在单一上下文视角下看到的“前置条件完全相同”，但执行删除操作却得到截然不同的结果。传统基于单一接口契约或局部日志的监控手段无法识别此类跨模块隐藏依赖，成为企业数据一致性缺陷与误删事故的高发根源。
+\item \textbf{粗粒度状态码掩盖内部多路径分歧与静默异常}。工业软件为了接口兼容性，往往将多种截然不同的内部失败或跳过原因折叠为相同的外部状态码或错误码。调研与实测发现：在 Immich 编码任务中，功能禁用、隐藏资产与运行时切换模型三条完全不同的源码路径均返回相同的 \texttt{skipped} 标识；在 Petclinic 网关聚合场景中，接口返回 \texttt{200 OK} 仍可能因下游服务不可达或数据缺失返回空集合，而在超时返回 \texttt{503} 时后端却可能已完成写入；在 OpenTelemetry 电商网关中，下单返回后商品补读抛错可能导致前端未写入响应；在本地研发工具 Git 中，暂存恢复（\texttt{stash apply}）在返回相同非零错误码的情况下，存在“完全无法写树”与“已发生部分文件恢复且仍能写树”两种截然不同的后续业务路径，仅凭标准输出判断极易误判。这种“同码异径”现象极大增加了企业自动化运维与回归测试的误报和漏报成本。
+\item \textbf{系统持续演进下的模型维护成本与“伪不确定性”干扰}。在敏捷开发与持续交付（CI/CD）模式下，企业代码库与微服务依赖每周甚至每日变更。传统 MBSE 依赖资深架构师手工维护 SysML 模型，高昂的人力成本使其在互联网与通用软件企业中几乎难以落地；即便尝试引入自动化分析工具，若无法准确区分真正的运行期不确定性（如 Quarkus 战斗逻辑中的随机胜负、异步索引竞态）与确定性领域规则（如 eShop 中订单从 \texttt{Paid} 与 \texttt{Shipped} 状态调用发货所遵循的明确守卫逻辑）或无关数据回显（如 Petclinic 档案查询中仅复现历史种入数量的就诊次数），就会产生海量告警噪声，导致研发团队对自动化建模与测试工具失去信任。
+\end{enumerate}
+
+\subsection{论文研究领域的发展趋势}
+结合 2024—2026 年国际顶会顶刊及国内《软件学报》等权威期刊的最新动向，本领域正呈现出以下四个清晰的发展趋势：
+
+\begin{enumerate}
+\item \textbf{从重量级图形扩展向 SysML v2 文本化、形式化与标准化不确定性语义融合演进}。随着 OMG 正式发布 SysML v2.0\upcite{omg2025sysmlv2} 与 PSUM 1.0\upcite{omg2025psum}，以及 PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 和上游解析工具（如 WSE-ModelCopilot、SysML v2 Pilot Implementation）的持续成熟，系统模型正全面走向“模型即代码（Model-as-Code）”。文本语法与标准 API 使得不确定性模型能够与程序静态分析、持续集成和测试框架无缝对接，成为未来数字工程与可信软件工程的重要基础设施。
+\item \textbf{大语言模型与程序分析、知识约束深度协同的“证据驱动建模”}。单纯依靠大模型端到端生成系统模型的局限已成共识。前沿研究正迅速向“检索增强 + 知识图谱/源码约束 + 形式化检查器闭环 + 证据溯源”的混合范式演进\upcite{cibrian2025agent,lavoie2026conformance,qualis2025kg}。未来的自动建模方法不再追求“无论资料是否充分都强行补全完整模型”，而是强调每一条不确定性断言与传播边都必须绑定具体的源码行、需求条款或运行见证，并在证据不足时诚实保留未知边界\upcite{fang2026clarifycodebench,threevalued2026}。
+\item \textbf{从静态单点不确定性刻画向“观察者视角 + 跨步骤传播 + 反例精炼”动态闭环演进}。不确定性研究正从孤立节点的概率估计，深入到业务链路中“前态可见信息—上游输出—条件守卫—下游动作与状态改变”的精细化传播追踪\upcite{zhang2026psumsysmlv2,uprop2025,liu2026propuqmas}。通过对比相同可见前态下的不同输出见证，自动提出候选区分条件、定位源码分支，并利用最小受控干预实验生成反例以推翻虚假依赖、确认真实动作效应，正成为提升模型可信度的核心技术路线。
+\item \textbf{面向真实开源软件与多模态运行证据的可复现评测体系建设}。学界日益重视脱离合成玩具模型，转向在真实开源微服务、数据库应用与分布式系统上开展可复现评估\upcite{gan2019deathstarbench,lee2023eadro,zhang2023evomaster}。将固定版本源码、受控输入序列、前后状态读回（HTTP、SQL 与系统日志）以及经上游工具验证的参考模型共同归档，分别评估模型的语法可加载性、不确定性识别准确率、传播关系正确率与证据支持率，将成为衡量该领域方法优劣的新标准。
+\end{enumerate}
+
+\subsection{研究现状分析结论}
+综上所述，国内外在不确定性概念与 SysML v2/PSUM 语言表达、LLM 辅助系统模型生成、不确定性感知测试与模型演化以及分布式传播分析四个方向均已奠定良好基础，但尚缺乏一条能够打通\textbf{“真实工程资料与运行观测 → 观察者视角下的不确定性与传播识别 → 反例驱动的条件精炼与证据绑定 → 标准工具可验证的 SysML v2/PSUM 模型”}的自动化闭环方法。
+
+基于上述现状分析与行业难点调研，本论文后续研究拟重点解决以下四个核心问题：
+
+\begin{enumerate}
+\item \textbf{观察者视角下的不确定性命题识别与边界区分问题}：面向真实软件系统的源码、需求与运行观测记录，界定特定观察者在决策时刻的可见信息边界，自动识别“相同可见前态下产生分歧输出”的真实不确定性命题，并将其与确定性领域规则及无关数据回显准确区分，避免无依据补全概率或误报确定性分支。
+\item \textbf{基于运行见证与源码分支定位的不确定性传播与条件精炼问题}：追踪上游不确定结果是否及如何经由条件守卫改变下游实际执行的动作、作用对象或最终业务状态；结合源码条件定位与受控干预实验，自动筛选区分候选条件、利用反例淘汰伪相关假设，并判定补读隐藏状态字段能否消解不确定性。
+\item \textbf{带可追溯证据链的 SysML v2 / PSUM 不确定性模型自动生成问题}：设计从识别出的不确定性来源、观察者评估、补读消解条件与动作传播依赖到 SysML v2 / PSUM 文本模型的结构化映射与生成机制，确保模型中每条不确定性标注与传播关系均附带可回查的源码或运行记录见证，且能够通过固定版本上游工具（如 SysML v2 / WSE-ModelCopilot 解析器与一致性约束）的自动化加载与校验。
+\item \textbf{多类型真实软件系统上的多维度评测与验证问题}：依托涵盖异步检索、跨对象引用、领域状态机、分布式网关与本地工具链等多类真实开源软件样本，建立包含正反对照与独立留出执行的评测协议，从模型语法可加载率、不确定性识别准确率、下游动作影响判定准确率、证据支持率及消解成本等维度对所提方法进行系统实证评估。
+\end{enumerate}
