@@ -1,5 +1,7 @@
 # 十个系统的业务行为建模
 
+[两个典型项目的项目级行为模型、业务覆盖与本轮浏览器验证](project-coverage.md)
+
 [完整正文（连续阅读版）](report-print.html) · [分页阅读](report.html) · [十份源码及实验补丁](../../data/repositories/modeled-systems/README.md)
 
 在 GitHub 上点击下表的源码目录可直接浏览代码。克隆仓库后，用浏览器打开 HTML 即可阅读正文和图件。

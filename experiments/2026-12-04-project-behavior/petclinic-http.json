@@ -1,0 +1,149 @@
+{
+  "scope": "四个原版服务、独立内存数据库、静态服务发现、真实 HTTP 网关",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/customer/owners",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/owners",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/customer/owners/11",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/owners/11",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/owners",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/petTypes",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/owners/11/pets",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/owners/12/pets",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/owners/11/pets",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/customer/owners/11/pets/14",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/owners/11/pets/14",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/visit/owners/11/pets/14/visits",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/api/visit/owners/12/pets/15/visits",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/visit/owners/11/pets/14/visits",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/visit/owners/11/pets/14/visits",
+      "status": 201
+    },
+    {
+      "method": "PUT",
+      "path": "/api/customer/owners/999999",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/customer/owners/11/pets/999999",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/fallback",
+      "status": 503
+    },
+    {
+      "method": "POST",
+      "path": "/fallback",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/visit/pets/visits?petId=14,15,16",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/gateway/owners/12",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/gateway/owners/11",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/vet/vets",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/customer/owners/999999/pets",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/gateway/owners/11",
+      "status": 200
+    }
+  ],
+  "owner_pet_visits": {
+    "12": {
+      "15": [
+        "Other check"
+      ]
+    },
+    "11": {
+      "14": [
+        "First check",
+        "Second check"
+      ],
+      "16": []
+    }
+  },
+  "vets_read": 6,
+  "visits_service_stopped": {
+    "owner": 11,
+    "empty_visit_lists": 2
+  }
+}

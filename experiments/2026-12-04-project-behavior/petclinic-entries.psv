@@ -1,0 +1,31 @@
+HTTP|ApiGatewayController|GET /api/gateway/owners/{ownerId}|Profile.JoinVisits
+HTTP|FallbackController|GET /fallback|Profile.GatewayFallback
+HTTP|FallbackController|POST /fallback|Profile.GatewayFallback
+HTTP|OwnerResource|POST /owners|Owner.Register
+HTTP|OwnerResource|GET /owners/{ownerId}|Owner.SelectExisting
+HTTP|OwnerResource|GET /owners|Owner.List
+HTTP|OwnerResource|PUT /owners/{ownerId}|Owner.Update
+HTTP|PetResource|GET /petTypes|Pet.ReadTypes
+HTTP|PetResource|POST /owners/{ownerId}/pets|Pet.AddToOwner
+HTTP|PetResource|PUT /owners/*/pets/{petId}|Pet.EditPet
+HTTP|PetResource|GET /owners/*/pets/{petId}|Pet.SelectPet
+HTTP|PetclinicChatClient|POST /chatclient|Chat.Submit
+HTTP|VetResource|GET /vets|Vets.ListVets
+HTTP|VisitResource|POST /owners/*/pets/{petId}/visits|Visit.RegisterVisit
+HTTP|VisitResource|GET /owners/*/pets/{petId}/visits|Visit.ReadOnePet
+HTTP|VisitResource|GET /pets/visits|Visit.ReadBatch
+Tool|GenAI|listOwners|Tools.ListOwners
+Tool|GenAI|addOwnerToPetclinic|Tools.CreateOwner
+Tool|GenAI|listVets|Tools.SearchVets
+Tool|GenAI|addPetToOwner|Tools.AddPet
+UI|Clinic|/|Navigation.HomePage
+UI|Clinic|/welcome|Navigation.HomePage
+UI|Clinic|/vets|Navigation.OpenDirectory
+UI|Clinic|/owners|Navigation.OpenOwners
+UI|Clinic|/owners/new|Navigation.OwnerForm
+UI|Clinic|/owners/details/:ownerId|Navigation.OpenProfile
+UI|Clinic|/owners/:ownerId/edit|Navigation.OwnerForm
+UI|Clinic|/owners/:ownerId/new-pet|Navigation.PetForm
+UI|Clinic|/owners/:ownerId/pets/:petId|Navigation.PetForm
+UI|Clinic|/owners/:ownerId/pets/:petId/visits|Navigation.VisitForm
+UI|Clinic|/:pathMatch(.*)*|Navigation.HomePage

@@ -1,0 +1,38 @@
+HTTP|Product|GET /health|技术/存活探针
+HTTP|Product|HEAD /health|技术/存活探针
+HTTP|Product|GET /ai/health|Assistant.DiscoverCapabilities
+HTTP|Product|HEAD /ai/health|Assistant.DiscoverCapabilities
+HTTP|Product|GET /ai/tuning/dataset|Assistant.Dataset
+HTTP|Product|POST /ai/generate/description|Assistant.Proxy
+HTTP|Product|POST /ai/generate/image|Assistant.Proxy
+HTTP|Product|GET /metrics|技术/监控指标
+HTTP|Product|POST /import|Catalog.BatchImport
+HTTP|Product|GET /{product_id}|Catalog.Read
+HTTP|Product|GET /|Catalog.List
+HTTP|Product|POST /|Catalog.Create
+HTTP|Product|PUT /|Catalog.Edit
+HTTP|Product|DELETE /{product_id}|Catalog.Delete
+HTTP|Makeline|GET /order/fetch|Order.FetchPending
+HTTP|Makeline|GET /order/:id|Order.ReadById
+HTTP|Makeline|PUT /order|Order.UpdateStatus
+HTTP|Makeline|GET /liveness|技术/存活探针
+HTTP|Makeline|GET /health|技术/就绪探针
+HTTP|Orders|GET /example/|技术/Fastify 示例
+HTTP|Orders|POST /|Order.Publish
+HTTP|Orders|GET /health|技术/存活探针
+HTTP|Orders|GET /hugs|技术/Fastify 示例
+HTTP|AI|GET /health|Assistant.DiscoverCapabilities
+HTTP|AI|POST /generate/description|Assistant.Describe
+HTTP|AI|POST /generate/image|Assistant.Image
+UI|store-front|/|Storefront.Browse
+UI|store-front|/product/:id|Storefront.ChooseProduct
+UI|store-front|/cart|Storefront.OpenCart
+UI|store-admin|/|Admin.LoadPending
+UI|store-admin|/orders|Admin.LoadPending
+UI|store-admin|/order/:id|Admin.OpenOrder
+UI|store-admin|/products|AdminProduct.ListProducts
+UI|store-admin|/product/:id|AdminProduct.OpenProduct
+UI|store-admin|/product/:id/edit|AdminProduct.Edit
+UI|store-admin|/product/add|AdminProduct.Add
+Actor|virtual-customer|run|Simulation.VirtualCustomer
+Actor|virtual-worker|run|Simulation.VirtualWorker
