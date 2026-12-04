@@ -1,0 +1,223 @@
+version: '3'
+
+env:
+  LOCAL_INFRA_DIR: infra/local
+
+includes:
+  demo:
+    taskfile: ./Taskfile.demo.yml
+    dir: '{{.ROOT_DIR}}'
+    internal: false
+    vars:
+      DEMO_TARGET: local
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  up:
+    desc: Creates complete Azure environment for {{.TITLE}} (includes AI Foundry)
+    cmds:
+      - task: _init
+      - task: apply
+
+  apply:
+    desc: Apply Terraform infrastructure
+    cmds:
+      - terraform -chdir=./{{.LOCAL_INFRA_DIR}} apply -auto-approve -compact-warnings
+        -var "region={{.REGION}}"
+        -var "tags={{.TITLE}}"
+    vars:
+      REGION: '{{default .DEFAULT_REGION .CLI_ARGS}}'
+
+  down:
+    desc: Destroys all Azure resources and cleans up Terraform
+    dir: '{{.LOCAL_INFRA_DIR}}'
+    cmds:
+      - az group list --tag Application="{{.TITLE}}" --query "[].name" -o tsv | xargs -ot -n 1 az group delete -y --no-wait -n || true
+      - rm -rf terraform.tfstate.d .terraform.lock.hcl .terraform terraform.tfstate terraform.tfstate.backup .terraform.tfstate.lock.info terraform.tfstate.* || true
+
+  output-env:
+    desc: Print environment variables to stdout (for debugging — values are visible)
+    silent: false
+    dir: '{{.LOCAL_INFRA_DIR}}'
+    cmds:
+      - |
+        echo "# Azure AI Foundry Environment (RBAC auth)"
+        echo "AZURE_OPENAI_ENDPOINT={{.AZURE_OPENAI_ENDPOINT}}"
+        echo "AZURE_TENANT_ID={{.AZURE_TENANT_ID}}"
+        echo "AZURE_CLIENT_ID={{.AZURE_CLIENT_ID}}"
+        echo "AZURE_CLIENT_SECRET={{.AZURE_CLIENT_SECRET}}"
+        echo "AZURE_OPENAI_MODEL={{.AZURE_OPENAI_MODEL}}"
+        echo "AZURE_OPENAI_EMBEDDING_MODEL={{.AZURE_OPENAI_EMBEDDING_MODEL}}"
+        echo "CHAT_MEMORY_ENABLED=false"
+        echo "CHAT_MEMORY_REQUIRED=false"
+        echo "CHAT_MEMORY_DATABASE=BankingDemo"
+        echo "CHAT_MEMORY_CONTAINER=AgentMemories"
+        echo "CHAT_MEMORY_TURNS_CONTAINER=AgentMemoryTurns"
+        echo "CHAT_MEMORY_SUMMARIES_CONTAINER=AgentMemorySummaries"
+        echo "CHAT_MEMORY_COUNTER_CONTAINER=AgentMemoryCounters"
+        echo "CHAT_MEMORY_LEASE_CONTAINER=AgentMemoryLeases"
+        echo "CHAT_MEMORY_EMBEDDING_DEPLOYMENT={{.AZURE_OPENAI_EMBEDDING_MODEL}}"
+        echo "APPLICATIONINSIGHTS_CONNECTION_STRING={{.APPLICATIONINSIGHTS_CONNECTION_STRING}}"
+        echo "AUTHORITY_MEDIATOR_SECRET={{.AUTHORITY_MEDIATOR_SECRET}}"
+    vars:
+      AZURE_OPENAI_MODEL: gpt-5.4-mini
+      AZURE_OPENAI_EMBEDDING_MODEL: text-embedding-ada-002
+      AZURE_OPENAI_ENDPOINT:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw openai_endpoint
+      AZURE_TENANT_ID:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw chatbot_spn_tenant_id
+      AZURE_CLIENT_ID:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw chatbot_spn_client_id
+      AZURE_CLIENT_SECRET:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw chatbot_spn_client_secret
+      APPLICATIONINSIGHTS_CONNECTION_STRING:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw application_insights_connection_string
+      AUTHORITY_MEDIATOR_SECRET:
+        sh: openssl rand -hex 24
+
+  run:
+    desc: Run Docker Compose locally
+    deps: [_init-env]
+    cmds:
+      - docker compose --env-file .env up -d --build
+  stop:
+    desc: Stop Docker Compose
+    cmds:
+      - docker compose down
+
+  logs:
+    desc: Follow Docker Compose logs
+    cmds:
+      - docker compose logs -f
+
+  memory:enable:
+    desc: Enable chatbot Agent Memory Toolkit MVP locally and recreate chatbot-service
+    deps: [_init-env]
+    cmds:
+      - task: _env:set
+        vars:
+          KEY: CHAT_MEMORY_ENABLED
+          VALUE: "true"
+      - docker compose --env-file .env up -d --no-deps chatbot-service
+      - task: memory:status
+
+  memory:disable:
+    desc: Disable chatbot Agent Memory Toolkit MVP locally and recreate chatbot-service
+    deps: [_init-env]
+    cmds:
+      - task: _env:set
+        vars:
+          KEY: CHAT_MEMORY_ENABLED
+          VALUE: "false"
+      - docker compose --env-file .env up -d --no-deps chatbot-service
+      - task: memory:status
+
+  memory:status:
+    desc: Show local chatbot memory settings and recent chatbot logs
+    deps: [_init-env]
+    cmds:
+      - grep '^CHAT_MEMORY_' .env
+      - docker compose --env-file .env logs --tail=80 chatbot-service | grep -Ei "memory|agent memory|cosmos|embedding" || true
+
+  memory:test:
+    desc: Run lightweight chatbot memory eval tests without live Azure dependencies
+    cmds:
+      - cd src/chatbot-service && python -m pytest tests/test_memory_service.py tests/test_chat_memory_integration.py tests/test_memory_evals.py
+
+  test:
+    desc: Run all tests
+    cmds:
+      - dotnet test src/shared/Contracts/Contracts.csproj
+      - cd src/chatbot-service && poetry run pytest || true
+      - cd src/event-processor && go test ./... || true
+
+  seed:
+    desc: Seed local environment with demo data
+    deps: [_init-env]
+    cmds:
+      - chmod +x scripts/seed-data.sh
+      - ./scripts/seed-data.sh
+
+  smoke:
+    desc: Run smoke tests against local services
+    cmds:
+      - chmod +x scripts/test.sh
+      - ./scripts/test.sh --smoke
+
+  clean:
+    desc: Clean build artifacts
+    cmds:
+      - rm -rf src/**/bin src/**/obj
+      - rm -rf node_modules dist
+
+  # === Internal tasks ===
+  _init-env:
+    internal: true
+    silent: true
+    desc: Write Terraform outputs to .env file
+    status:
+      - test -f .env && test .env -nt {{.LOCAL_INFRA_DIR}}/terraform.tfstate
+    cmds:
+      - |
+        printf '%s\n' \
+          "# Auto-generated by task local:_init-env — do not edit manually" \
+          "AZURE_OPENAI_ENDPOINT={{.AZURE_OPENAI_ENDPOINT}}" \
+          "AZURE_AI_AGENTS_ENDPOINT={{.AZURE_OPENAI_ENDPOINT}}" \
+          "AZURE_TENANT_ID={{.AZURE_TENANT_ID}}" \
+          "AZURE_CLIENT_ID={{.AZURE_CLIENT_ID}}" \
+          "AZURE_CLIENT_SECRET={{.AZURE_CLIENT_SECRET}}" \
+          "AZURE_OPENAI_MODEL={{.AZURE_OPENAI_MODEL}}" \
+          "AZURE_OPENAI_EMBEDDING_MODEL={{.AZURE_OPENAI_EMBEDDING_MODEL}}" \
+          "CHAT_MEMORY_ENABLED=false" \
+          "CHAT_MEMORY_REQUIRED=false" \
+          "CHAT_MEMORY_DATABASE=BankingDemo" \
+          "CHAT_MEMORY_CONTAINER=AgentMemories" \
+          "CHAT_MEMORY_TURNS_CONTAINER=AgentMemoryTurns" \
+          "CHAT_MEMORY_SUMMARIES_CONTAINER=AgentMemorySummaries" \
+          "CHAT_MEMORY_COUNTER_CONTAINER=AgentMemoryCounters" \
+          "CHAT_MEMORY_LEASE_CONTAINER=AgentMemoryLeases" \
+          "CHAT_MEMORY_EMBEDDING_DEPLOYMENT={{.AZURE_OPENAI_EMBEDDING_MODEL}}" \
+          "APPLICATIONINSIGHTS_CONNECTION_STRING={{.APPLICATIONINSIGHTS_CONNECTION_STRING}}" \
+          "AUTHORITY_MEDIATOR_SECRET={{.AUTHORITY_MEDIATOR_SECRET}}" \
+          > .env
+    vars:
+      AZURE_OPENAI_MODEL: gpt-5.4-mini
+      AZURE_OPENAI_EMBEDDING_MODEL: text-embedding-ada-002
+      AZURE_OPENAI_ENDPOINT:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw openai_endpoint
+      AZURE_TENANT_ID:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw chatbot_spn_tenant_id
+      AZURE_CLIENT_ID:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw chatbot_spn_client_id
+      AZURE_CLIENT_SECRET:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw chatbot_spn_client_secret
+      APPLICATIONINSIGHTS_CONNECTION_STRING:
+        sh: terraform -chdir=./{{.LOCAL_INFRA_DIR}} output -raw application_insights_connection_string
+      AUTHORITY_MEDIATOR_SECRET:
+        sh: if [ -f .env ] && grep -q '^AUTHORITY_MEDIATOR_SECRET=' .env; then grep '^AUTHORITY_MEDIATOR_SECRET=' .env | cut -d= -f2; else openssl rand -hex 24; fi
+
+  _env:set:
+    internal: true
+    silent: true
+    desc: Set or append one key in .env
+    cmds:
+      - |
+        touch .env
+        if grep -q '^{{.KEY}}=' .env; then
+          sed -i 's|^{{.KEY}}=.*|{{.KEY}}={{.VALUE}}|' .env
+        else
+          printf '%s\n' '{{.KEY}}={{.VALUE}}' >> .env
+        fi
+
+  _init:
+    internal: true
+    cmds:
+      - terraform -chdir=./{{.LOCAL_INFRA_DIR}} init -upgrade
+      - terraform -chdir=./{{.LOCAL_INFRA_DIR}} workspace new {{.REGION}} || true
+      - terraform -chdir=./{{.LOCAL_INFRA_DIR}} workspace select {{.REGION}}
+    vars:
+      REGION: '{{default .DEFAULT_REGION .CLI_ARGS}}'

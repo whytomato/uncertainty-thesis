@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prompt-eval-service
+  namespace: banking-demo
+  labels:
+    app: prompt-eval-service
+    app.kubernetes.io/part-of: banking-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prompt-eval-service
+  template:
+    metadata:
+      labels:
+        app: prompt-eval-service
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: banking-workload-identity
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+      - name: prompt-eval-service
+        image: ghcr.io/banking-demo/prompt-eval-service:1.0.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: APPLICATIONINSIGHTS_CONNECTION_STRING
+          valueFrom:
+            secretKeyRef:
+              name: banking-secrets
+              key: appinsights-connection-string
+        - name: FOUNDRY_PROJECT_ENDPOINT
+          valueFrom:
+            secretKeyRef:
+              name: banking-secrets
+              key: openai-endpoint
+        - name: FOUNDRY_MODEL
+          value: "gpt-5.4-mini"
+        - name: AI_SERVICE_URL
+          value: "http://ai-service:80"
+        - name: Jwt__JwksUri
+          value: "http://user-service/.well-known/jwks.json"
+        envFrom:
+        - configMapRef:
+            name: banking-demo-config
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: secrets-store
+          mountPath: "/mnt/secrets-store"
+          readOnly: true
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false
+      volumes:
+      - name: secrets-store
+        csi:
+          driver: secrets-store.csi.k8s.io
+          readOnly: true
+          volumeAttributes:
+            secretProviderClass: banking-secrets-provider
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prompt-eval-service
+  namespace: banking-demo
+  labels:
+    app: prompt-eval-service
+spec:
+  type: ClusterIP
+  selector:
+    app: prompt-eval-service
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP

@@ -1,0 +1,186 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: banking-demo-config
+  namespace: banking-demo
+data:
+  USER_SERVICE_URL: "http://user-service.banking-demo.svc.cluster.local"
+  ACCOUNT_SERVICE_URL: "http://account-service.banking-demo.svc.cluster.local"
+  TRANSACTION_SERVICE_URL: "http://transaction-service.banking-demo.svc.cluster.local"
+  TRANSFER_SERVICE_URL: "http://transfer-service.banking-demo.svc.cluster.local"
+  ANOMALY_SERVICE_URL: "http://ai-service.banking-demo.svc.cluster.local"
+  BUDGET_SERVICE_URL: "http://budget-service.banking-demo.svc.cluster.local"
+  CHATBOT_SERVICE_URL: "http://chatbot-service.banking-demo.svc.cluster.local"
+  EVENT_PROCESSOR_URL: "http://event-processor.banking-demo.svc.cluster.local"
+  AUTHORITY_SERVICE_URL: "http://authority-service.banking-demo.svc.cluster.local"
+  Services__AccountService: "http://account-service.banking-demo.svc.cluster.local"
+  Services__TransactionService: "http://transaction-service.banking-demo.svc.cluster.local"
+  Services__AuthorityService: "http://authority-service.banking-demo.svc.cluster.local"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector.observability.svc.cluster.local:4317"
+  CosmosDb__Endpoint: "REPLACE_WITH_COSMOS_ENDPOINT"
+  CosmosDb__AccountsContainerName: "Accounts"
+  # Banker Copilot authority store (epic #332). Container names are configuration,
+  # never literals in service code — authority-service and banker-copilot-service
+  # must agree on them and they are also referenced by the scoped Cosmos role
+  # assignments in infra/cloud/identity-authority.tf.
+  CosmosDb__ApprovalsContainerName: "copilot-approvals"
+  CosmosDb__AuthorityPolicyContainerName: "authority-policy"
+  # Banker Copilot harness stores (epic #332 Phase 2). banker-copilot-service is
+  # Python and reads SCREAMING_SNAKE, matching every other Python service here;
+  # authority-service is .NET and reads the CosmosDb__* form above. Those are two
+  # different containers each named once, NOT one container named twice.
+  #
+  # Each name below is also the `scope` of a Cosmos role assignment in
+  # infra/cloud/identity-copilot.tf. If a name here and a name there ever drift,
+  # the service does not fail — Cosmos returns 403 on a container it can see but
+  # was not granted, or silently reads an empty container it created by accident.
+  # Terraform emits `copilot_container_names` so a deploy can source them from
+  # state instead of from this list.
+  COSMOS_DB_DATABASE: "BankingDemo"
+  COPILOT_SESSIONS_CONTAINER: "copilot-sessions"
+  COPILOT_ARTIFACTS_CONTAINER: "copilot-artifacts"
+  COPILOT_TRACES_CONTAINER: "copilot-traces"
+  # Harness runtime bounds. Configuration, never literals in service code.
+  # COPILOT_SESSION_TTL_SECONDS is an IDLE-STREAM timeout inside the service and
+  # is unrelated to var.copilot_session_retention_seconds, which is the Cosmos
+  # document TTL on copilot-sessions. Two different clocks, deliberately.
+  COPILOT_SSE_HEARTBEAT_SECONDS: "15"
+  COPILOT_SSE_REPLAY_WINDOW: "500"
+  COPILOT_SESSION_TTL_SECONDS: "3600"
+  COPILOT_PLANNER_MAX_ITERATIONS: "12"
+
+  # The propose leash. "1" means the Copilot can propose actions for approval, which is the
+  # normal operating state and what the demo requires.
+  #
+  # This was briefly set to "0" and should not be again without reading the rest of this
+  # comment. The scope cut it implemented was MIS-SCOPED: the intent was to make the harness
+  # FREE-TEXT OBJECTIVE ENTRY read-only, because that is the surface where the model loops and
+  # confabulates. What was built instead was a global kill switch that closes the propose path
+  # for every surface at once.
+  #
+  # The consequence is not subtle and is not confined to free text. Approvals can only be
+  # created by driving the real propose path — `demo:seed` drives it deliberately rather than
+  # writing rows into the store — so with this at "0" the banker and supervisor task queues are
+  # EMPTY and stay empty, `demo:seed` exits 3, and the dual-control story cannot be shown at
+  # all. The structured and measured task flows go with it.
+  #
+  # The leash mechanism itself is sound and stays in the image: a write objective gets the
+  # DESIGNED refusal — forbidden_action, in policy language — not "objective unmappable" and
+  # not a catalogue error. It is the BREADTH that was wrong. A correctly scoped cut gates the
+  # free-text entry path only and leaves the queues alone. Until that exists, this stays "1".
+  #
+  # Standing caveat, unrelated to the above: the propose path carries cross-customer account
+  # binding work. The resolver now derives the account from the resolved customer's own
+  # accounts rather than trusting a model-supplied id, but `subjectResolution` is emitted to
+  # the client and has no UI consumer, so signers are still not shown whose account resolved.
+  # See "account ownership binding" in .squad/decisions.md.
+  COPILOT_PROPOSE_ENABLED: "1"
+  COPILOT_UPSTREAM_TIMEOUT_MS: "8000"
+  # Per-CALL ceiling on a model round trip, not a per-run one. This was four hardcoded
+  # 30.0 literals in the service, and two of three cloud runs died on them. It is here
+  # so the ceiling can be moved without a rebuild — which is the whole point of having
+  # found it. A run makes several calls (intent, answer, and on a propose the primary
+  # and the supervisor), so the wall-clock ceiling for a RUN is a multiple of this.
+  BANKER_COPILOT_MODEL_TIMEOUT_S: "60"
+  # Read-tool upstreams (epic §3.3). The harness resolves a logical tool target
+  # to a base URL through these; an unlisted service resolves to None and the
+  # tool fails closed rather than defaulting to anything.
+  #
+  # UPPER_SNAKE after the `DOWNSTREAM__` prefix is MANDATORY here, not stylistic.
+  # These reach the pod through `envFrom`, and Kubernetes only injects ConfigMap
+  # keys that are valid C_IDENTIFIERs (`[A-Za-z_][A-Za-z0-9_]*`). A key like
+  # `DOWNSTREAM__account-service` contains a hyphen, so it is silently SKIPPED —
+  # and since kubernetes#130099 not even an event is emitted. The pod would come
+  # up healthy with every read tool unresolvable. The service lowercases and maps
+  # `_` back to `-` when it resolves a logical name, so this form and the compose
+  # form denote the same six services.
+  #
+  # authority-service is deliberately NOT in this map. It is reached through
+  # AUTHORITY_SERVICE_URL above and only by `propose_action` — keeping it out of
+  # the generic downstream table means a mis-registered tool cannot acquire the
+  # one endpoint that executes.
+  DOWNSTREAM__ACCOUNT_SERVICE: "http://account-service.banking-demo.svc.cluster.local"
+  DOWNSTREAM__TRANSACTION_SERVICE: "http://transaction-service.banking-demo.svc.cluster.local"
+  DOWNSTREAM__TRANSFER_SERVICE: "http://transfer-service.banking-demo.svc.cluster.local"
+  DOWNSTREAM__USER_SERVICE: "http://user-service.banking-demo.svc.cluster.local"
+  DOWNSTREAM__ACCOUNT_OPENING_SERVICE: "http://account-opening-service.banking-demo.svc.cluster.local"
+  DOWNSTREAM__AI_SERVICE: "http://ai-service.banking-demo.svc.cluster.local"
+  # Bootstrap identities for the role ladder (§5.8.3). Seeding is idempotent and
+  # is skipped once an identity already holds the role.
+  Authority__BootstrapSupervisorEmail: "REPLACE_WITH_BOOTSTRAP_SUPERVISOR_EMAIL"
+  Authority__BootstrapBankerEmail: "REPLACE_WITH_BOOTSTRAP_BANKER_EMAIL"
+  # Denial reason quality gate (epic §5.5). Every bound is configuration: a deployment can
+  # tighten or relax it without a code change, and authority-service has no fallback literals.
+  Denial__ReasonMinLength: "20"
+  Denial__ReasonMaxLength: "2000"
+  Denial__ReasonMinDistinctChars: "5"
+  Denial__ReasonMaxRepeatUnit: "8"
+  Denial__ReasonMinLetters: "10"
+  # Expiry sweeper. Expiry means denied with TTL_EXPIRED — never auto-approved.
+  Approval__SweepIntervalSeconds: "60"
+  Approval__SweepBatchSize: "100"
+  Approval__RetentionSeconds: "7776000"
+  # ---- DEMO-ONLY approval TTL override (ruling §R12) -----------------------------------
+  # The shipped defaults in config/authority-policy.yaml are the correct PRODUCT policy and
+  # are deliberately NOT edited. 20 minutes on account.balance.adjust is a defensible
+  # real-world control; it is simply shorter than a demo walkthrough. The policy loader
+  # resolves env -> file default with no third source (PolicyLoader.ResolveThresholds), so
+  # setting these here overrides the value for this environment only.
+  #
+  # 8 hours (28800s) = one working day, approved by Brian, so a seeded approval created in
+  # the morning survives the whole §7.1-§7.7 walkthrough and a repeat run after lunch.
+  #
+  # CONSEQUENCE, do not rediscover this later: verification check 2.5 (TTL expiry sweeper
+  # fires -> denied / TTL_EXPIRED) is only OBSERVABLE while the TTL is short. The sweeper
+  # still runs on Approval__SweepIntervalSeconds above; what is lost is any demo-seeded
+  # approval reaching expiry inside a test window. Check 2.5 must be run against a
+  # purpose-seeded short-TTL approval, or in a pass with these keys removed.
+  #
+  # Note: raising these MOVES policyVersion by design — the hash is computed over RESOLVED
+  # threshold values, not the file (ResolvedPolicy.ComputeVersion). A moved hash here means
+  # the override took effect; it does NOT mean policy content was edited.
+  POLICY_APPROVAL_TTL_SECONDS: "28800"
+  POLICY_TTL_TRANSACTION_FLAG_REVIEW: "28800"
+  POLICY_TTL_TRANSACTION_SCORE_OVERRIDE: "28800"
+  POLICY_TTL_ACCOUNT_OPENING_REVIEW: "28800"
+  POLICY_TTL_TRANSFER_REVERSE: "28800"
+  POLICY_TTL_BALANCE_ADJUST: "28800"
+  POLICY_TTL_USER_LOCK: "28800"
+  POLICY_TTL_USER_UNLOCK: "28800"
+  POLICY_TTL_LOAN_DECISION: "28800"
+  # Out-of-band supervisor notification sinks (epic §5.6). SELECTION and endpoints are
+  # configuration, never literals in authority-service. `Notifications__Sinks` chooses which
+  # sinks run; the redis-stream sink publishes to a DEDICATED stream key, NOT the audited
+  # banking-events bus, so a transient supervisor ping never pollutes the audit vocabulary
+  # (see .squad/decisions/inbox/rusty-phase3-notification-sinks.md). The Redis CONNECTION
+  # itself is a secret, wired in authority-service.yaml — these keys are non-secret selection.
+  # To POST to Teams/Slack in a live demo, add `webhook` to Notifications__Sinks and set
+  # Notifications__WebhookUrl. Nested .NET config keys use `__`, which is a valid ConfigMap
+  # key (unlike a hyphen, which envFrom would silently drop).
+  Notifications__Sinks: "redis-stream"
+  Notifications__RedisStreamKey: "copilot-notifications"
+  Notifications__WebhookUrl: ""
+  Notifications__WebhookTimeoutSeconds: "5"
+  Notifications__EmailTo: ""
+  COSMOS_DB_ENDPOINT: "REPLACE_WITH_COSMOS_ENDPOINT"
+  CHAT_MEMORY_ENABLED: "REPLACE_WITH_CHAT_MEMORY_ENABLED"
+  CHAT_MEMORY_REQUIRED: "false"
+  CHAT_MEMORY_DATABASE: "BankingDemo"
+  CHAT_MEMORY_CONTAINER: "AgentMemories"
+  CHAT_MEMORY_TURNS_CONTAINER: "AgentMemoryTurns"
+  CHAT_MEMORY_SUMMARIES_CONTAINER: "AgentMemorySummaries"
+  CHAT_MEMORY_COUNTER_CONTAINER: "AgentMemoryCounters"
+  CHAT_MEMORY_LEASE_CONTAINER: "AgentMemoryLeases"
+  CHAT_MEMORY_MAX_CONTEXT_TURNS: "8"
+  CHAT_MEMORY_MAX_FACTS: "5"
+  CHAT_MEMORY_MAX_PROMPT_CHARS: "4000"
+  CHAT_MEMORY_MIN_CONFIDENCE: "0.7"
+  CHAT_MEMORY_PROCESS_EVERY_N_TURNS: "2"
+  CHAT_MEMORY_RECONCILE_EVERY_N_TURNS: "8"
+  CHAT_MEMORY_EMBEDDING_DEPLOYMENT: "REPLACE_WITH_CHAT_MEMORY_EMBEDDING_DEPLOYMENT"
+  AZURE_STORAGE_ACCOUNT_NAME: "REPLACE_WITH_STORAGE_ACCOUNT"
+  AGENT_ID_AGENT_IDENTITY: "REPLACE_WITH_AZURE_CLIENT_ID"
+  AzureAd__TenantId: "REPLACE_WITH_TENANT_ID"
+  AzureAd__ClientId: "REPLACE_WITH_AZURE_CLIENT_ID"
+  AzureAd__ClientCredentials__0__SourceType: "SignedAssertionFilePath"
+  Kestrel__Endpoints__Http__Url: "http://[::]:8080"

@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+  namespace: banking-demo
+  labels:
+    app: user-service
+    app.kubernetes.io/part-of: banking-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user-service
+  template:
+    metadata:
+      annotations:
+        traffic.sidecar.istio.io/excludeOutboundPorts: "10000"
+      labels:
+        app: user-service
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: banking-workload-identity
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 64198
+        runAsGroup: 64198
+        fsGroup: 64198
+      containers:
+      - name: user-service
+        image: ghcr.io/banking-demo/user-service:1.0.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        env:
+        - name: APPLICATIONINSIGHTS_CONNECTION_STRING
+          valueFrom:
+            secretKeyRef:
+              name: banking-secrets
+              key: appinsights-connection-string
+        - name: REDIS__CONNECTIONSTRING
+          valueFrom:
+            secretKeyRef:
+              name: banking-secrets
+              key: redis-connection-string
+        # The ONLY private key in the platform. Every other service holds the public half
+        # only, fetched from /.well-known/jwks.json, so validating confers no ability to
+        # mint (issue #334). Rotating this secret rotates the whole platform.
+        - name: Jwt__PrivateKeyPem
+          valueFrom:
+            secretKeyRef:
+              name: banking-secrets
+              key: jwt-private-key
+        - name: Jwt__MediatorClients__authority-service
+          valueFrom:
+            secretKeyRef:
+              name: banking-secrets
+              key: mediator-client-secret-authority
+        envFrom:
+        - configMapRef:
+            name: banking-demo-config
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: secrets-store
+          mountPath: "/mnt/secrets-store"
+          readOnly: true
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+      volumes:
+      - name: secrets-store
+        csi:
+          driver: secrets-store.csi.k8s.io
+          readOnly: true
+          volumeAttributes:
+            secretProviderClass: banking-secrets-provider
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: banking-demo
+  labels:
+    app: user-service
+spec:
+  type: ClusterIP
+  selector:
+    app: user-service
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP

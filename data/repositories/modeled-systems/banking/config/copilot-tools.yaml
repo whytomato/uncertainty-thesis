@@ -1,0 +1,402 @@
+# Banker Copilot tool manifest — READ TOOLS ONLY
+#
+# Contract of record: docs/epics/banker-copilot.md §3.1–§3.3.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+#  There is no way to spell a write in this file.
+#
+#  No `mode`, no `actionId`, no `authority`, no `idempotencyKeyFrom`. `method` is
+#  constrained to the read allowlist, and `capabilityScope` must end in `.read`.
+#  A tool that mutates state is not merely absent from this manifest — it is not
+#  expressible in this schema, and the loader rejects every one of those keys BY
+#  NAME rather than ignoring it.
+#
+#  The harness's only write affordance is `propose_action`, which is built in and
+#  hands a proposal to authority-service. authority-service is the sole executor
+#  of agent-originated writes. That service split IS the enforcement mechanism
+#  for epic #332; if a write tool ever appears here, the epic is broken.
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Deliberately NOT restated here, because each already has exactly one owner:
+#   - `requiredEvidence`  → config/authority-policy.yaml, per action type
+#   - rung / policyRef    → config/authority-policy.yaml
+#   - upstream base URLs  → DOWNSTREAM__<service> environment configuration
+#
+# Sensitive classification is deliberately narrower than "bank data": set sensitive=true
+# only when a tool directly exposes PII/redaction signals (SSN, DOB, IP), bulk or
+# historical customer records, or security/audit-relevant login data. Routine single
+# transaction/account/transfer metadata and bounded identity-directory resolution stay false.
+#
+# The paths below were taken from the real controllers and routers, not from the
+# epic's worked example. Where the two disagree, reality won — see
+# src/banker-copilot-service/README.md for the three divergences found.
+
+apiVersion: copilot-tools/v1
+
+metadata:
+  manifestId: banker-copilot-read-tools
+
+tools:
+  # ---------------------------------------------------------------- risk ----
+  - toolId: list_flagged_transactions
+    displayName: List flagged transactions
+    description: >-
+      List the transactions the anomaly model has flagged for review. Use this to find the
+      case to work on when the banker has not named one.
+    target:
+      service: ai-service
+      method: GET
+      path: /api/admin/flagged-transactions
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties: {}
+      required: []
+      additionalProperties: false
+    capabilityScope: risk.read
+    sensitive: true
+    redaction:
+      - $[*].customer.ssn
+      - $[*].customer.dateOfBirth
+
+  - toolId: get_flagged_transaction
+    displayName: Get flagged transaction
+    description: >-
+      Retrieve one flagged transaction with its AI risk score and contributing factors.
+    target:
+      service: ai-service
+      method: GET
+      path: /api/admin/flagged-transactions/{txId}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        txId:
+          type: string
+          description: The flagged transaction id.
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [txId]
+      additionalProperties: false
+    capabilityScope: risk.read
+    sensitive: true
+    redaction:
+      - $.customer.ssn
+      - $.customer.dateOfBirth
+
+  - toolId: get_scored_transaction
+    displayName: Get scored transaction
+    description: >-
+      Retrieve a transaction together with the model-assigned risk score that would be
+      overridden. Required evidence before proposing transaction.score.override.
+    target:
+      service: ai-service
+      method: GET
+      path: /api/admin/scored-transactions/{txId}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        txId:
+          type: string
+          description: The scored transaction id.
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [txId]
+      additionalProperties: false
+    capabilityScope: risk.read
+    sensitive: true
+    redaction:
+      - $.customer.ssn
+      - $.customer.dateOfBirth
+
+  # -------------------------------------------------------- transactions ----
+  - toolId: get_transaction
+    displayName: Get transaction
+    description: Retrieve a single transaction record by id.
+    target:
+      service: transaction-service
+      method: GET
+      path: /api/transactions/{transactionId}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        transactionId:
+          type: string
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [transactionId]
+      additionalProperties: false
+    capabilityScope: transactions.read
+    sensitive: false
+    redaction: []
+
+  - toolId: list_account_transactions
+    displayName: List account transactions
+    description: >-
+      List transaction history for one account, for baseline and pattern comparison.
+    target:
+      service: transaction-service
+      method: GET
+      path: /api/transactions/account/{accountId}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        accountId:
+          type: string
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [accountId]
+      additionalProperties: false
+    capabilityScope: transactions.read
+    sensitive: true
+    redaction: []
+    # The upstream returns a bare array, which asserts nothing about whose transactions these
+    # are. `accountId` is not in the response and never will be — it exists only in the bound
+    # argument, which is why this projection is expressible only on the calling side.
+    # Lossless: `items` carries the full array through to the approval record.
+    evidenceProjection:
+      accountId: { bind: $args.accountId }
+      count: { count: $ }
+      items: { collect: $ }
+
+  # ------------------------------------------------------------ accounts ----
+  - toolId: get_account
+    displayName: Get account
+    description: Retrieve one account, including its current balance and owner.
+    target:
+      service: account-service
+      method: GET
+      path: /api/accounts/{accountId}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        accountId:
+          type: string
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [accountId]
+      additionalProperties: false
+    capabilityScope: accounts.read
+    sensitive: false
+    redaction: []
+    # The response already carries `balance`; only the identity needs naming. `id` on an account
+    # response IS the account id — the rename adds specificity and discards nothing.
+    evidenceProjection:
+      accountId: { rename: id }
+
+  - toolId: list_customer_accounts
+    displayName: List customer accounts
+    description: >-
+      List accounts for a resolved customer id. Used by the planner to bind natural-language
+      references such as "checking" or "savings" to a concrete account id.
+    target:
+      service: account-service
+      method: GET
+      path: /api/accounts/customer/{userId}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        userId:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [userId]
+      additionalProperties: false
+    capabilityScope: accounts.read
+    sensitive: false
+    redaction: []
+    evidenceProjection:
+      userId: { bind: $args.userId }
+      count: { count: $ }
+      accounts: { collect: $ }
+
+  - toolId: get_account_by_number
+    displayName: Get account by number
+    description: Retrieve one account by account number for reference resolution.
+    target:
+      service: account-service
+      method: GET
+      path: /api/accounts/number/{accountNumber}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        accountNumber:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [accountNumber]
+      additionalProperties: false
+    capabilityScope: accounts.read
+    sensitive: false
+    redaction: []
+    evidenceProjection:
+      accountId: { rename: id }
+
+  # ----------------------------------------------------------- transfers ----
+  - toolId: get_transfer
+    displayName: Get transfer
+    description: >-
+      Retrieve a completed transfer, including amount and timestamps. Required evidence
+      before proposing transfer.reverse.
+    target:
+      service: transfer-service
+      method: GET
+      path: /api/transfers/{transferId}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        transferId:
+          type: string
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [transferId]
+      additionalProperties: false
+    capabilityScope: transfers.read
+    sensitive: false
+    redaction: []
+
+  # ------------------------------------------------------------ identity ----
+  - toolId: get_user
+    displayName: Get user
+    description: Retrieve the customer record for the identity involved in the case.
+    target:
+      service: user-service
+      method: GET
+      path: /api/users/{userId}
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        userId:
+          type: string
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [userId]
+      additionalProperties: false
+    capabilityScope: identity.read
+    sensitive: false
+    redaction:
+      - $.email
+
+  - toolId: lookup_customer
+    displayName: Lookup customer identity
+    description: >-
+      Bounded username lookup for resolving a named customer to an id. It is exact-match-first,
+      returns identity only, and is not a directory listing primitive.
+    target:
+      service: user-service
+      method: GET
+      path: /api/customer-directory/lookup
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 3
+          pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{2,63}$'
+      required: [username]
+      additionalProperties: false
+    capabilityScope: customer-directory.read
+    sensitive: false
+    redaction: []
+
+  - toolId: list_login_audits
+    displayName: List login audit events
+    description: >-
+      Retrieve recent login audit records to assess whether the initiating session was
+      anomalous. NOTE: the upstream endpoint filters by recency only, not by user — filter
+      the returned records yourself.
+    target:
+      service: user-service
+      method: GET
+      path: /api/admin/login-audits
+      timeoutMs: 8000
+    parameters:
+      type: object
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 1000
+      required: []
+      additionalProperties: false
+    capabilityScope: identity.read
+    sensitive: true
+    redaction:
+      - $[*].ipAddress
+
+  # ---------------------------------------------------------- onboarding ----
+  - toolId: list_account_applications
+    displayName: List account-opening applications
+    description: List account-opening applications, optionally filtered by status.
+    target:
+      service: account-opening-service
+      method: GET
+      path: /api/account-opening/applications
+      timeoutMs: 10000
+    parameters:
+      type: object
+      properties:
+        status:
+          type: string
+      required: []
+      additionalProperties: false
+    capabilityScope: onboarding.read
+    sensitive: true
+    redaction:
+      - $[*].formData.ssn
+      - $[*].formData.dateOfBirth
+
+  - toolId: get_account_application
+    displayName: Get account-opening application
+    description: >-
+      Retrieve one account-opening application with its agent results. Required evidence
+      before proposing account_opening.application.review.
+    target:
+      service: account-opening-service
+      method: GET
+      path: /api/account-opening/applications/{applicationId}
+      timeoutMs: 10000
+    parameters:
+      type: object
+      properties:
+        applicationId:
+          type: string
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [applicationId]
+      additionalProperties: false
+    capabilityScope: onboarding.read
+    sensitive: true
+    redaction:
+      - $.formData.ssn
+      - $.formData.dateOfBirth
+
+  - toolId: get_application_audit
+    displayName: Get application audit trail
+    description: >-
+      Retrieve the audit trail for an account-opening application. Required evidence before
+      proposing account_opening.application.review.
+    target:
+      service: account-opening-service
+      method: GET
+      path: /api/account-opening/applications/{applicationId}/audit
+      timeoutMs: 10000
+    parameters:
+      type: object
+      properties:
+        applicationId:
+          type: string
+          # Anchored to one path segment: the declared path is this tool's capability scope.
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+      required: [applicationId]
+      additionalProperties: false
+    capabilityScope: onboarding.read
+    sensitive: false
+    redaction: []

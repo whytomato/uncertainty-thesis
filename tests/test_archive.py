@@ -21,6 +21,9 @@ UPSTREAM_EXCERPTS = [
     ROOT / 'experiments/2026-10-21-repository-screening/outputs/evidence/sources',
     ROOT / 'experiments/rest-api-study/outputs/evidence/sources',
 ]
+MODELED_SOURCES = ROOT / 'data/repositories/modeled-systems'
+UPSTREAM_EXCERPTS.extend(MODELED_SOURCES / row['system'] for row in
+                         json.loads((MODELED_SOURCES / 'versions.json').read_text(encoding='utf-8'))['systems'])
 NAVIGATION += [str(p.relative_to(ROOT))
                for folder in ('docs', 'src', 'data', 'experiments', 'thesis')
                for p in (ROOT / folder).rglob('*.md')
