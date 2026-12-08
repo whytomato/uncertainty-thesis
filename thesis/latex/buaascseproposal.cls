@@ -223,7 +223,7 @@
             \vspace{4cm} 
             {\xiaosan \kaishu 
             \begin{tabular}{r>{\centering\arraybackslash}p{9.5cm}}
-            \textbf{\kaishu 论文题目}： & \buaaatthesistitle \\ \cline{2-2}
+            \textbf{\kaishu 论文题目}： & \ifdefined\buaaatcovertitle\buaaatcovertitle\else\buaaatthesistitle\fi \\ \cline{2-2}
             \textbf{\kaishu 专~~~~~~~~业}： & \buaaatmajor \\ \cline{2-2}
             \textbf{\kaishu 研究方向}： & \buaaatdirection \\ \cline{2-2}
             \textbf{\kaishu 研~~究~~生}： & \buaaatauthorname \\ \cline{2-2}

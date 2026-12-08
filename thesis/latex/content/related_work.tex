@@ -2,27 +2,28 @@
 \section{研究方向概述}
 
 \subsection{研究背景与问题提出}
-现代软件系统、CPS（Cyber-Physical System，信息物理系统）与分布式微服务架构运行在开放、异步且高度互联的环境中。系统在某一请求下的运行结果，不仅取决于局部源码控制分支，还受外部环境扰动、网络延迟、异步队列、最终一致性存储、依赖服务波动及智能组件概率输出的影响\upcite{zhang2016umodel,tan2021uncertainty}。由信息不完整或内在随机性引发的不确定性，已成为制约复杂软件可靠性与一致性的关键因素。
+如今的复杂软件系统、CPS（Cyber-Physical System，信息物理系统）和分布式微服务大多跑在开放、异步的网络环境里。发出去一笔请求，最终结果往往不单取决于当前服务的几行分支代码，还受外部环境扰动、网络抖动、后台异步队列、最终一致性存储、下游服务降级以及智能组件随机输出的影响\upcite{zhang2016umodel,tan2021uncertainty}。有些信息在操作当下本来就看不到，有些过程本身带有随机性，这些不确定因素经常让系统表现出难以预料的行为，给测试、排障和可靠性保障带来很大麻烦。
 
-在软件工程与 MBSE（Model-Based Systems Engineering，基于模型的系统工程）中，OMG（Object Management Group，对象管理组织）先后发布了 PSUM（Precise Semantics for Uncertainty Modeling，不确定性建模精确语义）1.0 规范\upcite{omg2025psum}与新一代 SysML（Systems Modeling Language，系统建模语言）v2.0 规范\upcite{omg2025sysmlv2}。与依赖 UML（Unified Modeling Language，统一建模语言）扩展机制的 SysML v1 不同，SysML v2 基于 KerML（Kernel Modeling Language，内核建模语言）构建，具备形式化语义、文本与图形双语法及标准 API（Application Programming Interface，应用程序编程接口），支持自动化解析与版本管理\upcite{omg2025sysmlv2}。基于上述规范，PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 展示了如何在 SysML v2 中表达不确定性来源、信念评估与影响传播。
+软件工程和 MBSE（Model-Based Systems Engineering，基于模型的系统工程）领域一直尝试把这些不确定性显式写进模型里。OMG（Object Management Group，对象管理组织）先后发布了 PSUM（Precise Semantics for Uncertainty Modeling，不确定性建模精确语义）1.0 规范\upcite{omg2025psum}和新一代 SysML（Systems Modeling Language，系统建模语言）v2.0 规范\upcite{omg2025sysmlv2}。以前 SysML v1 依附于 UML（Unified Modeling Language，统一建模语言）扩展机制，工具耦合较重；SysML v2 改用 KerML（Kernel Modeling Language，内核建模语言）定义底层元模型，自带文本和图形两套语法以及标准 API（Application Programming Interface，应用程序编程接口），模型文件可以直接放进代码仓库做版本管理和自动解析\upcite{omg2025sysmlv2}。在此基础上，PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 给出了把 PSUM 概念写进 SysML v2 的具体方案，可以清晰表达不确定性来源、观察者的判断以及跨动作的影响传播。
 
-但在实际工程中，具备表达语言后，如何从代码、需求文档、配置与运行记录中自动构建可信模型仍缺少成熟方案。传统建模依赖专家手工编写，成本高且难以随代码演进保持一致\upcite{zhang2019uncertum,zhang2017uncertolve}；而近年基于 LLM（Large Language Model，大语言模型）的 SysML v2 自动生成方法\upcite{jin2025sysmbench,cibrian2025agent,lavoie2026conformance,qualis2025kg}主要面向确定性系统架构，侧重语法合法性与工具可加载性，尚不能保证每条不确定性断言和传播边均有工程证据支撑，资料缺失时也易凭空补全概率或关系。面对具体业务操作，调用方在决策时刻凭可见信息究竟能确定什么、上游分歧是否真正改变下游动作与最终状态，需要结合源码条件与受控运行观测加以核验。
+语言有了，但模型从哪里来仍然是个难题。传统做法靠工程师读完需求文档和代码后再逐条手写模型，工作量大，遗漏一条跨服务交互就容易失真；代码持续迭代后，手工维护的模型很快就会过时\upcite{zhang2019uncertum,zhang2017uncertolve}。这两年有不少工作尝试用 LLM（Large Language Model，大语言模型）把自然语言需求直接翻成 SysML v2\upcite{jin2025sysmbench,cibrian2025agent,lavoie2026conformance,qualis2025kg}，不过它们主要针对确定性架构，关心的是生成的文本能不能过语法解析器。模型能被工具加载，不代表里面写的不确定性来源和传播关系在源码里真有依据。输入资料缺了一截时，模型还经常自己编造概率值或者补出不存在的依赖边。落到实际业务上，调用方在做决定那一刻凭手头信息到底能确定什么、上游结果的差异有没有真正改掉下游的动作和最终状态，光靠读文档或看静态调用图答不上来，必须把源码条件和受控运行观测结合起来核查。
 
 
 \subsection{核心概念界定}
-依据不确定性概念模型 U-Model\upcite{zhang2016umodel}、PSUM 1.0 规范\upcite{omg2025psum}及复杂软件系统不确定性综述\upcite{tan2021uncertainty}，本文界定四项基本概念：
+不同文献里常把“原因”“知识缺口”“风险”和“概率分布”混在一起说。为了后面讨论口径一致，这里参照概念模型 U-Model\upcite{zhang2016umodel}、PSUM 1.0 规范\upcite{omg2025psum}和复杂软件系统不确定性综述\upcite{tan2021uncertainty}，把四组基本概念理清：
 
 \begin{enumerate}
-\item \textbf{不确定性}：指因知识匮乏或系统及环境固有随机性，观察者无法对某一命题真值或系统行为结果作出确定判断的状态\upcite{zhang2016umodel,omg2025psum}。认知不确定性源于信息缺失或隐藏状态不可见，可通过补充观测缩小或消除；偶然不确定性源于物理噪声或随机算法，只能以概率分布或统计区间刻画\upcite{tan2021uncertainty,omg2025psum}。
-\item \textbf{观察者视角与信念陈述}：不确定性依附于特定观察者与证据截止时刻。服务端数据库状态确定时，前端或调用方凭当前接口响应与局部查询，仍可能无法判定关键命题（如新上传图片是否已可被首次语义检索命中，或某文档是否仍被其他项目引用）\upcite{zhang2016umodel,omg2025psum}。界定观察者与证据截止点，是区分真实认知不确定性与普通确定性业务规则的前提。
-\item \textbf{不确定性传播}：指上游状态或结果的不确定性经由数据流、控制流、转移守卫或跨服务调用传至下游，进而改变下游分支、实际动作、作用对象或最终状态的过程\upcite{zhang2026psumsysmlv2,trubiani2018pce,liu2026propuqmas}。若下游未使用该结果，或中间步骤经补读与重试消除了未知状态，传播即在该处终止。完整传播关系应包含触发来源、状态或响应分歧、下游守卫条件以及实际动作与读回结果四要素。
-\item \textbf{SysML v2 与 PSUM}：SysML v2 是 OMG 制定的新一代系统建模语言\upcite{omg2025sysmlv2}，PSUM 1.0 是不确定性建模精确语义规范\upcite{omg2025psum}。两者结合可用于书写可被工具解析与证据回查的模型\upcite{zhang2026psumsysmlv2}，但概念借鉴与严格满足 PSUM 规范符合性条款需要明确区分。
+\item \textbf{不确定性}：简单说，就是观察者因为掌握的信息不全，或者系统与环境本身带随机性，没法对某个命题的真假或系统结果给出肯定判断\upcite{zhang2016umodel,omg2025psum}。学界通常把它分成认知不确定性和偶然不确定性。前者是因为缺信息、看不到隐藏状态，补读数据或细化规格后可以缩小甚至消除；后者来自物理噪声或随机算法，只能用概率分布或区间来刻画，加再多观测也没法彻底消掉\upcite{tan2021uncertainty,omg2025psum}。
+\item \textbf{观察者视角与信念陈述}：谈不确定性不能脱离“谁在什么时候看”。对同一笔业务，后端数据库里的状态也许早就定了，但前端页面或上游调用方在某一时刻手里只有接口回执和局部查询结果，对关键命题依然拿不准，比如刚传上去的图片在第一次语义搜索里能不能搜出来，或者一份文档是不是还被别的项目引用着\upcite{zhang2016umodel,omg2025psum}。把观察者、证据截止点和可核查命题写清楚，才能把真正的认知不确定性和普通的确定性业务规则分开。
+\item \textbf{不确定性传播}：上游状态或输出的不确定性，经过数据流、控制流、条件守卫或跨服务调用传到下游，引起下游分支跳转、实际调用动作、作用对象或最终业务状态改变的过程\upcite{zhang2026psumsysmlv2,trubiani2018pce,liu2026propuqmas}。如果下游根本没用这个返回值，或者中间步骤重查一次就把未知消掉了，传播就在这里停住。所以记一条传播关系，光画个箭头不够，至少要写清触发来源、状态或响应分歧、下游守卫条件以及实际执行的动作和读回结果。
+\item \textbf{SysML v2 与 PSUM}：SysML v2 是 OMG 的新一代系统建模语言\upcite{omg2025sysmlv2}，PSUM 1.0 规定了不确定性建模的精确语义\upcite{omg2025psum}。把 PSUM 概念落到 SysML v2 里，就能写出既能被工具解析、又能挂接证据引用的文本模型\upcite{zhang2026psumsysmlv2}。但有一点需要分清：参考 PSUM 的概念来组织模型，和正式声称完全满足 PSUM 规范符合性，要求并不一样，后者必须逐条对照规范元模型约束检查。
 \end{enumerate}
 
-\subsection{研究分支与文献调研范围}
-本次调研共核读国内外 49 篇代表性学术文献与技术规范，含外文文献 41 篇、国内核心期刊《软件学报》文献 8 篇；2022 至 2026 年近五年文献 25 篇，2025 至 2026 年近两年文献 18 篇。来源覆盖 ICSE、RE、ICST、TOSEM、JSS、SoSyM、IST、ASPLOS、SoCC、TACAS、MODELS、ICLR、ICML、NeurIPS、ACL、《软件学报》及 OMG 正式规范。对于公开渠道暂未取得期刊完整排版 PDF 的文献（需求排序期刊工作 URP\upcite{zhang2021urp} 与遗传编程演化短文 UncerPlore\upcite{zhang2023uncerplore}），仅依据已核实的出版社摘要、机构早期公开技术报告及公开代码评述，不超出可读材料引申结论。
 
-围绕复杂软件系统不确定性模型自动生成任务，现有研究可分为四个关联分支，如\cref{fig_direction}所示：概念建模与语言表达解决语义与语法定义；工程资料与 LLM 模型自动生成解决从文本与制品产出合法模型并抑制无依据断言；基于模型的测试与动态验证解决测试生成与运行数据驱动的模型演化；分布式微服务与多步链路传播分析解决跨服务、跨步骤不确定性传递与归因。
+\subsection{研究分支与文献调研范围}
+本综述一共精读了国内外 49 篇代表性学术论文和技术规范，其中外文 41 篇、国内《软件学报》8 篇；2022 到 2026 年近五年的有 25 篇，2025 到 2026 年近两年的有 18 篇。出处包括软件工程与系统建模主要会议期刊（ICSE、RE、ICST、TOSEM、JSS、SoSyM、IST、ASPLOS、SoCC、TACAS、MODELS）、人工智能与自然语言处理会议（ICLR、ICML、NeurIPS、ACL）、《软件学报》和 OMG 官方规范。有两篇文献在公开渠道还没拿到期刊完整排版稿（需求排序期刊论文 URP\upcite{zhang2021urp} 和遗传编程演化短文 UncerPlore\upcite{zhang2023uncerplore}），下文只按已核实的出版社摘要、机构早期公开技术报告和公开源码来讨论，不超出手里可读材料的范围做推断。
+
+顺着“怎么表达、怎么生成、怎么靠运行验证、怎么追传播”这条线，相关工作可以归成四个方向，如\cref{fig_direction}~所示。概念建模与语言表达解决不确定性该用什么语义和语法写下来；工程资料与 LLM 模型生成讨论怎么从文本和工程制品自动产出合法模型，同时少编造；基于模型的测试与动态验证看怎么拿模型选测试，以及模型和实际行为对不上时怎么改；分布式微服务与多步决策链路传播分析则关注跨服务、跨步骤的误差和故障是怎么传下去、怎么归因的。
 
 \begin{figure}[!htbp]
 \centering
@@ -31,54 +32,56 @@
 \label{fig_direction}
 \end{figure}
 
+
 \section{国内外研究现状}
 
 \subsection{不确定性概念建模与语言表达研究现状}
 
 \subsubsection{概念模型与分类框架}
-在 CPS 与复杂软件领域，Zhang 等人\upcite{zhang2016umodel}于 2016 年提出概念模型 U-Model，使用 UML 类图与 OCL（Object Constraint Language，对象约束语言）定义了信念主体、信念陈述、证据、不确定性来源、测量与风险等核心元类，并区分应用层、基础设施层与集成层。U-Model 基于跨领域文献与两个工业 CPS 案例修订而成，将客观不确定性来源与观察者主观认知缺口分开表达，避免以单一概率掩盖来源和证据；但其属于概念组织框架，不提供从源码或日志自动抽取因果传播的算法。
+早期谈软件不确定性，很多人习惯直接往状态转移上标一个概率数字，但这样会把“为什么不确定”和“凭什么这么估计”全丢掉。2016 年，Zhang 等人\upcite{zhang2016umodel}提出概念模型 U-Model，用 UML 类图和 OCL（Object Constraint Language，对象约束语言）把不确定性拆成了信念主体、信念陈述、证据、不确定性来源、测量和风险这几个核心概念，还按应用层、基础设施层和集成层做了分层。这套模型参照跨领域文献和两个工业 CPS 案例反复修订过，把客观不确定来源和观察者的主观认知缺口清楚地分开。不过 U-Model 本身是整理和表达知识的概念框架，没有给从代码或运行日志里自动挖出因果传播的算法，图里画了依赖边也不等于证明了因果关系。
 
-国内方面，檀超等人\upcite{tan2021uncertainty}在《软件学报》（2021）对 142 篇涉及 CPS、IoT（Internet of Things，物联网）及自适应软件的文献进行了系统映射，将不确定性按来源分为外部、内部及传感器与数据三大类，归纳了模型、数据、参数等 8 类制品，并对比了规约、推理与决策技术。在国际标准方面，OMG 于 2025 年发布 PSUM 1.0 规范\upcite{omg2025psum}，从元模型语义层面规范了不确定性、证据、测量与符合性要求，为跨工具语义互操作提供统一标准。
+国内学者也做过系统梳理。檀超等人\upcite{tan2021uncertainty}2021 年在《软件学报》整理了 142 篇涉及 CPS、IoT（Internet of Things，物联网）和自适应软件的论文，把不确定性按来源归成外部、内部以及传感器与数据三类，总结了模型、数据、参数等 8 类制品载体，并对比了规约、推理和决策三类处理手段。到了 2025 年，OMG 正式通过了 PSUM 1.0 规范\upcite{omg2025psum}，吸收了 U-Model 等前期工作，从元模型语义上统一了不确定性、证据、测量和符合性要求，让跨工具交换不确定性模型有了共同的标准。
 
 
 \subsubsection{部分模型与需求阶段表达}
-针对开发早期的设计未决与需求歧义，Famelis 等人\upcite{famelis2012partial}（ICSE 2012）提出部分模型方法，利用 MAVO 注记在单一模型中并存多种待定设计方案并支持不完全信息下的模型检查，在图形工具 UMLet 的局部修复切片（12 个对象、53 条消息、6 个项目类与 5 个库类）及 30 至 2,550 个元素的合成模型上评估了求解开销。Salay 等人\upcite{salay2012requirements}（RE 2012）将部分模型引入需求工程，结合目标建模语言 i* 与 UML 定义了基于新证据的需求细化操作，并以会议调度案例演示了备选解释的排除过程，但缺少大规模独立基准验证。
+开发早期经常遇到需求没定死、设计方案还在摇摆的情况。Famelis 等人\upcite{famelis2012partial}（ICSE 2012）提出部分模型方法，用四类不确定性注记 MAVO（May、Abs、Var、Set）把多个备选设计装进同一张模型里，没敲定前就能先做性质推理和模型检查。他们在图形工具 UMLet 的局部修复切片（12 个对象、53 条消息、6 个项目类和 5 个库类，并不是整个 214 类的项目）以及 30 到 2,550 个元素的合成模型上测了求解开销。同年，Salay 等人\upcite{salay2012requirements}（RE 2012）把这套思路带进需求工程，结合目标建模语言 i* 和 UML 定义了基于新证据的细化操作，用会议调度例子演示了新证据怎样排除不合理的备选解释。不过这篇文章偏向方法示例，没有在独立的大规模数据集上评测。
 
-面向工业用例文本，Zhang 等人\upcite{zhang2018urucm}（JSS 2018）基于 RUCM（Restricted Use Case Modeling，受限用例建模）提出 U-RUCM，利用信念语句模板与元模型 BeliefUCMeta 区分确定性常规备选流与不确定备选流。在 Automated Warehouse 与 GeoSports 两个案例中，经问卷、研讨与多轮精炼，显式记录的不确定性实例分别由 33 项细化至 134 项、由 26 项细化至 159 项\upcite{zhang2018urucm}。该增幅反映的是粗粒度描述向句子级与路径级规格的细化，不等同于发现的独立缺陷数；且其输入限于人工用例文本，未接入源码与运行数据。国内方面，陈小红等人\upcite{chen2025embeddedreq}（《软件学报》，2025）综述了嵌入式系统需求描述方法及非形式化向形式化转换的难点；杨晓等人\upcite{yang2025compositional}（《软件学报》，2025）提出复杂嵌入式系统需求一致性的组合验证方法，缓解了多源需求冲突检测的状态空间爆炸问题。
+如果输入是工业界常见的用例文档，Zhang 等人\upcite{zhang2018urucm}（JSS 2018）基于 RUCM（Restricted Use Case Modeling，受限用例建模）做出了 U-RUCM。它靠信念语句模板和元模型 BeliefUCMeta，把条件明确的常规备选流和对条件拿不准的不确定备选流分开写。在 Automated Warehouse 和 GeoSports 两个工业案例里，经过问卷、研讨和多轮细化，显式记下来的不确定性实例分别从 33 项增加到 134 项、从 26 项增加到 159 项\upcite{zhang2018urucm}。这里得看清数字的含义：增幅是因为一开始写得粗、后面拆到了句子级和路径级，不能当成找出了这么多独立软件缺陷；U-RUCM 的输入仍是人工编写的用例文本，不涉及源码和运行日志，也未实现用例到下游测试的自动转换。国内需求工程方面，陈小红等人\upcite{chen2025embeddedreq}（《软件学报》，2025）总结了嵌入式系统需求描述的现状以及非形式化转形式化的难点；杨晓等人\upcite{yang2025compositional}（《软件学报》，2025）给出了复杂嵌入式系统需求一致性的组合验证方法，靠分解组合减轻状态空间爆炸，对检查多源需求冲突很有参考价值。
 
 
 \subsubsection{面向测试的 UML 扩展与 SysML v2 集成}
-为支持可执行测试建模，Zhang 等人\upcite{zhang2019uncertum,zhang2017uncertumv4}构建了测试建模框架 UncerTum 及其集成层规范手册（V.4），将 U-Model 实现为 UUP（UML Uncertainty Profile，UML不确定性扩展配置），结合实时建模标准 MARTE 与测试标准 UTP 2 构建带状态不变量、守卫与事件的可执行状态机。在 GeoSports、Automated Warehouse、视频会议系统与 SafeHome 四个案例上，应用 UUP 平均增加 18.5\% 的建模时间\upcite{zhang2019uncertum}。但 UncerTum 限定为测试局部模型，依赖重量级 UML Profile 工具链，手工维护成本高。
+想拿模型直接生成测试，光有概念和用例还不够。Zhang 等人\upcite{zhang2019uncertum,zhang2017uncertumv4}随后推出了测试建模框架 UncerTum 及集成层技术报告（V.4），把 U-Model 落成了 UUP（UML Uncertainty Profile，UML不确定性扩展配置），再配合实时建模标准 MARTE 和测试标准 UTP 2，搭出带状态不变量、转移守卫和事件的可执行状态机。在 GeoSports、Automated Warehouse、视频会议系统和 SafeHome 四个案例上，套用 UUP 大约多花 18.5\% 的建模时间\upcite{zhang2019uncertum}。但 UncerTum 明确只做测试用的局部模型，背靠的是重量级 UML Profile 工具链，人工维护负担偏重。
 
-OMG 于 2025 年发布 SysML v2.0 规范\upcite{omg2025sysmlv2}，以 KerML 取代 UML Profile，提供精确文本语法与标准 REST（Representational State Transfer，表述性状态转移）接口，便于版本控制与程序解析。Zhang 等人\upcite{zhang2026psumsysmlv2}（2026）进一步提出 PSUM-SysMLv2，通过 1 个构造案例与 6 个公开模型案例展示了在 SysML v2 中表达来源、信念评估与跨动作传播的写法（例如无人机收到同一资源就绪信号后，实际就绪与误报就绪对应不同后续动作并回指评估依据）。该工作建立了 SysML v2 不确定性表达先例，但公开案例均为手工建模产物，缺乏配套源码、需求与运行日志，且部分扩展语法依赖专用解析工具。
+2025 年 OMG 发布 SysML v2.0\upcite{omg2025sysmlv2} 后，这一局限有了明显改观。SysML v2 摆脱了 UML Profile 依赖，用 KerML 重新定义了元模型，既有严谨的文本语法，又有标准 REST（Representational State Transfer，表述性状态转移）接口，模型可以像代码一样做差异比对和程序解析。2026 年，Zhang 等人\upcite{zhang2026psumsysmlv2}提出 PSUM-SysMLv2，用 1 个构造案例和 6 个公开模型案例示范了如何在 SysML v2 中表达不确定性来源、信念评估和跨动作传播。例如无人机案例中，收到同一个资源就绪信号，背后可能对应实际就绪和误报就绪两种情况，各自引出不同的后续动作，每个结果都能回指所依赖的评估\upcite{zhang2026psumsysmlv2}。这套方案为 SysML v2 不确定性建模提供了可行示例，但公开的 7 个案例全是手工构建或手工扩展的模型，没有配套的代码、需求文档和运行日志，部分扩展记号还需专用工具解析。
 
-\textbf{分支小结}：该分支已基本解决不确定性概念本体与文本语法表达问题，主要缺口在于模型实例仍依赖人工抽象，缺少从真实工程制品自动对齐与生成的机制。
+回头看这一分支，从 U-Model、MAVO、U-RUCM 到 UncerTum 和 PSUM-SysMLv2，不确定性在模型中如何表达已有较为成熟的方案；真正的瓶颈在于，模型中的各项来源和传播边目前仍需人工从工程资料中逐一提取并手写。
 
 
 \subsection{基于工程资料与大语言模型的系统模型自动生成研究现状}
 
 \subsubsection{自然语言到 SysML v2 生成与评测基准}
-在基准建设方面，Jin 等人\upcite{jin2025sysmbench}（2025）构建了系统模型生成基准 SysMBench，包含 151 个从自然语言需求生成系统模型的场景，用于评估架构元素抽取与一致性；但其面向确定性系统架构，不含不确定性来源、观察者视角及证据定位标注。
+既然手写太慢，很自然会想到用 LLM 自动生成 SysML v2。评测基准这块，Jin 等人\upcite{jin2025sysmbench}（2025）发布了 SysMBench，收集了 151 个从自然语言需求生成系统模型的任务，用来考察架构元素抽取和一致性。这套基准的评测思路可以借鉴，但它只测普通的确定性架构，没有不确定性来源、观察者视角和证据位置标注，没法直接拿来测不确定性传播模型生成。
 
-在生成方法方面，直接提示 LLM 输出 SysML v2 文本易出现语法错误与引用断裂。Cibrián 等人\upcite{cibrian2025agent}（Computers in Industry，2025）结合领域文档检索、多角色智能体协作与语法解析器迭代反馈，显著提高了工业场景下的模型语法合法率；LaVoie 等人\upcite{lavoie2026conformance}（2026）提出符合性驱动的迭代精炼方法，将自然语言到 SysML v2 的翻译与形式化检查器闭环耦合，逐步修正不符合规范的模型片段。这两类工作表明工具反馈可有效保障语法与形式符合性，但模型能被解析器加载不代表模型中的依赖与传播关系具有真实工程依据。
+方法上，直接让 LLM 一口气输出 SysML v2 文本，经常会出语法报错、元模型概念用串或者引用断掉。Cibrián 等人\upcite{cibrian2025agent}（Computers in Industry，2025）把领域文档检索、多角色智能体分工和语法解析器报错反馈接在一起，让模型按报错多轮修改，工业场景下生成模型的语法通过率提高不少。LaVoie 等人\upcite{lavoie2026conformance}（2026）走了类似的路线，把自然语言到 SysML v2 的翻译和形式化检查器套成迭代修改流程，逐步把不合规范的片段修对。这两项工作证明了加工具检查能稳住语法，但解析器通过只能说明格式合法，没法保证模型里画的依赖和传播关系在真实系统里真的存在。
 
 
 \subsubsection{知识约束与欠规约下的未知保留}
-为抑制 LLM 编造不存在的实体与关系，Qualis\upcite{qualis2025kg}（MODELS-C 2025）提出结合 LLM 与三层知识图谱推理的 SysML v2 生成框架，利用外部结构化领域知识约束生成结果；但该方法依赖预先维护的知识图谱，尚未接入源码分析与运行实测。
+为了少让 LLM 凭空捏造组件和关系，Qualis\upcite{qualis2025kg}（MODELS-C 2025）引入了三层知识图谱推理来约束 SysML v2 生成，用结构化领域知识卡住实体和属性取值。思路有效，但前提是要先建好并维护这套知识图谱，而且没有和源代码静态分析或运行记录接起来。
 
-另一方面，2026 年多项欠规约评测揭示了资料缺失时的过自信风险：编程澄清基准 ClarifyCodeBench\upcite{fang2026clarifycodebench}（419 道删去必要约束的编程题）检验模型能否主动追问而非盲目补全假设；运维指令基准 UnderSpecBench\upcite{underspecbench2026}（69 类任务、2,208 个提示）表明指令模糊时智能体易猜测参数或越界执行；三值不确定性评分研究\upcite{threevalued2026}在 37 个项目描述（11 类应用）与既有功能模型上区分了有依据、未确定与违反约束三类状态。这些结果说明，自动建模若缺乏逐条证据核查及保留未知状态的机制，会把信息缺口伪装成确定的错误断言。\cref{tab_modeling}对比了上述系统建模与自动生成代表工作。
+更棘手的是，原始工程资料本身常常就不全。2026 年几篇欠规约研究把这个问题暴露得很清楚：编程需求澄清基准 ClarifyCodeBench\upcite{fang2026clarifycodebench}（419 道人为删去必要条件的编程题）发现，会写代码不等于会发现需求有歧义，条件缺得越多，模型主动追问的表现掉得越快；运维指令基准 UnderSpecBench\upcite{underspecbench2026}（69 类任务、2,208 个提示）测了 5 组智能体和模型配置，指令含糊时有 55.8\% 到 67.8\% 的执行记录直接靠猜、越过了至少一种操作边界；Ibrahim\upcite{threevalued2026} 在 37 个项目描述（11 类应用）和既有功能模型上做了三值不确定性评分，Llama 3.1 8B 跑下来 35/37 个案例没有结构错误，但有 24.7\% 的决策其实属于需求里没写明的未确定选择，而且结构没错也不代表符合用户本意。这几项实验提醒我们，从不完整的资料自动建模型，如果缺少逐条核查证据、查不到就老实标“未知”的机制，生成的模型反而会把原本的认知缺口掩盖掉。\cref{tab_modeling}~对比了前两节提到的代表性建模与自动生成方法。
 
 \begin{table}[!htbp]
 \centering
 \zihao{-5}
 \caption{典型系统建模与模型自动生成方法对比}
 \label{tab_modeling}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{p{2.3cm}c p{1.8cm} p{1.8cm} X X X}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.25cm}>{\centering\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.35cm}}
 \toprule
 \textbf{代表工作} & \textbf{年份} & \textbf{输入资料} & \textbf{表达语言或规范} & \textbf{不确定性支持} & \textbf{验证机制} & \textbf{主要局限} \\
 \midrule
-Partial Models / MAVO \cite{famelis2012partial,salay2012requirements} & 2012 & 目标图、设计模型 & i* / UML + MAVO & 设计与需求备选细化 & 半自动模型检查 & 聚焦设计期静态决策，未处理运行期传播 \\
+Partial Models / MAVO \cite{famelis2012partial,salay2012requirements} & 2012 & 目标图、设计模型 & i* / UML + MAVO & 设计与需求备选细化 & 半自动模型检查 & 偏重设计期静态决策，未处理运行期传播 \\
 U-Model \cite{zhang2016umodel} & 2016 & 领域文献与 CPS 案例 & UML 类图 + OCL & 主体、命题、证据、来源 & 手工概念建模 & 无从源码或运行日志自动抽取算法 \\
 U-RUCM \cite{zhang2018urucm} & 2018 & 受限自然语言用例 & BeliefUCMeta & 常规流与不确定备选流 & 模板编写加语法检查 & 不处理源码与运行观测，未对接 SysML v2 \\
 UncerTum / UUP \cite{zhang2019uncertum,zhang2017uncertumv4} & 2017–2019 & 领域规格与测试需求 & UML Profile（UUP） & 状态不变量、守卫与来源 & 模型执行检查 & 依赖重量级 UML Profile，手工维护成本高 \\
@@ -89,120 +92,139 @@ PSUM-SysMLv2 \cite{zhang2026psumsysmlv2} & 2026 & 已有系统模型案例 & Sys
 \bottomrule
 \end{tabularx}
 \end{table}
-\textbf{分支小结}：LLM 结合检索、解析器与知识图谱已改善 SysML v2 语法有效率，但现有方法以自然语言为主要输入，尚未建立面向代码与运行见证的逐条证据绑定及不确定性语义核验机制。
+整体来看，靠检索、解析器和知识图谱，LLM 生成合法 SysML v2 的门槛已经降下来不少；但这类方法大多只读自然语言，还没有把源码分支和运行见证逐条绑到模型元素上，对不确定性语义真假的核验也还空白。
 
 
 \subsection{基于模型的不确定性感知测试、演化与动态验证研究现状}
 
 \subsubsection{不确定性感知测试生成、最小化与排序}
-围绕 UncerTum 模型，Ali、Yue 与 Zhang 等人系统发展了 CPS 不确定性感知 MBT（Model-Based Testing，基于模型的测试）方法。其综述章节\upcite{ali2017uwt}（\textit{Advances in Computers}，2017）串联了模型设计、演化、测试生成、最小化与排序流程，指出测试需兼顾检验已知不确定性处理与发现模型外未知不确定性两项目标。
+有了不确定性模型，怎么拿来测系统？围绕 UncerTum 模型，Ali、Yue 和 Zhang 等人搭出了一整套面向 CPS 的不确定性感知 MBT（Model-Based Testing，基于模型的测试）流程。他们在 \textit{Advances in Computers}（2017）的综述章节\upcite{ali2017uwt}里把模型设计、演化、测试生成、用例缩减、排序和判定串了起来，并点明这类测试要同时盯两件事：一是验证系统遇到已知不确定性时表现对不对，二是尽量把初始模型没想到的未知行为测出来。
 
-测试框架 UncerTest\upcite{zhang2019uncertest}（JSS 2019）定义了两类状态机路径生成策略与四类多目标最小化目标，在转移前显式触发不确定性来源并分别记录来源出现与结果分支，在 GeoSports 与 Automated Warehouse 共 5 个用例上比较了 8 种多目标进化算法；配套实证研究\upcite{zhang2017sbst}（SBST 2017）比较了多目标算法 NSGA-II 的 9 种交叉与变异算子组合，发现 BLX-α 交叉与多项式变异在 GeoSports 上表现较优。需注意的是，UncerTest 的 51\% 指标为对称差异均值（重算为 51.23\%），15 次错误记录未公开去重细节且实体测试每用例仅执行一次，重复稳定性与手工建模前提仍有局限\upcite{zhang2019uncertest}。
+具体到测试生成与缩减，测试框架 UncerTest\upcite{zhang2019uncertest}（JSS 2019）设计了两类状态机路径策略和四类多目标优化目标，在转移前显式触发不确定性来源，跑完后分别记下来源到底有没有出现、结果走了预期分支还是替代分支。他们在 GeoSports 和 Automated Warehouse 共 5 个用例上比了 8 种多目标进化算法；另一篇配套实证\upcite{zhang2017sbst}（SBST 2017）专门测试了多目标算法 NSGA-II 的 9 种交叉和变异算子组合，发现 BLX-α 交叉配多项式变异在 GeoSports 上表现较好。看 UncerTest 的实验数据时要留意口径：正文里常被引用的 51\% 其实是按四个用例、四个对照策略算的对称差异均值（重算约 51.23\%），不是通常意义上的相对增幅；报告的 15 次错误发生也没公开去重细节，而且实体测试每个用例只跑了一遍，重复稳定性以及依赖手工建初始模型的限制都还在\upcite{zhang2019uncertest}。
 
-针对预算受限排序，需求审查排序方法\upcite{zhang2017iceccs}（ICECCS 2017）综合重要性、依赖、实现成本及蒙特卡洛模拟超支概率，在 RALIC（143 条需求、31 条依赖）与 19 个合成问题上优化审查次序；其期刊扩展 URP\upcite{zhang2021urp}（TOSEM 2021）据出版社摘要在 3 个真实数据集与 19 个合成问题上比较了 6 种多目标算法（IBEA 与 NSGA-III 较优）。测试排序框架 UncerPrio\upcite{zhang2023uncerprio}（2023）结合执行成本、模型覆盖与四类不确定性指标构造 10 个优化问题，在 10 档时间预算下加速早期不确定性观测，但其与真实缺陷检出率的相关性仍列为未来工作。
+如果预算不够全跑一遍，就得排优先级。需求审查排序方法\upcite{zhang2017iceccs}（ICECCS 2017）把需求重要性、依赖数、实现成本和蒙特卡洛模拟出来的成本超支概率凑成多目标问题，在 143 条需求、31 条依赖的 RALIC 数据集和 19 个合成问题上排审查顺序；后续期刊版 URP\upcite{zhang2021urp}（TOSEM 2021）按出版社摘要，在 3 个真实数据集和 19 个合成问题上比较了 6 种算法（IBEA 收敛较好，兼顾收敛和多样性时 NSGA-III 较好）。测试执行阶段的排序框架 UncerPrio\upcite{zhang2023uncerprio}（2023）把执行成本、模型覆盖和四类不确定性指标组合成 10 个优化问题，在 10 档时间预算下让不确定行为更早暴露出来。不过 UncerPrio 衡量的是“更早看到不确定性”，这种指标和真实软件缺陷检出率到底有多大相关性，原文明确留给了后续研究。
 
 
 \subsubsection{运行数据驱动的模型演化与主动探索}
-针对初始手工模型与真实系统偏差，模型演化工具 UncerTolve\upcite{zhang2017uncertolve}（IST 2017）将运行记录输入可执行模型核查一致性，并借助动态不变量检测工具 Daikon 推断 OCL 约束，辅助修订状态不变量与转移守卫。在 GeoSports 案例中，该流程修订了 51\% 的信念元素、18\% 的状态与 21\% 的转移\upcite{zhang2017uncertolve}；该比例衡量元素变更幅度而非准确率提升，且拆分与合并仍需人工决策。主动探索工具 UncerPlore\upcite{zhang2023uncerplore}（早期见 U-Test D3.3 报告，短文发表于 QRS-C 2023）尝试以遗传编程演化探索策略树，调用测试接口主动发现模型外行为；据早期报告与公开代码核读，新增状态仍由既有变量与规则构造，探索范围受人工初始模型与测试接口限制。
+人画的初始模型跑起来十有八九和真实系统有出入。模型演化工具 UncerTolve\upcite{zhang2017uncertolve}（IST 2017）的做法是把实际运行数据回放进可执行模型，核对哪儿对不上，再调用动态不变量检测工具 Daikon 推断出 OCL 约束，帮建模者改状态不变量和转移守卫。GeoSports 案例里，它改掉了 51\% 的信念元素、18\% 的状态和 21\% 的转移\upcite{zhang2017uncertolve}。这些数字反映的是模型元素的改动比例，而非准确率提升，而且状态是否拆分或合并，最终仍需建模者人工决定。
+
+仅依赖已有日志较为被动，主动探索工具 UncerPlore\upcite{zhang2023uncerplore}（早期设计见 U-Test D3.3 报告，短文发在 QRS-C 2023）换了思路，用遗传编程演化测试探索策略树，调用系统测试接口主动触发初始模型中未覆盖的状态和转移。不过从 D3.3 报告和作者公开源码来看，新状态仍由原有变量和替换规则组合构造，探索范围依然受初始手工模型和开放接口限制。
 
 
 \subsubsection{随机行为模型假设检验与国内动态验证}
-另一路线研究服务软件与 MDP（Markov Decision Process，马尔可夫决策过程）中的参数不确定性（状态与动作结构已知，转移概率或延迟未知）。Camilli 等人提出的服务测试工具 HYPpOTesT\upcite{camilli2019hyppotest}（iFM 2019）在包含 6 个服务的电商样例 U-Store 中注入失败率与随机延迟，在 5,000 次测试预算下比较不同策略对质量参数假设检验的收敛性；后续方法 METRIC\upcite{camilli2020metric}（STVR 2020）及不确定性感知探索\upcite{camilli2021exploration}（ICST 2021）在 TAS、SafeHome、电商模型与最高 10,000 条转移的合成 MDP 上权衡了估计误差与故障发现率。需注意上述案例存在背景复用，且参数多为人为注入。在黑盒单元测试方面，Walkinshaw 与 Fraser\upcite{walkinshaw2017blackbox}（ICST 2017）在 Commons Math 与 JodaTime 的 8 个 Java 单元上证明，优先采样推断模型最不确定的输入区域可在 60 轮内检出更多变异缺陷。
+另一批学者关注的不是离散守卫结构，而是服务软件和 MDP（Markov Decision Process，马尔可夫决策过程）里的参数不确定性，也就是状态和动作都知道，但转移概率、失败率或延迟是多少拿不准。Camilli 等人的测试工具 HYPpOTesT\upcite{camilli2019hyppotest}（iFM 2019）搭了一个包含 6 个服务的电商样例 U-Store（配送和支付用模拟组件），人为设了失败率和随机延迟，在 5,000 次测试预算下比较随机、历史和不确定性感知策略做假设检验的收敛速度。之后他们又在 METRIC\upcite{camilli2020metric}（STVR 2020）和不确定性感知探索方法\upcite{camilli2021exploration}（ICST 2021）里，拿远程医疗样例 TAS、SafeHome、电商模型和最多 10,000 条转移的合成 MDP 做了对比。看这三篇要清楚，几个业务案例有背景复用，参数也是实验里人为调出来的，不等同于生产环境的真实波动。黑盒测试方面，Walkinshaw 和 Fraser\upcite{walkinshaw2017blackbox}（ICST 2017）在 Commons Math 和 JodaTime 的 8 个真实 Java 单元上做了对比实验：即使程序本身完全确定，优先挑选行为推断模型最不确定的输入去测，60 轮内也能检出更多变异缺陷。
 
-国内方面，《软件学报》发表了一系列不确定环境验证与自适应软件成果：安冬冬等人\upcite{an2021hcps}（2021）提出不确定环境下 hCPS（Hybrid Cyber-Physical System，混成信息物理系统）的形式化建模与动态验证方法；李念语等人\upcite{li2021adaptive}（2021）构建内、外归因分层适应框架，解耦核心适应逻辑与部署环境不确定性；王璐等人\upcite{wang2021event}（2021）基于事件关系保障动态环境下事件识别质量；赵恒军等人\upcite{zhao2022saferl}（2022）结合安全强化学习与增广拉格朗日约束兼顾不确定性 CPS 控制最优性与形式化安全性。上述工作主要面向控制层与自适应架构层，较少涉及通用业务软件的 SysML v2 模型自动构建。
+国内《软件学报》在不确定环境验证和自适应软件上也有不少进展。安冬冬等人\upcite{an2021hcps}（2021）针对不确定环境下的 hCPS（Hybrid Cyber-Physical System，混成信息物理系统），给出了带环境不确定性刻画的形式化建模与运行时动态验证方法；李念语等人\upcite{li2021adaptive}（2021）借鉴归因理论提出内、外归因两层自适应框架，将核心适应逻辑与动态部署环境解耦；王璐等人\upcite{wang2021event}（2021）利用事件关系保障开放环境下的事件识别质量；赵恒军等人\upcite{zhao2022saferl}（2022）结合安全强化学习和增广拉格朗日约束，处理高维不确定 CPS 控制中的安全验证问题。这些工作大多偏重控制层或自适应架构，与从企业业务源码自动生成 SysML v2 模型尚有距离。
 
-\textbf{分支小结}：该分支在状态机测试优化、日志驱动演化与随机参数假设检验方面已有成熟方法，但普遍以手工初始模型为前提，缺少直接从源码与执行分歧自动定位守卫并用反例精炼模型的闭环。
+总体看下来，不确定性测试、日志演化和概率假设检验都已经有成型方法，但几乎全都默认“手里先有一份人写好的初始模型”。要是初始模型本身就没有，怎么直接从代码和执行分歧里找出真正的守卫条件、再用反例把假解释筛掉，现有工具还接不上。
 
 
 \subsection{分布式微服务、性能传播与多步决策链路中的不确定性传播分析研究现状}
 
 \subsubsection{概率模型检测与性能参数传播}
-在定量传播方面，概率验证工具 FACT\upcite{calinescu2016fact}（TACAS 2016）通过代数表达式与凸优化，将离散时间马尔可夫链中转移概率的采样不确定性传播为系统可靠性属性的置信区间，并在 Web 服务、TAS 与通信协议等 5 类模型上验证。Trubiani 等人\upcite{trubiani2018pce}（JSS 2018）基于 PCE（Polynomial Chaos Expansion，多项式混沌展开）降低软件性能不确定性传播的计算开销，在电商排队网络、JPetStore 与 WordCount 上验证了效率，但在部分小样本场景下近似精度有限。两类方法侧重连续数值与概率参数传递，难以直接刻画业务软件中离散的数据可见性分歧与跨对象引用守卫。
+数值和概率层面的传播已经研究得比较细。概率验证工具 FACT\upcite{calinescu2016fact}（TACAS 2016）处理离散时间马尔可夫链里转移概率带采样误差的问题，靠代数推导和凸优化直接算出系统可靠性指标的置信区间，在 Web 服务、TAS 和通信协议等 5 类模型上做了验证。Trubiani 等人\upcite{trubiani2018pce}（JSS 2018）用 PCE（Polynomial Chaos Expansion，多项式混沌展开）来算输入参数分布对软件性能分布的影响，在电商排队网络、JPetStore 和 WordCount 上省掉了不少仿真开销，只是小样本时近似精度还不够稳。这两类方法擅长算连续数值和概率区间，但业务软件里常见的是“搜没搜到目标图”“文件被别的项目拦住删不掉”这种离散逻辑分歧，单靠数值分布很难表达。
 
 
 \subsubsection{微服务依赖发现、故障注入与根因定位}
-分布式微服务是企业软件不确定性的高发场景。端到端微服务基准套件 DeathStarBench\upcite{gan2019deathstarbench}（ASPLOS 2019）涵盖社交、媒体、电商与银行应用，揭示了跨服务调用与异步队列对尾延迟的放大效应。容错测试框架 Filibuster\upcite{meiklejohn2021filibuster}（ACM SoCC 2021）结合静态分析与受控故障注入，在 8 个小型程序与 4 个按工业公开案例重建的应用中检出了全部已知依赖容错缺陷。白盒模糊测试工具 EvoMaster\upcite{zhang2023evomaster}（TOSEM 2023）面向工业级 RPC（Remote Procedure Call，远程过程调用）接口，在 4 个重点工业接口上确认并修复了 41 个真实缺陷，但受保密限制源码未公开。
+真实企业系统里，微服务一拆开，不确定性就顺着调用链到处跑。端到端开源微服务基准 DeathStarBench\upcite{gan2019deathstarbench}（ASPLOS 2019）包含社交、媒体、电商和银行应用，用实测说明跨服务调用和异步队列会把尾延迟放得很大。容错测试框架 Filibuster\upcite{meiklejohn2021filibuster}（ACM SoCC 2021）拿静态分析配受控故障注入去查微服务容错分支，在 8 个小程序和 4 个照着工业公开案例重建的应用里把已知容错缺陷全找了出来。接口测试方面，白盒模糊测试工具 EvoMaster\upcite{zhang2023evomaster}（TOSEM 2023）面向工业级 RPC（Remote Procedure Call，远程过程调用）接口，在 4 个重点工业接口上确认并修复了 41 个真实缺陷，受保密协议限制未公开工业源码。
 
-在运行期诊断方面，多模态诊断框架 Eadro\upcite{lee2023eadro}（ICSE 2023）融合日志、指标与调用链，在 Train Ticket（162 次注入故障）与 Social Network（72 次注入故障）上提升了异常检测与根因定位效果。国内方面，张齐勋等人\upcite{zhang2024microservice}（《软件学报》，2024）综述了微服务服务依赖发现技术，指出服务频繁变更及共享数据库、消息队列等隐式逻辑依赖，使静态调用图难以完整刻画真实故障传播。总体而言，微服务 AIOps（Artificial Intelligence for IT Operations，智能运维）研究侧重显式崩溃或劣化后的事后溯源，较少针对正常状态码下的业务状态歧义与分支偏移建立前置预测模型。
+故障发生后如何定位根因，也是微服务研究的重点。多模态诊断框架 Eadro\upcite{lee2023eadro}（ICSE 2023）将微服务的日志、监控指标和分布式调用链联合分析，在 Train Ticket（162 次注入故障）和 Social Network（72 次注入故障）上明显优于单模态基线。国内方面，张齐勋等人\upcite{zhang2024microservice}（《软件学报》，2024）梳理了微服务服务依赖发现技术，指出服务频繁变更以及共享数据库、消息队列等隐式逻辑依赖，使静态调用图难以拼出完整的故障传播路径。不过，微服务 AIOps（Artificial Intelligence for IT Operations，智能运维）工具大多面向崩溃或性能劣化发生后的事后回溯，对于接口返回正常状态码但业务状态已出现歧义或分支偏移的情况，很少预先建模。
 
 
 \subsubsection{多步推理与多智能体链路传播量化}
-2023 至 2026 年间，围绕 LLM 智能体的多步不确定性传播与归因出现了一批新工作。Kuhn 等人\upcite{kuhn2023semantic}（ICLR 2023）提出语义不确定性（语义熵），按语义等价类聚类多次采样结果以消除措辞干扰。在多步传播方面，SAUP\upcite{zhao2025saup}（ACL 2025）结合步骤情境汇总单智能体多步不确定性；UProp\upcite{uprop2025}（2025）在 AgentBench-OS 与多跳问答上区分当前步新发与前序继承的不确定性。在多智能体失败分析方面，MAST\upcite{cemri2025mast}（NeurIPS 2025）标注 7 个框架的 1,600 余条轨迹并归纳 14 类失效；Who\&When\upcite{zhang2025whowhen}（ICML 2025）在 127 个失败记录上评估责任归因，最佳方法定位责任智能体准确率仅 53.5\%、定位步骤仅 14.2\%。2026 年的 PropUQ-MAS\upcite{liu2026propuqmas} 与 RUPA\upcite{rupa2026} 进一步在 MBPP-Plus 与 Terminal-Bench-2 上建模多智能体及工具反馈环路中的风险传递。尽管上述基准以智能体为被测对象，不能直接充当业务软件评测集，但其区分局部新发与上游继承、检验上游偏差是否实际损害最终结果的思路，对软件业务链路传播分析具有直接参考价值。\cref{tab_testing}汇总了测试、演化与传播分析代表方法的对比。
+近三年 LLM 智能体兴起后，多步执行里的不确定性传播成了一个很热的新方向。Kuhn 等人\upcite{kuhn2023semantic}（ICLR 2023）提出语义不确定性（语义熵），先把多次采样的回答按意思归类再算熵，避免了换个说法分数就乱跳的问题。往多步推进时，SAUP\upcite{zhao2025saup}（ACL 2025）在 HotpotQA（2,000 题）、StrategyQA（229 题）和 MMLU 上结合每一步的情境来汇总风险；UProp\upcite{uprop2025}（2025）在 AgentBench-OS（144 题）、HotpotQA（500 题）和 StrategyQA（200 题）上把当前步新冒出来的不确定性和前面传下来的部分分开算，发现跑到任务后期，继承下来的风险常常占了大头。
+
+多智能体协作出错后的责任归因同样棘手。失效分类基准 MAST\upcite{cemri2025mast}（NeurIPS 2025）标注了 7 个框架的 1,600 余条轨迹，归纳出 14 类设计、协作和核验失败；归因基准 Who\&When\upcite{zhang2025whowhen}（ICML 2025）标注了 127 个失败记录，当前最好方法定位责任智能体的准确率为 53.5\%，定位具体出错步骤仅为 14.2\%。2026 年，PropUQ-MAS\upcite{liu2026propuqmas} 在 MBPP-Plus 编程题上采用 4 个智能体、3 种通信结构开展实验，表明下游即便自身置信度很高，仍可能继承上游错误；RUPA\upcite{rupa2026} 在 Terminal-Bench-2（原始 89 题）等任务上建立步骤依赖图，消融实验（MiniMax-M2.7 完整受试者工作特征曲线下面积 0.718，去除传播降至 0.689，去除依赖图降至 0.678）说明步骤间的依赖关系有助于更早预警失败，但图中的边属于风险估计，不等同于人工标注的因果传播真值。这些基准测的是智能体任务，不能直接拿来当企业业务软件的评测集，但它们“区分局部新发和上游继承、看上游偏差有没有真伤到最终结果”的思路，对分析软件业务链条很有启发。\cref{tab_testing}~把测试、演化和传播分析几类代表方法放在一起做了对比。
 
 \begin{table}[!htbp]
 \centering
 \zihao{-5}
 \caption{典型不确定性测试、演化与传播分析方法对比}
 \label{tab_testing}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{p{2.5cm}c p{2.0cm} X X X}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.45cm}>{\centering\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.55cm}}
 \toprule
 \textbf{代表工作} & \textbf{年份} & \textbf{研究对象} & \textbf{核心机制} & \textbf{传播与证据刻画能力} & \textbf{主要局限} \\
 \midrule
 FACT \cite{calinescu2016fact} / PCE \cite{trubiani2018pce} & 2016–2018 & 概率 / 性能模型 & 置信区间传播 / 多项式混沌展开 & 定量计算参数到指标分布的传播 & 难以刻画离散业务状态与守卫分歧 \\
 UncerTolve \cite{zhang2017uncertolve} / UncerPlore \cite{zhang2023uncerplore} & 2017–2023 & CPS 状态机 & Daikon 推断 OCL / 遗传编程探索 & 运行数据修正守卫与扩展未知状态 & 依赖手工初始模型与人工交互裁决 \\
 UncerTest \cite{zhang2019uncertest} / UncerPrio \cite{zhang2023uncerprio} & 2019–2023 & 工业 CPS 用例 & 多目标测试生成、最小化与排序 & 显式触发来源并区分已知与未知观测 & 需预先手工建模，与缺陷检出关联待证 \\
-HYPpOTesT \cite{camilli2019hyppotest} / METRIC \cite{camilli2020metric} / ICST21 \cite{camilli2021exploration} & 2019–2021 & 服务 Web / MDP & 假设检验与不确定性感知探索 & 动态校准转移概率与服务质量参数 & 聚焦概率参数估计，未验证跨组件语义传播 \\
+HYPpOTesT \cite{camilli2019hyppotest} / METRIC \cite{camilli2020metric} / ICST21 \cite{camilli2021exploration} & 2019–2021 & 服务 Web / MDP & 假设检验与不确定性感知探索 & 动态校准转移概率与服务质量参数 & 侧重概率参数估计，未验证跨组件语义传播 \\
 Filibuster \cite{meiklejohn2021filibuster} / Eadro \cite{lee2023eadro} / EvoMaster \cite{zhang2023evomaster} & 2021–2023 & 微服务 / RPC 接口 & 故障注入 / 多模态诊断 / 模糊测试 & 依赖故障容错与异常根因定位 & 侧重崩溃报错，缺少正常响应下状态歧义建模 \\
 SAUP \cite{zhao2025saup} / UProp \cite{uprop2025} / PropUQ-MAS \cite{liu2026propuqmas} & 2025–2026 & LLM 智能体轨迹 & 情境聚合 / 上游继承风险分解 & 区分当前步新发与上游继承不确定性 & 面向智能体任务集，非企业业务软件建模 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\textbf{分支小结}：该分支在性能参数传播、微服务故障诊断与智能体归因上互为补充，但均未直接针对业务软件中离散状态不确定性的跨动作传播建立可回写至 SysML v2 / PSUM 的自动建模方法。
+总的看，性能传播、微服务排障和智能体步骤归因各解了一块问题，但都没有去处理业务软件里“离散业务状态的不确定性怎么跨动作传递、又怎么写回标准 SysML v2 模型”这件事。
 
 
 \section{研究现状总结与分析}
 
 \subsection{论文研究领域存在的问题}
-综合第二章四个分支的进展与小结，\cref{tab_gaps}总结了该领域关键问题的解决程度与尚未解决的五类核心缺口：一是 U-Model\upcite{zhang2016umodel}、UncerTum\upcite{zhang2019uncertum} 与 PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 等规范语言与真实工程资料之间缺少端到端自动构建流程；二是现有 LLM 生成方法\upcite{cibrian2025agent,lavoie2026conformance,qualis2025kg}存在语法合法与证据缺失脱节，在资料欠规约或冲突时\upcite{fang2026clarifycodebench,underspecbench2026}易无依据补全概率或传播边；三是静态调用图与粗粒度 HTTP（Hypertext Transfer Protocol，超文本传输协议）状态码容易混淆确定性业务守卫与观察者视角下的真实认知不确定性；四是 UncerTolve\upcite{zhang2017uncertolve} 与部分模型\upcite{famelis2012partial,salay2012requirements}仍依赖人工裁决，缺少从分歧见证自动回溯源码守卫并通过受控干预淘汰伪相关假设的闭环；五是 SysMBench\upcite{jin2025sysmbench}、DeathStarBench\upcite{gan2019deathstarbench}、Eadro\upcite{lee2023eadro} 与 MAST\upcite{cemri2025mast} 各有侧重，领域内仍缺少将固定版本源码、业务读回见证、反例与标准 SysML v2 参考模型配对管理的公开评测基准。
+把第二章四条路线放在一起对照，已有进展和未解决的缺口已经比较明确，\cref{tab_gaps}~做了集中梳理。具体有五个核心问题亟待解决：
+
+一是表达语言和真实工程资料尚未打通。U-Model\upcite{zhang2016umodel}、UncerTum\upcite{zhang2019uncertum} 和 PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 解决了怎么写的问题，但代码、配置、接口文档和运行日志分散在各处，哪些不确定性来源和传播边应当写进模型，目前仍需人工阅读后手写。
+
+二是 LLM 生成的模型容易出现语法合法但缺少证据的问题。加入检索、知识图谱和检查器\upcite{cibrian2025agent,lavoie2026conformance,qualis2025kg}后，生成的 SysML v2 能通过解析器加载，但资料缺失或冲突时\upcite{fang2026clarifycodebench,underspecbench2026}，模型容易补写原文没有的概率值或不存在的依赖边，缺少逐条绑定源码或运行记录、无依据即留空的约束机制。
+
+三是观察者视角和确定性业务规则容易混淆。仅看静态调用图或粗粒度 HTTP（Hypertext Transfer Protocol，超文本传输协议）状态码，一方面会把条件明确的业务规则误判为不确定性；另一方面，面对事前可见信息相同但结果分歧的情形，粗粒度状态码也无法指出受影响的业务字段和下游动作。
+
+四是缺少基于反例自动修正条件的机制。UncerTolve\upcite{zhang2017uncertolve} 和部分模型\upcite{famelis2012partial,salay2012requirements}虽然支持结合新数据或细化规则修订模型，但核心判断仍依赖人工。初始归纳出的区分条件在新输入上遭遇反例时，如何自动回溯源码中的 \texttt{if} 守卫、筛选需补读的隐藏字段并验证补读能否消解不确定性，目前尚未形成自动化流程。
+
+五是缺一套面向真实软件不确定性传播的配对基准。SysMBench\upcite{jin2025sysmbench} 只测普通确定性模型，PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 没带源码和日志，DeathStarBench\upcite{gan2019deathstarbench}、Eadro\upcite{lee2023eadro} 偏性能和显式故障注入，MAST\upcite{cemri2025mast} 和 PropUQ-MAS\upcite{liu2026propuqmas} 测的是智能体轨迹。想客观比较不同自动建模方法，领域里还缺把固定版本源码、业务读回见证、正反对照反例和标准 SysML v2 参考模型配成套的公开数据。
 
 \begin{table}[!htbp]
 \centering
 \zihao{-5}
 \caption{领域关键问题解决程度与未解决缺口对照}
 \label{tab_gaps}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabularx}{\textwidth}{p{3.0cm} X X}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 \textbf{关键问题维度} & \textbf{已有工作解决程度} & \textbf{尚未解决的核心缺口} \\
 \midrule
 不确定性语义与语言表达 & U-Model、PSUM 1.0、SysML v2 与 PSUM-SysMLv2 已确立较完整的概念体系与文本语法 & 模型实例仍需人工编写，缺少从源码、配置与运行记录自动提取不确定性元素的端到端方法 \\
 系统模型自动生成与校验 & 检索增强、解析器反馈与知识图谱约束已显著提高 SysML v2 语法通过率 & 语法合法与语义真实脱节，缺少逐条关系绑定工程证据并在资料不足时保留未知状态的约束 \\
 观察者视角与确定性边界 & 静态调用图与分支分析可识别显式控制流与服务拓扑 & 容易混淆确定性业务守卫与真实认知不确定性，粗粒度状态码无法定位受影响的业务字段与下游动作 \\
-模型演化与反例精炼 & UncerTolve、UncerPlore 与部分模型支持借助运行日志或细化规则修订既有模型 & 依赖人工初始模型与交互裁决，缺少从分歧见证自动回溯源码守卫并通过受控干预反驳伪相关的闭环 \\
+模型演化与反例精炼 & UncerTolve、UncerPlore 与部分模型支持借助运行日志或细化规则修订既有模型 & 依赖人工初始模型与交互裁决，缺少从分歧见证自动回溯源码守卫并通过受控干预淘汰伪相关的机制 \\
 真实软件配对评测基准 & SysMBench、DeathStarBench、Eadro、MAST 分别覆盖一般模型、微服务故障与智能体轨迹 & 缺少将固定版本源码、业务读回见证、正反对照反例与标准 SysML v2 参考模型配对管理的公开评测集 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subsection{行业、企业难点问题调研}
-结合云原生微服务、企业知识库、智能多媒体管理及研发工具链等工程场景，依据本课题前期对多套开源软件（媒体管理 Immich、企业知识库 Onyx 与 WeKnora、电商微服务 eShop 与 OpenTelemetry 演示商城、Spring Petclinic、订单与银行系统 AKS Store 与 Banking、智能 SQL（Structured Query Language，结构化查询语言）工具 WrenAI、事件驱动服务 Quarkus Super Heroes 及版本控制工具 Git）的固定版本源码核查与本地隔离受控实测，归纳出企业在不确定性管理中的四类典型难点：
+为核实上述学术缺口与实际软件问题的对应关系，课题组前期对照了十余套开源项目与工具的固定版本源码，并在本地隔离环境开展了受控实测，涉及媒体管理系统 Immich、企业知识库 Onyx 和 WeKnora、电商微服务 eShop 和 OpenTelemetry 演示商城、Spring Petclinic、订单与银行服务 AKS Store 和 Banking、智能 SQL（Structured Query Language，结构化查询语言）工具 WrenAI、事件驱动服务 Quarkus Super Heroes 以及版本控制工具 Git。实际工程中较突出的难点集中在四类场景：
 
 \begin{enumerate}
-\item \textbf{异步流水线与最终一致性引发的可见性窗口问题}。在多媒体、知识库与异步订单系统中，写接口返回成功与后台数据可被下游读取存在时间差。在 Immich 实测中，上传成功仅确认原图创建，向量索引由后台异步写入；12 次独立上传中，8 次延迟搜索首次命中并触发入册，4 次立即搜索未命中导致跳过入册，重搜后才完成关联（真实浏览器上传提示与数据库提交时序尚待实测）。在 AKS Store 行为建模与实测（覆盖 30 项业务入口、53 条状态转移，另列 8 项技术端点）中，提交订单即返回 HTTP 201 并清空购物车，但持久化依赖消息队列后台消费；暂停消费者时，两次提交均返回 201 而库中订单数为零，恢复消费后才可读回。在 WeKnora 知识库中，文档处于处理与收尾阶段时部分文本块已可检索，下游问答是否稳定引用该块仍需独立验证。企业仅凭接口返回码难以预判下游实际分支，导致间歇性漏处理难以排查。
-\item \textbf{跨模块隐式关联与权限隔离造成的局部观测盲区}。在 Onyx 知识库的源码回溯与删除实测中，仅观察当前项目绑定状态时，多个可见前态完全相同的文件删除结果相反，原因在于目标仍被其他项目或助手隐式引用；在 16 个新文件的删前预测实验中，仅查全部项目可判定 12 个、4 个保持未知，补读助手引用后 16 个预测全部吻合；且无引用文件查询返回 404 后，新数据库会话仍可读到删除中状态行。这类跨模块隐藏依赖难以被单一接口契约覆盖，易引发数据一致性故障。
-\item \textbf{粗粒度状态码与前后端不同步掩盖内部多路径分歧}。实测表明，工业软件常将不同内部原因折叠为相同外部反馈：Immich 编码任务中功能禁用、隐藏资产与运行时切换模型三条路径均返回相同跳过标识；Spring Petclinic（覆盖 31 项业务入口、38 条状态转移）停掉就诊服务后，主人聚合档案仍返回 HTTP 200 且原有两条就诊记录变为空列表，调用方仅凭状态码无法区分真实零记录与服务降级；AKS Store 管理端受控返回 503 时，前端页面已显示完成而数据库状态仍未变，且管理端拦截零价格保存而直调商品服务返回 HTTP 200 并写入零价格；Git 暂存恢复在 18 个新仓库的受控测试中，事前状态相同且返回相同非零错误码时，出现 6 次无法写树与 3 次部分文件已写回且仍能写树两种后续路径，仅凭标准输出判断错了 6 次。此类现象显著推高了企业自动化测试与运维判定的误报和漏报成本。
-\item \textbf{CI/CD（Continuous Integration and Continuous Delivery，持续集成与持续交付）下的模型维护成本与确定性规则误报}。高频迭代环境下手工维护 SysML 模型成本过高；而自动化工具若无法区分真实运行不确定性（如 Quarkus 战斗随机胜负、异步索引竞态）与确定性业务守卫（如 eShop 订单已支付与已发货状态调用发货的明确规则）或无关回显（如 Petclinic 档案查询中仅复现历史种入数量的就诊计数），就会产生大量噪声告警。
+\item \textbf{异步流水线和最终一致性带来的时间窗口}。许多写接口返回成功仅表示请求已被接收，后台索引或持久化尚未完成。在 Immich 实测中，上传接口返回成功只确认原图创建完成，语义搜索依赖的向量索引在后台异步写入；12 次独立上传中，8 次延迟搜索首次命中并加入相册，4 次立即搜索未命中导致脚本跳过入册，重搜后才完成关联（真实浏览器提示与数据库提交的精确先后仍待实测）。AKS Store 订单系统（覆盖 30 项业务入口、53 条状态转移，另列 8 项技术端点）表现类似：顾客提交订单后接口随即返回 HTTP 201、页面清空购物车，而订单落库依赖消息队列后台消费；暂停消费者时，两次提交仍返回 201，数据库中却无对应记录，恢复消费后才可读回。WeKnora 知识库中，文档处于处理和收尾阶段时部分文本块已可被检索，但下游问答是否稳定引用该块仍需独立验证。此类场景下，仅凭接口返回码难以判断下游实际分支，线上出现间歇性漏处理时较难复现。
+\item \textbf{跨模块隐式引用造成的观测盲区}。在多项目或多租户系统中，调用方通常只能看到当前上下文的状态。核查 Onyx 知识库源码并做删除实测时，仅观察当前项目的绑定关系，多个可见前态完全相同的文件删除结果却相反，原因在于目标仍被其他项目或助手实体隐式引用。在 16 个新文件的删前预测中，仅查全部项目可判定 12 个、其余 4 个保持未知，补读助手引用后 16 个预测全部与响应吻合；此外，无引用文件在查询接口返回 404 后，新开数据库会话仍可读到处于删除中的行记录。这类跨模块隐藏依赖难以写进单一接口契约，常引发线上数据不一致与误删事故。
+\item \textbf{粗粒度状态码和前后端不同步掩盖内部多条分支}。实际系统为了简化接口设计，常将多种不同的内部原因折叠为相同的外部返回值。在 Immich 编码任务中，功能禁用、隐藏资产和中途切换模型三条源码路径均返回相同的跳过标记；Spring Petclinic（覆盖 31 项业务入口、38 条状态转移）停止就诊服务后，查询主人聚合档案仍返回 HTTP 200，原有两条就诊记录的宠物直接变为空列表，调用方凭状态码无法区分真实零记录与下游降级；AKS Store 管理端受控注入一次 503 错误时，前端页面已切换为已完成，后端数据库中的订单状态却未改变，且管理端拦截零价格商品保存，直接调用商品服务接口却返回 HTTP 200 并写入零价格；Git 暂存恢复在 18 个新仓库的受控测试中，事前状态完全相同且均返回相同的非零错误码，结果出现 6 次失败且无法写树、3 次失败但部分文件已写回工作区且仍能写树两种截然不同的后续路径，仅凭标准输出推断写树成败错了 6 次。外部输出折叠内部路径的做法，直接增加了自动化测试与运维排查的误报和漏报成本。
+\item \textbf{CI/CD（Continuous Integration and Continuous Delivery，持续集成与持续交付）高频迭代下的维护成本与误报噪声}。业务代码高频迭代时，依赖架构师持续手工同步 SysML 模型成本过高。另一方面，自动分析工具若分不清真正的运行期不确定性（如 Quarkus 战斗逻辑中的随机胜负、异步索引竞态）与确定性业务守卫（如 eShop 订单在已支付和已发货状态下调用发货的明确规则），或把仅复现历史种入数量的无关字段回显（如 Petclinic 档案查询中的就诊计数）也记为动作依赖，便会产生大量无效告警，降低研发与测试团队对模型的信任。
 \end{enumerate}
-上述实测均限定于固定上游提交、本地隔离环境与指定业务入口，云端托管服务、生产并发负载及真实浏览器首搜时序仍属于待扩展的验证边界。
+
+需要说明的是，上面这些实测都限定在固定上游提交、本地隔离环境和已登记的业务入口里，云端托管服务、生产级并发负载以及真实浏览器首搜时序还没有验收。
 
 
 \subsection{论文研究领域的发展趋势}
-结合 2024 至 2026 年国内外最新进展，该领域呈现四个主要趋势：
+结合近两三年的会议与期刊动向，该方向呈现四个较清晰的发展趋势：
 
 \begin{enumerate}
-\item \textbf{SysML v2 文本化语法与不确定性语义标准融合}。OMG 正式发布 SysML v2.0\upcite{omg2025sysmlv2} 与 PSUM 1.0\upcite{omg2025psum}，叠加 PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 与上游解析工具（如 SysML v2 参考实现及建模工具 WSE-ModelCopilot）的演进，使不确定性模型得以纳入代码版本管理并与静态分析及测试流水线直接对接。
-\item \textbf{LLM 与程序分析、外部知识约束协同的证据驱动建模}。研究正从端到端提示生成转向结合文档检索、结构化知识约束、源码条件定位与形式化检查器的混合框架\upcite{cibrian2025agent,lavoie2026conformance,qualis2025kg}，要求每条模型断言绑定具体源码或运行见证，证据不足时显式保留未知\upcite{fang2026clarifycodebench,threevalued2026}。
-\item \textbf{从孤立节点刻画转向观察者视角跨步骤传播与反例精炼}。研究重心正由单点概率估计转向操作前可见状态、上游输出、源码守卫与下游动作及状态改变的因果核查\upcite{zhang2026psumsysmlv2,uprop2025,liu2026propuqmas}，借助受控单因素干预生成反例淘汰伪相关条件。
-\item \textbf{面向真实开源软件与多源运行见证的可复现评测体系建设}。评估正从合成玩具模型转向固定版本的真实开源微服务与数据库应用\upcite{gan2019deathstarbench,lee2023eadro,zhang2023evomaster}，将源码快照、受控输入、接口响应、数据库读回与参考模型共同归档，分别衡量语法可加载率、不确定性识别准确率、下游影响判定准确率与证据支持率。
+\item \textbf{SysML v2 文本语法与不确定性标准逐步融合}。OMG 发布 SysML v2.0\upcite{omg2025sysmlv2} 和 PSUM 1.0\upcite{omg2025psum} 后，配合 PSUM-SysMLv2\upcite{zhang2026psumsysmlv2} 以及 SysML v2 参考实现、建模工具 WSE-ModelCopilot 等上游解析器的完善，不确定性模型不再局限于封闭的图形文件，可以直接进入代码仓库，与静态分析和测试脚本协同运行。
+\item \textbf{LLM 建模从单纯生成转向证据约束下的可核查生成}。仅靠提示词生成完整模型的局限已经比较明显，近期研究普遍将文档检索、知识约束、源码条件定位与形式化检查器结合使用\upcite{cibrian2025agent,lavoie2026conformance,qualis2025kg}，要求每条断言可回指具体源码行或运行记录，缺少证据处保留未知\upcite{fang2026clarifycodebench,threevalued2026}。
+\item \textbf{分析粒度从单个节点延伸至观察者视角下的跨步骤传播与反例核验}。研究重心正从单个组件的概率估计转向业务链路中的因果核查，即操作前可见什么、上游输出什么、源码守卫如何判定以及下游动作和最终状态是否改变\upcite{zhang2026psumsysmlv2,uprop2025,liu2026propuqmas}，并借助受控单因素干预产生反例，淘汰偶然相关的候选条件。
+\item \textbf{评测逐步脱离合成模型，转向真实开源软件和多源运行记录}。越来越多研究在固定版本的开源微服务和数据库应用上开展评估\upcite{gan2019deathstarbench,lee2023eadro,zhang2023evomaster}，将源码快照、受控输入、接口响应、数据库读回与参考模型共同归档，分别报告语法可加载率、不确定性识别准确率、下游影响判定准确率和证据支持率。
 \end{enumerate}
+
 
 \subsection{研究现状分析结论}
-现有研究已具备不确定性概念与 SysML v2 / PSUM 语言表达、LLM 辅助模型生成、不确定性感知测试及分布式故障分析等分项技术，但尚未形成“工程资料与运行观测到观察者视角不确定性及传播识别，经反例精炼与证据绑定，输出标准工具可验证 SysML v2 模型”的自动化闭环。基于上述调研，本论文后续拟重点解决四个核心问题：
+综合国内外文献调研与前期实测，概念语义、SysML v2 与 PSUM 写法、LLM 辅助语法生成、基于模型的测试以及微服务诊断这些基础环节均已有代表工作，但将其衔接起来、从真实工程资料和运行观测自动产出每条关系均有证据且能通过标准工具检查的 SysML v2 不确定性模型，目前仍缺少系统方案。基于上述分析，本论文后续拟重点解决四个问题：
 
 \begin{enumerate}
-\item \textbf{观察者视角下的不确定性命题识别与边界界定}：结合固定版本源码、需求与运行记录，界定决策时刻的观察者可见边界，自动识别相同可见前态下产生分歧输出的真实不确定性命题，将其与确定性业务守卫及无关数据回显区分开来，资料缺失时保留未知而不补写无依据概率。
-\item \textbf{基于运行见证与源码分支定位的不确定性传播与反例精炼}：追踪上游分歧如何经由条件守卫改变下游动作、作用对象或最终状态；结合源码条件定位与受控干预实验筛选隐藏区分字段，以独立反例淘汰伪相关假设，并判定补读特定字段能否消解不确定性。
-\item \textbf{带可追溯证据链的 SysML v2 / PSUM 模型自动生成}：建立从不确定性来源、观察者评估、补读消解条件与动作依赖到 SysML v2 / PSUM 文本模型的结构化映射，使每条标注与传播边附带可回查的源码或运行见证，并通过上游解析器与一致性约束校验。
-\item \textbf{多类真实开源系统上的可复现评测验证}：在涵盖异步检索、跨对象隐式引用、确定性状态守卫、分布式降级与本地工具链的开源样本上，设计含正反对照与独立留出执行的评测方案，从语法可加载率、识别准确率、下游影响判定准确率、证据支持率及补读成本等维度开展实证评估。
+\item \textbf{观察者视角下的不确定性命题识别与边界划定}：结合固定版本源码、需求与运行记录，按决策时刻调用方实际可见的信息划定边界，自动识别同一可见前态下结果分歧的真实不确定性命题，排除确定性业务守卫与无关字段回显；资料缺失处保留未知，不补写无依据概率。
+\item \textbf{基于运行见证与源码分支定位的不确定性传播及反例精炼}：核查上游分歧是否经由源码守卫改变了下游实际调用、作用对象或最终状态；结合源码条件定位和受控干预实验筛选区分结果的隐藏字段，利用独立新样本的反例淘汰伪相关假设，确认补读特定字段能否消解不确定性。
+\item \textbf{带可追溯证据链的 SysML v2 / PSUM 模型自动生成}：将核验后的不确定性来源、观察者评估、补读消解条件与动作依赖映射为 SysML v2 / PSUM 文本模型，使每条标注和传播边附带可回查的源码行或运行记录指针，并通过上游解析器和一致性约束检查。
+\item \textbf{多类真实开源系统上的可复现评测验证}：在涵盖异步检索、跨对象隐式引用、确定性状态守卫、分布式降级和本地研发工具链的开源样本上，设计含正反对照和独立留出执行的评测方案，从语法可加载率、识别准确率、下游影响判定准确率、证据支持率与补读成本五个维度开展实证检验。
 \end{enumerate}
+
