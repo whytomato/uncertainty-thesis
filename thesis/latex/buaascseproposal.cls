@@ -19,7 +19,7 @@
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 % 引用ctexart及基本设置
-\LoadClass[a4paper,UTF8,titlepage,zihao=-4,fontset=fandol,AutoFakeBold]{ctexart}
+\LoadClass[a4paper,UTF8,titlepage,zihao=-4,fontset=fandol]{ctexart}
 
 %%%%%%%%%% 宏包 %%%%%%%%%%
 % 全局通用宏包
@@ -29,14 +29,14 @@
 % 数学相关和字体设置
 \RequirePackage{amsmath}
 
-\setmainfont{Times New Roman}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
 \let\songti\relax
 \let\heiti\relax
 \let\kaishu\relax
 
-\setCJKfamilyfont{songti}[AutoFakeBold={1.25}]{FandolSong}
-\setCJKfamilyfont{heiti}[AutoFakeBold={1.25}]{FandolHei}
-\setCJKfamilyfont{kaishu}[AutoFakeBold={1.25}]{FandolKai}
+\setCJKfamilyfont{songti}{FandolSong}
+\setCJKfamilyfont{heiti}{FandolHei}
+\setCJKfamilyfont{kaishu}[AutoFakeBold={1.5}]{FandolKai}
 
 \newcommand{\songti}{\CJKfamily{songti}}
 \newcommand{\heiti}{\CJKfamily{heiti}}
@@ -169,7 +169,7 @@
     \pagenumbering{roman}
 
     \fancyhead[L]{\zihao{-5}\kaishu
-        \buaaatthesistitle \vspace{1.5mm}
+        论文题目：\buaaatthesistitle \vspace{1.5mm}
     }
     \fancyfoot[C]{
         \hspace{1.5mm}
@@ -190,7 +190,7 @@
     \pagenumbering{arabic}
 
     \fancyhead[L]{\zihao{-5}\kaishu
-        \buaaatthesistitle \vspace{1.5mm}
+        论文题目：\buaaatthesistitle \vspace{1.5mm}
     }
     \fancyfoot[C]{
         \hspace{1.5mm}
@@ -218,21 +218,29 @@
         \vspace*{\fill}
         \begin{center}
             {\xiaoer \bfseries \kaishu \buaaatuniversity \buaaatschool \par}
-            \vspace{3cm}
+            \vspace{2cm}
             {\yihao \bfseries \heiti \buaaatdegree 研究生学位论文 \par \buaaatdoctype \par} 
-            \vspace{4cm} 
-            {\xiaosan \kaishu 
+            \vspace{2.2cm} 
+            {\xiaosan \kaishu \renewcommand{\arraystretch}{1.35}%
             \begin{tabular}{r>{\centering\arraybackslash}p{9.5cm}}
-            \textbf{\kaishu 论文题目}： & \ifdefined\buaaatcovertitle\buaaatcovertitle\else\buaaatthesistitle\fi \\ \cline{2-2}
-            \textbf{\kaishu 专~~~~~~~~业}： & \buaaatmajor \\ \cline{2-2}
-            \textbf{\kaishu 研究方向}： & \buaaatdirection \\ \cline{2-2}
-            \textbf{\kaishu 研~~究~~生}： & \buaaatauthorname \\ \cline{2-2}
-            \textbf{\kaishu 学~~~~~~~~号}： & \buaaatstuno \\ \cline{2-2}
-            \textbf{\kaishu 指导教师}： & \buaaattutor \\ \cline{2-2}
+            \ifdefined\buaaatcovertitlelineone
+            \makebox[4em][s]{\textbf{\kaishu 论文题目}}： & \buaaatcovertitlelineone \\ \cline{2-2}
+            \ifdefined\buaaatcovertitlelinetwo
+            & \buaaatcovertitlelinetwo \\ \cline{2-2}
+            \fi
+            \else
+            \makebox[4em][s]{\textbf{\kaishu 论文题目}}： & \buaaatthesistitle \\ \cline{2-2}
+            \fi
+            \makebox[4em][s]{\textbf{\kaishu 专业}}： & \buaaatmajor \\ \cline{2-2}
+            \makebox[4em][s]{\textbf{\kaishu 研究方向}}： & \buaaatdirection \\ \cline{2-2}
+            \makebox[4em][s]{\textbf{\kaishu 研究生}}： & \buaaatauthorname \\ \cline{2-2}
+            \makebox[4em][s]{\textbf{\kaishu 学号}}： & \buaaatstuno \\ \cline{2-2}
+            \makebox[4em][s]{\textbf{\kaishu 指导教师}}： & \buaaattutor \\ \cline{2-2}
             \end{tabular} \par}
-            \vspace{3cm} 
-            {\sanhao \heiti \buaaatuniversity \buaaatschool \par 
-            \heiti \@date \par }
+            \vspace{2cm} 
+            {\sanhao \bfseries \heiti \buaaatuniversity \buaaatschool \par 
+            \vspace{0.5em}
+            \xiaosan \mdseries \heiti \@date \par }
         \end{center}
         \vspace{\fill}
     \end{titlepage}
@@ -260,7 +268,7 @@
 \RequirePackage[sort&compress,numbers]{natbib}
 \bibpunct{[}{]}{,}{n}{}{}
 \setlength{\bibsep}{0pt}
-\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}
+\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}\@ifnextchar（{\hspace{0.35em}}{}}
 
 
 %%%%%%%%%% 交叉引用 %%%%%%%%%%
@@ -311,9 +319,9 @@
 \newcommand{\figurecontentname}{图~~~~~~~~目}
 \newcommand{\tablecontentname}{表~~~~~~~~目}
 
-\renewcommand{\contentsname}{\centerline{\contentname}}
-\renewcommand{\listfigurename}{\centerline{\figurecontentname}}
-\renewcommand{\listtablename}{\centerline{\tablecontentname}}
+\renewcommand{\contentsname}{\centerline{\zihao{-2}\heiti\contentname}}
+\renewcommand{\listfigurename}{\centerline{\zihao{-2}\heiti\figurecontentname}}
+\renewcommand{\listtablename}{\centerline{\zihao{-2}\heiti\tablecontentname}}
 \renewcommand{\bibname}{主要参考文献}
 \renewcommand{\refname}{\hspace*{\fill} \bibname \hspace*{\fill}}
 
@@ -323,19 +331,19 @@
 % 格式
 \ctexset{
     section={
-        format={\zihao{3}\heiti},
+        format={\zihao{-3}\heiti},
         aftername={\quad},
         beforeskip={.5\baselineskip},
         afterskip={.25\baselineskip},
     },
     subsection={
-        format={\zihao{-3}\heiti},
+        format={\zihao{4}\heiti},
         aftername={\quad},
         beforeskip={.25\baselineskip},
         afterskip={.25\baselineskip},
     },
     subsubsection={
-        format={\zihao{4}\heiti},
+        format={\zihao{-4}\heiti},
         aftername={\quad},
         beforeskip={.25\baselineskip},
         afterskip={.25\baselineskip},
@@ -388,15 +396,13 @@
 \graphicspath{{./figs/}{./fig/}{./figures/}{./figure/}}
 \RequirePackage{booktabs}
 \RequirePackage{caption}
-\DeclareCaptionFont{kai}{\kaishu}
-\captionsetup[table]{labelsep=quad, font=kai}
-\captionsetup[figure]{labelsep=quad, font=kai}
-\captionsetup[figure]{
-  position=bottom, margin=0mm, font=kai,
-  aboveskip=6pt, belowskip=-15pt, justification=centerlast}
+\DeclareCaptionFont{wuhaobold}{\songti\bfseries\zihao{5}}
 \captionsetup[table]{
-  position=top, margin=0mm, font=kai,
-  aboveskip=0pt, belowskip=0pt, justification=centerlast}
+  labelsep=quad, position=top, margin=0mm, font=wuhaobold,
+  aboveskip=4pt, belowskip=6pt, justification=centerlast}
+\captionsetup[figure]{
+  labelsep=quad, position=bottom, margin=0mm, font=wuhaobold,
+  aboveskip=6pt, belowskip=4pt, justification=centerlast}
 
 %%%%%%%%%% 表 %%%%%%%%%%
 
@@ -465,7 +471,7 @@
 \newcommand{\cabstractname}{摘~~~~~~~~要}
 \newenvironment{cabstract}{%
     \vspace{5ex}
-    \centerline{\heiti\zihao{3} \cabstractname}
+    \centerline{\heiti\zihao{-3} \cabstractname}
     \vspace{5ex}
     \setlength{\parindent}{24bp}
     }{%
@@ -477,7 +483,7 @@
 \newcommand{\eabstractname}{Abstract}
 \newenvironment{eabstract}{%
     \vspace{5ex}
-    \centerline{\bfseries \zihao{3} \eabstractname}
+    \centerline{\bfseries \zihao{-3} \eabstractname}
     \vspace{5ex}
     \setlength{\parindent}{24bp}
     }{%

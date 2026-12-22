@@ -2,6 +2,8 @@
 
 [十个系统的完整行为建模报告](reports/behavior-modeling/README.md) · [十个项目的源码与实验补丁](data/repositories/modeled-systems/README.md)
 
+[截至 11 月 25 日的书面周报](reports/progress/2026-11-25/本周研究进展.html)汇总了 Immich 入册路径、PSUM 模型实验，以及从实际调用中筛选动作依赖的结果。[动作依赖和 54 次新执行](experiments/2026-11-25-action-effects/README.md) · [候选命题的反例与复算](experiments/2026-11-25-predicate-transfer/README.md)
+
 [从运行记录定位源码分支 · 七库实测](reports/progress/2026-11-25/localization.html)记录 23 种归档输出的定位结果，以及 47 组受控执行中出现的歧义、前置判断和失败例子。
 
 本仓库管理整个毕设过程：开题与文献、方法实现、样本数据、实验评估、论文写作、阶段汇报和答辩。项目仓库：`whytomato/uncertainty-thesis`。

@@ -1,0 +1,16 @@
+\addcontentsline{toc}{section}{\cabstractname}
+\begin{cabstract}
+现代软件系统正逐步演化为与物理环境、外部服务和智能组件持续交互的复杂软件系统。传感误差、网络超时与异步延迟、外部接口不可用、配置不完备及智能组件随机输出引入的不确定性，直接影响系统的功能正确性、可靠性与鲁棒性。基于 MDE（Model-Driven Engineering，模型驱动工程）的方法可在高层抽象显式表达结构、行为与不确定性，支持工具自动校验并为下游传播分析、模型驱动测试与质量保障提供输入。近年来，OMG（Object Management Group，对象管理组织）发布了统一不确定性语义标准并向新一代标准建模语言落地，但工程实践中不确定性模型仍主要依赖人工编写；如何从多源异构资料中自动识别不确定性、构建规范且跨视图一致的模型并建立公开评测基准，仍缺少系统化方法。
+
+本课题面向复杂软件系统（以微服务架构系统为典型研究与验证对象），研究不确定性自动识别与模型自动构建方法，构建原型系统与开源评测基准，设置三项研究内容：第一，研究基于先验知识模型的不确定性识别方法，针对程序源代码、接口与架构文档及系统配置文件三类工程资料，先执行静态代码解析提取调用链与依赖上下文，再构建包含统一不确定性元模型、不确定性识别规则与领域典型模式的先验知识模型，引导基于 LLM（Large Language Model，大语言模型）的多智能体沿调用链分步识别不确定性源、触发条件与不确定性五维特征，并经原文核查与 HITL（Human-in-the-Loop，人在回路）人工审核与筛选抑制漏识、误判与编造；第二，研究面向跨视图一致性的不确定性模型自动构建方法，协同结构建模、行为建模与不确定性表征智能体，按先结构固定命名、后行为引用、再分层表征不确定性的顺序构建多视图模型，依托模型解析工具执行语法、不确定性领域语义约束与跨视图一致性联合校验及定向局部修复；第三，开展开源不确定性模型评测基准与数据集构建，选取典型开源微服务项目完成资料收集、规范标注、参考建模、全量校验与源码回溯复核，围绕识别质量与建模质量开展系统定量评测。
+\end{cabstract}
+
+\newpage
+
+\addcontentsline{toc}{section}{\eabstractname}
+\begin{eabstract}
+\sloppy
+Modern software systems increasingly interact with physical environments, external services, and intelligent components. Sensor noise, network timeouts, asynchronous delays, unavailable interfaces, incomplete configurations, and stochastic components introduce uncertainty threatening functional correctness, reliability, and robustness. Model-Driven Engineering (MDE) explicitly models uncertainty alongside system structures and behaviors, enabling automated verification and supporting downstream propagation analysis, model-based testing, and quality assurance. Although the Object Management Group (OMG) unified uncertainty semantics specification and its modeling language realization establish a consistent representation foundation, industrial modeling remains manual, and systematic methods for automated identification, cross-view model construction, and open-source benchmarking are still lacking.
+
+Targeting complex software systems with microservice architectures as representative subjects, this thesis develops automated uncertainty identification and modeling methods, a prototype system, and an open-source benchmark across three tasks: (1) prior-knowledge-model-guided identification over three artifacts (source code, interface/architecture documentation, and configurations), combining static call-chain extraction with large language model (LLM) agents guided by a unified metamodel, identification rules, and domain patterns, followed by artifact verification and human-in-the-loop (HITL) review; (2) cross-view consistency-oriented automatic model construction, coordinating structural, behavioral, and layered uncertainty representation agents in a structure-first, behavior-second order with deterministic parser checks and targeted local repair; and (3) open-source benchmark construction with version-locked microservice artifacts and verified reference models for comparative and ablation evaluations.
+\end{eabstract}

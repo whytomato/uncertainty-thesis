@@ -1,0 +1,83 @@
+{
+  "model_sha256_lf": "71d38d0bb674abb1d363fdbfb3f5205281395abd67cec496ce88f4c1b721c18b",
+  "jar_sha256": "14ae870317368df582ab1e5122fe5fc91dd4e8816c8053dacc4a37d199b6bf18",
+  "loader_output": [
+    "RESOLVED",
+    "VALID 0"
+  ],
+  "verified_edges": [
+    {
+      "system": "Immich",
+      "stage": "searchReply",
+      "field": "itemIds",
+      "call": "addToAlbum",
+      "change": "count",
+      "witnesses": {
+        "discovery": [
+          "discovery.jsonl:1",
+          "discovery.jsonl:3"
+        ],
+        "validation": [
+          "validation.jsonl:1",
+          "validation.jsonl:5"
+        ]
+      },
+      "gates": [
+        {
+          "system": "Immich",
+          "stage": "searchReply",
+          "field": "itemIds",
+          "call": "addToAlbum",
+          "when": true,
+          "test": "contains_input",
+          "input_field": "asset"
+        }
+      ]
+    },
+    {
+      "system": "OTel",
+      "stage": "orderReply",
+      "field": "productId",
+      "call": "getProduct",
+      "change": "arguments",
+      "witnesses": {
+        "discovery": [
+          "discovery.jsonl:21",
+          "discovery.jsonl:25"
+        ],
+        "validation": [
+          "validation.jsonl:29",
+          "validation.jsonl:33"
+        ]
+      },
+      "gates": []
+    },
+    {
+      "system": "Petclinic",
+      "stage": "petLookup",
+      "field": "present",
+      "call": "savePet",
+      "change": "count",
+      "witnesses": {
+        "discovery": [
+          "discovery.jsonl:9",
+          "discovery.jsonl:10"
+        ],
+        "validation": [
+          "validation.jsonl:17",
+          "validation.jsonl:18"
+        ]
+      },
+      "gates": [
+        {
+          "system": "Petclinic",
+          "stage": "petLookup",
+          "field": "present",
+          "call": "savePet",
+          "when": true,
+          "test": "boolean"
+        }
+      ]
+    }
+  ]
+}

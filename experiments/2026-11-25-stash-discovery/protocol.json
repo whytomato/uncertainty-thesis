@@ -1,0 +1,23 @@
+{
+  "observer": "Immediately before git stash pop -q: complete git status --porcelain=v1 and git stash list --format=%gd. No access to history, stash contents, fixture labels or future readbacks.",
+  "workflow": [["stash","pop","-q"], ["write-tree"], ["stash","list","--format=%gd"]],
+  "observation": "For every command use its exit status, and presence of stdout and stderr, with no business field list. Apply the unchanged equality-predicate learner. Deduplicate complementary values by field; keep correlated fields distinct until semantic audit.",
+  "discovery": ["unrelated", "overlap"],
+  "validation": ["unrelated", "overlap", "already-applied", "same-file-disjoint", "occupied-untracked", "overlap-and-occupied"],
+  "replicas": {"discovery": 2, "validation": 3},
+  "audit_questions": [
+    "Can pop complete?",
+    "Can the next write-tree create an index snapshot?",
+    "Does the single original stash remain?",
+    "Can the intended tracked edit be present while the untracked file was not restored after pop fails?"
+  ],
+  "audit": "Check content of both paths, git ls-files -u, stash entry object identity and write-tree exit. The fourth proposition requires a partial restore, not just an error. Report misses inside these four questions only.",
+  "llm_pilot": {
+    "source": "This Codex session, qualitative pre-run proposals, with access to git-stash documentation and the experiment design. No independent blind model call.",
+    "proposals": [
+      "A clean worktree can still encounter a merge conflict; on conflict the stash survives.",
+      "If the index contains unmerged entries, the subsequent write-tree cannot create a tree.",
+      "An occupied destination for an originally untracked file may leave some tracked changes restored even though pop reports failure."
+    ]
+  }
+}

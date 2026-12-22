@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本周研究进展 · 搜索结果怎样影响入册，程序能发现哪些分歧</title>
+<style>
+:root{color-scheme:light;--ink:#21332d;--muted:#53665e;--green:#245d4b;--rule:#cdd9d1}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f1;color:var(--ink);font:16px/1.8 "Source Sans 3","Microsoft YaHei",sans-serif}
+main{max-width:850px;margin:28px auto;padding:36px clamp(18px,6vw,64px) 42px;background:white;border-top:5px solid var(--green);overflow-wrap:break-word}
+header{border-bottom:1px solid var(--rule);padding-bottom:16px}
+.date,caption,footer{color:var(--muted);font-size:.88rem}
+h1,h2{font-family:"Source Han Serif SC","Songti SC",SimSun,serif;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(1.65rem,4vw,2.35rem);margin:.4em 0}
+h2{font-size:1.4rem;margin:1.55em 0 .4em;color:var(--green)}
+h3{font-size:1.05rem;margin:1.15em 0 .25em}
+p{margin:.55em 0}table{margin:12px 0;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}thead{background:#edf3ee}caption{text-align:left}
+aside{margin:14px 0;padding:8px 15px;border-left:3px solid #739684;background:#f4f7f3}
+code{font-size:.92em}footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--rule)}
+@media(max-width:600px){main{margin:0 auto}td,th{padding:6px;font-size:.92rem}}
+@media print{@page{margin:17mm}body{background:white;font-size:10.5pt}main{max-width:none;margin:0;padding:0;border:0}h2,h3,caption{break-after:avoid}tr,aside{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="date">毕业设计周报　自上周布置任务起，至 2026 年 11 月 25 日</div>
+<h1>搜索结果怎样影响入册，程序能发现哪些分歧？</h1>
+<p>上周老师建议从 Immich 入手，把状态和转移列出来，再看搜索结果会不会改变后面的操作。这周我先按图片编号核对了搜索和入册的两条路径，再把这种逐条比较的做法写进程序。</p>
+<p>输入是一批执行同一操作的记录，每条记下操作前能看到什么、后来得到什么结果。程序输出待验证的判断，同时给出两种结果各自的原始记录。如果实验提供了可补查的字段，程序还会找出哪些字段组合能在这批记录里区分结果。我用新输入去检验这些解释，再核对结果不同的时候，下一步调用和实际数据有没有随之改变。</p>
+</header>
+<section>
+<h2>同一张图，第二次搜到后才入册</h2>
+<p>上传一张红色方块图，用 <code>red square</code> 搜索。脚本只在前 20 个结果里找到这张图时才发入册请求。把 12 张图的搜索结果、请求和相册成员逐张对起来，两条路径就清楚了。</p>
+<table><thead><tr><th scope="col">何时开始搜</th><th scope="col">首次搜索之后</th></tr></thead><tbody>
+<tr><td>上传接口返回后立即搜，4 张</td><td>4 张都没搜到。脚本跳过入册请求，相册里也没有这张图。重搜命中后才加入。</td></tr>
+<tr><td>等 0.25 秒或 2 秒，各 4 张</td><td>8 张首次都搜到，脚本当次就发了入册请求。</td></tr></tbody></table>
+<p>第 2 张图的记录尤其有用。事件 19 是首次漏检，到了事件 22 已经能读到图像向量，事件 24 查相册，图还没进去。直到事件 26 重搜命中，事件 32 才查到相册里有它。读向量发生在首次搜索之后，所以仍然说不准搜索的那一刻索引是否可见。</p>
+<p>三组用的是不同图片，据此还定不出一张图要等多久。实验从接口返回图片编号时开始计时。用户在页面上看到“上传成功”便去搜索，计时起点又不同，这个场景还待实测。</p>
+</section>
+<section>
+<h2>程序怎样发现不确定性</h2>
+<p>PSUM 论文区分了观察者掌握的信息和系统实际所处的状态。这给实验提供了一个具体问法：操作开始前，这个人知道什么？只凭这些信息，他能判断结果吗？我先选定操作和当时可见的信息。程序把这些信息相同的记录放在一起，寻找一条成功、一条失败，或其他相反结果，再尝试补查哪些字段能把两种情况区分开。这样得到的解释，还要用新输入检验。</p>
+<p>例如在 Onyx 里，两个文件从当前项目看都已经解绑。执行删除后，一个仍能查到，另一个查询返回 404，当时数据库里那一行仍标为删除中。差别在于其他项目或助手是否还引用文件。只补查其中一类引用，旧记录里仍有歧义。另建 6 个文件，先预测再删除：4 个已解绑文件补查两类引用后，预测都和响应吻合；另外 2 个仍与当前项目关联，程序保留了“未见过这种情况”。</p>
+<p>程序也会猜错。Petclinic 的旧记录里，“请求的宠物存在”看起来就能解释为什么改名后能读到新名字。新实验把 1811 改名，再查 1810：更新成功了，1810 仍叫 <code>LegacyName</code>。第一批新输入推翻了 11 个候选条件中的 6 个。人工补入目标原名后，程序选中了“改和查的是不是同一只宠物”和“原来是否已经叫这个名字”。固定条件后，第二批 24 次查询能否读到 <code>EditedPet</code>，判断全部吻合。</p>
+</section>
+<section>
+<h2>换到 Git，找到了什么，又漏了什么</h2>
+<p>前面的例子里，我事先知道可以查文件引用、宠物编号或原名。为了看少给这些提示会漏掉什么，我选了一个没有参与规则设计的流程。开发者用 Git 临时存下手里的修改，过一阵再恢复。如果恢复时报错，他能确定哪些文件已经改回来、下一步还能继续吗？文件可以直接打开核对，适合用来检查程序漏看了什么。</p>
+<p>恢复前，每次看到的都是工作区干净，暂存列表里有一条记录。实验依次执行恢复修改（<code>git stash pop</code>）、给准备用于提交的文件版本生成索引快照（<code>git write-tree</code>）、再查暂存列表。程序只读各条命令的退出码，以及标准输出、错误输出有没有内容。冲突条目和文件内容另行核对，不参与候选筛选。</p>
+<table><caption>先在 4 个临时仓库找候选，再换文件名和内容，用 18 个新仓库复验。</caption><thead><tr><th scope="col">恢复结果</th><th scope="col">下一步生成快照</th><th scope="col">原暂存记录</th><th scope="col">次数</th></tr></thead><tbody>
+<tr><td>成功</td><td>成功</td><td>移除</td><td>9</td></tr>
+<tr><td>报错，索引中有未解决的冲突</td><td>失败</td><td>保留</td><td>6</td></tr>
+<tr><td>报错，另一个文件的路径已被占用</td><td>成功</td><td>保留</td><td>3</td></tr></tbody></table>
+<p>后两组的恢复命令返回同一个错误码。程序能从后续命令看出，6 次无法生成快照，3 次还能继续。它也挑出了“恢复时有没有打印文字”，但据此判断下一步能否生成快照，18 次里错了 6 次。</p>
+<aside><p>那 3 次报错后还能继续的执行，到底恢复了什么？逐个打开文件才看清楚：已跟踪文件里的修改回来了，另一个文件仍是当前版本的内容。只看命令输出的程序漏掉了这个状态。</p></aside>
+<p>运行前，Codex 根据 Git 文档和实验设计提出过“报错时可能只恢复一部分”的猜想，因此实验多做了文件读回。这个例子说明模型提示帮我们补查了什么。模型当时知道实验设计，它能否独立从一个陌生流程提出有效候选，仍待盲测。</p>
+</section>
+<section>
+<h2>哪些结果值得连到后续动作</h2>
+<p>只要字段取过不同值，程序就可能把它列为候选。为了筛掉仅仅随输入返回的字段，实验把同一对象重置到相同条件，一次只改一项，再看后面的调用有没有发出、查的是谁。用 36 次受控执行找条件，固定后再跑 54 次。</p>
+<table><thead><tr><th scope="col">系统</th><th scope="col">新样本中的调用</th></tr></thead><tbody>
+<tr><td>Immich</td><td>16 次中，目标图出现在结果里就发入册请求，8 次发出、8 次跳过，程序都判对了。单独改变搜索后的向量读回，入册动作没有变化。</td></tr>
+<tr><td>Petclinic</td><td>12 次中，查到宠物的 6 次调用保存，其余 6 次跳过。另做 12 对就诊数对照，变化只出现在档案中。就诊数等于 0、1、3 的三个候选因此从动作依赖里筛掉。</td></tr>
+<tr><td>OTel 商城</td><td>换商品编号的 24 对记录，全都改查了另一件商品。数量和成本各改了 12 对，只有返回正文跟着变，查询对象相同。</td></tr></tbody></table>
+<p>54 次里有 2 次目录服务出错，这两次不能用来判断字段无影响。订单编号和档案名字也缺少只改该字段的对照。目前有证据的 3 条动作依赖已写入 SysML v2，WSE-ModelCopilot 能加载模型。</p>
+</section>
+<section>
+<h2>其余实验与模型核对</h2>
+<h3>旧记录能解释到哪一步</h3>
+<p>11 月 19 日的十系统图谱汇总了 78 个节点、305 条有记录支持的转移。固定动作时，1,142 个单步窗口中，单看动作能唯一匹配输出的有 134 个，加上动作前状态后有 1,118 个。拉长到连续两步，1,009 个窗口中只从 189 个增至 396 个。这些是可能重叠的历史片段。</p>
+<p>另从十库旧记录中筛出 59 组对照：动作相同，记录到的前态只有一项不同，输出有差异。固定预测后执行了 121 次目标动作。eShop 的 28 组用了 56 份新订单，Petclinic 的 30 组用了 60 份新的数据库输入，这两批的业务输出都与预测吻合，Petclinic 的 HTTP 响应另查历史记录。Onyx 的 1 组用了 5 个新文件，出现了前文所述的引用反例。另一批 16 个文件补查项目和助手引用后，16 次判断均与实际删除响应吻合。</p>
+<p>七个仓库的 1,301 条归档观测合并成 23 种输出。程序在给定源码片段内，为 8 种找到了唯一输出位置和控制条件，7 种只能定位到唯一输出位置，2 种有多个位置，6 种没有匹配。另做的 47 组组件实验中，Immich 有三次编码任务都返回 <code>skipped</code>，分别来自禁用搜索、隐藏图片和切换模型三个分支。只凭返回值，还判断不了某一次跳过的原因。</p>
+<h3>生成的标注怎样核验</h3>
+<p>先指定 Onyx 删除和 eShop 发货两个命题，程序生成两处 PSUM 标注。eShop 人为遮住订单状态时，同一发货动作可能产生事件，也可能抛出异常。状态已知时，同一状态下没有观察到相反结果，程序保留普通动作。WSE-ModelCopilot 的 <code>psum-extension</code> 分支将两处标注解析为认知性、部分可消解。13 处记录引用逐条查回均相符。把标注改为不可消解，工具报错；改错证据编号，模型仍能加载，项目自己的回查才查出引用指向了相反结果。Immich 两条入册流程也带有原事件编号，加载标准库后通过检查。</p>
+<p>将 Petclinic 和 Quarkus 的响应字段交给程序后，它按实际取值提出了 9 个等值命题。分两批另跑了 48 组改名查询和 324 场受控战斗，第一批找反例，第二批检验固定的规则。Petclinic 早先的 12 组改名一半成功、一半因请求编号不存在而失败，两边的就诊数都可以是 0、1 或 3。后来把请求对象从另一只存在的宠物换成不存在的编号，8 对记录的更新响应都变了，随后查的那只宠物名字和就诊数一次也没变。</p>
+<p>Quarkus 第二批有 162 场。只看开战前的等级差，54 场能给出单一胜方且吻合，72 场仍有两种可能，36 场的等级差在训练样本里没见过。这批模型中有 7 处标注可解析，40 处证据引用已逐条回查。</p>
+</section>
+<section>
+<h2>接下来要补的两处观测</h2>
+<p>Immich 的本地受控页面已试过五种情况。真实页面上，还要跟踪同一张图，记下单张上传完成、整批通知出现、第一次搜索和入册的时刻。这样才能回答用户看到完成提示就去搜索时会遇到什么。</p>
+<p>发现程序目前仍由人选业务入口和观测位置。Git 的反例给了一个具体检验：下次只给流程文档和源码，看程序或模型能否自己提出“命令报错后还该查文件内容”，再用新的执行记录核对。</p>
+</section>
+<footer>报告截至 11 月 25 日。观察者视角参照 Zhang、Li、Yue 的《Integrating PSUM-Based Uncertainty Modeling into SysML v2》第 4–5 页。</footer>
+</main></body></html>

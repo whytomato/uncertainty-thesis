@@ -1,23 +1,34 @@
 \section{论文研究背景与意义}
 
 \subsection{论文选题背景}
-参考文献引用如下\upcite{yan2018spatial,wu2020comprehensive,hu2015,jdmsugg,lovell1999development}
 
-\textbf{\color{red}（可以从如下几个方面进行论述：1、学术界理论研究背景，2、项目研究背景，3、实际应用背景）}
+\subsubsection{学术界理论研究背景}
+不确定性是指对系统输入、状态或运行结果缺乏确信，即缺乏相应的知识\upcite{omg2025psum}。现代软件系统正逐步演化为与物理环境、外部服务和智能组件持续交互的复杂软件系统，不确定性集中体现在三类典型场景中：在物理与环境层面，CPS（Cyber-Physical System，信息物理系统）面临传感器测量误差与外部物理环境动态变化\upcite{hezavehi2021sas,tan2021uncertainty}；在网络与服务层面，IoT（Internet of Things，物联网）与分布式微服务软件面临网络超时、异步延迟与外部接口不可用；在智能组件层面，内嵌学习模型的智能软件面临训练数据不完备与模型输出统计随机性\upcite{laplante2005meta,gawlikowski2023dnn}。上述不确定性易导致计算错误、服务异常或运行失控，直接影响复杂软件系统的功能正确性、可靠性与鲁棒性。
 
-\subsection{研究现状概述}
+采用 MDE（Model-Driven Engineering，模型驱动工程）对复杂软件不确定性进行显式建模，是应对上述挑战的重要技术路径\upcite{schmidt2006mde,france2007mdd}。相较于将不确定性信息零散分布在文档与代码注释中，基于 MDE 的不确定性建模具有三方面优势：一是能够在较高抽象层次上将系统结构、行为与不确定性统一表达，便于工程人员理解与追踪\upcite{brambilla2017mdse,troya2021survey}；二是借助统一的语法与语义约束规范，支持工具自动解析校验，降低人工维护偏差；三是作为上游结构化输入，支撑下游的传播与影响分析、模型驱动测试验证\upcite{zhang2019uncertest}以及软件质量持续保障，形成面向复杂软件的质量保障闭环。
 
-针对本论文遇到的问题，XXX等人的方法存在XXXX问题。
-\textbf{\color{red}
-（用2页左右的篇幅，对文献综述所罗列的研究现状进行总结和分析，并列举与论文密切相关的几项工作）}
+在表示规范层面，早期不确定性建模方法多面向特定领域或单一类型，概念与语法互不统一\upcite{troya2021survey,makelburg2026unified}。近年来，OMG（Object Management Group，对象管理组织）发布了语言无关的统一不确定性语义标准规范\upcite{omg2025psum}，相关研究进一步将其落实到新一代标准建模语言\upcite{omg2025sysmlv2}中，形成了规范的不确定性标准建模语言\upcite{zhang2026psumsysmlv2}。尽管统一表示标准已经逐步建立，工程实践中不确定性模型的构建仍高度依赖人工阅读源代码与文档手工编写，不仅建模成本高、易遗漏隐蔽来源，而且难以随系统演化同步维护\upcite{zhang2019uncertum}。同时，不确定性必须具体表征在软件的静态结构模型与动态行为模型上，而现有自动建模方法仍难以联合保障复杂扩展建模语言的领域特定语义约束与跨视图一致性。面向复杂软件系统，如何从多源异构工程资料中自动识别不确定性、构建规范一致的不确定性模型，并建设开源评测基准检验生成质量，仍是亟待解决的研究问题。
 
+\subsubsection{课题研究背景}
+本课题依托课题组在软件不确定性统一语义建模与工具支撑方面的长期积累展开。前期课题组围绕统一不确定性语义标准规范\upcite{omg2025psum}与新一代标准建模语言\upcite{omg2025sysmlv2}，提出了不确定性标准建模语言\upcite{zhang2026psumsysmlv2}，完成了不确定性源、触发规格、不确定性及其多维特征到标准模型元类的映射和形式化语义约束定义，并开发了课题组建模平台 ModelCopilot，目前已初步支持对该不确定性标准建模语言的语法语义解析与验证。
 
-\subsection{研究目标与创新性}
+在上述表示标准与底层解析验证支撑的基础上，本课题聚焦上游的自动化生成与评测基准建设，着力解决当前缺失的三个核心环节：在多源异构工程资料下依托先验知识与多智能体准确识别不确定性、面向跨视图一致性通过多智能体分层协同与模型解析工具定向修复自动构建规范一致的不确定性模型，以及面向典型开源复杂软件建设公开的评测基准与数据集，以降低复杂软件不确定性建模的人工门槛并推动自动化建模方法的客观评测。
 
-\textbf{\color{red}（描述论文的目标以及成果，目标是解决什么问题/探索新的方向，成果可以是以下几种形式：1发表论文、2申请专利、3获得软件著作权、4开发装置、5开发软件模块或者系统、6构建一个数据集）}
+\subsection{研究现状概述与分析}
 
-针对XXX领域的不足，研究XXXX方法/开发XXX系统，解决XXX问题或者：探索XXX领域某方面的新思路。研究成果计划发表于XXX会议、申请XXX项发明专利、获得XXX项软件著作权、开发的软件系统将用于XXX、构建的数据集将在学术界公开。
+\subsubsection{研究现状概述}
+围绕面向复杂软件系统的不确定性模型自动生成，国内外相关研究梳理了 78 篇学术文献与技术标准，主要涵盖不确定性模型表示、复杂软件模型构建与软件不确定性识别三个研究方向：
 
-\textbf{\color{red}（描述论文工作的创新性，与现有研究和工程方案的区别，侧重于理论方法研究的论文可以写方法思路的创新性，侧重于工程实践的论文，可以写系统方案、解决问题的新思路）}
+在\textbf{不确定性模型表示}方面，早期研究借助概率模型\upcite{geng2017cps,agli2016prm,vallecillo2016measurement}、数值区间\upcite{bertoa2020measurement,martinrodilla2018conml,sedaghatbaf2018dam}与模糊集合\upcite{han2016fame,ma2011fuzzy}编码量化不确定性，并通过扩展 UML（Unified Modeling Language，统一建模语言）、OCL（Object Constraint Language，对象约束语言）与 SysML（Systems Modeling Language，系统建模语言）表达主观信念\upcite{burgueno2019belief,munoz2020subjective,burgueno2023belief}、设计阶段部分模型\upcite{famelis2012partial,famelis2019designtime}、用例与测试不确定性\upcite{zhang2018urucm,zhang2019uncertum}以及工业模型一致性与人工智能组件概率可靠性\upcite{jongeling2023consistency,cvijic2025probsysml}。由于早期方案领域特化、语义难以互通\upcite{troya2021survey,makelburg2026unified}，学术界与标准组织逐步转向统一概念框架建设：概念模型 U-Model\upcite{zhang2016umodel}与统一分类模型\upcite{makelburg2026unified}尝试整合概念体系；OMG 发布的国际标准 PSUM（Precise Semantics for Uncertainty Modeling，不确定性建模精确语义）1.0\upcite{omg2025psum}基于 MOF（Meta-Object Facility，元对象设施）并衔接 OMG 标准 SMM（Structured Metrics Metamodel，结构化度量元模型）\upcite{omg2018smm}，确立了语言无关的统一不确定性语义元模型，以不确定性源与不确定性为核心刻画不确定性成因与多维语义特征。在此基础上，Zhang 等人\upcite{zhang2026psumsysmlv2}基于 SysML v2\upcite{omg2025sysmlv2}扩展实现了面向不确定性建模的 DSL（Domain-Specific Language，领域特定语言），补充触发规格与形式化语义约束，建立了统一表示标准。但统一标准建立之后，不确定性模型构建仍高度依赖人工编写，成本高且难随代码维护。
 
-论文将引入XXX思路、改进XXX方法、探索XXX理论，从而提高XXX准确率，实现XXX效果、解决XXX问题。
+在\textbf{复杂软件模型构建}方面，不确定性必须依附于组件、接口、属性等静态对象以及动作、状态、迁移等动态对象进行表征，因此基础软件模型自动构建是实现不确定性模型自动生成的前提。传统方法主要包括基于规则解析的自然语言转换\upcite{deeptimahanti2009uml,yue2013transition,yue2015atoucan,robeer2016nlp}、基于统计学习的交互式补全与类图抽取\upcite{burgueno2021nlp,saini2022incremental,yang2022extracting}以及基于静态代码特征与元模型映射的微服务架构恢复\upcite{wang2023recovery,alshuqayran2025misar}，普遍受限于规则维护开销大、配对语料依赖或缺乏跨服务动态行为语义。近年来，LLM（Large Language Model，大语言模型）被广泛引入软件模型自动生成\upcite{camara2023genai,kulkarni2023symbiotic,chen2023domain,noureldin2025bpmn}（其中 Nala2BPMN\upcite{noureldin2025bpmn}面向 BPMN（Business Process Model and Notation，业务流程模型与记法）流程生成），但单步生成易出现元素遗漏、错误关联与结果波动。近期研究进一步引入多步提示修订、OCL 约束微调与跨图一致性检查\upcite{yang2024iterative,pan2024ocl,sultan2024consistency}；在模型工程质量保障领域，Arendt 与 Taentzer\upcite{arendt2013emf}以及 Cicchetti 等人\upcite{cicchetti2019multiview}分别系统研究了元模型约束检查与多视图语义同步机制，但主要服务于手工确定的软件模型。面向文本化新一代标准建模语言 SysML v2，评测基准 SysMBench\upcite{jin2025sysmbench}及模板检索、知识图谱、多智能体分工与符合性迭代精炼框架\upcite{bouamra2025systemp,cibrian2025agent,qualis2025kg,lavoie2026conformance,liu2026mas4sysml}显著提升了文本语法通过率。但从方法本身来看，现有自动建模工作偏重单一视图的语法可解析性，缺乏深层领域特定语义约束校验与静态、动态视图间的跨视图一致性保障，且在面向不确定性建模的复杂扩展语言上因领域知识缺失导致生成质量明显受限。
+
+在\textbf{软件不确定性识别}方面，现有工作围绕不同开发阶段与分析载体分散展开：理论分类研究\upcite{ramirez2012taxonomy,esfahani2013uncertainty,perezpalacin2014taxonomy,hezavehi2021sas,tan2021uncertainty}建立了来源分类清单，但主要服务于人工定性审查；面向自然语言需求文档的研究通过需求坏味检测、预训练模型与组合验证识别文本歧义与规格冲突\upcite{femmer2017smells,ezzini2022anaphoric,chen2025embeddedreq,yang2025compositional}；面向源代码与架构配置的分析揭示了并发竞态、异步等待、外部依赖与隐式服务耦合等非确定性诱因\upcite{luo2014flaky,parry2022flaky,zhang2024microservice}；面向运行期数据与监控日志的研究侧重 DNN（Deep Neural Network，深度神经网络）等学习组件的偶然与认知不确定性区分、运行期置信监控、语义熵估计与开放环境自适应识别\upcite{hullermeier2021aleatoric,gawlikowski2023dnn,stocco2020misbehaviour,weiss2021failsafe,kuhn2023semantic,wang2021event,li2021adaptive}。近期探索开始借助 LLM 开展需求文档歧义与不一致性检测\upcite{fantechi2023inconsistency,bashir2025ambiguity,ferrari2025roadmap}，但针对条件省略或边界模糊的欠规约输入，多项实证基准\upcite{fang2026clarifycodebench,underspecbench2026,threevalued2026}表明，现有识别方法分散于孤立环节且未对齐统一语义框架，同时因缺少先验知识引导与原始资料依据核验，LLM 易漏识隐蔽来源、误判正常业务逻辑或产生无依据编造。
+
+\subsubsection{现状分析总结}
+综合上述三个方向的研究现状与方法缺陷，面向复杂软件系统自动生成不确定性模型仍需解决以下三个核心问题，与本论文的三项研究内容一一对应：
+\begin{enumerate}
+\item \textbf{多源异构资料下，如何准确识别不确定性？}复杂软件的源代码、接口与架构文档及系统配置信息分散且常不完整；现有识别工作分散于单一环节且未对齐统一语义框架，单靠 LLM 在缺少先验知识引导与原始资料核验时，易漏识隐蔽不确定性来源、将正常确定性业务逻辑误判为不确定性或无依据编造特征。
+\item \textbf{如何自动构建规范且跨视图一致的不确定性模型？}不确定性必须具体表征在软件静态结构模型与动态行为模型之上，并同时满足不确定性扩展语言的语法规则、领域特定语义约束与跨视图一致性要求；现有自动建模方法偏重单视图语法解析，缺乏深层语义约束校验、跨视图协同机制与面向扩展语言的领域建模知识支撑。
+\item \textbf{如何建立开源不确定性模型评测基准？}现有自动建模评测基准（如 SysMBench\upcite{jin2025sysmbench}）主要面向确定性系统模型，不确定性建模案例多为小规模人工示例，缺乏将真实开源复杂软件工程资料与通过全量校验的参考模型成套配对的公开评测数据集，难以对不确定性识别与模型自动构建质量开展客观定量评估。
+\end{enumerate}

@@ -1,0 +1,232 @@
+{
+  "fields": [
+    {
+      "system": "Immich",
+      "stage": "searchReply",
+      "field": "itemIds",
+      "verdict": "action_effect",
+      "effects": [
+        "addToAlbum:count"
+      ],
+      "copies": [],
+      "pairs": 4,
+      "changed": 4,
+      "witnesses": [
+        {
+          "direct": true,
+          "refs": [
+            "discovery.jsonl:1",
+            "discovery.jsonl:3"
+          ],
+          "control": "items",
+          "changes": [
+            "addToAlbum:count"
+          ],
+          "copies": []
+        }
+      ]
+    },
+    {
+      "system": "Immich",
+      "stage": "vectorRead",
+      "field": "present",
+      "verdict": "no_action_effect_seen",
+      "effects": [],
+      "copies": [],
+      "pairs": 4,
+      "changed": 0,
+      "witnesses": [
+        {
+          "direct": true,
+          "refs": [
+            "discovery.jsonl:1",
+            "discovery.jsonl:2"
+          ],
+          "control": "vector",
+          "changes": [],
+          "copies": []
+        }
+      ]
+    },
+    {
+      "system": "OTel",
+      "stage": "orderReply",
+      "field": "cost",
+      "verdict": "copy_only_in_window",
+      "effects": [],
+      "copies": [
+        "terminal.cost"
+      ],
+      "pairs": 8,
+      "changed": 0,
+      "witnesses": [
+        {
+          "direct": true,
+          "refs": [
+            "discovery.jsonl:21",
+            "discovery.jsonl:22"
+          ],
+          "control": "cost",
+          "changes": [],
+          "copies": [
+            "terminal.cost"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "OTel",
+      "stage": "orderReply",
+      "field": "orderId",
+      "verdict": "unresolved",
+      "effects": [],
+      "copies": [],
+      "pairs": 0,
+      "changed": 0,
+      "witnesses": []
+    },
+    {
+      "system": "OTel",
+      "stage": "orderReply",
+      "field": "productId",
+      "verdict": "action_effect",
+      "effects": [
+        "getProduct:arguments"
+      ],
+      "copies": [
+        "terminal.productId"
+      ],
+      "pairs": 8,
+      "changed": 8,
+      "witnesses": [
+        {
+          "direct": true,
+          "refs": [
+            "discovery.jsonl:21",
+            "discovery.jsonl:25"
+          ],
+          "control": "product",
+          "changes": [
+            "getProduct:arguments"
+          ],
+          "copies": [
+            "terminal.productId"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "OTel",
+      "stage": "orderReply",
+      "field": "quantity",
+      "verdict": "copy_only_in_window",
+      "effects": [],
+      "copies": [
+        "terminal.quantity"
+      ],
+      "pairs": 8,
+      "changed": 0,
+      "witnesses": [
+        {
+          "direct": true,
+          "refs": [
+            "discovery.jsonl:21",
+            "discovery.jsonl:23"
+          ],
+          "control": "quantity",
+          "changes": [],
+          "copies": [
+            "terminal.quantity"
+          ]
+        }
+      ]
+    },
+    {
+      "system": "Petclinic",
+      "stage": "petLookup",
+      "field": "present",
+      "verdict": "action_effect",
+      "effects": [
+        "savePet:count"
+      ],
+      "copies": [],
+      "pairs": 6,
+      "changed": 6,
+      "witnesses": [
+        {
+          "direct": true,
+          "refs": [
+            "discovery.jsonl:9",
+            "discovery.jsonl:10"
+          ],
+          "control": "visible",
+          "changes": [
+            "savePet:count"
+          ],
+          "copies": []
+        }
+      ]
+    },
+    {
+      "system": "Petclinic",
+      "stage": "profile",
+      "field": "readName",
+      "verdict": "unresolved",
+      "effects": [],
+      "copies": [],
+      "pairs": 0,
+      "changed": 0,
+      "witnesses": []
+    },
+    {
+      "system": "Petclinic",
+      "stage": "profile",
+      "field": "readVisits",
+      "verdict": "copy_only_in_window",
+      "effects": [],
+      "copies": [
+        "input.seedVisits",
+        "terminal.readVisits"
+      ],
+      "pairs": 12,
+      "changed": 0,
+      "witnesses": [
+        {
+          "direct": false,
+          "refs": [
+            "discovery.jsonl:9",
+            "discovery.jsonl:11"
+          ],
+          "control": "seed",
+          "changes": [],
+          "copies": [
+            "input.seedVisits",
+            "terminal.readVisits"
+          ]
+        }
+      ]
+    }
+  ],
+  "ignored": {},
+  "rule_sha256_lf": "13cb717f7afb342a7d82754df96bf7f3c66641bff6200ce7c937c20999004fa2",
+  "traces_sha256_lf": "aa7aa80e5102f6da876223bdd7045c86b39bb13ed6e0f34ba638f757514742a0",
+  "gates": [
+    {
+      "system": "Immich",
+      "stage": "searchReply",
+      "field": "itemIds",
+      "call": "addToAlbum",
+      "when": true,
+      "test": "contains_input",
+      "input_field": "asset"
+    },
+    {
+      "system": "Petclinic",
+      "stage": "petLookup",
+      "field": "present",
+      "call": "savePet",
+      "when": true,
+      "test": "boolean"
+    }
+  ]
+}

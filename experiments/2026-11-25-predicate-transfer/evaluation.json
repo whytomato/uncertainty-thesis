@@ -1,0 +1,878 @@
+{
+  "screened_sha256_lf": "356aad742ced988c767f66678134ed67c9ab0651aed5a4f41a3c40bb0ad59ebf",
+  "name_repairs": [
+    {
+      "equals": "EditedPet",
+      "fields": [
+        [
+          "samePet",
+          "priorValueEquals"
+        ]
+      ],
+      "result": {
+        "totals": {
+          "matched": 24
+        },
+        "first": {
+          "matched": {
+            "ref": "test.jsonl:1",
+            "before": {
+              "requestExists": true,
+              "samePet": true,
+              "inputVisits": "0",
+              "priorValueEquals": false
+            },
+            "possible": [
+              "true"
+            ],
+            "actual": "true"
+          }
+        }
+      }
+    },
+    {
+      "equals": "OldName",
+      "fields": [
+        [
+          "samePet",
+          "priorValueEquals"
+        ]
+      ],
+      "result": {
+        "totals": {
+          "matched": 24
+        },
+        "first": {
+          "matched": {
+            "ref": "test.jsonl:1",
+            "before": {
+              "requestExists": true,
+              "samePet": true,
+              "inputVisits": "0",
+              "priorValueEquals": false
+            },
+            "possible": [
+              "false"
+            ],
+            "actual": "false"
+          }
+        }
+      }
+    }
+  ],
+  "petclinic_paired": {
+    "target_vs_other": {
+      "pairs": 8,
+      "changed": {
+        "readName": 4,
+        "readVisits": 0,
+        "update": 0
+      }
+    },
+    "other_vs_missing": {
+      "pairs": 8,
+      "changed": {
+        "readName": 0,
+        "readVisits": 0,
+        "update": 8
+      }
+    }
+  },
+  "test_sha256_lf": "75bda0e24fb5d2ba5f0caa7f5a48510603defd98afe501a2290f94df81598a3a",
+  "systems": {
+    "Petclinic": [
+      {
+        "field": "readName",
+        "equals": "EditedPet",
+        "base": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "true"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "matched": 16,
+            "contradicted": 8
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "true"
+            },
+            "contradicted": {
+              "ref": "test.jsonl:14",
+              "before": {
+                "requestExists": true,
+                "samePet": false,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "true"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "true"
+            }
+          }
+        }
+      },
+      {
+        "field": "readName",
+        "equals": "OldName",
+        "base": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "matched": 8,
+            "contradicted": 16
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "contradicted": {
+              "ref": "test.jsonl:2",
+              "before": {
+                "requestExists": true,
+                "samePet": false,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        }
+      },
+      {
+        "field": "readVisits",
+        "equals": 0,
+        "base": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "true"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "matched": 18,
+            "unseen_or_conflict": 6
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "true"
+            },
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:10",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "7"
+              },
+              "possible": [],
+              "actual": "false"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "matched": 18,
+            "unseen_or_conflict": 6
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "true"
+            },
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:10",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "7"
+              },
+              "possible": [],
+              "actual": "false"
+            }
+          }
+        }
+      },
+      {
+        "field": "readVisits",
+        "equals": 1,
+        "base": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "matched": 18,
+            "unseen_or_conflict": 6
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:10",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "7"
+              },
+              "possible": [],
+              "actual": "false"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "matched": 18,
+            "unseen_or_conflict": 6
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:10",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "7"
+              },
+              "possible": [],
+              "actual": "false"
+            }
+          }
+        }
+      },
+      {
+        "field": "readVisits",
+        "equals": 3,
+        "base": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "matched": 18,
+            "unseen_or_conflict": 6
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:10",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "7"
+              },
+              "possible": [],
+              "actual": "false"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "matched": 18,
+            "unseen_or_conflict": 6
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:10",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "7"
+              },
+              "possible": [],
+              "actual": "false"
+            }
+          }
+        }
+      },
+      {
+        "field": "update",
+        "equals": "not-found",
+        "base": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "matched": 16,
+            "contradicted": 8
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "contradicted": {
+              "ref": "test.jsonl:2",
+              "before": {
+                "requestExists": true,
+                "samePet": false,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "matched": 24
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            }
+          }
+        }
+      },
+      {
+        "field": "update",
+        "equals": "returned",
+        "base": {
+          "totals": {
+            "both_possible": 24
+          },
+          "first": {
+            "both_possible": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "true"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "matched": 16,
+            "contradicted": 8
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "true"
+            },
+            "contradicted": {
+              "ref": "test.jsonl:2",
+              "before": {
+                "requestExists": true,
+                "samePet": false,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "true"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "matched": 24
+          },
+          "first": {
+            "matched": {
+              "ref": "test.jsonl:1",
+              "before": {
+                "requestExists": true,
+                "samePet": true,
+                "inputVisits": "0"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "true"
+            }
+          }
+        }
+      }
+    ],
+    "Quarkus": [
+      {
+        "field": "winner",
+        "equals": "hero",
+        "base": {
+          "totals": {
+            "unseen_or_conflict": 36,
+            "matched": 54,
+            "both_possible": 72
+          },
+          "first": {
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:25",
+              "before": {
+                "levelGap": "-4"
+              },
+              "possible": [],
+              "actual": "false"
+            },
+            "matched": {
+              "ref": "test.jsonl:43",
+              "before": {
+                "levelGap": "-3"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "both_possible": {
+              "ref": "test.jsonl:79",
+              "before": {
+                "levelGap": "-1"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "unseen_or_conflict": 36,
+            "matched": 54,
+            "both_possible": 72
+          },
+          "first": {
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:25",
+              "before": {
+                "levelGap": "-4"
+              },
+              "possible": [],
+              "actual": "false"
+            },
+            "matched": {
+              "ref": "test.jsonl:43",
+              "before": {
+                "levelGap": "-3"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "both_possible": {
+              "ref": "test.jsonl:79",
+              "before": {
+                "levelGap": "-1"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "unseen_or_conflict": 36,
+            "matched": 54,
+            "both_possible": 72
+          },
+          "first": {
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:25",
+              "before": {
+                "levelGap": "-4"
+              },
+              "possible": [],
+              "actual": "false"
+            },
+            "matched": {
+              "ref": "test.jsonl:43",
+              "before": {
+                "levelGap": "-3"
+              },
+              "possible": [
+                "false"
+              ],
+              "actual": "false"
+            },
+            "both_possible": {
+              "ref": "test.jsonl:79",
+              "before": {
+                "levelGap": "-1"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "false"
+            }
+          }
+        }
+      },
+      {
+        "field": "winner",
+        "equals": "villain",
+        "base": {
+          "totals": {
+            "unseen_or_conflict": 36,
+            "matched": 54,
+            "both_possible": 72
+          },
+          "first": {
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:25",
+              "before": {
+                "levelGap": "-4"
+              },
+              "possible": [],
+              "actual": "true"
+            },
+            "matched": {
+              "ref": "test.jsonl:43",
+              "before": {
+                "levelGap": "-3"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "true"
+            },
+            "both_possible": {
+              "ref": "test.jsonl:79",
+              "before": {
+                "levelGap": "-1"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "true"
+            }
+          }
+        },
+        "first_separator": {
+          "totals": {
+            "unseen_or_conflict": 36,
+            "matched": 54,
+            "both_possible": 72
+          },
+          "first": {
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:25",
+              "before": {
+                "levelGap": "-4"
+              },
+              "possible": [],
+              "actual": "true"
+            },
+            "matched": {
+              "ref": "test.jsonl:43",
+              "before": {
+                "levelGap": "-3"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "true"
+            },
+            "both_possible": {
+              "ref": "test.jsonl:79",
+              "before": {
+                "levelGap": "-1"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "true"
+            }
+          }
+        },
+        "screened": {
+          "totals": {
+            "unseen_or_conflict": 36,
+            "matched": 54,
+            "both_possible": 72
+          },
+          "first": {
+            "unseen_or_conflict": {
+              "ref": "test.jsonl:25",
+              "before": {
+                "levelGap": "-4"
+              },
+              "possible": [],
+              "actual": "true"
+            },
+            "matched": {
+              "ref": "test.jsonl:43",
+              "before": {
+                "levelGap": "-3"
+              },
+              "possible": [
+                "true"
+              ],
+              "actual": "true"
+            },
+            "both_possible": {
+              "ref": "test.jsonl:79",
+              "before": {
+                "levelGap": "-1"
+              },
+              "possible": [
+                "false",
+                "true"
+              ],
+              "actual": "true"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
